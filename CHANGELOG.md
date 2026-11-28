@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.34.3] — 2026-11-28
+
+### Actualizado
+- **Guía › Barrancas (`barrancas.js`)** actualizada al perfil real de **San Juan Ostuncalco (2.250 m D+, 54,95 km, salida 6:00 a.m.)**: perfil en V con bajada fría inicial (km 0–27), muro de **1.440 m** (segmento *Las Barrancas*, 10,56 km al 12,8 %, ~2 h+ a 5 km/h), altitud >2.400 m, relación de cambios, torque 50–60 rpm en Charlotte, *hike-a-bike* en Crowders y nutrición de 350–450 g de carbohidrato desde la bajada inicial.
+
 ## [0.34.2] — 2026-11-28
 
 ### Corregido
