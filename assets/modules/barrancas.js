@@ -15,13 +15,13 @@
     return U.modhead('31', 'Reto Las Barrancas · 16 de enero', 'Objetivo principal: San Juan Ostuncalco (55 km · 2.250 m D+, salida 6:00 a.m.). Perfil en V con una subida brutal de 1.440 m (10,56 km al 12,8 % de media).') +
 
       U.coach('El perfil real: por qué engaña esta carrera',
-        '<p><b>No son subidas repartidas: es un perfil en V.</b> Sales a las <b>6:00 a.m.</b> en San Juan Ostuncalco (~2.400–2.500 m de altura) y los primeros ~26 km son casi todo <b>bajada al fondo del cañón</b> con frío de madrugada. Ahí es fácil enfriarse y no comer.</p>' +
-        '<p>Desde el km 27 empieza la vuelta arriba: <b>1.440 m de subida continua</b>, cuyo corazón es el segmento <b>Las Barrancas (10,56 km al 12,8 % de media)</b> —más de 2 horas a ~5 km/h— saliendo otra vez por encima de los 2.400 m, donde la altura recorta un 5–10 % la potencia aeróbica. Referencia real 2026: 54,95 km en <b>5 h 08 en movimiento (7 h 15 en total)</b>.</p>') +
+        '<p><b>No son subidas repartidas: es un perfil en V con clima extremo en dos sentidos.</b> Sales a las <b>6:00 a.m.</b> en San Juan Ostuncalco (<b>2.500 msnm</b> en cabecera; territorio de <b>1.800 a 3.200 msnm</b>) con <b>2–3 °C</b> de mínima promedio. Los primeros ~26 km son bajada al fondo del cañón con viento frío de madrugada (sensación bajo cero): el kit térmico que estás probando en Charlotte es justo el de esta salida.</p>' +
+        '<p>Desde el km 27 empieza la vuelta arriba: <b>1.440 m de subida continua</b>, cuyo corazón es el segmento <b>Las Barrancas (10,56 km al 12,8 % de media)</b> —más de 2 horas a ~5 km/h— mientras la temperatura sube hacia <b>16–17 °C</b> y regresas a 2.500+ msnm, donde la altura recorta ~10–12 % la potencia aeróbica. Referencia real 2026: 54,95 km en <b>5 h 08 en movimiento (7 h 15 en total)</b>.</p>') +
 
       U.kpis([
         U.kpi('Faltan', dias === 0 ? 'Hoy' : dias + ' días', 'sábado 16 ene · 6:00 a.m.'),
-        U.kpi('Distancia', '55 km', 'gravel de montaña + asfalto'),
-        U.kpi('Desnivel +', '2.250 m', 'subida mayor: 1.440 m'),
+        U.kpi('Altura y clima', '2.500 m · 2–17 °C', 'rango 1.800–3.200 msnm'),
+        U.kpi('Distancia / D+', '55 km · 2.250 m', 'subida mayor: 1.440 m'),
         U.kpi('El muro', '10,6 km · 12,8 %', '≈2 h+ a 5 km/h · 5–7 h total')
       ]) +
 
@@ -44,7 +44,7 @@
         ['Frenos y manos al 100 %', 'La bajada larga de madrugada (km 0–27) y las rampas de regreso castigan las pastillas. Un dedo en la leva, talones abajo y codos sueltos para no cargar antebrazos antes de la subida.', 'Control'],
         ['Gravel ↔ asfalto', 'Frena SIEMPRE antes de entrar a la curva sobre asfalto o terreno firme; nunca inclinado sobre grava suelta. Presión media de cubierta para no rebotar en piedra ni flanear en asfalto.', 'Cero caídas'],
         ['Relación de cambios', 'Revisa que el cambio suba limpio al piñón más grande sin rozar. Un cambio desajustado en un 12,8 % sostenido te obliga a atrancarte o pararte.', 'Mecánica'],
-        ['Capas desmontables', '6:00 a.m. en San Juan Ostuncalco es frío; al mediodía subiendo el cañón hace calor y humedad. Chaleco cortavientos + manguitos que quepan en el maillot.', 'Termorregulación']
+        ['Capas desmontables (2→17 °C)', '6:00 a.m. a 2.500 msnm son 2–3 °C y en la bajada la sensación cae bajo cero: usa la ropa térmica de Charlotte (guantes largos, cortavientos, manguitos, cuello). Al mediodía subiendo el cañón llegas a 16–17 °C: todo debe caber en el maillot o bolsa de sillín.', 'Termorregulación']
       ], function (x) { return "<article class='gcard'><h5>" + esc(x[0]) + "</h5><span class='ver'>" + esc(x[2]) + '</span><p>' + x[1] + '</p></article>'; }), true) +
 
       U.acc('4. Puente Charlotte → San Juan Ostuncalco (13–16 ene)', U.coach('Del frío al calor y la altura en 72 horas',

@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.34.4] — 2026-11-28
+
+### Añadido
+- Clima y altitud de **San Juan Ostuncalco** en `barrancas.js`, `plan.js` y `ajuste.js`: **2–3 °C** de mínima a las 6:00 a.m. (bajada inicial con viento frío → usar el kit térmico de Charlotte en capas desmontables), **16–17 °C** de máxima al mediodía, y **~2.500 msnm** en cabecera (rango territorial **1.800–3.200 msnm**).
+
 ## [0.34.3] — 2026-11-28
 
 ### Actualizado
