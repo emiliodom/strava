@@ -290,7 +290,7 @@
     '2027-01-04': ['R', 3, 0, 'R: trote 3 km fácil por la mañana (la referencia de bici 2 pasó al sábado 2 ene al mediodía por el frío)', null],
     '2027-01-07': ['Q', 9, 0, 'AM: contrarreloj 5K en el Greenway: 2 km suaves + 4 rectas de 20 s + 5 km a tope + 2 km suaves', 'Referencia: 23:56 el 20 nov. Con frío y seis semanas de constancia, 23:00–23:30 es razonable. Sal a 4:45 y aprieta desde el km 3.'],
     '2027-01-30': ['F', 1.6, 75, 'Prueba de FTP de 20 min en subida: 20 min de calentamiento con 3 × 1 min fuerte, 5 min suave, 20 min a tope en una subida constante sin bajadas, 15 min suave + trote de la racha 1,6 km', 'Anota tiempo, distancia y desnivel del tramo y calcúlala en Guía › Bici o correr. Repite cada 6–8 semanas en la misma subida. Si choca con una carrera de enero, se mueve.'],
-    '2027-01-15': ['R', 2, 35, 'Víspera del Reto Las Barrancas: bici suave 35 min con 3 × 1 min alegre + trote 2 km con 4 rectas · revisa pastillas, cubiertas y comida', '1.500 m de subida y 1.500 m de bajada exigen frenos al 100 % y 250–350 g de carbohidrato preparados. Cena temprano y bebe con sodio.'],
+    '2027-01-15': ['R', 2, 35, 'Víspera del Reto Las Barrancas: bici suave 35 min con 3 × 1 min alegre + trote 2 km con 4 rectas · revisa frenos, relación más suave, cubiertas y comida', '2.250 m D+ (con un muro de 10,6 km al 12,8 %) exigen pastillas al 100 %, cortavientos para la bajada de las 6:00 a.m. y 350–450 g de carbohidrato preparados. Cena temprano y bebe con sodio.'],
     '2027-01-18': ['E', 4, 45, 'Recuperación: trote 4 km fácil + bici Z1 45 min', 'Semana de la prueba de Candelaria (sábado 23): martes y jueves normales, viernes suave.'],
     '2027-02-04': ['E', 5, 45, 'Semana de Panajachel: trote 5 km fácil + bici 45 min con 3 × 1 min fuerte (sin HIIT largo)', 'El sábado Tecpanpana: desde hoy carbohidrato normal-alto y revisa la bici (pastillas, cubiertas, cambios).'],
     '2027-02-05': ['R', 1.6, 30, 'Viaje a Tecpán: bici 30 min soltando (si se puede) + milla de la racha; cena temprano', 'Altura: más agua, nada de alcohol y a dormir temprano. Ropa para el frío de la madrugada y de la bajada al lago.'],
@@ -313,7 +313,7 @@
   var RUTINA_DESDE = '2027-01-15';
   /* Eventos que caen en días generados (extender no les pone evento). Fila: [tipo, km a pie, min de bici, sesión, id de evento]. */
   var DIAS_EVENTO = {
-    '2027-01-16': ['M', 1.6, 240, 'Reto Las Barrancas (55 km gravel de montaña + asfalto, 1.500 m D+ y 1.500 m D−): Z2 alta en la primera hora, 60–80 g/h y bajada controlada + milla de la racha', 'barrancas'],
+    '2027-01-16': ['M', 1.6, 300, 'Reto Las Barrancas (San Juan Ostuncalco, 55 km, 2.250 m D+, salida 6:00): bajada abrigado comiendo 60–90 g/h + subida de 1.440 m (10,6 km al 12,8 %) a ritmo propio + milla de la racha', 'barrancas'],
     '2027-01-17': ['R', 3, 0, 'Recuperación tras Reto Las Barrancas: trote muy suave 3 km o la milla de la racha (5K Bomberos / San Pablo sólo si no corres el sábado)', 'bomberos'],
     '2027-02-06': ['M', 1.6, 240, 'Travesía Tecpanpana (Tecpán → Panajachel), MTB o ruta: por pulso, comiendo 60–90 g/h + milla de la racha', 'tecpanpana'],
     '2027-02-07': ['B', 1.6, 150, 'Opcional: travesía de la Pana Epic Race (≈25 km, 600 m) en Z2 sin competir; si las piernas no responden, sólo la milla', 'panaepic']

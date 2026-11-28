@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.34.2] — 2026-11-28
+
+### Corregido
+- **Perfil real del Reto Las Barrancas (`2027-01-16`)** en `plan.js` y `ajuste.js` según referencia de Strava 2026 (San Juan Ostuncalco): **55 km y 2.250 m D+** (`~5 h` en movimiento, `300 min`), subida principal de **1.440 m** (segmento *Las Barrancas*: 10,56 km al 12,8 %), perfil en V (bajada fría desde las 6:00 a.m. en los primeros 26 km y subida dura de vuelta a >2.400 m).
+
 ## [0.34.1] — 2026-11-28
 
 ### Añadido
