@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.35.1] — 2026-11-29
+
+### Añadido
+- **Calendario dividido en meses** (`calendario.js`, `app.css`): la cuadrícula, la vista compacta y la agenda ahora se agrupan por mes (`.cal-mes`) con cabecera de totales mensuales (`km` corriendo + `h` bici) y selector rápido de mes (`#calMes`: `Todos` o cualquier mes del bloque).
+
 ## [0.35.0] — 2026-11-29
 
 ### Cambiado

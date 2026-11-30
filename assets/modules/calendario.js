@@ -356,22 +356,40 @@
     var v = App.data.pref(CLAVE_VISTA, null) || {};
     var movil = global.matchMedia && global.matchMedia('(max-width:700px)').matches;
     var lay = LAYOUTS.some(function (l) { return l[0] === v.layout; }) ? v.layout : (movil ? 'agenda' : 'cuadricula');
-    return { layout: lay, show: Object.assign({}, CAMPOS_DEF, v.show || {}) };
+    return { layout: lay, mes: v.mes || 'todos', show: Object.assign({}, CAMPOS_DEF, v.show || {}) };
   }
   function guardarVista(v) { App.data.setPref(CLAVE_VISTA, v); }
   function claseVista() {
     var v = vista();
     return 'vista v-' + v.layout + CAMPOS.map(function (c) { return v.show[c[0]] ? ' sh-' + c[0] : ''; }).join('');
   }
-  function barraVista() {
-    var v = vista();
+  var MES_NOM = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var MES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  function mesesDe(lista) {
+    var vistos = {}, out = [];
+    lista.forEach(function (d) {
+      var k = d.fecha.slice(0, 7);
+      if (!vistos[k]) { vistos[k] = true; out.push(k); }
+    });
+    return out;
+  }
+  function nombreMes(k, corto) {
+    var p = k.split('-'), m = +p[1] - 1, a = p[0];
+    return (corto ? MES_CORTO[m] + ' ' + a.slice(2) : MES_NOM[m] + ' ' + a);
+  }
+  function barraVista(lista) {
+    var v = vista(), ms = mesesDe(lista || []);
     return "<div class='calbar'>" +
       "<div class='seg' id='calLay' role='toolbar' aria-label='Diseño del calendario'>" + LAYOUTS.map(function (l) {
         return "<button type='button' data-lay='" + l[0] + "' aria-pressed='" + (v.layout === l[0]) + "'>" + esc(l[1]) + '</button>';
       }).join('') + '</div>' +
       "<div class='seg tg' id='calTgl' role='toolbar' aria-label='Datos visibles'>" + CAMPOS.map(function (c) {
         return "<button type='button' data-campo='" + c[0] + "' aria-pressed='" + !!v.show[c[0]] + "'>" + esc(c[1]) + '</button>';
-      }).join('') + '</div></div>';
+      }).join('') + '</div>' +
+      (ms.length > 1 ? "<div class='seg' id='calMes' role='toolbar' aria-label='Meses del calendario'>" +
+        "<button type='button' data-mes='todos' aria-pressed='" + (v.mes === 'todos' || ms.indexOf(v.mes) < 0) + "'>Todos</button>" +
+        ms.map(function (m) { return "<button type='button' data-mes='" + m + "' aria-pressed='" + (v.mes === m) + "'>" + esc(nombreMes(m, true)) + '</button>'; }).join('') + '</div>' : '') +
+      '</div>';
   }
 
   /* ---------- piezas de una celda ---------- */
@@ -483,8 +501,8 @@
       (s.q ? "<small title='Sesiones de calidad de la semana (ver Calidad)'>Q " + s.q + '</small>' : '') +
       (s.vt ? "<small>V " + s.vtOk + '/' + s.vt + '</small>' : '') + '</span>';
   }
-  function rejilla(plan, lista, D) {
-    var v = vista(), agenda = v.layout === 'agenda', hoy = isoHoy(), sems = semanasDe(lista);
+  function rejillaMes(sub, agenda, hoy, D) {
+    var sems = semanasDe(sub);
     if (agenda) {
       return "<div class='ag'>" + sems.map(function (s) {
         var filas = s.dias.filter(function (x) { return x.d; }).map(function (x) { return celda(x.d, x.k, D, true, hoy); }).join('');
@@ -498,6 +516,18 @@
       out += "<div class='tt'>" + kmSemana(s) + '</div>';
     });
     return out + '</div></div>';
+  }
+  function rejilla(plan, lista, D) {
+    var v = vista(), agenda = v.layout === 'agenda', hoy = isoHoy();
+    var ms = mesesDe(lista), activos = (v.mes && v.mes !== 'todos' && ms.indexOf(v.mes) >= 0) ? [v.mes] : ms;
+    return activos.map(function (m) {
+      var sub = lista.filter(function (d) { return d.fecha.slice(0, 7) === m; });
+      if (!sub.length) return '';
+      var kmMes = sub.reduce(function (s, d) { return s + kmRunPlan(d); }, 0);
+      var biciMes = sub.reduce(function (s, d) { return s + (!d.pausa && d.minBici ? d.minBici : 0); }, 0);
+      var res = F.num(kmMes, 0) + ' km' + (biciMes ? ' · ' + F.num(biciMes / 60, 1) + ' h bici' : '');
+      return "<section class='cal-mes'><header class='cal-mes-cab'><h3>" + esc(nombreMes(m, false)) + '</h3><span>' + esc(res) + '</span></header>' + rejillaMes(sub, agenda, hoy, D) + '</section>';
+    }).join('');
   }
 
   function bannerPausa() {
@@ -752,7 +782,7 @@
       <p class='lede'>${esc(info.resumen)}</p>
       ${raw(panelAjustes(plan))}
 
-      ${raw(barraVista())}
+      ${raw(barraVista(lista))}
       ${raw(leyenda())}
       <div id='calGrid' class='${claseVista()}'>${raw(rejilla(plan, lista, D))}</div>
       <p><small>Las actividades de Strava marcan automáticamente los días pasados y completan el plan vs. real. Toca cualquier día para ver el detalle o añadir una nota; el registro manual se guarda sólo en este navegador.</small></p>
@@ -877,6 +907,13 @@
       var v = vista(), k = b.getAttribute('data-campo'); v.show[k] = v.show[k] ? 0 : 1; guardarVista(v);
       b.setAttribute('aria-pressed', !!v.show[k]);
       root.querySelector('#calGrid').className = claseVista();
+    });
+    var cm = root.querySelector('#calMes');
+    if (cm) cm.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-mes]'); if (!b) return;
+      var v = vista(); v.mes = b.getAttribute('data-mes'); guardarVista(v);
+      App.$$('#calMes button', root).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      repintar();
     });
 
     var rs = root.querySelector('[data-reset-saltos]');

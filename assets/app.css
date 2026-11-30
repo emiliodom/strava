@@ -154,6 +154,10 @@ details.acc[open]>summary{margin-bottom:.5rem;border-bottom:1px solid var(--pico
 
 /* barra de vista: diseño + datos visibles */
 .calbar{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.4rem 0 .6rem}
+.cal-mes{margin-bottom:1.25rem}
+.cal-mes-cab{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--pico-muted-border-color)}
+.cal-mes-cab h3{margin:0;font-size:1.05rem;text-transform:capitalize;color:var(--ink)}
+.cal-mes-cab span{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;width:auto}
 .seg button{margin:0;width:auto;padding:.28rem .7rem;font-size:.76rem;font-weight:600;border-radius:999px;line-height:1.3;
   --pico-color:var(--ink);background:transparent;color:var(--ink);border:1px solid var(--pico-muted-border-color);box-shadow:none}
