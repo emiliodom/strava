@@ -444,7 +444,7 @@
         notas.push('A las 23:00 de Charlotte son las 22:00 en Guatemala: ahí va la milla, o una caminata en el aeropuerto si el vuelo se complica.');
       } else if (finde) {
         titulo = 'Fin de semana en Charlotte'; despertar = '6:30';
-        bl.push({ h0: 7, h1: 9.5, t: 'sesion', txt: DUROS[d && d.tipo] ? 'Largo o sesión principal' : 'Sesión del día' }, { h0: 18, h1: 19.5, t: 'noche', txt: 'Peso corporal, boxeo de sombra o la milla si falta' });
+        bl.push({ h0: 7, h1: 9.5, t: 'sesion', txt: DUROS[d && d.tipo] || (d && (d.tipo === 'M' || d.tipo === 'F' || d.tipo === 'V' || d.tipo === 'B')) ? 'Largo o sesión principal' : 'Sesión del día' }, { h0: 18, h1: 19.5, t: 'noche', txt: 'Peso corporal, boxeo de sombra o la milla si falta' });
       } else {
         titulo = 'Día laboral en Charlotte'; despertar = '5:30';
         bl.push({ h0: 6, h1: 7.25, t: 'sesion', txt: 'Atletismo (calidad por la mañana)' }, { h0: 7.5, h1: 9.5, t: 'sesion', txt: 'Segunda sesión: bici por el Sugar Creek Greenway o peso corporal' },

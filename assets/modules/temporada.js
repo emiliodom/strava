@@ -79,6 +79,7 @@
 
   // Las duras: si te preparas para estas, cualquiera de las opciones de cada choque sale sola.
   var DURAS = [
+    ['barrancas', '2.250 m D+ con un muro de 10,6 km al 12,8 % a 2.500 msnm, tres días después de volver de Charlotte.'],
     ['challenge27', 'La más larga del año: 10 h en 2026. Manda sobre todo el bloque de junio a septiembre.'],
     ['utg27', 'El primer 50K (o la UTAM del 24 oct: se entrenan igual). Volumen a pie, montaña y comer durante horas.'],
     ['cantel', 'Altura (≈2.400 m), técnica y 760 m: la que más te humilló.'],
@@ -97,8 +98,8 @@
   }
 
   function bloques() {
-    return U.coach('Tres bloques, tres A',
-      '<ol><li><b>Ene–may: a pie hacia el 21K.</b> Charlotte construye la base; enero y febrero tienen el 5K de los Bomberos o San Pablo, Tecpanpana y la travesía de Panajachel. Marzo y abril, casi sin eventos: es el hueco para subir la tirada larga a 16–18 km. A: <b>Medio Maratón de Cobán (30 may)</b>. Ruta Potenz cae el mismo fin de semana: fuera.</li>' +
+    return U.coach('Tres bloques, cuatro A',
+      '<ol><li><b>Ene–may: Reto Las Barrancas + camino al 21K.</b> Charlotte construye la base; el bloque arranca con el primer objetivo A: <b>Reto Las Barrancas (16 ene, 55 km / 2.250 m D+)</b>, seguido de Tecpanpana y Pana Epic en febrero. Marzo y abril, casi sin eventos: es el hueco para subir la tirada larga a 16–18 km hacia la A a pie: <b>Medio Maratón de Cobán (30 may)</b>. Ruta Potenz cae el mismo fin de semana: fuera.</li>' +
       '<li><b>Jun–sep: bloque de trail.</b> Una salida de montaña a pie por semana y bajadas, con las carreras de bici como rodadas largas en Z2. Aquí está el riesgo: <b>9 eventos en 11 fines de semana</b> de julio a mediados de septiembre. Si cada uno se corre a tope, no queda sitio para las tiradas de montaña que el Challenge necesita (la lección de 2026). Como B: Ruta del Tun, Entre Fincas y Reto Cantel (las tres te miden contra 2026). Las primeras que se pueden saltar: Legado del Mar (llana y rápida, poco útil para el trail) y el Tour de la Independencia (una semana después del Challenge). A: <b>Challenge Cobán (5 sep)</b>.</li>' +
       '<li><b>Oct–nov: el 50K o tu noviembre.</b> Ver abajo. A condicional: <b>UTG Antigua 50K (21 nov)</b> o UTAM 50K (24 oct).</li></ol>' +
       '<p>Regla de 2026 que se mantiene: el día de una carrera a pie, la bici sólo suave; y 4–6 objetivos A al año, el resto entrenos con dorsal.</p>');
@@ -116,8 +117,8 @@
     return U.modhead('30', 'Temporada 2027', 'Todas las carreras y travesías de 2027, qué es objetivo y qué es entreno, dónde chocan, qué hay que batir de 2026 y cómo decidir tu primer 50K. Fechas estimadas por la edición 2026: confírmalas al abrir inscripciones.') +
       U.kpis([
         U.kpi('Eventos en 2027', String(E.length), A.length + ' A · ' + B.length + ' B · ' + (E.length - A.length - B.length) + ' C'),
-        U.kpi('A a pie', 'Cobán 21K', '30 may'),
-        U.kpi('A de trail', 'Challenge Cobán', '5 sep'),
+        U.kpi('A de arranque', 'Las Barrancas', '16 ene · 2.250 m D+'),
+        U.kpi('A a pie y trail', 'Cobán 21K · Challenge', '30 may · 5 sep'),
         U.kpi('50K', 'UTG o UTAM', '21 nov o 24 oct · condicional')
       ]) +
       bloques() +
@@ -133,5 +134,5 @@
       }));
   }
 
-  App.mods.push({ id: 'temporada', nom: 'Temporada 2027', icono: 'M3 5h18v16H3zM3 9h18M8 3v4M16 3v4', render: render });
+  App.mods.push({ id: 'temporada', nom: 'Temporada 2027', tab: 'Temporada', icono: 'M3 5h18v16H3zM3 9h18M8 3v4M16 3v4', render: render });
 })(this);

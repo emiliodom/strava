@@ -112,14 +112,14 @@
     /* ---- Guatemágica ---- */
     fichas.push(g15 ? ficha('meta', 'Guatemágica 15K', F.hms(g15.min * 60), 'hecha · ' + F.paceKm(g15.min * 60 / g15.km) + ' · tu mejor 15K', 'ok') :
       ficha('meta', 'Guatemágica 15K', dias15 + ' días', 'predicción ' + F.hms(p15.real) + ' · ' + F.paceKm(p15.real / 15), 'warn'));
-    modales.push(plantilla('meta', 'La carrera del año: 21 de noviembre',
-      U.note('La carrera del año es el 21 de noviembre',
-        'La Guatemágica 15K en Retalhuleu es exactamente tu meta de 15K a 5:00/km. Faltan ' + dias15 + ' días y hoy la predicción honesta es ' +
-        F.hms(p15.real) + ' (' + F.paceKm(p15.real / 15) + '). Está cerca, pero no sale sola: hay seis competencias antes y dos se pisan con ella.', 'warn') +
-      U.coach('Las tres metas, con fecha realista',
-        '<p><b>15K a 5:00/km</b> — cuatro a seis meses con entrenamiento estructurado. La Guatemágica de este noviembre es el ensayo; la versión a ritmo llega en 2027.</p>' +
-        '<p><b>10K a 5:00/km</b> — tres a nueve meses. Es la más cercana de las tres.</p>' +
-        '<p><b>5K a 4:00/km</b> — dos a cuatro años. Exige un VDOT de 49,8 y hoy estás en ' + F.num(D.vdot, 1) + '. Es un proyecto de varias temporadas, no de un invierno.</p>')));
+    modales.push(plantilla('meta', g15 ? 'Guatemágica 15K (completada) y metas a pie' : 'Metas de carrera a pie',
+      (g15 ? U.note('Guatemágica 15K completada: ' + F.hms(g15.min * 60) + ' (' + F.paceKm(g15.min * 60 / g15.km) + ')',
+        'Tu mejor 15K hasta hoy (21 nov). En Charlotte se construye la resistencia a pie con tiradas largas crecientes de cara a 2027 (Medio Maratón de Cobán el 30 may).', 'ok') :
+        U.note('Referencia de 15K', 'Predicción actual para 15K: ' + F.hms(p15.real) + ' (' + F.paceKm(p15.real / 15) + ').', 'warn')) +
+      U.coach('Las tres metas a pie, con fecha realista',
+        '<p><b>15K a 5:00/km</b> — cuatro a seis meses con entrenamiento estructurado tras subir la tirada larga a 16–18 km.</p>' +
+        '<p><b>10K a 5:00/km</b> — tres a nueve meses. Con tu 5K de 23:56 (VDOT ≈ 40) ya estás cerca.</p>' +
+        '<p><b>5K a 4:00/km</b> — dos a cuatro años. Exige un VDOT de 49,8 y hoy estás en ' + F.num(D.vdot, 1) + '. Es un proyecto de varias temporadas.</p>')));
 
     /* ---- Próximo evento ---- */
     var prox = App.plan.EVENTOS.filter(function (e) { return e.fecha >= H.hoyISO; }).sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
@@ -166,7 +166,7 @@
         (hecho === '✓' ? esc((H.notaHoy ? H.notaHoy + ' · ' : '') + 'El plan era ' + (H.resumenTxt || 'descanso activo') + '.') + (H.manana ? '<br><b>Mañana:</b> ' + esc(H.manana.sesion) : '') :
           esc('Llevas esto; el plan era ' + (H.resumenTxt || 'descanso activo') + '. Lo que falta: ' + H.hoyDia.sesion)) :
         H.hoyDia ? esc((H.obj ? 'Objetivo ' + H.obj + ' · ' : '') + H.hoyDia.sesion) :
-        (H.sig ? 'Sigue: ' + esc(H.sig.sesion) : 'el plan terminó el 30 nov')) + '</p>' +
+        (H.sig ? 'Sigue: ' + esc(H.sig.sesion) : 'el plan terminó el 14 feb')) + '</p>' +
       (function () {   // clima de hoy (Open-Meteo / NWS) y regla del frío para la bici
         var x = App.clima && App.clima.dia(H.hoyISO); if (!x || pausa) return '';
         var bici = H.hoyDia && H.hoyDia.minBici > 0 && !hecho;
@@ -187,7 +187,7 @@
       "<div class='tiles slider' id='slider'>" + fichas.join('') + "</div><div class='dots' id='dots' aria-hidden='true'></div>" + modales.join('') +
       "<dialog id='portDlg' class='port-dlg'><article><header><b id='portDlgT'></b>" +
       "<button type='button' class='close-x' aria-label='Cerrar' data-cerrar>✕</button></header><div id='portDlgB'></div></article></dialog>" +
-      "<p class='lede'>Abajo tienes el análisis completo: carga y riesgo, el motor de carrera, la bici, las proyecciones, los calendarios editables, los sueños y el material de estudio.</p></div>";
+      "<p class='lede'>Navega arriba o en la barra inferior para ver el calendario por meses, rendimiento, guía de resistencia, metas 2027, comida y horarios.</p></div>";
   }
 
   function montar(el) {

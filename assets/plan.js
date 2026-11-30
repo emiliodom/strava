@@ -1,4 +1,4 @@
-/* plan.js — competencias reales y los dos calendarios (estructurado y brutal).
+/* plan.js — competencias reales y los tres calendarios (estructurado, intermedio y brutal).
    Es sólo datos: el módulo de calendario los renderiza, los deja editar y los exporta. */
 (function (global) {
   'use strict';
@@ -30,16 +30,16 @@
     { id: 'barrancas', fecha: '2027-01-16', nombre: 'Reto Las Barrancas', deporte: 'mtb', temporada: 2027,
       km: 55, prioridad: 'A', lugar: 'San Juan Ostuncalco, Quetzaltenango (≈2.500 msnm)', desnivel: 2250,
       nota: 'Objetivo principal del bloque: 55 km y 2.250 m D+ saliendo a las 6:00 a.m. desde San Juan Ostuncalco (~2.500 msnm, rango 1.800–3.200 m; 2–3 °C al salir y 16–17 °C al mediodía). Perfil en V: los primeros ~26 km bajan al fondo del cañón con frío de madrugada (usa el kit térmico de Charlotte); la segunda mitad sube 1.440 m seguidos (segmento Las Barrancas: 10,56 km al 12,8 % de media, más de 2 h a ~5 km/h). Llegas el 13 ene de Charlotte: revisa relación de cambios, come 60–90 g/h desde la bajada y si la rampa patina o pasa de 90 % FC, empuja caminando rápido (ver Guía › Barrancas).' },
-    { id: 'bomberos', fecha: '2027-01-17', nombre: '5K por los Bomberos', deporte: 'atletismo',
+    { id: 'bomberos', fecha: '2027-01-17', nombre: '5K por los Bomberos', deporte: 'atletismo', temporada: 2027,
       km: 5, prioridad: 'C', lugar: 'Retalhuleu',
-      nota: 'Cae el día después del Reto Las Barrancas (55 km, 1.500 m D+): prioridad absoluta al sábado. Si las piernas quedaron enteras y vas, tómalo como trote de soltura o control sin buscar marca; si no, sólo la milla de la racha.' },
-    { id: 'sanpablo', fecha: '2027-01-17', nombre: 'Travesía San Pablo, San Marcos (MTB)', deporte: 'mtb',
+      nota: 'Cae el día después del Reto Las Barrancas (55 km, 2.250 m D+): prioridad absoluta al sábado. Si las piernas quedaron enteras y vas, tómalo como trote de soltura o control sin buscar marca; si no, sólo la milla de la racha.' },
+    { id: 'sanpablo', fecha: '2027-01-17', nombre: 'Travesía San Pablo, San Marcos (MTB)', deporte: 'mtb', temporada: 2027,
       km: 0, prioridad: 'C', lugar: 'San Pablo, San Marcos',
       nota: 'Distancia y desnivel por confirmar. Cae al día siguiente del Reto Las Barrancas (16 ene): salvo que no corras Barrancas, el domingo es recuperación activa.' },
-    { id: 'tecpanpana', fecha: '2027-02-06', nombre: 'Travesía Tecpanpana (Tecpán → Panajachel)', deporte: 'mtb',
+    { id: 'tecpanpana', fecha: '2027-02-06', nombre: 'Travesía Tecpanpana (Tecpán → Panajachel)', deporte: 'mtb', temporada: 2027,
       km: 0, prioridad: 'B', lugar: 'Tecpán a Panajachel',
       nota: 'MTB o ruta; distancia y desnivel por confirmar. Sales a unos 2.300 m de altura y llegas al lago (unos 1.560 m): viniendo del nivel del mar, en altura la potencia aeróbica baja aproximadamente un 5–10 % al mismo esfuerzo; dosifica las subidas por pulso y no por la rueda de los demás. Come 60–90 g de carbohidrato por hora y lleva capa para la bajada fría. Es el objetivo B del fin de semana.' },
-    { id: 'panaepic', fecha: '2027-02-07', nombre: 'Pana Epic Race · travesía del domingo (opcional)', deporte: 'mtb',
+    { id: 'panaepic', fecha: '2027-02-07', nombre: 'Pana Epic Race · travesía del domingo (opcional)', deporte: 'mtb', temporada: 2027,
       km: 25, prioridad: 'C', lugar: 'Sololá', desnivel: 600,
       nota: 'La Pana Epic Race (6 y 7 feb) es una competencia de élite: etapa 1 de 20 km y 900 m con muros, etapa 2 de unos 60 km y 2.400 m. Tu salida más dura del año fue de 2.322 m en 115 km y 5,9 h, sin otra etapa el día antes: las etapas no son para esta temporada (meta posible para 2028). La opción es la travesía del domingo, unos 25 km y 600 m, el día después de la Tecpanpana: como Sibaná tras la Guatemágica, en Z2 y sin competir. Decídela el sábado por la noche según cómo terminen las piernas.' },
     { id: 'potenz', fecha: '2027-05-30', nombre: 'Ruta Potenz', deporte: 'mtb', temporada: 2027,
@@ -346,14 +346,14 @@
     }
   };
 
-  /* ---------- Conflictos detectados a mano ---------- */
+  /* ---------- Conflictos detectados en el calendario 2027 ---------- */
   var CONFLICTOS = [
-    { nivel: 'bad', titulo: 'El 21K de Esquipulas ya no cabe el 8 de noviembre',
-      texto: 'El plan anterior apuntaba a un medio maratón el domingo 8 de noviembre. Ese día ahora es Campanabaj MTB. Si sigues inscrito en los dos, hay que elegir: no se corren un 21K y una MTB de altura el mismo día.' },
-    { nivel: 'bad', titulo: 'Entre Senderos cae 6 días antes de la Guatemágica',
-      texto: 'Una MTB a fondo el domingo 15 deja las piernas cargadas para el sábado 21. En la ruta estructurada va en Z2 y sin disputar nada; si la vas a competir, acepta que la Guatemágica se convierte en carrera B.' },
-    { nivel: 'warn', titulo: 'San Felipe es 48 horas antes de la carrera A',
-      texto: 'Un 10K a fondo el jueves 19 te quita entre 20 y 40 segundos por kilómetro el sábado. Si vas, corre sólo el 5K a ritmo de 15K y trátalo como activación.' }
+    { nivel: 'bad', titulo: '17 ene cae justo el día después del Reto Las Barrancas',
+      texto: 'El sábado 16 de enero es el Reto Las Barrancas (55 km, 2.250 m D+). El domingo 17 (5K Bomberos y Travesía San Pablo) queda como recuperación activa o trote de la racha salvo que no corras el sábado.' },
+    { nivel: 'warn', titulo: '30 may: Medio Maratón de Cobán (A) choca con Ruta Potenz',
+      texto: 'Cobán 21K es tu objetivo A a pie del primer semestre; Ruta Potenz se descarta si cae el mismo fin de semana.' },
+    { nivel: 'warn', titulo: '7 nov: 21K Esquipulas choca con Campanabaj MTB y 21 nov: Sibaná 9K con UTG 50K',
+      texto: 'No hace falta decidir ahora: se entrena para la prueba más dura de cada par y se elige la semana del evento.' }
   ];
 
   /* Disponibilidad real de Emilio: cada día, una ventana de 5:30 a 7:30 para UN deporte (bici, correr, trail, HIIT);

@@ -215,7 +215,7 @@
     var pid = App.data.pref('calPlan', 'estructurado');
     var NOMBRE = { estructurado: 'Normal', intermedio: 'Intermedio', brutal: 'Brutal' };
     var dia = App.calExport.dias(pid).filter(function (d) { return d.fecha === iso; })[0];
-    if (!dia) return U.note('Sin plan para este día (' + esc(NOMBRE[pid]) + ')', 'Este día queda fuera del bloque octubre–noviembre, así que no hay sesión programada con la que comparar.', 'warn');
+    if (!dia) return U.note('Sin plan para este día (' + esc(NOMBRE[pid]) + ')', 'Este día queda fuera del bloque octubre–febrero, así que no hay sesión programada con la que comparar.', 'warn');
 
     var tipo = (P.TIPOS && P.TIPOS[dia.tipo]) || {};
     var evaluacion = App.calExport.evaluarDia(dia, D);

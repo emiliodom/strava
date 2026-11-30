@@ -3,6 +3,15 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.36.2] — 2026-11-30
+
+### Actualizado
+- **Limpieza P2 de textos, conflictos y metas 2027**:
+  - `temporada.js`: añadido `tab: 'Temporada'` e incorporado **Reto Las Barrancas (16 ene, A, 2.250 m D+)** en bloques, KPIs y `DURAS`.
+  - `plan.js`: corregida referencia de `bomberos` (`2.250 m D+`), añadido `temporada: 2027` en eventos de ene–feb y actualizados `CONFLICTOS` a los choques reales de 2027 (17 ene, 30 may, 7 nov, 21 nov).
+  - `preparacion.js`: notas `EXTRA` actualizadas para `barrancas`, `tecpanpana`, `coban21` y `challenge27`.
+  - `resumen.js`, `calendario.js`, `cuerpo.js`, `dia.js`, `leccion.js`, `sesiones.js`, `salsa.js`, `ultra.js`, `ajuste.js` e `index.html`: eliminadas referencias caducas de oct–nov 2026, alineadas las fechas del bloque (oct 2026–feb 2027), pruebas en sábado (`5 dic y 2 ene`), rutina del colegio (`15 ene`) y etiqueta de fines de semana con bici en Charlotte.
+
 ## [0.36.1] — 2026-11-30
 
 ### Añadido

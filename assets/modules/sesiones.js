@@ -87,17 +87,17 @@
         ['Dom', 'MTB de carrera en Z2, comiendo cada 20–25 min', 'Milla']
       ], 'Sin pierna pesada desde el martes. La prioridad es llegar fresco, no ganar forma.') +
 
-      semana('Semana tipo en Charlotte, sin pesas (6–9 h)', '26 nov–12 ene: familia, frío, horario de Utah (trabajo 10:00–19:00 de Charlotte).', [
-        ['Lun', '6:00 trote fácil 5 km + rectas', '19:30 pierna sin pesas (mochila)'],
-        ['Mar', '7:30 bici 30/15 o cuestas en bici (60–75 min)', '—'],
-        ['Mié', '6:00 trote fácil 4 km', '19:30 boxeo de sombra 20 min + core'],
-        ['Jue', '7:30 bici Z2 60–75 min (greenway)', '19:30 pierna sin pesas'],
-        ['Vie', '6:00 trote con 8 × 10 s de cuesta', '—'],
-        ['Sáb', 'Bici larga 2–3 h (Sugar Creek o parque de MTB) según la familia', 'Milla'],
-        ['Dom', 'Tirada larga 8–12 km fácil', '—']
-      ], 'Con frío, calienta más y lleva capas; la FC sale más baja en frío, no te engañes subiendo el ritmo. Sin pesas, la fuerza se mantiene con pierna a pierna y saltos.') +
+      semana('Semana tipo en Charlotte, con frío y sin pesas (6–9 h)', '28 nov–13 ene: entre semana correr por la mañana (6:00–9:30); bici al mediodía del sábado.', [
+        ['Lun', '6:00 trote fácil 3–5 km', '19:30 prevención lumbar 12 min'],
+        ['Mar', '6:00 calidad a pie en el Greenway (tempo o HIIT)', '19:30 V-taper (hombro/postura)'],
+        ['Mié', '6:00 trote fácil 5 km (tierra si hay luz) + pierna sin pesas (K)', '19:30 prevención lumbar 12 min'],
+        ['Jue', '6:00 calidad a pie en el Greenway (HIIT o tempo)', '19:30 V-taper + equilibrio'],
+        ['Vie', '6:00 trote fácil 5 km + pierna sin pesas (K)', '19:30 prevención lumbar 12 min'],
+        ['Sáb', '12:00–15:00 bici 75 min (3 × 8 min) + trote 20–30 min · o Crowders trail', 'Milla si falta'],
+        ['Dom', '7:00 tirada larga 10–14 km fácil (Greenway)', '—']
+      ], 'Con frío, calienta 5–10 min dentro de casa antes de salir; no te fíes del pulso de muñeca en frío. Sin pesas, la fuerza de subida se mantiene con sentadilla búlgara y puentes a una pierna.') +
 
-      semana('Semana tipo con colegio (desde el 14 ene)', 'Correr 5:00–6:00, trabajo 9:00–18:00 de Guatemala, bici a las 18:30.', [
+      semana('Semana tipo con colegio (desde el 15 ene)', 'Correr 5:00–6:00, trabajo 9:00–18:00 de Guatemala, bici a las 18:30 (14 ene = transición suave).', [
         ['Lun', '5:00 trote fácil 5 km', '18:30 bici Z2 60 min + fuerza pesada'],
         ['Mar', '5:00 trote fácil 4 km + rectas', '18:30 bici 30/15 (75 min)'],
         ['Mié', '5:00 trote fácil 5 km', '18:30 descanso o bici Z1 45 min'],

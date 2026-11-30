@@ -39,8 +39,8 @@
     if (!e) {
       return cab + U.note('Aún no hay escaneo', 'Coloca las fotos y <code>measurements.txt</code> en <code>data/body360/&lt;atleta&gt;/&lt;fecha&gt;/</code> y ejecuta <code>python connector/body360.py</code>. Las fotos quedan en tu equipo y la cara se difumina antes de mostrarlas.', 'warn');
     }
-    var A = analizar(e.medidas), hoy = new Date(2026, 9, 6), carrera = new Date(2026, 10, 21);
-    var diasCarrera = Math.round((carrera - hoy) / 864e5);
+    var A = analizar(e.medidas), hoy = new Date(), carrera = new Date(2027, 0, 16);
+    var diasCarrera = Math.max(0, Math.round((carrera - hoy) / 864e5));
     var meta = A.pesoParaGrasa(17), meta15 = A.pesoParaGrasa(15), cinturaMeta = A.cm * 0.5;
     var cinturaCm = A.cintura;                               // body360.py ya convierte pulgadas a cm
 
@@ -50,7 +50,7 @@
     ].map(function (r) {
       var porSem = r.def * 7 / 7700, sem = Math.ceil((A.kg - meta) / porSem);
       var fin = new Date(r.ini.getTime() + (sem * 7 + 7) * 864e5);
-      var comer = r.pre ? F.num(A.tdee - r.pre, 0) + ' kcal hasta el 21 nov; luego ' + F.num(A.tdee - r.def, 0) : F.num(A.tdee - r.def, 0) + ' kcal';
+      var comer = r.pre ? F.num(A.tdee - r.pre, 0) + ' kcal en fase moderada; luego ' + F.num(A.tdee - r.def, 0) : F.num(A.tdee - r.def, 0) + ' kcal';
       return [esc(r.n), comer, F.num(r.prot * A.kg, 0) + ' g', '−' + F.num(porSem, 2) + ' kg',
         sem + ' sem · ' + fechaLarga(fin), esc(r.nota)];
     });
@@ -84,9 +84,9 @@
       '<h3>Dos caminos para la misma meta</h3>' +
       U.tabla([{ t: 'Ruta' }, { t: 'Comer', n: 1 }, { t: 'Proteína', n: 1 }, { t: 'Por semana', n: 1 }, { t: 'Llegas a ' + F.num(meta, 0) + ' kg' }, { t: 'Cómo' }], rutas,
         { pie: 'Gasto estimado ' + F.num(A.tdee, 0) + ' kcal/día (Mifflin–St Jeor ×1,55); 7.700 kcal ≈ 1 kg de grasa. Con 17 % de grasa pesarías ' + F.num(meta, 1) + ' kg y con 15 %, ' + F.num(meta15, 1) + ' kg.' }) +
-      U.note('Faltan ' + diasCarrera + ' días para la Guatemágica',
-        'Hasta el 21 de noviembre, <b>sólo el camino normal</b> y con −500 kcal como máximo (cintura primero; el brutal de −750 espera a la carrera): un déficit fuerte justo antes de tu carrera principal baja la calidad de los entrenos clave y sube el riesgo de lesión. ' +
-        'El camino brutal empieza el lunes siguiente a la carrera. En ambos, sin déficit la semana de carrera ni los dos días después.', 'warn') +
+      U.note('Faltan ' + diasCarrera + ' días para el Reto Las Barrancas (16 ene)',
+        'Mientras subes volumen a pie en Charlotte y preparas las 55 km / 2.250 m D+ de enero, <b>mantén el camino normal</b> (déficit suave y proteína alta): un recorte agresivo en pleno bloque recorta la calidad de los entrenos clave y sube el riesgo de lesión. ' +
+        'En ambos caminos, sin déficit la semana de carrera ni los dos días después.', 'warn') +
 
       U.acc('Comer bien en Guatemala', U.coach('El plato base',
         '<p><b>½ plato</b> de verdura (güisquil, ejotes, brócoli, chipilín, hierbamora, tomate), <b>¼</b> de proteína (huevo, pollo, pescado, res magra, frijol), <b>¼</b> de carbohidrato (2 tortillas, arroz, plátano, camote o papa).</p>' +
@@ -158,18 +158,18 @@
     var cinturaMeta = A.cm * 0.5, metaKg = A.pesoParaGrasa(17);
     var defPost = brutal ? 750 : 400;
 
-    // Déficit acumulado desde hoy hasta el 15 nov (la semana de carrera no cuenta: sin déficit).
-    var d0 = new Date(dia.fecha + 'T12:00:00'), d1 = new Date('2026-11-15T12:00:00');
+    // Déficit acumulado desde hoy hasta el Reto Las Barrancas (la semana de carrera no cuenta: sin déficit).
+    var d0 = new Date(dia.fecha + 'T12:00:00'), d1 = new Date('2027-01-10T12:00:00');
     var diasDef = (brutal || dia.pausa) ? 0 : Math.max(0, Math.round((d1 - d0) / 864e5) + 1);
-    var kgCarrera = diasDef * 500 / 7700, cmCarrera = kgCarrera / 1.2;       // ~1 cm de cintura por cada 1,2 kg: orientativo
+    var kgCarrera = diasDef * 400 / 7700, cmCarrera = kgCarrera / 1.2;       // ~1 cm de cintura por cada 1,2 kg: orientativo
     var semPost = Math.ceil(Math.max(0, A.kg - kgCarrera - metaKg) / (defPost * 7 / 7700));
     var cinturaHoy = A.cintura;
 
     var duro = n && /día largo/.test(n.carbTxt), fuerza = /fuerza/i.test(dia.sesion), descanso = dia.tipo === 'D';
     var kpis = U.kpis([
       U.kpi('Cintura', F.num(cinturaHoy, 0) + ' cm', 'meta: ' + F.num(cinturaMeta, 0) + ' cm (' + F.num(cinturaHoy - cinturaMeta, 0) + ' menos)'),
-      U.kpi('Hasta el 15 nov', dia.pausa ? 'en pausa' : brutal ? 'mantenimiento' : '≈ −' + F.num(cmCarrera, 1) + ' cm', dia.pausa ? 'sin déficit mientras sana el hueso' : brutal ? 'el déficit empieza el 24 nov' : '≈ −' + F.num(kgCarrera, 1) + ' kg con −500 kcal'),
-      U.kpi('Después de la carrera', semPost + ' sem', 'a ' + F.num(metaKg, 0) + ' kg con −' + defPost + ' kcal')
+      U.kpi('Hasta el 10 ene', dia.pausa ? 'en pausa' : brutal ? 'mantenimiento' : '≈ −' + F.num(cmCarrera, 1) + ' cm', dia.pausa ? 'sin déficit mientras sana el hueso' : brutal ? 'sin recorte agresivo antes de Barrancas' : '≈ −' + F.num(kgCarrera, 1) + ' kg con −400 kcal'),
+      U.kpi('Después de Barrancas', semPost + ' sem', 'a ' + F.num(metaKg, 0) + ' kg con −' + defPost + ' kcal')
     ], 'k3');
 
     var verdad = U.note('Dónde se pierde la grasa: pecho, «lovehandles» y panza',

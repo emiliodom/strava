@@ -812,7 +812,7 @@
       hline: [{ v: 1.5, color: 'var(--bad)', label: 'riesgo alto' }],
       height: 240, labelEvery: 1, forceMin: 0.5,
       fmtY: function (v) { return F.num(v, 1); }, fmtVal: function (v) { return F.num(v, 2); },
-      label: 'ACWR proyectado de los dos planes',
+      label: 'ACWR proyectado de los tres planes',
       caption: 'Mismo motor que usa el módulo 1, aplicado a la carga que proyecta cada plan. No es una opinión sobre el camino brutal: es su propio número.'
     }) + C.legend(comp.map(function (c) { return { name: c.nombre, color: c.color }; }));
 
@@ -842,7 +842,7 @@
     });
 
     return h`
-      ${raw(U.modhead('3', 'Octubre a enero, día por día', 'Tres caminos sobre las mismas seis competencias. Toca un día para ver el detalle por deporte y registrar lo que hiciste de verdad.'))}
+      ${raw(U.modhead('3', 'Octubre a febrero, día por día', 'Tres caminos sobre tu calendario de octubre 2026 a febrero 2027. Toca un día para ver el detalle por deporte y registrar lo que hiciste de verdad.'))}
 
       ${raw(racha)}
       ${raw(hitos)}
@@ -882,7 +882,7 @@
         'Para un solo día, usa el enlace «Google» de la tabla de competencias. ' +
         '<b>Apple Calendar / Outlook:</b> abre el .ics con doble clic.'))}
 
-      ${raw(U.acc('Horario y rutinas en que se basa el plan', '<p>Cada día tiene su pestaña «Horario». El trabajo es de 8:00 a 17:00 de Utah. Hasta el 1 de nov (verano de Utah): mañana 5:30–6:45. Del 2 al 24 de nov: trabajo 9:00–18:00 de Guatemala, mañana 5:30–8:30. En Charlotte (25 nov–13 ene, trabajo 10:00–19:00 allá): dos sesiones entre 6:00 y 9:30, la calidad siempre por la mañana y fuerza sin pesas (K: peso corporal; O: boxeo de sombra). Desde el 14 ene, rutina del colegio: correr 5:00–6:00 y la bici de noche. Las «fuerza A/B/C» son rutinas en casa; la C es boxeo. Las tres zonas horarias, en la página Horarios.</p>'))}
+      ${raw(U.acc('Horario y rutinas en que se basa el plan', '<p>Cada día tiene su pestaña «Horario». El trabajo es de 8:00 a 17:00 de Utah. Hasta el 1 de nov (verano de Utah): mañana 5:30–6:45. Del 2 al 24 de nov: trabajo 9:00–18:00 de Guatemala, mañana 5:30–8:30. En Charlotte (25 nov–13 ene, trabajo 10:00–19:00 allá): correr por la mañana entre 6:00 y 9:30, bici al mediodía del fin de semana por el frío y fuerza sin pesas (K: peso corporal; O: boxeo de sombra). Desde el 15 ene, rutina del colegio: correr 5:00–6:00 y la bici de noche (14 ene, día suave de vuelta). Las «fuerza A/B/C» son rutinas en casa; la C es boxeo. Las tres zonas horarias, en la página Horarios.</p>'))}
       <h3>Competencias del bloque</h3>
       ${raw(P.CONFLICTOS.map(function (c) { return U.note(c.titulo, esc(c.texto), c.nivel); }).join(''))}
 
@@ -896,18 +896,10 @@
       ${raw(gMono)}
 
       ${raw(U.coach('La diferencia entre los tres caminos', `
-        <p>La ruta estructurada acepta que el objetivo del año es la Guatemágica del 21 de noviembre y subordina todo lo demás:
-        el trail del 11 de octubre se corre controlado, Entre Senderos se rueda en Z2, San Felipe es activación o no se corre.
-        Llegas a la línea de salida descansado.</p>
-        <p>La ruta intermedia es el punto medio que pediste: mete calidad de verdad —HIIT, sprints, un día de FTP en bici y una montaña
-        fuerte— pero conserva un día libre real y una semana de descarga cada cuatro. El trail se corre a tempo, no a muerte.
-        Es la que más entrena sin disparar el riesgo.</p>
-        <p>El camino brutal corre las seis competencias a fondo, suma dobles sesiones y no tiene semanas de descarga reales.
-        Hay un argumento a su favor: la experiencia de competir se entrena compitiendo, y tú disfrutas eso. Pero el número está arriba:
-        el ACWR proyectado se dispara por encima de 1,5 en varias semanas, y vienes de ${F.num(D.habitos.maxRachaSinDescanso, 0)} días
-        seguidos sin un día libre. No es una opinión moral sobre el esfuerzo; es aritmética de riesgo.</p>
-        <p class='lede'>Si quieres el camino brutal, el precio mínimo es innegociable: un día completamente libre por semana
-        y abandonar cualquier sesión en la que el ritmo fácil te salga 30 s/km más lento de lo normal.</p>`))}
+        <p>La ruta estructurada prioriza llegar entero al objetivo A de cada bloque (como el Reto Las Barrancas el 16 de enero) y cuida la progresión del 8 % semanal con semanas de descarga cada cuatro.</p>
+        <p>La ruta intermedia mete más calidad —HIIT, sprints, FTP y montaña fuerte— conservando un día suave y descargas cada cuatro semanas. Es el punto medio que más entrena sin disparar el riesgo.</p>
+        <p>El camino brutal sube el volumen a pie y en bici casi a diario sin descargas reales: arriba ves cómo el ACWR proyectado pasa de 1,5 en las semanas más cargadas, cuando vienes de ${F.num(D.habitos.maxRachaSinDescanso, 0)} días seguidos sin descanso.</p>
+        <p class='lede'>Si eliges el camino brutal, la regla de seguridad es innegociable: si el ritmo fácil sale 30 s/km más lento de lo normal o sube el pulso en reposo, el día siguiente pasa a recuperación.</p>`))}
 
       <dialog id='calDlg'>
         <article>

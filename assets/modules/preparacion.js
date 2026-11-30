@@ -50,16 +50,23 @@
 
   /* Matices por prioridad y por el evento concreto */
   var EXTRA = {
-    guatemagica: {
-      15: ['El plan llega a la A con el largo de 14 km del 12 de nov (9 días antes) como último de carga. Entre hoy y ese día evita otra carrera dura: Campanabaj (8 nov) ya es suficiente.'],
-      10: ['11 de nov: E suave + fuerza A (la última del plan). El 12, el largo de 14 km a ritmo fácil; no lo conviertas en carrera.'],
-      5:  ['17 de nov: última calidad (7 km con bloque a ritmo de carrera, 5:00/km). 18 fácil, 19 San Felipe sólo si es a ritmo de 15K, 20 descanso total. Sin déficit calórico desde el 16 de nov.']
+    barrancas: {
+      15: ['En Charlotte estás a 2 semanas: haz las últimas series de torque en bici (50–60 rpm) el sábado 2 ene y mantén la rutina K + prevención lumbar P.'],
+      10: ['Última semana en Charlotte (vuelo el martes 13 ene): no metas carga nueva en piernas, prepara el kit térmico desmontable para los 2–3 °C de las 6:00 a.m. en San Juan Ostuncalco.'],
+      5:  ['13 ene vuelas de noche (llegas 22:00 GT); 14 ene 4 km + 45 min muy suaves con sodio para reaclimatar al calor; 15 ene revisa pastillas de freno, piñón grande y empaca 350–450 g de carbohidrato (ver Guía › Barrancas).']
     },
-    sanfelipe: { 5: ['Corres el 5K sólo a ritmo de 15K (no de 5K) o no corres: dos días antes de la Guatemágica no vale la pena un esfuerzo máximo.'] },
-    senderos: { 5: ['Seis días antes de la A: baja el ritmo, no compitas. Si llegas con fatiga, cámbialo por una rodada corta.'] },
-    campana: { 10: ['Última semana para entrenar en altura o con mucho desnivel antes de la Guatemágica: no la recortes por miedo, pero tampoco le añadas carga nueva.'] },
-    colomba: { 5: ['Travesía de ~800 m D+: sal con agua y comida para todo el recorrido, sube a ritmo conversacional y guarda las piernas para la bajada. No es carrera.'] },
-    capis: { 5: ['Rodada de grupo: ve a ritmo conversacional y no persigas a nadie; es salida larga, no carrera.'] }
+    tecpanpana: {
+      10: ['Sales a ~2.300 msnm bajando hacia el lago (1.560 m): haz la última tirada larga de bici a ritmo de Z2, sin vaciarte.'],
+      5:  ['Lleva cortavientos y guantes para el frío de Tecpán al amanecer y come 60–90 g/h desde el minuto 20.']
+    },
+    coban21: {
+      15: ['Última tirada larga (16–18 km) hecha dos semanas antes; baja volumen progresivamente desde hoy.'],
+      5:  ['Meta 21K: sal conservador los primeros 5 km por la humedad y sube el ritmo si vas entero desde el km 12.']
+    },
+    challenge27: {
+      15: ['Último ensayo largo de trail y comida (60–90 g/h); ya no se gana resistencia en estas dos semanas.'],
+      5:  ['Prioriza llegar fresco a la etapa de trail (caminar subidas, bajar con control): carga de carbohidrato e hidratación con sodio los últimos 3 días.']
+    }
   };
 
   function plantilla(e, n) {
