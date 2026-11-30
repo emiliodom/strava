@@ -145,7 +145,7 @@
           puntos.total ? puntos.parciales + ' parciales · una por cada componente previsto' : 'sin componentes previstos',
           puntos.total && puntos.cumplidas === puntos.total ? 'ok' : puntos.total ? 'warn' : '')
       ], 'k3') +
-      '<small>Se calcula automáticamente con Strava. Cada componente (carrera, bici o fuerza) aporta un punto sólo al alcanzar el mínimo; 80% del volumen previsto, o 15 min de fuerza. No ajusta el plan automáticamente.</small></article>';
+      '<small>Se calcula automáticamente con Strava. Cada componente (carrera, bici o fuerza) aporta un punto al alcanzar al menos el 75 % del volumen previsto (70 % si hubo intensidad o desnivel, o el mínimo del rango) y 12 min de fuerza. No ajusta el plan automáticamente.</small></article>';
   }
 
   // El plan base no se edita; lo único que lo mueve son los días «no la hice», que App.replan reorganiza con reglas fijas.
@@ -352,11 +352,13 @@
   var LAYOUTS = [['cuadricula', 'Cuadrícula'], ['compacta', 'Compacta'], ['agenda', 'Agenda']];
   var CAMPOS = [['ico', 'Iconos'], ['ses', 'Sesión'], ['rit', 'Ritmo'], ['vol', 'Volumen'], ['cum', 'Cumplimiento'], ['evt', 'Competencias']];
   var CAMPOS_DEF = { ico: 1, ses: 1, rit: 0, vol: 1, cum: 1, evt: 1 };
-  function vista() {
+  function vista(ms) {
     var v = App.data.pref(CLAVE_VISTA, null) || {};
     var movil = global.matchMedia && global.matchMedia('(max-width:700px)').matches;
     var lay = LAYOUTS.some(function (l) { return l[0] === v.layout; }) ? v.layout : (movil ? 'agenda' : 'cuadricula');
-    return { layout: lay, mes: v.mes || 'todos', show: Object.assign({}, CAMPOS_DEF, v.show || {}) };
+    var mesDef = ms && ms.length ? (ms.indexOf(isoHoy().slice(0, 7)) >= 0 ? isoHoy().slice(0, 7) : ms[0]) : 'todos';
+    var mes = v.mes && (v.mes === 'todos' || !ms || ms.indexOf(v.mes) >= 0) ? v.mes : mesDef;
+    return { layout: lay, mes: mes, show: Object.assign({}, CAMPOS_DEF, v.show || {}) };
   }
   function guardarVista(v) { App.data.setPref(CLAVE_VISTA, v); }
   function claseVista() {
@@ -378,18 +380,20 @@
     return (corto ? MES_CORTO[m] + ' ' + a.slice(2) : MES_NOM[m] + ' ' + a);
   }
   function barraVista(lista) {
-    var v = vista(), ms = mesesDe(lista || []);
+    var ms = mesesDe(lista || []), v = vista(ms);
     return "<div class='calbar'>" +
       "<div class='seg' id='calLay' role='toolbar' aria-label='Diseño del calendario'>" + LAYOUTS.map(function (l) {
         return "<button type='button' data-lay='" + l[0] + "' aria-pressed='" + (v.layout === l[0]) + "'>" + esc(l[1]) + '</button>';
       }).join('') + '</div>' +
       "<div class='seg tg' id='calTgl' role='toolbar' aria-label='Datos visibles'>" + CAMPOS.map(function (c) {
         return "<button type='button' data-campo='" + c[0] + "' aria-pressed='" + !!v.show[c[0]] + "'>" + esc(c[1]) + '</button>';
-      }).join('') + '</div>' +
-      (ms.length > 1 ? "<div class='seg' id='calMes' role='toolbar' aria-label='Meses del calendario'>" +
-        "<button type='button' data-mes='todos' aria-pressed='" + (v.mes === 'todos' || ms.indexOf(v.mes) < 0) + "'>Todos</button>" +
-        ms.map(function (m) { return "<button type='button' data-mes='" + m + "' aria-pressed='" + (v.mes === m) + "'>" + esc(nombreMes(m, true)) + '</button>'; }).join('') + '</div>' : '') +
-      '</div>';
+      }).join('') + '</div></div>' +
+      (ms.length > 1 ? "<div class='seg mtabs cal-mtabs' id='calMes' role='tablist' aria-label='Meses del calendario'>" +
+        ms.map(function (m) {
+          var sel = v.mes === m;
+          return "<button type='button' role='tab' data-mes='" + m + "' aria-selected='" + sel + "' aria-pressed='" + sel + "'>" + esc(nombreMes(m, true)) + '</button>';
+        }).join('') +
+        "<button type='button' role='tab' data-mes='todos' aria-selected='" + (v.mes === 'todos') + "' aria-pressed='" + (v.mes === 'todos') + "'>Todos</button></div>" : '');
   }
 
   /* ---------- piezas de una celda ---------- */
@@ -423,9 +427,9 @@
     }).join('');
   }
   function anillo(pct) {
-    var p = Math.round(pct * 100), cls = p >= 80 ? 'ok' : p >= 40 ? 'warn' : 'bad';
+    var p = Math.round(pct * 100), cls = p >= 75 ? 'ok' : p >= 40 ? 'warn' : 'bad';
     return "<span class='ring " + cls + "' style='--p:" + p + "' role='img' aria-label='Cumplimiento " + p + " por ciento'><b>" +
-      (p >= 80 ? '✓' : p === 0 ? '✕' : p) + '</b></span>';
+      (p >= 75 ? '✓' : p === 0 ? '✕' : p) + '</b></span>';
   }
   function volumen(d, evalDia, puntuado) {
     var partes = [];
@@ -517,16 +521,86 @@
     });
     return out + '</div></div>';
   }
+  function analisisMesHtml(m, sub, D) {
+    var ult = D.dias.length ? D.dias[D.dias.length - 1].iso : '', hoy = isoHoy();
+    var evs = sub.filter(function (d) { return d.evento && EVT[d.evento]; }).map(function (d) { return EVT[d.evento].nombre.replace(/\s*\(.*\)$/, ''); });
+    var calDias = sub.filter(function (d) { return !d.pausa && P.CALIDAD[d.tipo]; }).length;
+    var vtDias = sub.filter(function (d) { return d.vt; });
+    var vtHechos = vtDias.filter(function (d) { return vtHecho(d.fecha); }).length;
+
+    // Días ya transcurridos con datos reales
+    var pasados = sub.filter(function (d) { return d.fecha <= ult || d.real; });
+    if (!pasados.length) {
+      var kmP = sub.reduce(function (s, d) { return s + kmRunPlan(d); }, 0);
+      var biciP = sub.reduce(function (s, d) { return s + (!d.pausa && d.minBici ? d.minBici : 0); }, 0);
+      return "<div class='cal-mes-an futuro'><span class='cal-mes-tag'>Por venir</span>" +
+        '<p><b>Plan del mes:</b> ' + F.num(kmP, 0) + ' km a pie · ' + F.num(biciP / 60, 1) + ' h de bici · ' + calDias + ' sesiones de calidad' +
+        (evs.length ? ' · <b>Metas:</b> ' + esc(evs.join(', ')) : '') + '.</p></div>';
+    }
+
+    var diaMap = {}; D.dias.forEach(function (x) { diaMap[x.iso] = x; });
+    var runReal = 0, runPlan = 0, biciMin = 0, biciKm = 0, biciElev = 0, biciPlan = 0, fzMin = 0, reTot = 0, horasTot = 0;
+    var diasOk = 0, diasPar = 0, diasMiss = 0, diasEval = 0, diasPausa = 0;
+    pasados.forEach(function (d) {
+      if (d.pausa) { diasPausa++; return; }
+      var ev = evaluarDia(d, D);
+      if (ev.total) {
+        diasEval++;
+        if (ev.cumplidas === ev.total) diasOk++;
+        else if (ev.cumplidas || ev.parciales) diasPar++;
+        else diasMiss++;
+      }
+      runPlan += kmRunPlan(d);
+      biciPlan += d.minBici || 0;
+      var x = diaMap[d.fecha];
+      if (x && x.acts) {
+        x.acts.forEach(function (a) {
+          if (a.anomalia) return;
+          horasTot += (a.min || 0) / 60;
+          reTot += a.re || 0;
+          if (a.grupo === 'running') runReal += a.km || 0;
+          else if (a.grupo === 'ruta' || a.grupo === 'mtb') { biciMin += a.min || 0; biciKm += a.km || 0; biciElev += a.elev || 0; }
+          else if (a.grupo === 'fuerza') fzMin += a.min || 0;
+        });
+      }
+    });
+
+    var cerrado = sub[sub.length - 1].fecha <= ult || m < hoy.slice(0, 7);
+    var pctDias = diasEval ? Math.round(100 * diasOk / diasEval) : 100;
+    var pctRun = runPlan ? Math.round(100 * runReal / runPlan) : 0;
+    var pctBici = biciPlan ? Math.round(100 * biciMin / biciPlan) : 0;
+    var notas = [];
+    if (diasPausa) notas.push(diasPausa + ' días en pausa médica');
+    if (runPlan) notas.push('corriste ' + (pctRun >= 90 ? 'en línea (' : 'al ') + pctRun + '% del plan a pie' + (pctRun >= 90 ? ')' : ''));
+    if (biciPlan) notas.push('bici al ' + pctBici + '% (' + F.num(biciKm, 0) + ' km y +' + F.num(biciElev, 0) + ' m D+)');
+    else if (biciMin >= 20) notas.push('bici extra: ' + F.num(biciMin / 60, 1) + ' h (' + F.num(biciKm, 0) + ' km)');
+    if (evs.length) notas.push('eventos: ' + evs.join(', '));
+
+    return "<div class='cal-mes-an " + (cerrado ? 'cerrado' : 'curso') + "'>" +
+      "<div class='cal-mes-an-top'><span class='cal-mes-tag " + (pctDias >= 75 ? 'ok' : pctDias >= 50 ? 'warn' : 'bad') + "'>" +
+      (cerrado ? 'Mes completado' : 'En curso · al ' + esc(F.fecha(ult))) + '</span>' +
+      '<b>' + diasOk + '/' + diasEval + ' días cumplidos (' + pctDias + '%)</b>' +
+      (diasPar ? ' <small>· ' + diasPar + ' parciales · ' + diasMiss + ' sin completar</small>' : '') + '</div>' +
+      "<div class='cal-mes-kpis'>" +
+      '<span><b>Correr:</b> ' + F.num(runReal, 1) + ' / ' + F.num(runPlan, 0) + ' km</span>' +
+      '<span><b>Bici:</b> ' + F.num(biciMin / 60, 1) + ' / ' + F.num(biciPlan / 60, 1) + ' h (' + F.num(biciElev, 0) + ' m D+)</span>' +
+      '<span><b>Total:</b> ' + F.num(horasTot, 1) + ' h · RE ' + F.num(reTot, 0) + '</span>' +
+      (fzMin || vtDias.length ? '<span><b>Fuerza / V:</b> ' + F.num(fzMin, 0) + ' min · V ' + vtHechos + '/' + vtDias.length + '</span>' : '') +
+      '</div>' +
+      '<p class="cal-mes-lect"><b>Lectura:</b> ' + esc(notas.join(' · ')) + '.</p></div>';
+  }
   function rejilla(plan, lista, D) {
-    var v = vista(), agenda = v.layout === 'agenda', hoy = isoHoy();
-    var ms = mesesDe(lista), activos = (v.mes && v.mes !== 'todos' && ms.indexOf(v.mes) >= 0) ? [v.mes] : ms;
+    var ms = mesesDe(lista), v = vista(ms), agenda = v.layout === 'agenda', hoy = isoHoy();
+    var imprimir = document.body.classList.contains('imprimir-todo') || location.hash === '#imprimir';
+    var activos = (!imprimir && v.mes && v.mes !== 'todos' && ms.indexOf(v.mes) >= 0) ? [v.mes] : ms;
     return activos.map(function (m) {
       var sub = lista.filter(function (d) { return d.fecha.slice(0, 7) === m; });
       if (!sub.length) return '';
       var kmMes = sub.reduce(function (s, d) { return s + kmRunPlan(d); }, 0);
       var biciMes = sub.reduce(function (s, d) { return s + (!d.pausa && d.minBici ? d.minBici : 0); }, 0);
       var res = F.num(kmMes, 0) + ' km' + (biciMes ? ' · ' + F.num(biciMes / 60, 1) + ' h bici' : '');
-      return "<section class='cal-mes'><header class='cal-mes-cab'><h3>" + esc(nombreMes(m, false)) + '</h3><span>' + esc(res) + '</span></header>' + rejillaMes(sub, agenda, hoy, D) + '</section>';
+      return "<section class='cal-mes'><header class='cal-mes-cab'><h3>" + esc(nombreMes(m, false)) + '</h3><span>' + esc(res) + '</span></header>' +
+        analisisMesHtml(m, sub, D) + rejillaMes(sub, agenda, hoy, D) + '</section>';
     }).join('');
   }
 
@@ -544,7 +618,7 @@
       "<span class='sep'></span>" +
       "<span><span class='ico vtaper'>" + I.svg('vtaper') + '</span>V-taper (gris: pendiente; verde: hecho)</span>' +
       "<span><b>Q n</b>&nbsp;sesiones de calidad de la semana (<a href='#calidad'>qué cuenta</a>)</span>" +
-      "<span><span class='ring ok' style='--p:100'><b>✓</b></span>hecho (≥ 80 %)</span>" +
+      "<span><span class='ring ok' style='--p:100'><b>✓</b></span>hecho (≥ 75 %)</span>" +
       "<span><span class='ring warn' style='--p:55'><b>55</b></span>parcial</span>" +
       "<span><span class='ring bad' style='--p:0'><b>✕</b></span>no hecho</span>" +
       (P.PAUSA && P.PAUSA.activa ? "<span><span class='ring pz'>" + I.svg('pausa') + '</span>en pausa</span>' : '') + '</div>';
@@ -873,6 +947,10 @@
     D0 = D;
     var dlg = root.querySelector('#calDlg'), form = root.querySelector('#calForm');
 
+    function refrescarRelacionados() {
+      if (!App.refrescar) return;
+      ['resumen', 'dia', 'bitacora', 'calidad', 'vtaper', 'menu', 'cuerpo', 'proyeccion'].forEach(function (id) { App.refrescar(id); });
+    }
     function repintar() {
       var plan = planActivo();
       var g = root.querySelector('#calGrid');
@@ -881,19 +959,17 @@
       App.$$('#calCtl button', root).forEach(function (b) {
         b.className = b.getAttribute('data-plan') === plan ? '' : 'secondary outline';
       });
-      if (App.refrescar) App.refrescar('calendario');
     }
 
     root.querySelector('#calCtl').addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-plan]'); if (!b) return;
       App.data.setPref(CLAVE_PLAN, b.getAttribute('data-plan'));
-      App.refrescar ? App.refrescar('calendario') : repintar();
+      App.refrescar ? (App.refrescar('calendario'), refrescarRelacionados()) : repintar();
     });
 
     root.querySelector('#calOrden').addEventListener('click', function () {
       App.data.setPref('ordenInvertido', !App.data.pref('ordenInvertido', false));
-      App.refrescar ? App.refrescar('calendario') : repintar();
-      if (App.refrescar) { App.refrescar('resumen'); App.refrescar('hoy'); }
+      App.refrescar ? (App.refrescar('calendario'), refrescarRelacionados()) : repintar();
     });
 
     root.querySelector('#calLay').addEventListener('click', function (ev) {
@@ -912,7 +988,9 @@
     if (cm) cm.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-mes]'); if (!b) return;
       var v = vista(); v.mes = b.getAttribute('data-mes'); guardarVista(v);
-      App.$$('#calMes button', root).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      App.$$('#calMes button', root).forEach(function (x) {
+        var sel = x === b; x.setAttribute('aria-pressed', sel); x.setAttribute('aria-selected', sel);
+      });
       repintar();
     });
 
@@ -990,14 +1068,14 @@
       var b = ev.target.closest('button[data-exp]'); if (!b) return;
       var plan = planActivo(), lista = dias(plan), q = b.getAttribute('data-exp');
       if (q === 'ics') {
-        descargar('plan-' + plan + '-2026.ics', ics(plan, lista));
+        descargar('plan-' + plan + '-2026-2027.ics', ics(plan, lista));
       } else if (q === 'csv') {
         var cab = 'fecha,tipo,sesion,km_run,min_bici,competencia\n';
         var cuerpo = lista.map(function (d) {
           return [d.fecha, (TIPOS[d.tipo] || {}).nom, '"' + String(d.sesion).replace(/"/g, '""') + '"',
             d.km, d.minBici, d.evento ? '"' + EVT[d.evento].nombre + '"' : ''].join(',');
         }).join('\n');
-        descargar('plan-' + plan + '-2026.csv', cab + cuerpo, 'text/csv;charset=utf-8');
+        descargar('plan-' + plan + '-2026-2027.csv', cab + cuerpo, 'text/csv;charset=utf-8');
       } else if (q === 'reset') {
         if (!confirm('Se borra todo tu registro real (lo que hiciste de verdad). ¿Seguro?')) return;
         App.data.setPref(CLAVE_REAL, {});

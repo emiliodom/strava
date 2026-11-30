@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.36.1] — 2026-11-30
+
+### Añadido
+- **Pestañas por mes y análisis del mes completado en `#calendario`** (`calendario.js`, `app.css`): `#calMes` pasa a ser una barra de pestañas (`role='tablist'`, `.cal-mtabs`) con selección por defecto del mes en curso (más pestaña `Todos` y despliegue completo automático en `#imprimir`); cada mes incluye su tarjeta **«Análisis del mes»** (`analisisMesHtml`) con días cumplidos, km reales vs. plan, bici (h, km, m D+), carga RE/fuerza/V-taper y lectura automática.
+
+### Corregido
+- **Consistencia P1 en calendario y portada** (`calendario.js`, `hoy.js`): `anillo()` y `leyenda()` unificados al **75 %** (`resumenReciente` actualizado a `75 % / 70 % / 12 min`); eliminada la doble renderización en `repintar()`, refresco cruzado completo al cambiar de plan (eliminada la llamada muerta a `'hoy'`), y nombres de descarga `.ics`/`.csv` actualizados a `2026-2027`.
+
 ## [0.36.0] — 2026-11-30
 
 ### Corregido

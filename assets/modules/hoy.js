@@ -147,7 +147,7 @@
     Array.prototype.forEach.call(bs, function (b) {
       b.addEventListener('click', function () {
         App.data.setPref('calPlan', b.getAttribute('data-hoy-plan'));
-        App.refrescar('resumen'); if (App.refrescar) App.refrescar('calendario');
+        if (App.refrescar) ['resumen', 'calendario', 'dia', 'bitacora', 'calidad', 'vtaper', 'menu', 'cuerpo', 'proyeccion'].forEach(function (id) { App.refrescar(id); });
       });
     });
   }

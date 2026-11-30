@@ -158,6 +158,19 @@ details.acc[open]>summary{margin-bottom:.5rem;border-bottom:1px solid var(--pico
 .cal-mes-cab{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--pico-muted-border-color)}
 .cal-mes-cab h3{margin:0;font-size:1.05rem;text-transform:capitalize;color:var(--ink)}
 .cal-mes-cab span{font-size:.82rem;color:var(--pico-muted-color);font-variant-numeric:tabular-nums}
+.cal-mtabs{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .75rem}
+.cal-mtabs button{flex:0 1 auto;padding:.32rem .75rem}
+.cal-mes-an{margin:0 0 .75rem;padding:.6rem .85rem;border-radius:8px;border:1px solid var(--pico-muted-border-color);border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--pico-card-background-color));font-size:.84rem;color:var(--ink)}
+.cal-mes-an.cerrado{border-left-color:var(--ok)}
+.cal-mes-an.futuro{border-left-color:var(--pico-muted-border-color)}
+.cal-mes-an-top{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin-bottom:.35rem}
+.cal-mes-tag{display:inline-block;padding:.1rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--ink);background:var(--track);border:1px solid var(--pico-muted-border-color)}
+.cal-mes-tag.ok{background:color-mix(in srgb,var(--ok) 20%,var(--pico-card-background-color));border-color:var(--ok)}
+.cal-mes-tag.warn{background:color-mix(in srgb,var(--warn) 24%,var(--pico-card-background-color));border-color:var(--warn)}
+.cal-mes-tag.bad{background:color-mix(in srgb,var(--bad) 20%,var(--pico-card-background-color));border-color:var(--bad)}
+.cal-mes-kpis{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.82rem;margin-bottom:.3rem;font-variant-numeric:tabular-nums}
+.cal-mes-lect{margin:0;font-size:.82rem;color:var(--pico-muted-color)}
+.cal-mes-an.futuro p{margin:.25rem 0 0;font-size:.84rem}
 .seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;width:auto}
 .seg button{margin:0;width:auto;padding:.28rem .7rem;font-size:.76rem;font-weight:600;border-radius:999px;line-height:1.3;
   --pico-color:var(--ink);background:transparent;color:var(--ink);border:1px solid var(--pico-muted-border-color);box-shadow:none}
