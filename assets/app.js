@@ -239,7 +239,7 @@
         '<p>' + App.esc(err && err.message) + '</p>' +
         '<p>Desde una terminal, en la carpeta del proyecto:</p>' +
         '<pre><code>node connector/serve.mjs</code></pre>' +
-        '<p>y abre <code>http://localhost:8080</code>. Si todavía no has conectado Strava, ' +
+        '<p>y abre <code>http://localhost:8000</code>. Si todavía no has conectado Strava, ' +
         'empieza por <code>node connector/auth.mjs</code>.</p></div>';
       if (global.console) console.error(err);
     });

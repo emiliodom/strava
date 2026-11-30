@@ -194,7 +194,7 @@
   }
 
   function graficos(ms) {
-    var C = App.charts, out = '';
+    var C = App.chart, out = '';
     if (!C || !C.lines) return '';
     var conC = ms.filter(function (m) { return m.cintura != null; });
     if (conC.length > 1) out += C.lines({

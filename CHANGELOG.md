@@ -3,6 +3,16 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.36.0] — 2026-11-30
+
+### Corregido
+- **Contraste WCAG AA en `#comida`** (`app.css`, `contraste.pagina.js`): `.mc[role=button]` ahora hereda superficie de tarjeta (`--pico-card-background-color`) en lugar del naranja primario de Pico; la auditoría `contraste.mjs` ahora revisa **las 10 páginas** del sitio en claro y oscuro.
+- **Gráficas de V-taper** (`vtaper.js`): corregido `App.charts` → `App.chart` para pintar cintura e índice V.
+- **Carga de datos frescos** (`data.js`, `app.js`): sobre HTTP/HTTPS siempre lee `ano2026_datos.min.json` primero (`datos.js` queda sólo como respaldo en `file://`) y corregido puerto `8080` → `8000` en el mensaje de error.
+- **Días `< 3 km` en portada** (`hoy.js`): `cumple()` ya evalúa los días de `1–2,9 km` contra Strava (dejan de marcarse `✓` si no hubo actividad), unifica intensidad por deporte y usa `minBici ≥ 20`.
+- **Orden y reglas de `ajuste.js`**: `aplicarPrevencion` corre tras `aplicarEventosNuevos` y `aplicarAgenda` (sin duplicar texto, garantizando prevención lumbar en Reto Las Barrancas y días de agenda); `fuerza B` del plan estructurado pasa de jueves a viernes para no solaparse con HIIT ni quedar dos días seguidos en Charlotte; `semMonte` no salta en sábados con `AGENDA`; `2026-11-30` usa `fuerza K`.
+- **Variables CSS y sticky header** (`app.css`): reemplazados `--muted` e `--ink-soft` indefinidos por `--pico-muted-color` y añadido `z-index: 3` a `.port-dlg header`.
+
 ## [0.35.5] — 2026-11-30
 
 ### Actualizado

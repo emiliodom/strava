@@ -12,15 +12,24 @@
   function planActivo() { return App.data.pref('calPlan', 'estructurado'); }
   function fecha(iso) { var d = new Date(iso + 'T12:00:00'); return DIAS[d.getDay()] + ' ' + d.getDate(); }
 
-  /* Lo que Strava dice que se hizo ese día (incluye esfuerzo, desnivel y FC para juzgar intensidad) */
+  /* Lo que Strava dice que se hizo ese día (agrupado por deporte para juzgar intensidad) */
   function real(D, iso) {
     var d = D.dias.filter(function (x) { return x.iso === iso; })[0];
     if (!d) return null;
     var g = d.grupos || {}, acts = (d.acts || []).filter(function (a) { return !a.anomalia; });
-    var re = acts.reduce(function (s, a) { return s + (a.re || 0); }, 0);
-    var elev = acts.reduce(function (s, a) { return s + (a.elev || 0); }, 0);
-    var hrMax = acts.reduce(function (m, a) { return Math.max(m, a.hr || 0); }, 0);
-    return { kmRun: d.kmRun, bici: (g.ruta || 0) + (g.mtb || 0), fuerza: (g.fuerza || 0) + (g.otros || 0), min: d.min, re: re, elev: elev, hr: hrMax };
+    var stats = function (fn) {
+      var list = acts.filter(fn);
+      return {
+        re: list.reduce(function (s, a) { return s + (a.re || 0); }, 0),
+        elev: list.reduce(function (s, a) { return s + (a.elev || 0); }, 0),
+        hr: list.reduce(function (m, a) { return Math.max(m, a.hr || 0); }, 0)
+      };
+    };
+    return {
+      kmRun: d.kmRun, bici: (g.ruta || 0) + (g.mtb || 0), fuerza: g.fuerza || 0, min: d.min,
+      run: stats(function (a) { return a.grupo === 'running'; }),
+      biciSt: stats(function (a) { return a.grupo === 'ruta' || a.grupo === 'mtb'; })
+    };
   }
 
   function rangoMin(sesion, re) {
@@ -31,24 +40,25 @@
   /* ¿Se cumplió? '✓' todo, '≈' parte, '✗' nada, '·' sin requisitos */
   function cumple(dia, r) {
     var req = [], ok = [];
-    var fz = /fuerza [ABCGUKO]/.test(dia.sesion);
-    var intenso = !!(r && (r.re >= 30 || r.elev >= 150 || r.hr >= 135));
-    var factor = intenso ? 0.7 : 0.75;
-    if (dia.km >= 3) {
+    var fz = /fuerza [ABCGUKO]/i.test(dia.sesion);
+    var esIntenso = function (st) { return !!(st && (st.re >= 30 || st.elev >= 150 || st.hr >= 135)); };
+    if (dia.km >= 1) {
       req.push(1);
+      var facR = esIntenso(r && r.run) ? 0.7 : 0.75;
       var minKm = rangoMin(dia.sesion, /(\d+(?:[.,]\d+)?)\s*[–-]\s*\d+(?:[.,]\d+)?\s*km/i);
-      var metaKm = minKm ? Math.min(dia.km * factor, minKm * 0.9) : dia.km * factor;
+      var metaKm = minKm ? Math.min(dia.km * facR, minKm * 0.9) : dia.km * facR;
       if (r && r.kmRun + 1e-6 >= metaKm) ok.push(1);
     }
     // En días de evento cuenta haberlo hecho; si el plan da un rango (p. ej. 45–60 min), el mínimo del rango cuenta.
-    if (dia.minBici >= 30) {
+    if (dia.minBici >= 20) {
       req.push(1);
+      var facB = esIntenso(r && r.biciSt) ? 0.7 : 0.75;
       var minB = rangoMin(dia.sesion, /(\d+)\s*[–-]\s*\d+\s*min/i);
-      var metaB = dia.evento ? 0.6 * dia.minBici : minB ? Math.min(dia.minBici * factor, minB * 0.9) : dia.minBici * factor;
+      var metaB = dia.evento ? 0.6 * dia.minBici : minB ? Math.min(dia.minBici * facB, minB * 0.9) : dia.minBici * facB;
       if (r && r.bici + 1e-6 >= metaB) ok.push(1);
     }
     if (fz) { req.push(1); if (r && r.fuerza >= 12) ok.push(1); }
-    if (!req.length) return r && r.min > 90 ? '≈' : '✓';
+    if (!req.length) return !r || !r.min ? '✗' : r.min > 90 ? '≈' : '✓';
     return ok.length === req.length ? '✓' : ok.length ? '≈' : '✗';
   }
 

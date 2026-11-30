@@ -6,17 +6,20 @@
   var RUTA = 'ano2026_datos.min.json';
 
   function cargar() {
-    // Si datos.js ya dejó el JSON incrustado (modo file://), se usa tal cual.
-    if (global.__DATOS__) return Promise.resolve(global.__DATOS__);
     if (location.protocol === 'file:') {
+      // En disco (file://) el navegador bloquea fetch: usa datos.js si está incrustado.
+      if (global.__DATOS__) return Promise.resolve(global.__DATOS__);
       return Promise.reject(new Error(
         'Abriste la página desde el disco y el navegador no deja leer el JSON así. ' +
-        'Ejecuta "node connector/serve.mjs" y entra a http://localhost:8080, ' +
+        'Ejecuta "node connector/serve.mjs" y entra a http://localhost:8000, ' +
         'o genera datos.js con "node connector/build.mjs".'));
     }
     return fetch(RUTA, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('No se pudo leer ' + RUTA + ' (HTTP ' + r.status + ')');
       return r.json();
+    }).catch(function (err) {
+      if (global.__DATOS__) return global.__DATOS__;
+      throw err;
     });
   }
 

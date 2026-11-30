@@ -20,7 +20,7 @@
   /* ---------- 1. extensión del 1 dic al 13 ene (plantilla semanal por plan; lun…dom) ---------- */
   var FACTOR = [1, 1.06, 1.12, 0.8, 1.1, 1.16, 0.8];   // 3 semanas de carga y una de descarga (Navidad)
   var PLANTILLA = {
-    estructurado: [['R', 'R', 3], ['Q', 'Q AM (calidad por la mañana)', 7], ['E', 'E + fuerza A', 5], ['R', 'R + fuerza B', 3], ['E', 'E', 5], ['E', 'E + 4 rectas', 6], ['L', 'L', 10]],
+    estructurado: [['R', 'R', 3], ['Q', 'Q AM (calidad por la mañana)', 7], ['E', 'E + fuerza A', 5], ['R', 'R', 3], ['E', 'E + fuerza B', 5], ['E', 'E + 4 rectas', 6], ['L', 'L', 10]],
     intermedio: [['R', 'R', 3], ['H', 'HIIT AM (calidad por la mañana)', 8], ['E', 'E + fuerza A', 5], ['Q', 'Q AM (tempo, por la mañana)', 7], ['R', 'R + fuerza B', 3], ['E', 'E + 4 rectas', 6], ['L', 'L', 12]],
     brutal: [['Q', 'Q AM (calidad por la mañana)', 8], ['E', 'E + fuerza A', 6], ['H', 'HIIT AM (calidad por la mañana)', 9], ['R', 'R + fuerza B', 4], ['S', 'Sprints AM', 6], ['E', 'E + 4 rectas', 7], ['L', 'L', 14]]
   };
@@ -55,7 +55,7 @@
     dias.forEach(function (d) {
       if (d.fecha < VIAJE.ida || d.fecha > VIAJE.vuelta) return;
       d.viaje = 'charlotte';
-      if (d.evento || d.fecha === VIAJE.ida || d.fecha === VIAJE.vuelta) return;
+      if (d.evento || d.fecha === VIAJE.ida || d.fecha === VIAJE.vuelta || AGENDA[d.fecha]) return;
       var w = DT.dowMon0(DT.d(d.fecha)), fz = RE_FZ.exec(d.sesion || ''), cal = CALIDAD_CLT[id][w], bici = BICI_CLT[id];
       var fzTxt = fz ? ' + fuerza ' + fz[1].toUpperCase() + (/fuerza [ABC] PM/i.test(d.sesion) ? ' PM' : '') : '';
       if (cal) {
@@ -168,7 +168,7 @@
   var DESDE_PREV = '2026-10-19', MTB_LARGAS = { rodada100: 1, colomba: 1, campana: 1, senderos: 1, xab: 1, barrancas: 1 };
   function aplicarPrevencion(dias) {
     dias.forEach(function (d) {
-      if (d.fecha < DESDE_PREV || d.hito) return;
+      if (d.fecha < DESDE_PREV || d.hito || /prevención lumbar|equilibrio 10 min/i.test(d.sesion || '')) return;
       var w = dow(d);
       if (d.evento && MTB_LARGAS[d.evento]) d.sesion += ' + prevención lumbar 12 min al terminar';
       else if (!d.evento && (w === 0 || w === 2 || w === 4)) d.sesion += ' + prevención lumbar 12 min';
@@ -284,7 +284,7 @@
     '2026-11-27': ['R', 3.5, 0, 'Trote 3–5 km al mediodía (hecho: 3,8 km). La bici larga a Pineville se canceló por el frío: la bici pasa al mediodía del fin de semana (desde el 28 nov)', 'Ajuste por frío acordado el 27 nov: entre semana sólo correr; la bici, sábados al mediodía si la sensación térmica a 25 km/h pasa de −5 °C.'],
     '2026-11-28': ['B', 5, 60, 'Mediodía (12:00–15:00): bici 45–60 min en Z2 por el Irwin Creek Greenway sólo si la sensación térmica a 25 km/h pasa de −5 °C y no hay hielo; después, trote 5 km fácil. Si hace demasiado frío: sólo el trote, por la mañana o al mediodía', 'Con frío, guíate por ritmo y sensación: el pulso de muñeca falla (el 26 marcó 173 a 6:26/km).'],
     '2026-11-29': ['R', 2, 0, 'Trote suave de recuperación 2 km (hecho: 2,0 km; resfriado y día en familia)', 'Buena decisión parar en 2 km con resfriado. Mañana lunes 30 nov: trote corto 3 km sin bici para terminar de recuperar.'],
-    '2026-11-30': ['B', 3, 120, 'AM: bici de ruta 2 h en Sugar Creek Greenway (hecho: 44,7 km, Z2) + mediodía: trote 3 km suave (hecho: 3,01 km a FC 116) · pendiente: banda de resistencia y peso corporal para pierna (rutina K, opcional) + prevención lumbar 12 min', 'Buen clima (12–17 °C) y resfriado superado: el pulso del trote (116 lpm) tras 2 h de bici confirma gran absorción. Cierra el día con banda y peso corporal sin llegar al fallo; la banda de pecho llega el miércoles.'],
+    '2026-11-30': ['B', 3, 120, 'AM: bici de ruta 2 h en Sugar Creek Greenway (hecho: 44,7 km, Z2) + mediodía: trote 3 km suave (hecho: 3,01 km a FC 116) · pendiente: fuerza K (banda de resistencia y peso corporal, sin llegar al fallo) + prevención lumbar 12 min', 'Buen clima (12–17 °C) y resfriado superado: el pulso del trote (116 lpm) tras 2 h de bici confirma gran absorción. Cierra el día con banda y peso corporal sin llegar al fallo; la banda de pecho llega el miércoles.'],
     '2026-12-01': ['Q', 7, 0, 'AM 6:00–10:00 (antes del trabajo): calidad a pie en el Greenway (o E 6 km si las piernas quedaron cargadas tras las 2 h de bici del lunes)', 'Mañana más fría de la semana (1,8–2,5 °C a las 6–8 h): calienta 10 min en casa y no arranques fuerte hasta entrar en calor.'],
     '2026-12-05': ['F', 3, 50, 'Mediodía (12:00–15:00): referencia de bici 1 en el Greenway: 15 min suave + 20 min a tope en el tramo plano (mismo sentido; anota distancia, velocidad, temperatura y viento) + 15 min suave · después, trote 3 km fácil', 'Movida del lunes 7 al sábado por el frío: mañanas bajo cero. Si hay hielo o la sensación térmica a 25 km/h baja de −5 °C, pásala al domingo al mediodía.'],
     '2027-01-02': ['F', 3, 50, 'Mediodía (12:00–15:00): referencia de bici 2: la misma prueba del 5 dic, mismo tramo, sentido y hora (anota también la temperatura) · después, trote 3 km fácil', 'Compárala con la del 5 dic: con una temperatura parecida, más velocidad con la misma sensación es mantener o mejorar.'],
@@ -380,11 +380,11 @@
     aplicarViaje(id, dias);
     aplicarRacha(dias);
     aplicarExtras(id, dias);
-    aplicarPrevencion(dias);
     aplicarLesion(dias);
     aplicarRetorno(dias);
     aplicarEventosNuevos(dias);
     aplicarAgenda(dias);
+    aplicarPrevencion(dias);
     aplicarSinPesas(dias);
     aplicarUtah(dias);
     aplicarVTaper(dias);
