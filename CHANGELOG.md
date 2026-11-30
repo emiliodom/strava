@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.36.3] — 2026-11-30
+
+### Actualizado
+- **Documentación sincronizada (P3)** (`README.md`, `CHANGELOG.md`, `docs/memoria/strava-project-state.md`, `docs/memoria/MEMORY.md`, `CLAUDE.md`): actualizados los resúmenes de módulos (10 páginas, 33 módulos, 10 pestañas en Guía incluida Barrancas), `FIN_PLAN` (`14 feb`), exportación `.ics` (~133 días), reglas de cumplimiento (75 % / 70 % / 12 min), tabla de estructura sin referencias obsoletas (`index.original.html`) y limpieza de entradas duplicadas históricas en `CHANGELOG.md` (`v0.14.3`, `v0.17.4–0.17.6`).
+
 ## [0.36.2] — 2026-11-30
 
 ### Actualizado
@@ -335,12 +340,14 @@ Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulo
 ### Añadido
 - **Versión de caché actualizada** (`README.md`, `index.html` y `docs/memoria/strava-project-state.md`) para la nueva nota de análisis post-carrera.
 
-## [0.17.6] — 2026-11-15
+## [0.17.5] — 2026-11-14
 
 ### Cambiado
 - **Bitácora «Los últimos 15 días» actualizada** (`assets/notas.js`): el bloque visible ahora se centra en el tramo más reciente (29 oct–12 nov) en lugar del resumen viejo de 26 oct–9 nov.
 - `assets/modules/bitacora.js` ahora filtra el listado día por día por `resumen.desde` y `resumen.hasta`, para que lo mostrado en Hoy coincida exactamente con la ventana activa y no se vea antiguo.
 - Se mantiene la nota por fecha para la pestaña «Análisis» del calendario, pero la portada de bitácora enseña sólo el rango vigente.
+
+## [0.17.4] — 2026-11-14
 
 ### Añadido
 - **Pestaña y módulo "Pre Race Day"** (`assets/modules/prerace.js`, en la página Metas): resumen de análisis reciente (últimos 14 días, con carga, km de running, km de bici, desnivel MTB y últimas sesiones relevantes) y tres guías de carrera para **MTB, 5K y 10K** con:
@@ -421,7 +428,6 @@ Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulo
 ### Cambiado
 - **Fin de semana de la rodada con la familia en Retalhuleu** (`ajuste.js`, `RETORNO`): viernes 30 oct MTB Z2 de ~30 km y ~500 m D+ (≈ 2 h, sin series; ensayo de comida y bebida) + la milla de la racha, sin pesas; sábado 31 sólo la milla de la racha + natación recreativa (`d.nat` = 30; nuevo 7.º elemento de la fila de `RETORNO`); domingo 1 nov la racha tras los 100 km es de 1,6 km mínimo o 2 km (`plan.js`).
 - **Semana del 2 nov, de vuelta al entrenamiento en serio:** lunes trote fácil 4 km + fuerza U + core (antes descanso), martes bici de calidad 5 × 4 min (antes Z2), miércoles trote fácil 5 km + fuerza G; el jueves de activación y Campanabaj (8 nov) no cambian.
-- **Corrección de actividad duplicada (1 nov):** la MTB de 100,5 km, id `20823218119`, es la salida válida; la actividad «Morning Ride» de 121,6 km, id `20823224065`, se conserva visible pero se excluye por solaparse con ella. `metrics.js` excluye anomalías antes de unir tramos de bici, para no descartar también la salida válida.
 - **Corrección de actividad duplicada (1 nov):** la MTB de 100,5 km, id `20823218119`, es la salida válida; la actividad «Morning Ride» de 121,6 km, id `20823224065`, se conserva visible pero se excluye por solaparse con ella. `metrics.js` excluye anomalías antes de unir tramos de bici, para no descartar también la salida válida.
 
 ### Añadido

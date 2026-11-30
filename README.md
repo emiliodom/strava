@@ -14,7 +14,7 @@ flowchart LR
   J -->|fetch| P[index.html en el navegador]
 ```
 
-> **Versión 0.36.2** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
+> **Versión 0.36.3** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
 
 ## Los datos son públicos a propósito
 
@@ -36,7 +36,7 @@ Nunca se publican las credenciales (`connector/.env`, `.tokens.json`) ni el crud
 | Bici | VAM, desnivel, MTB frente a ruta |
 | Proyecciones | Corto, mediano y largo plazo |
 | Pre Race Day | Análisis reciente (14 días) y guías de víspera/race day para MTB, 5K y 10K (ejercicios, notas mentales y checklist) |
-| Calendario | **Tres caminos** (estructurado, intermedio y brutal) sobre las seis competencias, ahora con **entrenamiento híbrido** (bici + correr el mismo día): dobles AM/PM y bricks bici→carrera dosificados por nivel. Las actividades de Strava marcan automáticamente los días pasados y puntúan cada componente del plan por separado (carrera, bici, fuerza), además de mostrar un total global y los últimos 7 días frente al plan. Cada día abre el **detalle por deporte** y permite añadir notas o ajustar el registro. Cada día muestra **iconos** de lo que toca y, en los días pasados, un **anillo de cumplimiento**; hay tres diseños (cuadrícula, compacta, agenda) e interruptores para elegir qué datos ver. Exportable a `.ics` |
+| Calendario | **Tres caminos** (estructurado, intermedio y brutal) de octubre 2026 a febrero 2027, dividido en **pestañas por mes** con su bloque de **análisis del mes completado**, y **entrenamiento híbrido** (bici + correr el mismo día): dobles AM/PM y bricks bici→carrera dosificados por nivel. Las actividades de Strava marcan automáticamente los días pasados y puntúan cada componente del plan por separado (carrera, bici, fuerza), además de mostrar un total global y los últimos 7 días frente al plan. Cada día abre el **detalle por deporte** y permite añadir notas o ajustar el registro. Cada día muestra **iconos** de lo que toca y, en los días pasados, un **anillo de cumplimiento**; hay tres diseños (cuadrícula, compacta, agenda) e interruptores para elegir qué datos ver. Exportable a `.ics` |
 | Sueños | Maratón, 2.000 m D+, 150–200 km, mini Ironman |
 | Cuerpo 360 | Escáner corporal: medidas, % de grasa estimado y rutas de composición (ver abajo) |
 | Ciencia | Lactato, ultradistancia, combustible en carrera, suplementos y comidas favoritas |
@@ -57,7 +57,7 @@ La página **Metas** abre con «Temporada 2027» (`temporada.js`, módulo 30): t
 
 **Clima** (`connector/clima.mjs`, `npm run clima`; lo corre `actualizar.sh` tras el sync): APIs gratuitas y sin clave. Open-Meteo (reanálisis ERA5 para el pasado, modelos para los últimos 10 días y el pronóstico de 7 días) y, en Charlotte, observaciones medidas de la estación NWS KCLT (últimos ~7 días). Escribe `data/clima.json` con el clima de cada actividad (lugar por fechas de viaje y por nombre: Cobán, Cantel, Antigua…) y el pronóstico del lugar actual. La web (`assets/clima.js`) lo muestra en el hero (mañana, mediodía y la regla del frío para la bici: sensación térmica a 25 km/h > −5 °C) y en la pestaña «Análisis» de cada día del calendario.
 
-La página Hoy incluye la bitácora «Los últimos 15 días» (textos en `assets/notas.js`). La página se organiza en diez **páginas** (Hoy · Calendario · Rendimiento · Ruta Candelaria · Guía de resistencia · Metas · Cuerpo y ciencia · Comida · Horarios · Registro); cada una agrupa módulos afines y tiene su URL (`#calendario`, `#rendimiento`…). «Horarios» (`#horarios`, módulo `zonas.js`) muestra la hora de Guatemala, Charlotte y West Jordan (Utah), un convertidor y las etapas del viaje con el trabajo (8:00–17:00 de Utah) en hora local. «Ruta Candelaria» (`#ruta`, módulo `candelaria.js`) separa cada pasada por la vuelta de ≈24 km/500 m por temporada (seca nov–abr, lluvias may–oct) y por la carga de bici de los 7 días previos, y explica con 12 estudios verificados cómo volver a los 20 km/h; las pasadas de 2024–2025 están fijas en `HISTORICO` (tomadas de Strava). «Guía de resistencia» (`#resistencia`, módulos `guia.js`, `sesiones.js` y `leccion.js`) tiene nueve pestañas: qué crea a un atleta de ultradistancia (durabilidad, calidad frente a cantidad), si la fuerza de piernas garantiza resultados (estudios frente a consejos de la comunidad), trampas que parecen buenas, un catálogo de sesiones con días y semanas tipo por etapa, «Barra» (`barra.js`: de cero a 10 dominadas estrictas por niveles, calidad frente a cantidad, lesiones y un estimador de fecha que guarda tu máximo en el navegador), «Bici o correr» (`salsa.js`: qué es un nivel «bueno» en cada deporte, dónde estás con tus datos y la «salsa secreta» según la evidencia, con una calculadora de FTP en subida sin potenciómetro), «Charlotte» (`charlotte.js`: qué mejorar en los 49 días con frío y sin pesas, ropa por temperatura, las pruebas de referencia y la vuelta al calor), «Ultra» (`ultra.js`: por qué la bici no basta para correr ultras, la etapa de trail del Challenge Cobán km a km, la escalera 21K → trail → 42K → 50K → 100K con fechas y pruebas de «listo», claves del trail y su encaje con la bici; 7 referencias propias en Crossref), y «Tu 2026» con lecciones, gráficas del año (horas por deporte, km por semana, tirada más larga, brecha de resistencia) y pronósticos calculados en vivo; 28 referencias comprobadas por DOI y PubMed.
+La página Hoy incluye la bitácora «Los últimos 15 días» (textos en `assets/notas.js`). La página se organiza en diez **páginas** (Hoy · Calendario · Rendimiento · Ruta Candelaria · Guía de resistencia · Metas · Cuerpo y ciencia · Comida · Horarios · Registro); cada una agrupa módulos afines y tiene su URL (`#calendario`, `#rendimiento`…). «Horarios» (`#horarios`, módulo `zonas.js`) muestra la hora de Guatemala, Charlotte y West Jordan (Utah), un convertidor y las etapas del viaje con el trabajo (8:00–17:00 de Utah) en hora local. «Ruta Candelaria» (`#ruta`, módulo `candelaria.js`) separa cada pasada por la vuelta de ≈24 km/500 m por temporada (seca nov–abr, lluvias may–oct) y por la carga de bici de los 7 días previos, y explica con 12 estudios verificados cómo volver a los 20 km/h; las pasadas de 2024–2025 están fijas en `HISTORICO` (tomadas de Strava). «Guía de resistencia» (`#resistencia`, módulos `guia.js`, `sesiones.js`, `barra.js`, `salsa.js`, `charlotte.js`, `barrancas.js`, `ultra.js` y `leccion.js`) tiene diez pestañas: qué crea a un atleta de ultradistancia (durabilidad, calidad frente a cantidad), si la fuerza de piernas garantiza resultados (estudios frente a consejos de la comunidad), trampas que parecen buenas, un catálogo de sesiones con días y semanas tipo por etapa, «Barra» (`barra.js`: de cero a 10 dominadas estrictas por niveles y estimador de fecha), «Bici o correr» (`salsa.js`: niveles y calculadora de FTP en subida sin potenciómetro), «Charlotte» (`charlotte.js`: 49 días con frío y sin pesas, calentamiento en casa, ajuste por frío y pruebas de referencia), «Barrancas» (`barrancas.js`: preparación específica para el Reto Las Barrancas el 16 ene en San Juan Ostuncalco — 55 km, 2.250 m D+, muro de 10,6 km al 12,8 %, perfil en V a 2.500 msnm y 2–17 °C), «Ultra» (`ultra.js`: Challenge Cobán km a km, escalera 21K → trail → 50K → 42K → 100K y claves del trail), y «Tu 2026» (`leccion.js`: lecciones, gráficas del año, decisiones para 2027 y pronósticos en vivo); 28 referencias comprobadas por DOI y PubMed.
 
 ```bash
 node connector/pdf.mjs [salida.pdf]   # informe completo en PDF (A4, tema claro, calendario apaisado)
@@ -78,7 +78,7 @@ Al publicar una versión nueva, cambia `?v=…` de los `<script>`/`<link>` de `i
 | Constante | Qué hace | Cómo cambiarla |
 |---|---|---|
 | `AGENDA` | Filas fijas `[tipo, km, min bici, sesión, recordatorio, -, natación]` del 7 al 26 nov (eventos de noviembre, viaje del 24–25 nov, Thanksgiving) y del 13–14 ene. Los días con evento no se tocan. | Edita o añade filas por fecha. |
-| `RUTINA_ENE` | Semana tipo desde el 15 ene (rutina del colegio): correr 5:00–6:00, bici a las 18:30, respaldo 7:00–9:00. El plan llega hasta `FIN_PLAN` (31 ene). | Cambia la plantilla lunes…domingo. |
+| `RUTINA_ENE` | Semana tipo desde el 15 ene (rutina del colegio): correr 5:00–6:00, bici a las 18:30, respaldo 7:00–9:00. El plan llega hasta `FIN_PLAN` (14 feb). Natación desactivada en Charlotte/enero y reactivada desde febrero. | Cambia la plantilla lunes…domingo. |
 | `SIN_PESAS` | En Charlotte, fuerza A/B/U → K (peso corporal) y C/G → O (boxeo de sombra). | `false` si consigues pesas. |
 | `UTAH` | Viaje tentativo a West Jordan (19–20 dic). Sin confirmar sólo avisa. | `confirmado: true` → milla mínima y hora de Utah esos días. |
 | `ZONAS`, `TRABAJO_UT` | Zonas IANA y horario de trabajo (8–17 de Utah). `horarioDe` calcula con `Intl` las fases verano · invierno · charlotte · utah · colegio. | Cambia `TRABAJO_UT` si cambia tu jornada. |
@@ -259,7 +259,7 @@ son incrementales y tardan segundos.
 Dentro del módulo **Calendario** tienes dos salidas, para el camino que tengas activo (estructurado, intermedio o brutal):
 
 - **Descargar .ics** — el archivo que importas en Google Calendar (*Configuración → Importar y exportar*),
-  en Apple Calendar o en Outlook. Crea los 57 días como eventos de todo el día.
+  en Apple Calendar o en Outlook. Crea los ~133 días del bloque (oct 2026–feb 2027) como eventos de todo el día.
 - **Añadir a Google Calendar** — un enlace por día, por si sólo quieres meter las carreras.
 
 ## Calendario y seguimiento frente al plan (Strava)
@@ -270,7 +270,7 @@ El calendario analiza continuamente el cumplimiento de tu entrenamiento cruzando
 - **Cruce automático con Strava**: Los días pasados detectan automáticamente tus actividades registradas en Strava (carrera, ciclismo, fuerza u otros entrenamientos) sin necesidad de captura manual. Si añades notas o ajustas un día manualmente, tu registro prevalece sobre los valores automáticos.
 - **Puntuación rigurosa por componente**:
   - Cada sesión planificada se descompone en sus disciplinas previstas: carrera (km), ciclismo (minutos) y fuerza (rutinas A/B/C).
-  - Cada componente exige un umbral mínimo de volumen (≥80% de la distancia o tiempo previsto; mínimo 15 minutos en fuerza) para considerarse cumplido (`✓`).
+  - Cada componente exige un umbral mínimo de volumen (≥75 % del volumen previsto, ≥70 % si hubo intensidad o desnivel, ≥60 % en eventos, o el 90 % del mínimo cuando hay rango como `45–60 min`; mínimo 12 minutos en fuerza) para considerarse cumplido (`✓`).
   - Actividades incompletas o de duración residual (por ejemplo, 1–3 minutos de rodaje suave o transferencias breves) se clasifican como parciales (`≈`) y no inflan el puntaje de cumplimiento.
   - La ausencia de actividad en el deporte programado se clasifica como no realizada (`✗`).
   - Los deportes distintos no se intercambian: una actividad de bici no convalida una sesión de fuerza o carrera.
@@ -309,7 +309,7 @@ Los tokens están al final de `app.css` (`:root` y `[data-theme=dark]`); cambiar
 **Tipografía**: pila de sistema (`Inter` si está instalada), títulos de peso 800–900 con interletrado cerrado y cifras tabulares para que las métricas no «bailen». El título del hero usa `clamp()` para escalar con la pantalla.
 
 **Portada**
-- **Hero**: la sesión de hoy en grande (tipo, distancia/minutos, objetivo), botón «Ver sesión», cuenta atrás a la Guatemágica y la tira de la semana. El brillo pasa a ámbar en días tipo `C`. Se pinta en `resumen.js` (clases `.hero*`).
+- **Hero**: la sesión de hoy en grande (tipo, distancia/minutos, objetivo), clima del día, botón «Ver sesión», cuenta atrás al próximo objetivo A/B (Reto Las Barrancas el 16 ene) y la tira de la semana. El brillo pasa a ámbar en días tipo `C`. Se pinta en `resumen.js` (clases `.hero*`).
 - **Slider**: bajo 700 px las fichas son una fila deslizable con *scroll-snap* y puntos de posición (`#slider`, `#dots`); desde 700 px vuelven a ser una cuadrícula. Los puntos se sincronizan en `montar()` de `resumen.js`.
 - Las fichas «Hoy» y «Esta semana» ya no existen como fichas: sus modales se abren desde el hero (`data-modal='hoy'` / `'semana'`).
 - Se respeta `prefers-reduced-motion`.
@@ -319,15 +319,22 @@ Los tokens están al final de `app.css` (`:root` y `[data-theme=dark]`); cambiar
 | Ruta | Qué es |
 |---|---|
 | `index.html` | El armazón: carga los estilos y los módulos. |
-| `index.original.html` | La versión estática original, guardada por si acaso. |
 | `assets/pico.css` | Pico.css, el framework de base. |
-| `assets/app.css` | La capa propia, móvil primero: tokens de color, tipografía, hero y slider (ver «Diseño»). |
+| `assets/app.css` | La capa propia, móvil primero: tokens de color, tipografía, hero, calendario por meses, clima y slider (ver «Diseño»). |
 | `assets/core.js` | Formato de números, fechas y estadística. |
+| `assets/ui.js` | Componentes de interfaz reutilizables (tarjetas, KPIs, tablas, notas y acordeones). |
+| `assets/icons.js` | Iconos SVG de páginas, familias de sesión y estado. |
+| `assets/pictos.js` | 35 pictogramas SVG de ejercicios para rutinas de fuerza, movilidad y prevención. |
 | `assets/charts.js` | Gráficas en SVG, sin librerías. |
 | `assets/metrics.js` | El motor: carga, ACWR, monotonía, VDOT, zonas. |
-| `assets/plan.js` | Los tres planes, los tipos de sesión, las rutinas de fuerza, de prevención y las carreras. |
+| `assets/plan.js` | Los tres planes base, tipos de sesión, rutinas de fuerza/prevención y competencias. |
+| `assets/ajuste.js` | Capas reales sobre el plan: racha, viaje a Charlotte, `FRIO`, `AGENDA`, `RUTINA_ENE`, `UTAH`, `PAUSA` y horarios. |
+| `assets/replan.js` | Reacomodo automático con reglas fijas cuando marcas «No la hice · reorganizar». |
 | `assets/actividad.js` | El detalle de cada actividad por deporte (ritmo e intensidad objetivo), reutilizado en el calendario y en «Lo que te toca hoy». |
-| `assets/modules/*.js` | Un archivo por módulo de la página. |
+| `assets/data.js` | Carga del JSON (HTTP primero, respaldo `datos.js` en `file://`) y preferencias en `localStorage`. |
+| `assets/clima.js` | Clima histórico, de actividades y pronóstico 7 días desde `data/clima.json`. |
+| `assets/notas.js` | Bitácora manual día a día y resumen de 15 días a partir de Strava. |
+| `assets/modules/*.js` | Un archivo por módulo de la página (33 módulos en 10 páginas). |
 | `connector/` | OAuth, descarga, transformación, servidor y despliegue. |
 | `connector/actualizar.sh` | Tarea de cron del servidor: `git pull` → sync → build → `git push` del JSON. |
 | `registro/api.php` | Endpoint del registro de comidas (acciones `lista`, `foto`, `subir`, `borrar`) y del V-taper (`vt_leer`, `vt_guardar`); guarda token, fotos y `vtaper.json` en `mistrava-store/` (fuera de public_html). |
