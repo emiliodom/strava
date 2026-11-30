@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.35.5] — 2026-11-30
+
+### Actualizado
+- **Bitácora y plan del 30 nov** (`notas.js`, `ajuste.js`): añadido el trote de mediodía (`Day 329`: 3,01 km en 20:52, 6:56/km, FC 116, 17 °C) tras las 2 h de bici; queda pendiente el cierre con banda de resistencia y peso corporal para pierna.
+
 ## [0.35.4] — 2026-11-30
 
 ### Añadido
