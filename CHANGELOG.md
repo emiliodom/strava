@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.35.4] — 2026-11-30
+
+### Añadido
+- Bitácora del **30 nov** en `assets/notas.js` (y resumen al 30 nov): análisis de los 44,70 km (2 h 00 min, 22,3 km/h, 239 m D+, 94 W, 679 kJ, GPS limpio a 12–12,8 °C) en el Little Sugar Creek Greenway y plan de tarde (3 km suaves + peso corporal y banda).
+
 ## [0.35.3] — 2026-11-30
 
 ### Cambiado
