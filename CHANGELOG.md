@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.35.0] — 2026-11-29
+
+### Cambiado
+- **Natación quitada en Charlotte y enero (`ajuste.js`)**: sin acceso fácil a piscina en Charlotte ni durante las primeras semanas de regreso, la natación opcional se desactiva desde el 25 nov 2026 hasta el 31 ene 2027 y se reanuda de **febrero 2027 en adelante** (`2027-02-01+`).
+
 ## [0.34.4] — 2026-11-28
 
 ### Añadido

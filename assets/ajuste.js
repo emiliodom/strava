@@ -139,8 +139,8 @@
   function aplicarExtras(id, dias) {
     semanas(dias).forEach(function (idx) {
       var sem = idx.map(function (i) { return dias[i]; });
-      // natación: un día de recuperación (o fácil) a media semana, sin competencia ni vuelo
-      var cand = sem.filter(function (d) { return !d.evento && !d.hito && (d.tipo === 'R' || d.tipo === 'E') && d.fecha >= DESDE_EXTRAS; });
+      // natación: un día de recuperación (o fácil) a media semana, sin competencia ni vuelo; fuera en Charlotte/ene (vuelve en feb 2027)
+      var cand = sem.filter(function (d) { return !d.evento && !d.hito && (d.tipo === 'R' || d.tipo === 'E') && d.fecha >= DESDE_EXTRAS && (d.fecha < '2026-11-25' || d.fecha >= '2027-02-01'); });
       cand.sort(function (a, b) {
         var pa = (a.tipo === 'R' ? 0 : 3) + (sinFuerza(a) ? 0 : 1.5) + Math.abs(dow(a) - 2) * 0.5;
         var pb = (b.tipo === 'R' ? 0 : 3) + (sinFuerza(b) ? 0 : 1.5) + Math.abs(dow(b) - 2) * 0.5;
@@ -308,7 +308,7 @@
     ['H', 7, 0, 'AM 5:00–6:00: HIIT 6 × 3 min, 7 km en total + PM 18:30: fuerza C (boxeo)'],
     ['F', 4, 60, 'AM 5:00–6:00: trote fácil 4 km + PM 18:30: bici 3 × 10 min a umbral (60 min)'],
     ['M', 1.6, 180, 'MTB larga 3 h con subidas (7:00–10:00) + trote de la racha 1,6 km'],
-    ['L', 12, 0, 'Largo corriendo 12 km fácil desde las 7:00 + natación opcional 30 min']
+    ['L', 12, 0, 'Largo corriendo 12 km fácil desde las 7:00']
   ];
   var RUTINA_DESDE = '2027-01-15';
   /* Eventos que caen en días generados (extender no les pone evento). Fila: [tipo, km a pie, min de bici, sesión, id de evento]. */
@@ -329,7 +329,11 @@
     dias.forEach(function (d) {
       if (d.evento) return;
       var r = AGENDA[d.fecha];
-      if (!r && d.fecha >= RUTINA_DESDE) { r = RUTINA_ENE[dow(d)].concat([null, 0, /natación/.test(RUTINA_ENE[dow(d)][3]) ? 30 : 0]); d.colegio = 1; }
+      if (!r && d.fecha >= RUTINA_DESDE) {
+        var base = RUTINA_ENE[dow(d)], conNado = d.fecha >= '2027-02-01' && dow(d) === 6;
+        r = [base[0], base[1], base[2], base[3] + (conNado ? ' + natación opcional 30 min' : ''), null, 0, conNado ? 30 : 0];
+        d.colegio = 1;
+      }
       if (!r) return;
       ponerFila(d, r); d.caminar = 0; d.agenda = 1;
     });
