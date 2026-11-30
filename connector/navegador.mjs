@@ -9,7 +9,7 @@ import path from 'node:path';
 import { RAIZ } from './strava.mjs';
 
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif' };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function buscarChrome() {

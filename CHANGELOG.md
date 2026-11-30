@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.37.1] — 2026-11-30
+
+### Añadido
+- **Visor híbrido de ejercicios en 3D (GIFs animados sin WebGL en ejecución)** (`assets/pictos.js`, `assets/app.css`): las 20 fichas de ejercicios con correspondencia en `movement-lab` muestran ahora animaciones GIF 3D en bucle (`assets/ejercicios/*.gif`, ~1,6 MB en total, cero Three.js/iframes/redirecciones) y abren un modal ampliado (`#ejDlg`) al tocarlas con músculos clave, guía de ejecución y créditos Z-Anatomy (`CC BY-SA 4.0`). Los 15 ejercicios restantes conservan los pictogramas SVG, y el modo impresión (`#imprimir`) usa los SVG vectoriales para mantener nítido el PDF.
+
+## [0.37.0] — 2026-11-30
+- Grabación local de los 19 GIFs animados 3D desde `alex-chan/movement-lab` en `assets/ejercicios/` con `ATTRIBUTION.md`.
+
 ## [0.36.3] — 2026-11-30
 
 ### Actualizado

@@ -271,19 +271,93 @@
     return null;
   }
 
-  /* La lista de una rutina → cuadrícula de fichas con pictograma; las notas («3 rondas»,
-     técnica, calidad) quedan como lista al pie. Devuelve '' si ningún ejercicio tiene picto. */
+  var INFO = {
+    sentadilla: { gif: 'sentadilla.gif', m: 'Cuádriceps, glúteos', c: 'Tronco erguido, rodilla alineada sobre el pie delantero y bajada controlada.' },
+    pdr: { gif: 'pdr.gif', m: 'Isquios, glúteos, erectores espinales', c: 'Bisagra de cadera atrás con espalda neutra y peso pegado a la pierna.' },
+    flexion: { gif: 'flexion.gif', m: 'Pectoral mayor, deltoides anterior, tríceps', c: 'Codos a ~45°, abdomen y glúteos firmes en línea recta hasta bajar el pecho.' },
+    press_hombros: { gif: 'press_hombros.gif', m: 'Deltoides anterior/lateral, tríceps', c: 'Costillas abajo sin arquear la lumbar; empuja vertical sobre los hombros.' },
+    dominada: { gif: 'dominada.gif', m: 'Dorsal ancho, bíceps, romboides', c: 'Deprime escápulas antes de jalar y sube el pecho hacia la barra sin balanceo.' },
+    remo_barra: { gif: 'remo_barra.gif', m: 'Dorsales, romboides, deltoides posterior', c: 'Espalda plana a ~45°; lleva los codos atrás pegados al tronco.' },
+    puente_barra: { gif: 'puente_gluteo.gif', m: 'Glúteo mayor, isquios', c: 'Empuja por talones, pausa arriba apretando glúteos sin hiperextender la lumbar.' },
+    puente_gluteo: { gif: 'puente_gluteo.gif', m: 'Glúteo mayor, isquios', c: 'Talones firmes, eleva la cadera en bloque y sostén la pausa arriba.' },
+    bird_dog: { gif: 'bird_dog.gif', m: 'Erectores espinales, glúteos, core', c: 'Extiende brazo y pierna contrarios sin rotar la cadera ni arquear la espalda.' },
+    dead_bug: { gif: 'dead_bug.gif', m: 'Recto abdominal, transverso, oblicuos', c: 'Mantén la lumbar pegada al suelo al bajar brazo y pierna contrarios.' },
+    plancha_rodillas: { gif: 'plancha_rodillas.gif', m: 'Recto abdominal, oblicuos, serrato', c: 'Codos bajo hombros, abdomen y glúteos activos sin hundir la cadera.' },
+    talon: { gif: 'talon.gif', m: 'Gastrocnemio, sóleo', c: 'Sube completo sobre el primer metatarso y baja lento (3 s) controlando el tobillo.' },
+    zancada_giro: { gif: 'zancada_giro.gif', m: 'Cuádriceps, glúteos, oblicuos', c: 'Paso atrás estable con tronco firme y giro suave desde la caja torácica.' },
+    press_pecho: { gif: 'press_pecho.gif', m: 'Pectoral mayor, tríceps, deltoides anterior', c: 'Codos a ~45° rozando el suelo con pausa breve antes de empujar.' },
+    remo_mancuerna: { gif: 'remo_mancuerna.gif', m: 'Dorsal ancho, romboides, bíceps', c: 'Apoya mano y rodilla firmes; tira del codo hacia la cadera, no hacia arriba.' },
+    remo_banda: { gif: 'remo_banda.gif', m: 'Dorsales, trapecio medio, romboides', c: 'Pecho abierto, hombros abajo y junta escápulas al final del tirón.' },
+    curl: { gif: 'curl.gif', m: 'Bíceps, braquial', c: 'Codos fijos al costado sin balancear el tronco; bajada lenta y controlada.' },
+    pajaro: { gif: 'pajaro.gif', m: 'Deltoides posterior, romboides', c: 'Tronco inclinado estable; abre en cruz liderando con los codos.' },
+    face_pull: { gif: 'face_pull.gif', m: 'Deltoides posterior, trapecio medio, manguito', c: 'Tira hacia la frente abriendo las manos en rotación externa al final.' },
+    elevacion_lateral: { gif: 'elevacion_lateral.gif', m: 'Deltoides lateral, supraespinoso', c: 'Sube hasta la altura del hombro con codos suaves sin encoger trapecios.' }
+  };
+
+  function gifUrl(id) { return INFO[id] ? 'assets/ejercicios/' + INFO[id].gif : null; }
+
+  /* La lista de una rutina → cuadrícula de fichas (GIF 3D animado cuando existe, SVG de respaldo en el resto e impresión);
+     las notas («3 rondas», técnica, calidad) quedan como lista al pie. Devuelve '' si ningún ejercicio tiene picto. */
   function tira(items) {
     var esc = App.esc || function (x) { return x; };
     var fichas = [], notas = [];
     (items || []).forEach(function (it) {
       var id = deItem(it);
-      if (id) fichas.push("<figure class='ej'>" + svg(id) + '<figcaption>' + esc(it) + '</figcaption></figure>');
-      else notas.push('<li>' + esc(it) + '</li>');
+      if (!id) { notas.push('<li>' + esc(it) + '</li>'); return; }
+      var url = gifUrl(id);
+      if (url) {
+        var nom = NOM[id] || id;
+        fichas.push("<figure class='ej ej-3d' role='button' tabindex='0' data-ej='" + esc(id) + "' data-txt='" + esc(it) + "' aria-label='Ver animación 3D de " + esc(nom) + "'>" +
+          "<div class='ej-media'><img class='ej-gif' src='" + esc(url) + "' alt='" + esc(nom) + "' loading='lazy' decoding='async' width='320' height='264'>" +
+          "<span class='ej-badge' aria-hidden='true'>3D</span><span class='ej-print-svg'>" + svg(id) + '</span></div>' +
+          '<figcaption>' + esc(it) + '</figcaption></figure>');
+      } else {
+        fichas.push("<figure class='ej'>" + svg(id) + '<figcaption>' + esc(it) + '</figcaption></figure>');
+      }
     });
     if (!fichas.length) return '';
     return "<div class='ejgrid'>" + fichas.join('') + '</div>' +
       (notas.length ? "<ul class='ej-notas'>" + notas.join('') + '</ul>' : '');
+  }
+
+  function asegurarModal() {
+    var d = document.getElementById('ejDlg');
+    if (d) return d;
+    d = document.createElement('dialog');
+    d.id = 'ejDlg';
+    d.className = 'port-dlg ej-dlg';
+    d.innerHTML = "<article><header><b id='ejDlgT'></b><button type='button' class='close-x' aria-label='Cerrar' data-ej-cerrar>✕</button></header><div id='ejDlgB'></div></article>";
+    document.body.appendChild(d);
+    d.addEventListener('click', function (ev) {
+      if (ev.target === d || ev.target.closest('[data-ej-cerrar]')) d.close();
+    });
+    return d;
+  }
+
+  function ver(id, txt) {
+    var inf = INFO[id]; if (!inf) return;
+    var esc = App.esc || function (x) { return x; };
+    var dlg = asegurarModal(), nom = NOM[id] || id;
+    dlg.querySelector('#ejDlgT').textContent = nom;
+    dlg.querySelector('#ejDlgB').innerHTML =
+      "<div class='ej-modal-vis'><img src='" + esc(gifUrl(id)) + "' alt='" + esc(nom) + "' width='320' height='264'></div>" +
+      (txt ? "<p class='ej-modal-txt'><b>En tu rutina:</b> " + esc(txt) + '</p>' : '') +
+      "<p><b>Músculos clave:</b> " + esc(inf.m) + '</p>' +
+      "<p><b>Ejecución:</b> " + esc(inf.c) + '</p>' +
+      "<p class='ej-modal-cred'><small>Rojo oscuro: músculo principal · Rojo claro: estabilizador. Modelos 3D: <a href='https://www.z-anatomy.com/' target='_blank' rel='noopener'>Z-Anatomy</a> (CC BY-SA 4.0) · BodyParts3D · <a href='https://github.com/alex-chan/movement-lab' target='_blank' rel='noopener'>Movement Lab</a>.</small></p>";
+    dlg.showModal();
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', function (ev) {
+      var el = ev.target.closest && ev.target.closest('.ej[data-ej]');
+      if (el) ver(el.getAttribute('data-ej'), el.getAttribute('data-txt') || '');
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var el = ev.target.closest && ev.target.closest('.ej[data-ej]');
+      if (el) { ev.preventDefault(); ver(el.getAttribute('data-ej'), el.getAttribute('data-txt') || ''); }
+    });
   }
 
   /* La rutina entera por letra (P.RUTINAS[k].items). */
@@ -292,5 +366,5 @@
     return r ? tira(r.items) : '';
   }
 
-  App.pictos = { svg: svg, deItem: deItem, tira: tira, rutina: rutina, PINTA: PINTA, NOM: NOM };
+  App.pictos = { svg: svg, deItem: deItem, tira: tira, rutina: rutina, ver: ver, PINTA: PINTA, NOM: NOM, INFO: INFO };
 })(this);

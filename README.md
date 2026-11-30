@@ -14,7 +14,7 @@ flowchart LR
   J -->|fetch| P[index.html en el navegador]
 ```
 
-> **Versión 0.36.3** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
+> **Versión 0.37.1** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
 
 ## Los datos son públicos a propósito
 
@@ -324,7 +324,7 @@ Los tokens están al final de `app.css` (`:root` y `[data-theme=dark]`); cambiar
 | `assets/core.js` | Formato de números, fechas y estadística. |
 | `assets/ui.js` | Componentes de interfaz reutilizables (tarjetas, KPIs, tablas, notas y acordeones). |
 | `assets/icons.js` | Iconos SVG de páginas, familias de sesión y estado. |
-| `assets/pictos.js` | 35 pictogramas SVG de ejercicios para rutinas de fuerza, movilidad y prevención. |
+| `assets/pictos.js` | Visor híbrido de ejercicios: 19 GIFs 3D animados (`assets/ejercicios/*.gif`, Z-Anatomy CC BY-SA 4.0 / Movement Lab) para 20 ejercicios, modal ampliado con músculos/ejecución, y 35 pictogramas SVG de respaldo (para los 15 restantes e impresión PDF). |
 | `assets/charts.js` | Gráficas en SVG, sin librerías. |
 | `assets/metrics.js` | El motor: carga, ACWR, monotonía, VDOT, zonas. |
 | `assets/plan.js` | Los tres planes base, tipos de sesión, rutinas de fuerza/prevención y competencias. |

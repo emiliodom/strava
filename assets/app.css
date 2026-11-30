@@ -267,11 +267,22 @@ details.acc[open]>summary{margin-bottom:.5rem;border-bottom:1px solid var(--pico
 .act h5{margin:0 0 .25rem;font-size:.95rem}
 .act p{margin:.1rem 0}.act ul{margin:.2rem 0 .2rem 1.1rem;padding:0}.act li{font-size:.86rem}
 .act .n{color:var(--pico-muted-color)}
-/* Pictogramas de ejercicios (pictos.js): cuadrícula de fichas con la postura y el texto */
-.ejgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:.45rem;margin:.4rem 0 .5rem}
-.ej{margin:0;padding:.5rem .35rem .4rem;border:1px solid var(--pico-muted-border-color);border-radius:.7rem;text-align:center;background:var(--pico-card-background-color,transparent)}
+/* Pictogramas de ejercicios (pictos.js): cuadrícula de fichas (GIF 3D o SVG) y visor ampliado */
+.ejgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:.5rem;margin:.4rem 0 .5rem}
+.ej,.ej[role=button]{margin:0;padding:.45rem .4rem .45rem;border:1px solid var(--pico-muted-border-color);border-radius:.7rem;text-align:center;background:var(--pico-card-background-color);color:var(--ink);font-weight:400;display:flex;flex-direction:column;align-items:center}
+.ej[role=button]{cursor:pointer;transition:transform .12s ease,border-color .15s ease}
+.ej[role=button]:hover{transform:translateY(-1px);border-color:var(--pico-primary-background)}
+.ej[role=button]:focus-visible{outline:2px solid var(--pico-primary);outline-offset:2px}
 .ej svg{width:54px;height:54px;color:var(--ink)}
-.ej figcaption{display:block;font-size:.7rem;line-height:1.32;color:var(--pico-muted-color);margin-top:.3rem}
+.ej-media{position:relative;width:100%;aspect-ratio:320/264;border-radius:.45rem;overflow:hidden;background:#0b1520;display:flex;align-items:center;justify-content:center}
+.ej-gif{width:100%;height:100%;object-fit:cover;display:block}
+.ej-badge{position:absolute;top:.3rem;right:.3rem;padding:.05rem .35rem;border-radius:999px;font-size:.62rem;font-weight:800;letter-spacing:.04em;background:rgba(11,17,32,.82);color:#e8ecf4;border:1px solid rgba(255,255,255,.2)}
+.ej-print-svg{display:none}
+.ej figcaption{display:block;font-size:.72rem;line-height:1.32;color:var(--pico-muted-color);margin-top:.35rem}
+.ej-modal-vis{border-radius:.7rem;overflow:hidden;background:#0b1520;margin-bottom:.75rem;text-align:center}
+.ej-modal-vis img{width:100%;max-width:420px;height:auto;display:inline-block}
+.ej-modal-txt{margin-bottom:.5rem}
+.ej-modal-cred{margin:.6rem 0 0;color:var(--pico-muted-color)}
 .ej-notas{margin:.25rem 0 .35rem 1.1rem;padding:0;font-size:.8rem;color:var(--pico-muted-color)}
 .ej-notas li{margin:.12rem 0}
 .ej-tit{margin:.9rem 0 .2rem;font-size:.95rem}
@@ -499,6 +510,9 @@ section{scroll-margin-top:calc(var(--hh,3.6rem) + 3rem)}
   .g8{min-width:0!important}
   .tw{overflow:visible}
   .tw th,.tw td{white-space:normal}
+  .ej-media{background:transparent;aspect-ratio:auto}
+  .ej-gif,.ej-badge{display:none!important}
+  .ej-print-svg{display:block}
   .tiles.slider{display:grid!important;overflow:visible!important;margin:0!important;padding:0!important}
   .tiles.slider .tile{flex:none!important}
   .hero{break-inside:avoid;box-shadow:none}
