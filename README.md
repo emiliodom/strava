@@ -14,7 +14,7 @@ flowchart LR
   J -->|fetch| P[index.html en el navegador]
 ```
 
-> **Versión 0.37.1** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
+> **Versión 0.38.0** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
 
 ## Los datos son públicos a propósito
 
@@ -41,6 +41,7 @@ Nunca se publican las credenciales (`connector/.env`, `.tokens.json`) ni el crud
 | Cuerpo 360 | Escáner corporal: medidas, % de grasa estimado y rutas de composición (ver abajo) |
 | Ciencia | Lactato, ultradistancia, combustible en carrera, suplementos y comidas favoritas |
 | Calidad e intensidad | Niveles de 1/2/3 sesiones de calidad por semana, qué es calidad en bici, carrera y pesas, subidas/altitud y los estudios detrás; conteo real de cada plan |
+| Ejercicios (`#ejercicios`) | Catálogo completo de los **35 ejercicios** del plan por grupo muscular (20 con GIF 3D interactivo + `#ejDlg`, 15 en SVG), con ciencia biomecánica/fisiológica (16 referencias DOI), alternativa **sin pesas** y **3 niveles** (`N1`–`N3`) |
 | V-taper | Trabajo diario de dorsales y hombros (rutinas V/W/L de 5–14 min, sin cargar el pie), semana con casillas, medidas (cintura, pecho, hombros, brazo, peso), índice V = hombros ÷ cintura y copia JSON |
 | Preparación | Qué hacer 15, 10 y 5 días antes de cada evento del calendario |
 | Espalda y equilibrio | Dolor lumbar al subir, calambres y pérdida de equilibrio: causas, prevención, señales de alarma y dos rutinas (12 y 10 min) que también están en el calendario |
@@ -334,7 +335,7 @@ Los tokens están al final de `app.css` (`:root` y `[data-theme=dark]`); cambiar
 | `assets/data.js` | Carga del JSON (HTTP primero, respaldo `datos.js` en `file://`) y preferencias en `localStorage`. |
 | `assets/clima.js` | Clima histórico, de actividades y pronóstico 7 días desde `data/clima.json`. |
 | `assets/notas.js` | Bitácora manual día a día y resumen de 15 días a partir de Strava. |
-| `assets/modules/*.js` | Un archivo por módulo de la página (33 módulos en 10 páginas). |
+| `assets/modules/*.js` | Un archivo por módulo de la página (34 módulos en 10 páginas). |
 | `connector/` | OAuth, descarga, transformación, servidor y despliegue. |
 | `connector/actualizar.sh` | Tarea de cron del servidor: `git pull` → sync → build → `git push` del JSON. |
 | `registro/api.php` | Endpoint del registro de comidas (acciones `lista`, `foto`, `subir`, `borrar`) y del V-taper (`vt_leer`, `vt_guardar`); guarda token, fotos y `vtaper.json` en `mistrava-store/` (fuera de public_html). |

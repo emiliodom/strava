@@ -653,3 +653,28 @@ sup.ref{font-size:.68em;color:var(--pico-muted-color);white-space:nowrap}
 .gcard h5{margin:0 0 .25rem;font-size:.95rem}
 .gcard p{margin:.35rem 0 0;font-size:.88rem}
 .gcard .ver{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.1rem .5rem;border:1px solid var(--pico-muted-border-color)}
+
+/* biblioteca de ejercicios (ejercicios.js, módulo 32) */
+.ejx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;margin:.55rem 0 .85rem}
+.ejx-cnt{font-size:.78rem;color:var(--pico-muted-color);margin-left:auto;font-variant-numeric:tabular-nums}
+.ejx-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-bottom:1rem}
+.ejx-card{display:flex;flex-direction:column;gap:.45rem}
+.ejx-card[hidden]{display:none}
+.ejx-top{display:grid;grid-template-columns:116px 1fr;gap:.65rem;align-items:start}
+@media(max-width:460px){.ejx-top{grid-template-columns:98px 1fr;gap:.5rem}}
+.ejx-vis{width:100%;padding:.35rem}
+.ejx-vis figcaption{margin-top:.25rem}
+.ejx-vis figcaption small{font-size:.66rem}
+.ejx-svg svg{width:54px;height:54px;margin:.3rem 0}
+.ejx-k{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--pico-muted-color)}
+.ejx-head h4{margin:.06rem 0 .22rem;font-size:1rem;line-height:1.2}
+.ejx-musc,.ejx-sci,.ejx-alt{margin:0;font-size:.82rem;line-height:1.42}
+.ejx-ruts{display:flex;flex-wrap:wrap;gap:.25rem;margin:.3rem 0 0}
+.ejx-rut{display:inline-block;padding:.05rem .42rem;border-radius:999px;font-size:.68rem;font-weight:700;color:var(--ink);background:var(--track);border:1px solid var(--pico-muted-border-color)}
+.ejx-nivs{list-style:none;margin:.1rem 0 0;padding:.45rem 0 0;border-top:1px solid var(--pico-muted-border-color);display:grid;gap:.24rem;font-size:.78rem;line-height:1.35}
+.ejx-nivs li{margin:0}
+.ejx-lv{display:inline-block;padding:.02rem .36rem;border-radius:.35rem;font-size:.68rem;font-weight:800;color:var(--ink);margin-right:.25rem;border:1px solid var(--pico-muted-border-color);background:var(--pico-card-background-color)}
+.ejx-lv.l1{background:var(--track)}
+.ejx-lv.l2{background:color-mix(in srgb,var(--warn) 24%,var(--pico-card-background-color));border-color:var(--warn)}
+.ejx-lv.l3{background:color-mix(in srgb,var(--ok) 22%,var(--pico-card-background-color));border-color:var(--ok)}
+.ejx-reglas{margin:.35rem 0 .65rem 1.2rem;font-size:.86rem}

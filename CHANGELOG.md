@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.38.0] — 2026-11-30
+
+### Añadido
+- **Nueva pestaña `#ejercicios` («Ejercicios», módulo 32 en «Cuerpo y ciencia»)** (`assets/modules/ejercicios.js`, `assets/app.js`, `assets/app.css`, `index.html`):
+  - **Catálogo unificado de los 35 ejercicios del plan** (20 con GIF 3D interactivo y `#ejDlg`, 15 con diagrama SVG técnico), organizados en **5 grupos** (`Pierna y cadera`, `Empuje y hombro`, `Tirón y espalda`, `Core y lumbar`, `Boxeo y cardio`) con barra de filtros por grupo + interruptor **«Sólo 3D (20)»**.
+  - **Alternativas sin pesas y 3 niveles (`N1` → `N2` → `N3`)** en cada tarjeta, además de la lista automática de en qué rutinas del plan aparece (`plan.js` `RUTINAS` vía `pictos.deItem`).
+  - **Bloque de ciencia aplicada** (acordeón abierto + 16 referencias comprobadas con DOI): economía de carrera/ciclismo (`+2–8 %`), equivalencia de carga sin pesas (RIR, excéntricas 3–4 s, trabajo unilateral), prevención tendinosa/lumbar/escapular y dosis mínima con cardio concurrente.
+
 ## [0.37.1] — 2026-11-30
 
 ### Añadido
