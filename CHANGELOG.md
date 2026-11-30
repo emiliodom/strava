@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.35.2] — 2026-11-29
+
+### Actualizado
+- **Ajuste por resfriado (29–30 nov)** en `ajuste.js` y `notas.js`: el domingo 29 nov pasa a trote de recuperación de 2 km (hecho: 2,01 km a FC 126) y el lunes 30 nov a trote corto de 3 km sin bici antes de retomar el martes 1 dic; bitácora y resumen actualizados al 29 nov.
+
 ## [0.35.1] — 2026-11-29
 
 ### Añadido
