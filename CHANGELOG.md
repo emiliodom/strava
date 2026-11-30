@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.35.3] — 2026-11-30
+
+### Cambiado
+- **Plan del 30 nov y 1 dic (`ajuste.js`)**: el lunes 30 nov pasa a bici de ruta 2 h AM (hecho: 44,7 km en Sugar Creek Greenway) + trote 3 km suave + peso corporal y banda de pierna PM; el martes 1 dic prioriza calidad/rodaje a pie en la ventana `6:00–10:00` (1,8–2,5 °C temprano) tras las 2 h de bici.
+
 ## [0.35.2] — 2026-11-29
 
 ### Actualizado
