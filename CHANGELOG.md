@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.38.1] — 2026-12-01
+
+### Actualizado
+- **Bitácora y agenda del 1 dic (MTB Renaissance Park)** (`assets/notas.js`, `assets/ajuste.js`, `index.html`):
+  - Registrada la salida matutina técnica en `Renaissance Park` (`19,16 km`, `226 m D+`, `1 h 30` en movimiento / `2 h 03` total, `12,8 km/h`, máx. `34,7 km/h`, cadencia media `59,1 rpm`, `135 W` est., `729 kJ`; `8,9 °C` / sensación `6,0 °C` en NWS KCLT).
+  - Ajustado `2026-12-01` en `AGENDA`: bici completada y sólo trote suave de `2–3 km` para la racha + prevención lumbar `12 min` hoy (posponiendo la calidad a pie al jueves tras sumar `3,5 h` y `63,9 km` de bici en 48 h).
+
 ## [0.38.0] — 2026-11-30
 
 ### Añadido
