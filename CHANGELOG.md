@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.38.2] — 2026-12-01
+
+### Actualizado
+- **Análisis del doble duro del 1 dic (MTB AM + 5K PM en frío)** (`assets/notas.js`, `assets/ajuste.js`, `index.html`):
+  - Registrado en la bitácora el 5K del día 330 (`5,02 km` en `25:32` en movimiento / `29:16` total a `5:06/km`, máx. `3:54/km`, `172` pasos/min y último km subiendo `7 m` en `5:07`), documentando la subestimación de muñeca por vasoconstricción en frío (`121` lpm media / `RE 6`).
+  - Ajustados `2026-12-01`, `2026-12-02` (`R 3 km` suave con banda de pecho) y `2026-12-03` (`E 6 km` fácil en lugar de calidad `H`) en `AGENDA` para absorber las `3,5 h` de bici + `5K` a tope en 48 h antes del test de bici del sábado 5 (`22 °C`).
+
 ## [0.38.1] — 2026-12-01
 
 ### Actualizado
