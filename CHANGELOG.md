@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.38.4] — 2026-12-02
+
+### Actualizado
+- **Bitácora del 2 dic PM (`Day 331/365`, 5,01 km suaves a FC 128)** (`assets/notas.js`, `assets/ajuste.js`, `index.html`): registrado el trote de tarde (`32:33` mov a `6:30/km`, `RE 17`, `16 °C` en NWS KCLT) que confirma con lectura óptica sana la subestimación por frío del 5K de ayer (`RE 6`), manteniendo en agenda sin cambios el `V-taper L`, el trabajo con banda/peso corporal y la prevención lumbar.
+
 ## [0.38.3] — 2026-12-02
 
 ### Actualizado
