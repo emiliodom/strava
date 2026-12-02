@@ -88,6 +88,23 @@
         '<p><small>Para resistencia: la fuerza pesada mejora la economía de carrera y de pedaleo sin ganar peso; en pausa por el pie, las rutinas U/Z mantienen el estímulo del tren superior.</small></p>');
   }
 
+  function distanciaCarrera() {
+    return C('No hace falta pasar de 5–6 km de trabajo intenso; lo que desbloquea 10K, 15K y 21K es otra cosa',
+      '<p><b>Respuesta corta:</b> tus series rápidas no tienen que superar los <b>5–6 km de carga útil</b> (8–10 km totales sumando 2 km de calentamiento y 1–2 km suaves al volver). Con tu 5K en <b>23:56</b> (VDOT ≈ 40) ya tienes velocidad para ~50 min en 10K, ~1:17 en 15K y ~1:50 en 21K, pero en la Guatemágica caíste de 4:48 a 6:02/km (Riegel ≈ 1,21 frente al 1,06–1,08 esperado). Falta <b>durabilidad al impacto</b> (Joyner y Coyle, 2008; Maunder et al., 2021), no intervalos de 8–10 km.</p>' +
+      '<ul>' +
+      '<li><b>Por qué no alargar las series por encima de 5–6 km:</b> acumular 4–6 × 1.000 m, 3 × 2.000 m (6 km) o un tempo continuo de 20–30 min (4–6 km a ~5:00–5:10/km) ya aporta el máximo estímulo de umbral/VO₂máx. Pasarse de ahí eleva el daño excéntrico en cuádriceps, tendón de Aquiles y pie (Millet et al., 2011), interfiere más con la bici (Wilson et al., 2012) y pone en riesgo la racha sin mejorar más el LT2 (Esteve-Lanao et al., 2007).</li>' +
+      '<li><b>1. Volumen semanal fácil (80 % en Z1–Z2):</b> subir de ~20–25 km a <b>35–45 km semanales suaves</b> (~6:20–7:00/km) construye capilares y mitocondrias en los músculos de correr. La bici ayuda al corazón, pero <i>no</i> adapta tendones ni fibras al impacto de la zancada (Tanaka, 1994).</li>' +
+      '<li><b>2. Tirada larga progresiva (suave, de 10 → 16–18 km):</b> sube 1–2 km cada 1–2 semanas sin pasar del 25–30 % del volumen semanal. Cada 2–3 semanas puedes cerrar los últimos <b>3–4 km</b> a ritmo vivo de 15K–21K (~5:35–5:55/km) para entrenar fibras fatigadas (<i>fast-finish</i>) sin machacar 21 km a ritmo de carrera.</li>' +
+      '<li><b>3. Tiempo en umbral (LT2) en lugar de 5K a tope:</b> hacer 3 × 8–10 min o 3 × 2 km a 5:00–5:10/km (pausa 90 s–2 min trotando) da ~24–30 min limpios en LT2 con mucho menos desgaste nervioso que correr un 5K a tope sobre piernas cansadas.</li>' +
+      '<li><b>4. Gasolina y fuerza de piernas:</b> en tiradas de &gt;75–90 min y en 15K–21K entrena <b>30–60 g/h de carbohidrato</b> (Jeukendrup, 2017) y mantén 2 días de fuerza unilateral (sentadilla búlgara, PDR, elevación de talón en <a href="#ejercicios">Ejercicios</a>) para proteger la economía tras el km 10 (Støren et al., 2008; Blagrove et al., 2018).</li>' +
+      '</ul>' +
+      U.tabla([{ t: 'Distancia' }, { t: 'Calidad óptima (trabajo útil)' }, { t: 'Tirada larga clave' }, { t: 'Qué suele limitarla' }], [
+        ['<b>10K</b>', "<span class='wrap'>4–6 × 1 km (4:45–4:55/km) o 3 × 2 km (5:00–5:08/km) · sesión total 8–9 km</span>", "<span class='wrap'>10–13 km fáciles</span>", "<span class='wrap'>Tolerar el ritmo LT2–VO₂ entre el km 6 y el 9</span>"],
+        ['<b>15K</b>', "<span class='wrap'>3 × 2–3 km o 25–30 min tempo a ~5:05–5:15/km · sesión total 9–10 km</span>", "<span class='wrap'>13–15 km fáciles (últimos 3 km vivos c/2–3 sem)</span>", "<span class='wrap'>Fatiga de cuádriceps/pie tras ~60 min</span>"],
+        ['<b>21K</b>', "<span class='wrap'>2 × 3 km o 3 × 10 min a ~5:10–5:20/km · sesión total 9–11 km</span>", "<span class='wrap'>15–18 km fáciles (con 30–60 g/h carbs desde 75 min)</span>", "<span class='wrap'>Degradación de economía y glucógeno desde el km 14</span>"]
+      ]));
+  }
+
   function desnivel() {
     return C('Subidas y desnivel positivo (D+)',
         '<ul>' +
@@ -139,6 +156,7 @@
       U.acc('Qué da cada plan en las próximas semanas', C('Conteo real de tus calendarios', tablaPlanes() +
         '<p><small>El cuadro cuenta las sesiones reales de cada plan (con los ajustes ya aplicados); los nombres de los planes no equivalen a los niveles 1, 2 y 3. Sirve para decidir qué semana bajar a nivel 1 sin tocar el plan.</small></p>'), true) +
       U.acc('Qué es calidad: bici, carrera y pesas', definicion()) +
+      U.acc('¿Las series a pie tienen que pasar de 5 km para 10K, 15K y 21K?', distanciaCarrera(), true) +
       U.acc('Subidas, desnivel y altitud', desnivel()) +
       U.acc('Frenos: pie, déficit y señales del cuerpo', guardas()) +
       U.acc('Estudios y qué tan firmes son', C('Evidencia resumida', evidencia()));

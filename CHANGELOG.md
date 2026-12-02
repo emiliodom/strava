@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.38.5] — 2026-12-02
+
+### Añadido
+- **Ciencia de calidad a pie por distancia (`5K → 10K → 15K → 21K`)** (`assets/modules/calidad.js`, `assets/modules/sesiones.js`, `index.html`):
+  - En `#calidad`: nueva sección abierta («¿Las series a pie tienen que pasar de 5 km para 10K, 15K y 21K?») con la evidencia fisiológica (*Esteve-Lanao*, *Seiler*, *Joyner*, *Maunder*, *Tanaka*, *Jeukendrup*, *Støren*, *Blagrove*) y tabla práctica por distancia, explicando por qué las series útiles se mantienen en `4–6 km` (`8–10 km` totales) mientras la mejora en `10K–21K` depende de volumen fácil (`35–45 km/sem`), tirada larga progresiva (`10 → 16–18 km`), tiempo sostenido en umbral (`20–30 min`), carga de carbohidrato y fuerza unilateral.
+  - En `#sesiones`: actualizadas las tarjetas de `Tirada larga` y `Umbral a pie` con las mismas cifras y transferencias a `10K/15K/21K`.
+
 ## [0.38.4] — 2026-12-02
 
 ### Actualizado
