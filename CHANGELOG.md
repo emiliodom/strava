@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.39.0] — 2026-12-02
+
+### Corregido
+- **Comparación real Hero y modal de portada contra el calendario (`#hoy`)** (`assets/modules/hoy.js`, `assets/modules/resumen.js`, `assets/ajuste.js`, `index.html`):
+  - **Separación estricta Plan vs. Strava en `ajuste.js`**: restaurados `2026-11-27` y `2026-11-29..12-02` en `AGENDA` al plan real del calendario (sin reescribir `dia.km`, `dia.minBici` ni `dia.sesion` con resúmenes retroactivos de Strava), evitando que lo ejecutado sustituya al plan ni genere tarjetas inexistentes en «Ver lo de hoy ›».
+  - **Desglose por componente (`metasDia`) en `hoy.js` y `resumen.js`**: el hero («Hoy · en curso» / «Hoy · hecho ✓») y el modal «Ver lo de hoy ›» comparan ahora el registro de Strava + casilla `V-taper` frente al calendario real, mostrando por separado **Calendario**, **✓ Cumplido**, **Extra al plan** (sesiones fuera de agenda, p. ej. bici adicional) y únicamente lo **Pendiente** (en lugar de imprimir entera la cadena `dia.sesion` tras «Lo que falta:»).
+
 ## [0.38.5] — 2026-12-02
 
 ### Añadido

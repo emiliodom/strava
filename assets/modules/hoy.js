@@ -37,29 +37,60 @@
     return m ? parseFloat(m[1].replace(',', '.')) : null;
   }
 
+  function metasDia(dia, r) {
+    var ses = dia.sesion || '', fz = /fuerza ([ABCGUKO])/i.exec(ses);
+    var esIntenso = function (st) { return !!(st && (st.re >= 30 || st.elev >= 150 || st.hr >= 135)); };
+    var out = { plan: [], hechos: [], faltan: [], faltanCom: [], extras: [], vtHecho: false };
+    if (dia.km >= 1) {
+      var facR = esIntenso(r && r.run) ? 0.7 : 0.75;
+      var minKm = rangoMin(ses, /(\d+(?:[.,]\d+)?)\s*[–-]\s*\d+(?:[.,]\d+)?\s*km/i);
+      var metaKm = minKm ? Math.min(dia.km * facR, minKm * 0.9) : dia.km * facR;
+      var lblR = F.num(dia.km, 1) + ' km';
+      out.plan.push(lblR + ' correr');
+      if (r && r.kmRun + 1e-6 >= metaKm) out.hechos.push(F.num(r.kmRun, 1) + ' km correr');
+      else if (r && r.kmRun >= 0.5) out.faltan.push(F.num(Math.max(0.5, dia.km - r.kmRun), 1) + ' km por correr (llevas ' + F.num(r.kmRun, 1) + ')');
+      else out.faltan.push(lblR + ' correr');
+    } else if (r && r.kmRun >= 0.5) {
+      out.extras.push('+' + F.num(r.kmRun, 1) + ' km correr');
+    }
+    if (dia.minBici >= 20) {
+      var facB = esIntenso(r && r.biciSt) ? 0.7 : 0.75;
+      var minB = rangoMin(ses, /(\d+)\s*[–-]\s*\d+\s*min/i);
+      var metaB = dia.evento ? 0.6 * dia.minBici : minB ? Math.min(dia.minBici * facB, minB * 0.9) : dia.minBici * facB;
+      var lblB = dia.minBici + ' min bici';
+      out.plan.push(lblB);
+      if (r && r.bici + 1e-6 >= metaB) out.hechos.push(F.num(r.bici, 0) + ' min bici');
+      else if (r && r.bici >= 5) out.faltan.push(Math.max(5, Math.round(dia.minBici - r.bici)) + ' min bici (llevas ' + F.num(r.bici, 0) + ')');
+      else out.faltan.push(lblB);
+    } else if (r && r.bici >= 5) {
+      out.extras.push('+' + F.num(r.bici, 0) + ' min bici');
+    }
+    if (fz) {
+      var kF = fz[1].toUpperCase(), ruF = P.RUTINAS && P.RUTINAS[kF];
+      var lblF = 'Fuerza ' + kF + (ruF ? ' (' + ruF.min + ' min)' : '');
+      out.plan.push(lblF);
+      if (r && r.fuerza >= 12) out.hechos.push(lblF);
+      else out.faltan.push(lblF);
+    }
+    if (dia.vt) {
+      var ruV = P.RUTINAS && P.RUTINAS[dia.vt];
+      var lblV = 'V-taper ' + dia.vt + (ruV ? ' (' + ruV.min + ' min)' : '');
+      var vh = App.vtaper && App.vtaper.hechos && App.vtaper.hechos();
+      out.plan.push(lblV);
+      if (vh && vh[dia.fecha]) { out.vtHecho = true; out.hechos.push(lblV); }
+      else out.faltanCom.push(lblV);
+    }
+    if (/prevención lumbar/i.test(ses)) { out.plan.push('Prevención lumbar (12 min)'); out.faltanCom.push('Prevención lumbar (12 min)'); }
+    else if (/equilibrio 10 min/i.test(ses)) { out.plan.push('Equilibrio (10 min)'); out.faltanCom.push('Equilibrio (10 min)'); }
+    if (dia.nat) out.plan.push('Natación opcional (' + dia.nat + ' min)');
+    return out;
+  }
+
   /* ¿Se cumplió? '✓' todo, '≈' parte, '✗' nada, '·' sin requisitos */
   function cumple(dia, r) {
-    var req = [], ok = [];
-    var fz = /fuerza [ABCGUKO]/i.test(dia.sesion);
-    var esIntenso = function (st) { return !!(st && (st.re >= 30 || st.elev >= 150 || st.hr >= 135)); };
-    if (dia.km >= 1) {
-      req.push(1);
-      var facR = esIntenso(r && r.run) ? 0.7 : 0.75;
-      var minKm = rangoMin(dia.sesion, /(\d+(?:[.,]\d+)?)\s*[–-]\s*\d+(?:[.,]\d+)?\s*km/i);
-      var metaKm = minKm ? Math.min(dia.km * facR, minKm * 0.9) : dia.km * facR;
-      if (r && r.kmRun + 1e-6 >= metaKm) ok.push(1);
-    }
-    // En días de evento cuenta haberlo hecho; si el plan da un rango (p. ej. 45–60 min), el mínimo del rango cuenta.
-    if (dia.minBici >= 20) {
-      req.push(1);
-      var facB = esIntenso(r && r.biciSt) ? 0.7 : 0.75;
-      var minB = rangoMin(dia.sesion, /(\d+)\s*[–-]\s*\d+\s*min/i);
-      var metaB = dia.evento ? 0.6 * dia.minBici : minB ? Math.min(dia.minBici * facB, minB * 0.9) : dia.minBici * facB;
-      if (r && r.bici + 1e-6 >= metaB) ok.push(1);
-    }
-    if (fz) { req.push(1); if (r && r.fuerza >= 12) ok.push(1); }
-    if (!req.length) return !r || !r.min ? '✗' : r.min > 90 ? '≈' : '✓';
-    return ok.length === req.length ? '✓' : ok.length ? '≈' : '✗';
+    var m = metasDia(dia, r), req = m.hechos.filter(function (x) { return !/^V-taper/.test(x); }).length + m.faltan.length;
+    if (!req) return !r || !r.min ? '✗' : r.min > 90 ? '≈' : '✓';
+    return !m.faltan.length ? '✓' : m.hechos.length ? '≈' : '✗';
   }
 
   function filaReal(r) {
@@ -128,6 +159,7 @@
     // ¿Ya está hecho? Si Strava trae lo de hoy, la portada pasa a «hecho» y enseña lo de mañana.
     out.hecho = rHoy && rHoy.min ? cumple(hoyDia, rHoy) : null;
     if (out.hecho === '✗') out.hecho = null;
+    out.comp = metasDia(hoyDia, rHoy);
     out.manana = dias.filter(function (d) { return d.fecha > hoyISO; })[0] || null;
     out.notaHoy = App.notas && App.notas[hoyISO] ? App.notas[hoyISO].t : null;
     out.n = App.cuerpo && App.cuerpo.metaDia ? App.cuerpo.metaDia(pid, hoyDia) : null;
