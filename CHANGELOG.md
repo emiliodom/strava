@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.38.3] — 2026-12-02
+
+### Actualizado
+- **Bitácora y plan del 2 dic (Uptown Charlotte AM + recuperación pendiente)** (`assets/notas.js`, `assets/ajuste.js`, `index.html`):
+  - Registrada la salida fría de las `7:47 CLT` por `Uptown Charlotte` (`22,21 km`, `131 m D+`, `1 h 25` en movimiento / `1 h 43` total, `15,8 km/h`, `146 W` est., `740 kJ`, cadencia `54,9 rpm`, `1,1 °C` al inicio / sensación `3,3 °C` en NWS KCLT), acumulando `86,1 km` y `4 h 55` de bici en tres mañanas seguidas.
+  - Actualizado `2026-12-02` en `AGENDA`: bici de mañana hecha (`85 min`) y pendiente trote muy suave de `3 km` (`Z1`, estrenando banda de pecho), estiramientos y prevención lumbar `12 min` + `V-taper L (5 min)`.
+
 ## [0.38.2] — 2026-12-01
 
 ### Actualizado
