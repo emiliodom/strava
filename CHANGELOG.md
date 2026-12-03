@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.42.0] — 2026-12-03
+
+### Añadido
+- **Integración limpia del buscador y exportación a PDF en Calendario, Entrenos y Portada** (`assets/modules/calendario.js`, `assets/modules/entrenos.js`, `assets/modules/resumen.js`, `assets/app.css`, `index.html`):
+  - En `#calendario`: botones compactos **«Buscar entrenos ›»**, **«PDF del mes»** (abre vista previa del mes visible o del nivel activo si está en `Todos`) y **«Centro de PDFs ›»** junto al control de orden híbrido, sin recargar la cuadrícula.
+  - En los modales de día de `#calendario` (`#calDlg`), `#entrenos` (`#entDlg`) y `#hoy` (`#portDlg`): fila de acciones rápidas **«PDF de este día / hoy»** y **«PDF de esta semana»** que cierran el modal actual y abren `#pdfVista` directamente, más acceso al centro de PDFs.
+
 ## [0.41.0] — 2026-12-03
 
 ### Añadido

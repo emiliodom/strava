@@ -53,13 +53,18 @@
           (pendM.length ? '<br><b>Falta / sin registro en Strava:</b> ' + esc(pendM.join(' · ')) : ''),
           H.hecho === '✓' ? 'ok' : 'warn')
         : '';
+      var hoyPdfBar = App.pdfs
+        ? "<div class='cal-pdf-row'><button type='button' class='secondary outline' data-hoy-pdf='dia' data-hoy-f='" + esc(H.hoyISO) + "' data-hoy-p='" + esc(H.pid) + "'>PDF de hoy</button>" +
+          "<button type='button' class='secondary outline' data-hoy-pdf='semana' data-hoy-f='" + esc(H.hoyISO) + "' data-hoy-p='" + esc(H.pid) + "'>PDF de esta semana</button>" +
+          "<a href='#entrenos'>Buscar entrenos ›</a> · <a href='#pdfs'>Más PDFs ›</a></div>"
+        : '';
       /* la sesión de hoy se pinta en el hero */
       modales.push(plantilla('hoy', 'Lo que te toca hoy',
         compHtml +
         U.note(esc(H.tipo.nom || 'Sesión') + ' · ' + esc(App.hoy.fecha(H.hoyISO)),
           '<b>' + esc(d.sesion) + '</b><br>' + (H.resumenTxt ? esc(H.resumenTxt) + '. ' : '') +
           (H.obj ? 'Objetivo: <b>' + esc(H.obj) + '</b>. ' : '') + 'Ventana: ' + esc(H.ventana) + '.', d.tipo === 'C' ? 'warn' : 'ok') +
-        H.detalleHtml));
+        H.detalleHtml + hoyPdfBar));
     } else {
       modales.push(plantilla('hoy', 'Lo que te toca hoy',
         U.note('Hoy no hay sesión en el plan', H.sig ? 'Lo siguiente es el ' + esc(App.hoy.fecha(H.sig.fecha)) + ': ' + esc(H.sig.sesion) + '.' :
@@ -252,6 +257,13 @@
       ['resumen', 'dia', 'calendario', 'cuerpo', 'proyeccion'].forEach(function (id) { App.refrescar(id); });
     });
     dlg.addEventListener('click', function (ev) {
+      var pb = ev.target.closest && ev.target.closest('button[data-hoy-pdf]');
+      if (pb && App.pdfs) {
+        var alc = pb.getAttribute('data-hoy-pdf'), fPdf = pb.getAttribute('data-hoy-f'), pPdf = pb.getAttribute('data-hoy-p');
+        dlg.close();
+        App.pdfs.vistaPrevia({ alcance: alc, valor: fPdf, plan: pPdf });
+        return;
+      }
       if (ev.target === dlg || ev.target.closest('[data-cerrar]') || ev.target.closest('a[href^="#"]')) dlg.close();
       if (CE && ev.target.closest('[data-reset-saltos]')) {
         CE.restablecerSaltos(); dlg.close();

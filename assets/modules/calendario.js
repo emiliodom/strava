@@ -852,7 +852,12 @@
           return "<button type='button' data-plan='" + b[0] + "' class='" + (plan === b[0] ? '' : 'secondary outline') + "'>" + esc(b[1]) + '</button>';
         }).join(''))}
       </div>
-      <p class='ordenSel'><button type='button' id='calOrden' class='secondary outline' aria-pressed='${App.data.pref('ordenInvertido', false) ? 'true' : 'false'}' title='Orden en los días con correr y bici'>Orden en días híbridos: ${App.data.pref('ordenInvertido', false) ? 'invertido (voltear a la propuesta)' : 'propuesto (voltear)'}</button></p>
+      <div class='ordenSel'>
+        <button type='button' id='calOrden' class='secondary outline' aria-pressed='${App.data.pref('ordenInvertido', false) ? 'true' : 'false'}' title='Orden en los días con correr y bici'>Orden en días híbridos: ${App.data.pref('ordenInvertido', false) ? 'invertido (voltear a la propuesta)' : 'propuesto (voltear)'}</button>
+        <button type='button' id='calBuscar' class='secondary outline'>Buscar entrenos ›</button>
+        <button type='button' id='calPdfMes' class='secondary outline'>PDF del mes</button>
+        <button type='button' id='calPdfCentro' class='secondary outline'>Centro de PDFs ›</button>
+      </div>
       <p class='lede'>${esc(info.resumen)}</p>
       ${raw(panelAjustes(plan))}
 
@@ -963,6 +968,18 @@
       App.data.setPref('ordenInvertido', !App.data.pref('ordenInvertido', false));
       App.refrescar ? (App.refrescar('calendario'), refrescarRelacionados()) : repintar();
     });
+    var btnBuscar = root.querySelector('#calBuscar');
+    if (btnBuscar) btnBuscar.addEventListener('click', function () { location.hash = '#entrenos'; });
+    var btnPdfC = root.querySelector('#calPdfCentro');
+    if (btnPdfC) btnPdfC.addEventListener('click', function () { location.hash = '#pdfs'; });
+    var btnPdfM = root.querySelector('#calPdfMes');
+    if (btnPdfM) btnPdfM.addEventListener('click', function () {
+      if (!App.pdfs) { location.hash = '#pdfs'; return; }
+      var plan = planActivo(), m = vista(mesesDe(dias(plan))).mes;
+      App.pdfs.vistaPrevia(m && m !== 'todos'
+        ? { alcance: 'mes', valor: m, plan: plan }
+        : { alcance: 'nivel', valor: plan, plan: plan });
+    });
 
     root.querySelector('#calLay').addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-lay]'); if (!b) return;
@@ -1001,7 +1018,14 @@
     dlg.addEventListener('click', function (ev) {
       var tb = ev.target.closest('button[data-tab]');
       if (tb) { pestana(tb.getAttribute('data-tab')); return; }
-      if (ev.target.closest('button[data-act=cerrar]')) dlg.close();
+      var pb = ev.target.closest('button[data-cal-pdf]');
+      if (pb && App.pdfs) {
+        var alc = pb.getAttribute('data-cal-pdf'), fPdf = form.fecha.value, pPdf = planActivo();
+        dlg.close();
+        App.pdfs.vistaPrevia({ alcance: alc, valor: fPdf, plan: pPdf });
+        return;
+      }
+      if (ev.target.closest('button[data-act=cerrar]') || ev.target.closest('a[href^="#"]')) dlg.close();
     });
 
     function abrir(ev) {
@@ -1021,10 +1045,15 @@
       bs.disabled = pasado && !estaSaltado(f);
       bs.title = bs.disabled ? 'Este día ya pasó: se detecta solo con Strava. Sólo se reorganizan hoy y los días por venir.' : '';
       root.querySelector('#calDlgT').textContent = F.fechaLarga(f);
-      root.querySelector('#calDet').innerHTML = d.pausa
+      var pdfBar = App.pdfs
+        ? "<div class='cal-pdf-row'><button type='button' class='secondary outline' data-cal-pdf='dia'>PDF de este día</button>" +
+          "<button type='button' class='secondary outline' data-cal-pdf='semana'>PDF de esta semana</button>" +
+          "<a href='#pdfs'>Más opciones PDF ›</a></div>"
+        : '';
+      root.querySelector('#calDet').innerHTML = (d.pausa
         ? U.note('Entrenamiento en pausa', esc(P.PAUSA.motivo) + ' Lo de abajo es el plan original, que queda guardado y no se hace hasta nuevo aviso.', 'warn') +
           '<details class="acc"><summary>Ver el plan original de este día</summary>' + App.actividad.detalle(d, D0) + '</details>'
-        : App.actividad.detalle(d, D0);
+        : App.actividad.detalle(d, D0)) + pdfBar;
       root.querySelector('#calDif').innerHTML = difHtml(d);
       root.querySelector('#calAn').innerHTML = analisisHtml(d);
       root.querySelector('#calHr').innerHTML = horarioHtml(d);

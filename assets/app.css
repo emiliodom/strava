@@ -717,6 +717,10 @@ sup.ref{font-size:.68em;color:var(--pico-muted-color);white-space:nowrap}
 .pdf-rapido button{margin:0;width:auto;padding:.3rem .85rem;font-size:.78rem}
 .pdf-res{padding:.6rem .85rem;border:1px solid var(--pico-muted-border-color);border-left:3px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 6%,var(--pico-card-background-color));font-size:.85rem;color:var(--ink)}
 .pdf-acc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}.pdf-acc button{margin:0;width:auto}
+.ordenSel{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.45rem 0 .65rem}
+.ordenSel button{margin:0;width:auto;padding:.32rem .75rem;font-size:.78rem}
+.cal-pdf-row{display:flex;flex-wrap:wrap;gap:.45rem .65rem;align-items:center;margin:.75rem 0 .35rem;padding-top:.55rem;border-top:1px solid var(--pico-muted-border-color);font-size:.8rem}
+.cal-pdf-row button{margin:0;width:auto;padding:.28rem .72rem;font-size:.76rem}
 .pdf-dlg{width:min(96vw,880px)}
 .epdf{color:var(--ink);font-size:.86rem;line-height:1.4}
 .epdf h1{font-size:1.45rem;margin:0 0 .15rem;letter-spacing:-.01em}

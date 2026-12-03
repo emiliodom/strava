@@ -87,6 +87,13 @@
     d.innerHTML = "<article><header><b id='entDlgT'></b><button type='button' class='close-x' aria-label='Cerrar' data-ent-cerrar>✕</button></header><div id='entDlgB'></div></article>";
     document.body.appendChild(d);
     d.addEventListener('click', function (ev) {
+      var pb = ev.target.closest('button[data-ent-pdf]');
+      if (pb && App.pdfs && d._fecha) {
+        var alc = pb.getAttribute('data-ent-pdf'), fPdf = d._fecha, pPdf = d._plan;
+        d.close();
+        App.pdfs.vistaPrevia({ alcance: alc, valor: fPdf, plan: pPdf });
+        return;
+      }
       if (ev.target === d || ev.target.closest('[data-ent-cerrar]') || ev.target.closest('a[href^="#"]')) d.close();
     });
     return d;
@@ -98,6 +105,7 @@
     if (!d) return;
     var D = E.D, T = P.TIPOS[d.tipo] || {}, hoy = E.hoyISO(), b = E.bloqueDe(fecha), ev = d.evento ? E.evento(d.evento) : null;
     var dlg = asegurarModal(), nota = App.notas && App.notas[fecha];
+    dlg._fecha = fecha; dlg._plan = plan;
     var enc = [U.chip(T.nom || 'Sesión', ''), U.chip(E.nivelDe(plan).nom, 'mut')];
     if (b) enc.push(U.chip(b.nom, 'mut'));
     if (fecha === hoy) enc.push(U.chip('hoy', 'info'));
@@ -121,6 +129,11 @@
       (d.recordatorio ? U.note('Recordatorio', esc(d.recordatorio), 'warn') : '') +
       (nota ? U.note('Bitácora · ' + nota.t, esc(nota.n), 'ok') : '') +
       (App.actividad && D ? App.actividad.detalle(d, D) : '') +
+      (App.pdfs
+        ? "<div class='cal-pdf-row'><button type='button' class='secondary outline' data-ent-pdf='dia'>PDF de este día</button>" +
+          "<button type='button' class='secondary outline' data-ent-pdf='semana'>PDF de esta semana</button>" +
+          "<a href='#pdfs'>Más opciones PDF ›</a></div>"
+        : '') +
       "<p class='ent-pie'><a href='#calendario'>Ver en el calendario ›</a></p>";
     if (!dlg.open) dlg.showModal();
   }
