@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.40.1] — 2026-12-03
+
+### Actualizado
+- **Hoy 3 dic: sin bici por el frío y trote de tarde; pendientes de ayer visibles** (`assets/ajuste.js`, `index.html`): la mañana arrancó a `3 °C` (sensación `−0,1 °C`) y se subió sin bici; el trote fácil de `5–6 km` pasa a la tarde (`15–17 °C`, 12:00–17:00) con banda de pecho. Siguen en la agenda de hoy, sin quitarse, los pendientes del 2 dic: `fuerza K` (banda y peso corporal), prevención lumbar `12 min`, equilibrio `10 min` y V-taper `L`. Jueves y viernes siguen sin bici antes de la referencia de bici 1 del sábado 5 (`22 °C`).
+
 ## [0.40.0] — 2026-12-03
 
 ### Añadido
