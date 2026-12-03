@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.41.0] — 2026-12-03
+
+### Añadido
+- **Centro de exportación a PDF por línea de tiempo (`#pdfs`, módulo 34 en «Entrenos»)** (`assets/modules/pdfs.js`, `assets/entrenos.js`, `assets/app.js`, `assets/app.css`, `index.html`, `connector/pdf-entrenos.mjs`, `.gitignore`):
+  - **6 alcances de línea de tiempo:** **Día**, **Semana**, **Mes**, **Bloque** (6 bloques del plan), **Nivel** (plan completo Normal / Intermedio / Brutal + tabla comparativa de los tres niveles semana a semana) y **Objetivo** (eventos principales A/B con ventana de preparación, otros eventos o 5 temas: resistencia a pie 10K–21K, montaña/Barrancas, fuerza/V-taper, espalda/equilibrio y pruebas de referencia).
+  - Atajos rápidos (`Hoy`, `Esta semana`, `Este mes`, `Próximo objetivo`), selector de **Resumen + rutinas** o **Detalle completo**, interruptor **Sólo desde hoy**, **Vista previa** en modal (`#pdfVista`) e impresión aislada en `#entrenoPrint` (`body.imprimir-entreno`) siempre en tema claro y con los pictogramas vectoriales.
+  - Script CLI `connector/pdf-entrenos.mjs` para generar PDFs directo desde terminal en `pdf/` (ignorado en `.gitignore`) reutilizando exactamente `App.pdfs.preparar`.
+
 ## [0.40.1] — 2026-12-03
 
 ### Actualizado

@@ -14,7 +14,7 @@ flowchart LR
   J -->|fetch| P[index.html en el navegador]
 ```
 
-> **Versión 0.40.1** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
+> **Versión 0.41.0** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
 
 ## Los datos son públicos a propósito
 
@@ -41,7 +41,7 @@ Nunca se publican las credenciales (`connector/.env`, `.tokens.json`) ni el crud
 | Cuerpo 360 | Escáner corporal: medidas, % de grasa estimado y rutas de composición (ver abajo) |
 | Ciencia | Lactato, ultradistancia, combustible en carrera, suplementos y comidas favoritas |
 | Calidad e intensidad | Niveles de 1/2/3 sesiones de calidad por semana, qué es calidad en bici, carrera y pesas, subidas/altitud y los estudios detrás; conteo real de cada plan |
-| Entrenos (`#entrenos`) | **Buscador de entrenos** del calendario: texto libre, nivel (Normal · Intermedio · Brutal), deportes combinables, bloque, mes y tipo; una línea por día agrupada por semana y un modal con el detalle completo (plan, comparación con Strava, bitácora y ejercicios con 3D) |
+| Entrenos (`#entrenos` · `#pdfs`) | **Buscador de entrenos** del calendario (texto, nivel, deportes combinables, bloque, mes y tipo; modal limpio sin saturar) + **Exportar PDF** por línea de tiempo: día, semana, mes, bloque, nivel (con comparativa) y objetivo (por evento o tema), con vista previa y CLI `connector/pdf-entrenos.mjs` |
 | Ejercicios (`#ejercicios`) | Catálogo completo de los **35 ejercicios** del plan por grupo muscular (20 con GIF 3D interactivo + `#ejDlg`, 15 en SVG), con ciencia biomecánica/fisiológica (16 referencias DOI), alternativa **sin pesas** y **3 niveles** (`N1`–`N3`) |
 | V-taper | Trabajo diario de dorsales y hombros (rutinas V/W/L de 5–14 min, sin cargar el pie), semana con casillas, medidas (cintura, pecho, hombros, brazo, peso), índice V = hombros ÷ cintura y copia JSON |
 | Preparación | Qué hacer 15, 10 y 5 días antes de cada evento del calendario |
@@ -337,7 +337,7 @@ Los tokens están al final de `app.css` (`:root` y `[data-theme=dark]`); cambiar
 | `assets/clima.js` | Clima histórico, de actividades y pronóstico 7 días desde `data/clima.json`. |
 | `assets/notas.js` | Bitácora manual día a día y resumen de 15 días a partir de Strava. |
 | `assets/entrenos.js` | Capa de datos de «Entrenos»: niveles, 6 bloques de entrenamiento, objetivos por evento y por tema, búsqueda y resúmenes por semana. |
-| `assets/modules/*.js` | Un archivo por módulo de la página (35 módulos en 11 páginas). |
+| `assets/modules/*.js` | Un archivo por módulo de la página (36 módulos en 11 páginas). |
 | `connector/` | OAuth, descarga, transformación, servidor y despliegue. |
 | `connector/actualizar.sh` | Tarea de cron del servidor: `git pull` → sync → build → `git push` del JSON. |
 | `registro/api.php` | Endpoint del registro de comidas (acciones `lista`, `foto`, `subir`, `borrar`) y del V-taper (`vt_leer`, `vt_guardar`); guarda token, fotos y `vtaper.json` en `mistrava-store/` (fuera de public_html). |

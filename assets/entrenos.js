@@ -138,11 +138,94 @@
     });
   }
 
+  /* ---------- PDF: alcance → días, semanas y resumen ---------- */
+  function entre(lista, a, b) { return lista.filter(function (d) { return d.fecha >= a && d.fecha <= b; }); }
+
+  /* Objetivos que se pueden exportar: eventos del plan (A/B principales, C otros) y temas. */
+  function objetivos() {
+    var ini = dias('estructurado')[0].fecha, fin = P.FIN_PLAN || '9999-12-31';
+    var ev = (P.EVENTOS || []).filter(function (e) { return e.fecha >= ini && e.fecha <= fin; }).sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; });
+    return {
+      principales: ev.filter(function (e) { return e.prioridad === 'A' || e.prioridad === 'B'; }),
+      otros: ev.filter(function (e) { return e.prioridad !== 'A' && e.prioridad !== 'B'; }),
+      temas: TEMAS
+    };
+  }
+
+  /* spec = { alcance: dia|semana|mes|bloque|nivel|objetivo, valor, plan, soloFuturos }.
+     Devuelve los días del alcance con su resumen; no genera HTML (eso es de modules/pdfs.js). */
+  function rango(spec) {
+    var A = spec.alcance, v = spec.valor, hoy = hoyISO(), plan = P.PLANES[spec.plan] ? spec.plan : planActivo();
+    if (A === 'nivel' && P.PLANES[v]) plan = v;
+    var todos = dias(plan), lista = [], titulo = '', sub = '', extra = {};
+    if (A === 'dia') {
+      v = v || hoy; lista = todos.filter(function (d) { return d.fecha === v; });
+      titulo = 'Entrenamiento del día'; sub = larga(v);
+    } else if (A === 'semana') {
+      var lun = lunes(v || hoy); v = lun; lista = entre(todos, lun, sumar(lun, 6));
+      titulo = 'Entrenamiento de la semana'; sub = etiquetaSemana(lun) + ' de ' + DT.d(lun).getUTCFullYear();
+    } else if (A === 'mes') {
+      v = v || hoy.slice(0, 7); lista = todos.filter(function (d) { return d.fecha.slice(0, 7) === v; });
+      titulo = 'Entrenamiento de ' + mesNombre(v); sub = 'Mes completo, semana por semana';
+    } else if (A === 'bloque') {
+      var b = BLOQUES.filter(function (x) { return x.id === v; })[0] || bloqueDe(hoy) || BLOQUES[0];
+      v = b.id; lista = entre(todos, b.desde, b.hasta); extra.bloque = b;
+      titulo = 'Bloque · ' + b.nom; sub = b.foco;
+    } else if (A === 'nivel') {
+      var n = nivelDe(plan); v = plan; lista = todos; extra.nivel = n;
+      titulo = 'Plan ' + n.nom + ' completo'; sub = n.desc;
+    } else if (A === 'objetivo') {
+      if (String(v).indexOf('tema:') === 0) {
+        var t = TEMAS.filter(function (x) { return 'tema:' + x.id === v; })[0] || TEMAS[0];
+        v = 'tema:' + t.id; lista = todos.filter(t.filtro); extra.tema = t;
+        titulo = 'Objetivo · ' + t.nom; sub = t.desc;
+      } else {
+        var id = String(v).replace('evento:', ''), e = EVT[id] || objetivos().principales[0];
+        v = 'evento:' + e.id; extra.evento = e;
+        var ini = sumar(e.fecha, -41);
+        (P.EVENTOS || []).forEach(function (x) {   // la ventana empieza tras el objetivo A/B anterior
+          if ((x.prioridad === 'A' || x.prioridad === 'B') && x.fecha < e.fecha && sumar(x.fecha, 1) > ini) ini = sumar(x.fecha, 1);
+        });
+        lista = entre(todos, ini, sumar(e.fecha, 1));
+        titulo = 'Objetivo · ' + e.nombre; sub = larga(e.fecha) + (e.lugar ? ' · ' + e.lugar : '');
+      }
+    }
+    if (spec.soloFuturos && A !== 'dia') lista = lista.filter(function (d) { return d.fecha >= hoy; });
+    return { alcance: A, valor: v, plan: plan, nivel: nivelDe(plan), titulo: titulo, sub: sub, dias: lista, semanas: porSemana(lista), stats: stats(lista), extra: extra, generado: hoy };
+  }
+
+  /* Los tres niveles semana por semana (para el PDF «por nivel»). */
+  function comparativo(desde) {
+    var por = {}, orden = [];
+    NIVELES.forEach(function (n) {
+      porSemana(dias(n.id).filter(function (d) { return !desde || d.fecha >= desde; })).forEach(function (s) {
+        if (!por[s.lunes]) { por[s.lunes] = { lunes: s.lunes }; orden.push(s.lunes); }
+        por[s.lunes][n.id] = stats(s.dias);
+      });
+    });
+    return orden.sort().map(function (l) { return por[l]; });
+  }
+
+  /* Rutinas (letras de plan.js RUTINAS) que aparecen en una lista de días: fuerza, prevención, equilibrio y V-taper. */
+  function rutinasDe(lista) {
+    var set = {};
+    lista.forEach(function (d) {
+      if (d.pausa) return;
+      var s = d.sesion || '', re = /fuerza ([ABCGUKO])/ig, m;
+      while ((m = re.exec(s))) set[m[1].toUpperCase()] = 1;
+      if (/prevención lumbar/i.test(s)) set.P = 1;
+      if (/equilibrio 10 min/i.test(s)) set.E = 1;
+      if (d.vt) set[d.vt] = 1;
+    });
+    return Object.keys(set).sort().filter(function (k) { return P.RUTINAS[k]; }).map(function (k) { return { k: k, r: P.RUTINAS[k] }; });
+  }
+
   App.entrenos = {
     D: null,
     MES: MES, MES3: MES3, DOW3: DOW3, NIVELES: NIVELES, BLOQUES: BLOQUES, TEMAS: TEMAS, DEPORTES: DEPORTES,
     hoyISO: hoyISO, planActivo: planActivo, dias: dias, lunes: lunes, sumar: sumar, nivelDe: nivelDe, evento: evento, fam: fam,
     norm: norm, corta: corta, larga: larga, mesNombre: mesNombre, etiquetaSemana: etiquetaSemana,
-    comps: comps, bloqueDe: bloqueDe, stats: stats, porSemana: porSemana, buscar: buscar
+    comps: comps, bloqueDe: bloqueDe, stats: stats, porSemana: porSemana, buscar: buscar,
+    objetivos: objetivos, rango: rango, comparativo: comparativo, rutinasDe: rutinasDe
   };
 })(this);

@@ -38,3 +38,6 @@ data/comidas/
 
 # Trabajo de sesión: hojas de contactos de pictogramas, pruebas y librerías de render (se regenera).
 artifacts/
+
+# PDF de entrenos generados con connector/pdf-entrenos.mjs (se regeneran).
+pdf/

@@ -708,3 +708,46 @@ sup.ref{font-size:.68em;color:var(--pico-muted-color);white-space:nowrap}
 .ent-enc{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .6rem}
 .ent-pie{margin:.6rem 0 0;font-size:.82rem}
 @media print{#entrenos{display:none!important}}
+
+/* ---------- Entrenos: centro de PDF y documento imprimible (modules/pdfs.js) ---------- */
+#entrenoPrint{display:none}
+.ent-sel input{margin:0;padding:.35rem .6rem;font-size:.82rem;width:auto;min-width:9rem}
+.pdf-panel{display:grid;gap:.7rem;margin:.55rem 0 1rem}
+.pdf-rapido{display:flex;flex-wrap:wrap;gap:.4rem}
+.pdf-rapido button{margin:0;width:auto;padding:.3rem .85rem;font-size:.78rem}
+.pdf-res{padding:.6rem .85rem;border:1px solid var(--pico-muted-border-color);border-left:3px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 6%,var(--pico-card-background-color));font-size:.85rem;color:var(--ink)}
+.pdf-acc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}.pdf-acc button{margin:0;width:auto}
+.pdf-dlg{width:min(96vw,880px)}
+.epdf{color:var(--ink);font-size:.86rem;line-height:1.4}
+.epdf h1{font-size:1.45rem;margin:0 0 .15rem;letter-spacing:-.01em}
+.epdf h3{font-size:1.02rem;margin:1rem 0 .3rem;padding-bottom:.15rem;border-bottom:2px solid var(--ink)}
+.epdf h3 small{font-weight:400;font-size:.76rem;color:var(--pico-muted-color);margin-left:.4rem}
+.epdf h4{font-size:.95rem;margin:.9rem 0 .2rem}
+.epdf-cab{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;border-bottom:3px solid var(--ink);padding-bottom:.45rem;margin-bottom:.5rem}
+.epdf-cab p{margin:0;font-size:.85rem;color:var(--pico-muted-color)}
+.epdf-nivel{flex:none;padding:.15rem .7rem;border:2px solid var(--ink);border-radius:999px;font-size:.78rem;font-weight:800}
+.epdf-meta{font-size:.76rem;color:var(--pico-muted-color);margin:.1rem 0 .4rem}
+.epdf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.2rem,1fr));gap:.4rem;margin:.5rem 0}
+.epdf-kpi{border:1px solid var(--pico-muted-border-color);border-radius:.5rem;padding:.3rem .4rem;text-align:center}
+.epdf-kpi b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.epdf-kpi span{font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--pico-muted-color)}
+.epdf-t{width:100%;border-collapse:collapse;font-size:.78rem;margin:.2rem 0 .4rem}
+.epdf-t th,.epdf-t td{padding:.28rem .4rem;border-bottom:1px solid var(--pico-muted-border-color);text-align:left;vertical-align:top;white-space:normal;background:transparent;color:var(--ink)}
+.epdf-t th{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--pico-muted-border-color)}
+.epdf-t .nw{white-space:nowrap}.epdf-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.epdf-t td.sel{font-weight:700}
+.epdf-t tr[class*='f-'] td:first-child{border-left:4px solid var(--k,var(--pico-muted-border-color))}
+.epdf-dia{--k:var(--pico-muted-border-color);border:1px solid var(--pico-muted-border-color);border-left:4px solid var(--k);border-radius:.6rem;padding:.55rem .75rem;margin:.6rem 0}
+.epdf-dia h4{margin-top:0}
+.epdf-p{margin:.2rem 0;font-size:.82rem}
+.epdf-pie{margin-top:1rem;padding-top:.4rem;border-top:1px solid var(--pico-muted-border-color);font-size:.7rem;color:var(--pico-muted-color)}
+@media print{
+  body.imprimir-entreno>*:not(#entrenoPrint){display:none!important}
+  body.imprimir-entreno #entrenoPrint{display:block!important}
+  body.imprimir-entreno{background:#fff!important}
+  .epdf-sem{break-inside:auto}
+  .epdf-dia,.epdf-kpis,.epdf-ev,.epdf-t tr{break-inside:avoid;box-shadow:none!important}
+  .epdf h3,.epdf h4{break-after:avoid}
+  .epdf-rut{break-before:page}
+  #pdfs{display:none!important}
+}
