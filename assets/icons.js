@@ -37,6 +37,7 @@
     p_ruta: "<path d='M3 19l5-9 4 6 3-4 6 7z'/><circle cx='17' cy='5' r='1.6'/>",
     p_guia: "<path d='M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z'/><path d='M4 21V5M9 8h6M9 12h6'/>",
     p_reloj: "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2M3 12h2M19 12h2'/>",
+    p_entreno: "<path d='M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12M9 7v10M15 7v10'/>",
     p_registro: "<path d='M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'/>"
   };
 

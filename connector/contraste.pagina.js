@@ -41,7 +41,7 @@
 
   const fallos = [];
   const selDe = (el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '');
-  const paginas = ['hoy', 'calendario', 'rendimiento', 'ruta', 'resistencia', 'metas', 'cuerpo', 'comida', 'horarios', 'registro'];
+  const paginas = ['hoy', 'calendario', 'entrenos', 'rendimiento', 'ruta', 'resistencia', 'metas', 'cuerpo', 'comida', 'horarios', 'registro'];
 
   for (const tema of ['light', 'dark']) {
     document.documentElement.setAttribute('data-theme', tema);

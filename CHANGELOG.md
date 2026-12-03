@@ -3,6 +3,16 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.40.0] — 2026-12-03
+
+### Añadido
+- **Nueva página «Entrenos» (`#entrenos`) con el buscador de entrenos** (`assets/entrenos.js`, `assets/modules/entrenos.js`, `assets/app.js`, `assets/icons.js`, `assets/app.css`, `index.html`, `connector/contraste.pagina.js`):
+  - Búsqueda por **texto libre** (sesión, tipo, evento, lugar, recordatorio, fecha), **nivel** (Normal · Intermedio · Brutal), **deportes combinables** (correr, bici, fuerza, V-taper, prevención, eventos), **bloque**, **mes**, **tipo** y «desde hoy / todo el plan».
+  - Resultados compactos (una línea por día, agrupados por semana en acordeones; abiertos sólo la semana en curso o cuando hay filtros) para no saturar la página; cada fila abre un **modal** con plan, evento, comparación con Strava en días pasados, recordatorio, bitácora y el detalle por deporte con los ejercicios 3D.
+  - Capa de datos reutilizable `App.entrenos` (`dias`, `buscar`, `porSemana`, `stats`, `BLOQUES`, `TEMAS`, `NIVELES`) que lee siempre de `App.calExport.dias`, sin duplicar el plan; `App.entrenos.abrir(fecha, plan)` abre el mismo modal desde cualquier módulo.
+  - **6 bloques de entrenamiento** con foco e hito: Guatemala (5 oct–24 nov), Charlotte I (25 nov–5 dic), II (6 dic–2 ene), III (3–13 ene), Puente y Reto Las Barrancas (14–17 ene) y Colegio (18 ene–14 feb).
+  - La auditoría de contraste (`contraste.pagina.js`) cubre ahora **11 páginas**; el informe completo (`#imprimir`) omite esta página porque ya incluye el calendario.
+
 ## [0.39.0] — 2026-12-02
 
 ### Corregido
