@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.42.3] — 2026-12-04
+
+### Mejorado
+- **Todos los modales con enfoque móvil primero y ajuste de texto (`dialog:not(.reg-modal)`)** (`assets/app.css`, `index.html`):
+  - Base unificada para `#pdfDlg`, `#perfil`, `#calDlg`, `#portDlg`, `#ejDlg`, `#entDlg` y `#pdfVista`: ancho fluido (`min(96vw, 720px)`, o `440px` en formularios cortos), alto máximo `90dvh`, cabecera fija al hacer scroll (`sticky`), enlaces y código largos con `overflow-wrap: anywhere` y tablas con `break-word` sin `nowrap` forzado en celdas largas.
+  - Pies de modal y acciones (`.pdf-opts`, `.pdf-acc`, `dialog footer`) apilables al 100 % en pantallas `< 520 px` y en fila desde `520 px`, e imágenes de `.ej-dlg` adaptables.
+
 ## [0.42.2] — 2026-12-04
 
 ### Corregido

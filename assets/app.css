@@ -320,18 +320,38 @@ details.acc[open]>summary{margin-bottom:.5rem;border-bottom:1px solid var(--pico
 .strip .dia b{font-size:.7rem}.strip .dia i{font-style:normal;color:var(--pico-muted-color)}.strip .dia u{text-decoration:none;font-size:.85rem}
 .strip .dia.hoy{outline:2px solid var(--pico-primary)}
 .strip .dia.ok u{color:var(--ok)}.strip .dia.bad u{color:var(--bad)}.strip .dia.warn u{color:var(--warn)}
-.port-dlg{padding:0;border:0;background:transparent;width:min(96vw,720px);max-width:none}
-.port-dlg::backdrop{background:rgba(0,0,0,.55)}
-.port-dlg article{margin:0;max-height:88vh;overflow:auto;padding:1rem}
-.port-dlg header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;position:sticky;top:-1rem;z-index:3;background:inherit;margin:-1rem -1rem .75rem;padding:.8rem 1rem}
-.port-dlg .close-x{all:unset;cursor:pointer;padding:.2rem .5rem;border-radius:6px;color:var(--pico-muted-color)}
+/* ---------- modales (mobile-first, wrapping y tablas seguras) ---------- */
+dialog:not(.reg-modal){padding:0;border:0;background:transparent;width:min(96vw,720px);max-width:none;margin:auto}
+dialog:not(.reg-modal)::backdrop{background:rgba(0,0,0,.55)}
+dialog:not(.reg-modal) article{margin:0;width:100%;max-height:90dvh;overflow-y:auto;overflow-x:hidden;padding:.9rem;box-sizing:border-box;overflow-wrap:break-word}
+#pdfDlg,#perfil{width:min(94vw,440px)}
+dialog:not(.reg-modal) header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;position:sticky;top:-.9rem;z-index:4;
+  background:var(--pico-card-background-color);margin:-.9rem -.9rem .75rem;padding:.75rem .9rem;border-bottom:1px solid var(--pico-muted-border-color)}
+@media(min-width:640px){
+  dialog:not(.reg-modal) article{padding:1.15rem}
+  dialog:not(.reg-modal) header{top:-1.15rem;margin:-1.15rem -1.15rem .85rem;padding:.85rem 1.15rem}
+}
+.port-dlg .close-x{all:unset;cursor:pointer;padding:.35rem .55rem;border-radius:6px;color:var(--pico-muted-color);flex:none;line-height:1}
 .port-dlg .close-x:hover{background:var(--pico-muted-border-color)}
-.port-dlg .tw table{width:100%}
-.port-dlg .tw th,.port-dlg .tw td{white-space:normal;overflow-wrap:break-word;vertical-align:top}
-.port-dlg .tw th:first-child,.port-dlg .tw td:first-child{white-space:nowrap}
-@media(max-width:560px){.port-dlg .tw th:first-child,.port-dlg .tw td:first-child{white-space:normal;min-width:6.5rem}}
+dialog .tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+dialog .tw table{width:100%}
+dialog .tw th,dialog .tw td{white-space:normal;overflow-wrap:break-word;vertical-align:top}
+dialog .tw th:first-child,dialog .tw td:first-child{white-space:nowrap}
+@media(max-width:560px){
+  dialog .tw th:first-child,dialog .tw td:first-child{white-space:normal;min-width:6rem}
+  .pdf-dlg .epdf-t .nw{white-space:normal}
+}
 .port-dlg .ev-tbl th:nth-child(2),.port-dlg .ev-tbl td:nth-child(2){min-width:9rem}
 .port-dlg .ev-tbl th:last-child,.port-dlg .ev-tbl td:last-child{min-width:15rem}
+dialog a,dialog code,dialog pre{overflow-wrap:anywhere;word-break:break-word}
+dialog pre{max-width:100%;overflow-x:auto;white-space:pre-wrap}
+dialog footer,.pdf-opts,.pdf-acc,.port-pdf-acc,.ent-pdf-acc{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+dialog footer button,.pdf-opts button,.pdf-acc button,.port-pdf-acc button,.ent-pdf-acc button{margin:0;width:auto}
+@media(max-width:520px){
+  dialog footer button,.pdf-opts button,.pdf-acc button{flex:1 1 100%;width:100%}
+}
+.ej-modal-vis img{max-width:100%;height:auto;display:block;margin-inline:auto}
+#pdfVistaB{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tile.semana{padding-bottom:1.4rem}
 
 /* =====================================================================
@@ -522,8 +542,8 @@ section{scroll-margin-top:calc(var(--hh,3.6rem) + 3rem)}
 }
 
 /* ---- v0.12: pestañas del detalle, veredictos, horario, racha, hitos ---- */
-#calDlg article{max-width:44rem;width:calc(100vw - 1.5rem)}
-#calDlg header{position:relative;padding-right:3rem}
+#calDlg article{max-width:44rem}
+#calDlg header{display:block;padding-right:3rem}
 #calDlg .x{position:absolute;top:.6rem;right:.7rem;margin:0;width:2rem;height:2rem;padding:0;border-radius:50%;font-size:1.25rem;line-height:1;
   background:transparent;color:var(--ink);border:1px solid var(--pico-muted-border-color);box-shadow:none}
 .mtabs{display:flex;margin:.2rem 0 .8rem}
