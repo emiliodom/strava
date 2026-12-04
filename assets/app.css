@@ -327,8 +327,11 @@ details.acc[open]>summary{margin-bottom:.5rem;border-bottom:1px solid var(--pico
 .port-dlg .close-x{all:unset;cursor:pointer;padding:.2rem .5rem;border-radius:6px;color:var(--pico-muted-color)}
 .port-dlg .close-x:hover{background:var(--pico-muted-border-color)}
 .port-dlg .tw table{width:100%}
-.port-dlg .tw th,.port-dlg .tw td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
-.port-dlg .tw th:first-child,.port-dlg .tw td:first-child,.port-dlg .tw th:last-child,.port-dlg .tw td:last-child{white-space:nowrap}
+.port-dlg .tw th,.port-dlg .tw td{white-space:normal;overflow-wrap:break-word;vertical-align:top}
+.port-dlg .tw th:first-child,.port-dlg .tw td:first-child{white-space:nowrap}
+@media(max-width:560px){.port-dlg .tw th:first-child,.port-dlg .tw td:first-child{white-space:normal;min-width:6.5rem}}
+.port-dlg .ev-tbl th:nth-child(2),.port-dlg .ev-tbl td:nth-child(2){min-width:9rem}
+.port-dlg .ev-tbl th:last-child,.port-dlg .ev-tbl td:last-child{min-width:15rem}
 .tile.semana{padding-bottom:1.4rem}
 
 /* =====================================================================

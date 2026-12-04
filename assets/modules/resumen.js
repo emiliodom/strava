@@ -143,7 +143,7 @@
       fichas.push(ficha('eventos', 'Próximo evento', dd === 0 ? 'hoy' : 'en ' + dd + ' días', esc(e0.nombre), ''));
       modales.push(plantilla('eventos', 'Próximos eventos', U.tabla([{ t: 'Fecha' }, { t: 'Evento' }, { t: 'Prio' }, { t: 'Nota' }],
         prox.map(function (e) { return [esc(F.fechaLarga ? F.fechaLarga(e.fecha) : e.fecha), esc(e.nombre), esc(e.prioridad), esc(e.nota || '')]; }),
-        { pie: 'Cómo prepararte a 15, 10 y 5 días de cada una: módulo «Preparación».' })));
+        { pie: 'Cómo prepararte a 15, 10 y 5 días de cada una: módulo «Preparación».' }).replace("<div class='tw'>", "<div class='tw ev-tbl'>")));
     }
 
     /* ---- Forma ---- */

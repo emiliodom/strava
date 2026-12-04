@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.42.2] — 2026-12-04
+
+### Corregido
+- **Ajuste de texto en el modal «Próximos eventos» (`#portDlg`)** (`assets/app.css`, `assets/modules/resumen.js`, `index.html`): se quitó `white-space: nowrap` de `:last-child` dentro de `.port-dlg .tw` (que forzaba la columna `Nota` a >4.000 px y comprimía `Evento` letra por letra), se cambió `overflow-wrap: anywhere` por `break-word` y se añadieron anchos mínimos legibles en `.ev-tbl`.
+
 ## [0.42.1] — 2026-12-04
 
 ### Actualizado
