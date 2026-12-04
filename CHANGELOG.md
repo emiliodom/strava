@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.42.1] — 2026-12-04
+
+### Actualizado
+- **Evaluación de hoy 4 dic, ajuste del fin de semana y Parkrun tentativo del 5 dic** (`assets/plan.js`, `assets/ajuste.js`, `assets/notas.js`, `index.html`):
+  - **Bitácora (`notas.js`)**: añadidas las entradas del `3 dic` (`5,01 km` en `31:55` a `6:22/km`, `FC 134`, `RE 23`, sin bici por frío matinal) y `4 dic` (Freedom Park MTB `17,11 km` / `62 min` `FC 117` `148 W` + `7,02 km` / `4,36 mi` en `42:39` a `6:05/km`, `RE 41`; análisis de los primeros `3 km` pesados por frío húmedo al `72 %` tras la bici y caída del sensor de muñeca a `106` y `127 lpm`).
+  - **Sábado 5 dic (`plan.js`, `ajuste.js`)**: añadido **Parkrun Sugar Creek 5K + 1 h bici antes y 1 h después (tentativo)** (`parkrun_sc` en `EVENTOS` y `DIAS_EVENTO`), sujeto a trabajo con su suegro; incluye alternativa de `referencia de bici 1` al mediodía (`22–24 °C`) o milla mínima si no puede ir.
+  - **Viernes 4, domingo 6 y lunes 7 dic (`ajuste.js`)**: `4 dic` alineado al doble bici+trote (`60 min` + `7 km`) con fuerza K suave para no cargar piernas antes del sábado; `6 dic` permite acortar la tirada larga a `6–8 km` suaves si el sábado hubo Parkrun + 2 h de bici; `7 dic` pasa la referencia de bici al `12 dic` si no se hizo el sábado.
+
 ## [0.42.0] — 2026-12-03
 
 ### Añadido
