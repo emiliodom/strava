@@ -3,6 +3,19 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.43.0] — 2026-12-05
+
+### Añadido
+- **Pestaña «Tus 5K» en Rendimiento** (`assets/modules/cincok.js`, módulo 35 → `37` módulos en `11` páginas; registrada en `ORDEN` y `PAGINAS.rendimiento` de `assets/app.js` e `index.html`):
+  - KPIs del mejor 5K (tiempo real en movimiento para salidas ≥ 5 km; Riegel corto para 4,90–4,99 km), VDOT, mejora frente a la marca anterior y número de salidas de 5 km.
+  - Gráfica de progresión de todos los 5K de 2026 (puntos + mejor marca acumulada + referencia sub-23) y parciales km a km de los dos mejores 5K con la media marcada.
+  - Análisis del **Parkrun Little Sugar Creek (5 dic)**: 23:44 (4:44/km, récord, −12 s), mitades 11:26 / 12:15, FC de muñeca 139/161, cadencia 178 vs 185 ppm, bici del día 32 km / 976 kJ / RE 57; barras «¿Dónde se fueron los segundos?» (bici de ida a tope, salida a 4:14, chaleco, humedad) con potencial fresco estimado 23:03–23:30; barras de kJ por salida en Charlotte; desplegables «Sin excusas», «Cómo se estimó», «Próximo Parkrun» y «Piernas cargadas: 48–72 h» (información general, no diagnóstico).
+
+### Actualizado
+- `assets/notas.js`: nota del 5 dic y `resumen` hasta el `2026-12-05`.
+- `assets/ajuste.js` (`AGENDA`): `6 dic` pasa de tirada larga a recuperación (3–5 km muy suaves o la milla, sin fuerza de pierna); nueva fila `12 dic` con la referencia de bici 1 (no se hizo el 5 dic); `2 ene` compara con el 12 dic; `7 ene` usa 23:44 como referencia del 5K.
+- `assets/plan.js`: `parkrun_sc` deja de ser tentativo y guarda el resultado. Referencias a «pruebas 5 dic y 2 ene» → «12 dic y 2 ene» en `charlotte.js`, `leccion.js` y `entrenos.js`.
+
 ## [0.42.3] — 2026-12-04
 
 ### Mejorado

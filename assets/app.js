@@ -3,13 +3,13 @@
   'use strict';
   var App = global.App, $ = App.$, $$ = App.$$;
 
-  var ORDEN = ['resumen', 'dia', 'bitacora', 'ano', 'carga', 'running', 'bici', 'proyeccion', 'calendario', 'entrenos', 'pdfs', 'suenos', 'prerace', 'temporada', 'cuerpo', 'ciencia', 'calidad', 'ejercicios', 'prevencion', 'vtaper', 'preparacion', 'registro', 'recursos', 'menu', 'zonas', 'candelaria', 'guia', 'fuerza', 'trampas', 'sesiones', 'barra', 'salsa', 'charlotte', 'barrancas', 'ultra', 'leccion'];
+  var ORDEN = ['resumen', 'dia', 'bitacora', 'ano', 'carga', 'running', 'cincok', 'bici', 'proyeccion', 'calendario', 'entrenos', 'pdfs', 'suenos', 'prerace', 'temporada', 'cuerpo', 'ciencia', 'calidad', 'ejercicios', 'prevencion', 'vtaper', 'preparacion', 'registro', 'recursos', 'menu', 'zonas', 'candelaria', 'guia', 'fuerza', 'trampas', 'sesiones', 'barra', 'salsa', 'charlotte', 'barrancas', 'ultra', 'leccion'];
   // Cada «página» agrupa módulos afines; la URL es #pagina (o #modulo, que abre su página y baja hasta él).
   var PAGINAS = [
     { id: 'hoy', nom: 'Hoy', icono: 'p_hoy', mods: ['resumen', 'dia', 'bitacora'] },
     { id: 'calendario', nom: 'Calendario', corto: 'Calend.', icono: 'p_cal', mods: ['calendario'] },
     { id: 'entrenos', nom: 'Entrenos', icono: 'p_entreno', mods: ['entrenos', 'pdfs'] },
-    { id: 'rendimiento', nom: 'Rendimiento', corto: 'Rendim.', icono: 'p_rend', mods: ['ano', 'carga', 'running', 'bici'] },
+    { id: 'rendimiento', nom: 'Rendimiento', corto: 'Rendim.', icono: 'p_rend', mods: ['ano', 'carga', 'running', 'cincok', 'bici'] },
     { id: 'ruta', nom: 'Ruta Candelaria', corto: 'Ruta', navNom: 'Ruta', icono: 'p_ruta', mods: ['candelaria'] },
     { id: 'resistencia', nom: 'Guía de resistencia', corto: 'Guía', navNom: 'Guía', icono: 'p_guia', mods: ['guia', 'fuerza', 'trampas', 'sesiones', 'barra', 'salsa', 'charlotte', 'barrancas', 'ultra', 'leccion'] },
     { id: 'metas', nom: 'Metas', icono: 'p_metas', mods: ['temporada', 'proyeccion', 'suenos', 'prerace', 'preparacion'] },
