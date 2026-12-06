@@ -66,13 +66,20 @@
   function normalizar(raw) {
     var anomalias = {};
     (raw.estadisticas && raw.estadisticas.anomalias_datos || []).forEach(function (a) { anomalias[String(a.id)] = a.detalle; });
+    // Datos generados antes de v0.43.2: build.mjs marcaba como «arrancado y parado» la fuerza en casa (1 s en movimiento, 20 min reales).
+    (raw.actividades || []).forEach(function (a) {
+      var id = String(a.id);
+      if (anomalias[id] && /arrancado y parado/.test(anomalias[id]) && GRUPO[a.sport_type] === 'fuerza' && (a.elapsed_time || 0) >= 300) delete anomalias[id];
+    });
 
     var actividades = raw.actividades || [];
     var acts = unirBicis(actividades.filter(function (a) { return !anomalias[String(a.id)]; }))
       .concat(actividades.filter(function (a) { return anomalias[String(a.id)]; }))
       .map(function (a) {
         var g = GRUPO[a.sport_type] || 'otros';
-        var min = (a.moving_time || 0) / 60;
+        // Fuerza en casa: Strava apenas registra «tiempo en movimiento» (1 s el 6 dic con 20 min reales); ahí vale el tiempo total.
+        var mov = a.moving_time || 0, tot = a.elapsed_time || 0;
+        var min = (g === 'fuerza' && mov < 0.5 * tot ? tot : mov) / 60;
         var km = (a.distance || 0) / 1000;
         var ms = a.avg_speed || (a.moving_time ? a.distance / a.moving_time : 0);
         return {

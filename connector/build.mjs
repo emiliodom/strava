@@ -73,7 +73,9 @@ function detectarAnomalias(acts) {
       }
     }
     if (a.moving_time > a.elapsed_time + 60) { marcar(a, `Tiempo en movimiento (${hhmmss(a.moving_time)}) mayor que el total`); continue; }
-    if (a.moving_time < 60 && a.distance < 100) { marcar(a, `${a.moving_time} s y ${Math.round(a.distance)} m: registro arrancado y parado por error`); continue; }
+    // Fuerza en casa (Workout/WeightTraining…): Strava casi no da tiempo en movimiento; si duró ≥ 5 min en total, es real.
+    const fuerzaReal = grupoDe(a.sport_type || a.type) === 'fuerza' && a.elapsed_time >= 300;
+    if (!fuerzaReal && a.moving_time < 60 && a.distance < 100) { marcar(a, `${a.moving_time} s y ${Math.round(a.distance)} m: registro arrancado y parado por error`); continue; }
     if (km < 1 && a.total_elevation_gain > 100) { marcar(a, `${Math.round(a.total_elevation_gain)} m de desnivel en ${Math.round(a.distance)} m: GPS erróneo`); continue; }
     if ((g === 'ruta' || g === 'mtb') && km > 3 && ms > 0 && ms < 1.8) { marcar(a, `Salida en bici de ${r1(km)} km a ${r1(ms * 3.6)} km/h: datos de tiempo corruptos`); continue; }
     if (g === 'running' && km > 1 && ms > 6.5) { marcar(a, `Carrera de ${r1(km)} km a ${ritmo(1000 / ms)}/km: GPS inconsistente`); continue; }

@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.43.2] — 2026-12-06
+
+### Corregido
+- **La fuerza en casa ya cuenta** (`connector/build.mjs`, `assets/metrics.js`): Strava registra 1 s «en movimiento» en los entrenos estáticos y `build.mjs` los marcaba como «registro arrancado y parado por error» (`<60 s y <100 m`), así que el «Body weight work» del 6 dic (20 min reales) no sumaba fuerza. Ahora las actividades del grupo `fuerza` con `elapsed_time ≥ 300 s` no se marcan, `normalizar` usa el tiempo total cuando el de movimiento es < 50 % del total, y una salvaguarda en el cliente rehabilita las marcas viejas del JSON ya generado. El 6 dic pasa de «≈» a «✓» en la portada.
+
+### Actualizado
+- `assets/notas.js`: nota del 6 dic (5,13 km a 6:29/km con FC 121, esfuerzo relativo 12, + 20 min de fuerza K de tren superior) y `resumen` hasta el `2026-12-06`.
+
 ## [0.43.1] — 2026-12-06
 
 ### Actualizado
