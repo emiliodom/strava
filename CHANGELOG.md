@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.43.1] — 2026-12-06
+
+### Actualizado
+- `assets/ajuste.js` (`AGENDA` `6 dic`): sin bici (se quita la opción Z1 del mediodía); trote muy suave 3–5 km, que puede ser de noche (o la milla), + fuerza K sólo tren superior y core con banda (sin búlgaras ni zancadas) + prevención lumbar 12 min + V-taper W 12 min. Recordatorio con el pronóstico de la noche (lluvia 30 % → ~70 % de 18 a 22 h, viento 20–25 km/h, ~19 °C).
+- `aplicarVTaper`: si la fila de `AGENDA` ya trae «V-taper N min (dorsales|hombro posterior|laterales)», sólo marca `d.vt` (icono y contador) sin añadir otro bloque; permite V-taper en domingo cuando se pide a mano.
+- `assets/notas.js`: el `resumen` suma la semana 30 nov–5 dic (30,1 km a pie, 7 h 44 de bici / 135 km / 965 m, frente a 22,8 km y 3 h 10 la anterior).
+
 ## [0.43.0] — 2026-12-05
 
 ### Añadido

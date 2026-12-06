@@ -1,6 +1,6 @@
 ---
 name: strava-project-state
-description: State of the Strava training-analysis site (v0.43.0: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
+description: State of the Strava training-analysis site (v0.43.1: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
 metadata:
   type: project
 ---
@@ -140,3 +140,5 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 **v0.42.1–0.42.3 (2026-12-04):** análisis del 3 y 4 dic en `notas.js` (`resumen` al `2026-12-04`: `4 dic` Freedom Park MTB `17,11 km` / `62 min` + `7,02 km` a `6:05/km`, piernas frías con `72 %` humedad); `parkrun_sc` (`5 dic`) tentativo en `plan.js` y `DIAS_EVENTO` de `ajuste.js`; `6 dic` flexible (`6–8 km`). `v0.42.2–0.42.3`: todos los modales (`dialog:not(.reg-modal)`) unificados en `app.css` con enfoque móvil primero (`90dvh`, cabeceras fijas, `break-word` en tablas y `.ev-tbl`, pies apilables `< 520 px`).
 
 **v0.43.0 (2026-12-05):** Parkrun Little Sugar Creek `23:44` (4:44/km, PR 5K, −12 s vs 20 nov; VDOT 40,3 → 40,7) tras bici de 32 km / 976 kJ / RE 57 con la ida a tope y chaleco cargado; parciales 4:14, 4:44, 4:56, 4:59, 4:48 (salida a ritmo de milla). El 20 nov tampoco fue fresco (MTB RE 98 el día antes, 25 min de bici antes del 5K): no tratarlo como referencia «fresca». Potencial fresco estimado 23:03–23:30 (rango, no marca). Nueva pestaña **«Tus 5K»** (`modules/cincok.js`, `#cincok`, en Rendimiento tras `running`; `37` módulos): progresión en vivo + parciales de los dos mejores 5K; el bloque del Parkrun usa la constante `PARKRUN` (costes estimados) y sólo se pinta si existe la actividad `21238358938`. El usuario terminó con piernas cargadas: `AGENDA` 6 dic = recuperación (3–5 km o la milla); referencia de bici 1 movida al **12 dic** (2 ene compara con ella). El usuario pidió explícitamente análisis «sin excusas»: separar lo controlable (salida) de la logística (bici, chaleco).
+
+**v0.43.1 (2026-12-06):** domingo 6 sin bici a petición del usuario, manteniendo banda (fuerza K sólo tren superior y core), prevención lumbar y V-taper (W); el trote puede ser de noche. `aplicarVTaper` respeta un V-taper escrito en la fila de `AGENDA` (sólo pone `d.vt`): úsalo para pedir V-taper en domingos (por diseño `VT_RUT` deja el domingo libre). Semana 30 nov–5 dic: 30,1 km a pie y 7 h 44 de bici (×2,4 frente a la anterior).
