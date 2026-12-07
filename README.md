@@ -14,7 +14,7 @@ flowchart LR
   J -->|fetch| P[index.html en el navegador]
 ```
 
-> **Versión 0.43.2** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
+> **Versión 0.44.0** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
 
 ## Los datos son públicos a propósito
 
@@ -36,7 +36,7 @@ Nunca se publican las credenciales (`connector/.env`, `.tokens.json`) ni el crud
 | Bici | VAM, desnivel, MTB frente a ruta |
 | Proyecciones | Corto, mediano y largo plazo |
 | Pre Race Day | Análisis reciente (14 días) y guías de víspera/race day para MTB, 5K y 10K (ejercicios, notas mentales y checklist) |
-| Calendario | **Tres caminos** (estructurado, intermedio y brutal) de octubre 2026 a febrero 2027, dividido en **pestañas por mes** con su bloque de **análisis del mes completado**, y **entrenamiento híbrido** (bici + correr el mismo día): dobles AM/PM y bricks bici→carrera dosificados por nivel. Las actividades de Strava marcan automáticamente los días pasados y puntúan cada componente del plan por separado (carrera, bici, fuerza), además de mostrar un total global y los últimos 7 días frente al plan. Cada día abre el **detalle por deporte** y permite añadir notas o ajustar el registro. Cada día muestra **iconos** de lo que toca y, en los días pasados, un **anillo de cumplimiento**; hay tres diseños (cuadrícula, compacta, agenda) e interruptores para elegir qué datos ver. Exportable a `.ics` |
+| Calendario | **Tres caminos** (estructurado, intermedio y brutal) de octubre 2026 a mayo 2027 (Medio Maratón de Cobán), dividido en **pestañas por mes** con su bloque de **análisis del mes completado**, y **entrenamiento híbrido** (bici + correr el mismo día): dobles AM/PM y bricks bici→carrera dosificados por nivel. Las actividades de Strava marcan automáticamente los días pasados y puntúan cada componente del plan por separado (carrera, bici, fuerza), además de mostrar un total global y los últimos 7 días frente al plan. Cada día abre el **detalle por deporte** y permite añadir notas o ajustar el registro. Cada día muestra **iconos** de lo que toca y, en los días pasados, un **anillo de cumplimiento**; hay tres diseños (cuadrícula, compacta, agenda) e interruptores para elegir qué datos ver. Exportable a `.ics` |
 | Sueños | Maratón, 2.000 m D+, 150–200 km, mini Ironman |
 | Cuerpo 360 | Escáner corporal: medidas, % de grasa estimado y rutas de composición (ver abajo) |
 | Ciencia | Lactato, ultradistancia, combustible en carrera, suplementos y comidas favoritas |
@@ -80,7 +80,7 @@ Al publicar una versión nueva, cambia `?v=…` de los `<script>`/`<link>` de `i
 | Constante | Qué hace | Cómo cambiarla |
 |---|---|---|
 | `AGENDA` | Filas fijas `[tipo, km, min bici, sesión, recordatorio, -, natación]` del 7 al 26 nov (eventos de noviembre, viaje del 24–25 nov, Thanksgiving) y del 13–14 ene. Los días con evento no se tocan. | Edita o añade filas por fecha. |
-| `RUTINA_ENE` | Semana tipo desde el 15 ene (rutina del colegio): correr 5:00–6:00, bici a las 18:30, respaldo 7:00–9:00. El plan llega hasta `FIN_PLAN` (14 feb). Natación desactivada en Charlotte/enero y reactivada desde febrero. | Cambia la plantilla lunes…domingo. |
+| `RUTINA_ENE` | Semana tipo desde el 15 ene (rutina del colegio): correr 5:00–6:00, bici a las 18:30, respaldo 7:00–9:00. Del 9 feb al 29 may manda el bloque `MEDIO_SEM` (Medio Maratón de Cobán, 30 may). El plan llega hasta `FIN_PLAN` (31 may). Natación desactivada en Charlotte/enero y reactivada desde febrero. | Cambia la plantilla lunes…domingo. |
 | `SIN_PESAS` | En Charlotte, fuerza A/B/U → K (peso corporal) y C/G → O (boxeo de sombra). | `false` si consigues pesas. |
 | `UTAH` | Viaje tentativo a West Jordan (19–20 dic). Sin confirmar sólo avisa. | `confirmado: true` → milla mínima y hora de Utah esos días. |
 | `ZONAS`, `TRABAJO_UT` | Zonas IANA y horario de trabajo (8–17 de Utah). `horarioDe` calcula con `Intl` las fases verano · invierno · charlotte · utah · colegio. | Cambia `TRABAJO_UT` si cambia tu jornada. |

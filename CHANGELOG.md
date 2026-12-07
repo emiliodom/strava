@@ -3,6 +3,16 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.44.0] — 2026-12-07
+
+### Añadido
+- **Bloque Medio Maratón de Cobán** (`assets/ajuste.js`: `MEDIO`, `MEDIO_SEM`, `filaMedio`; `FIN_PLAN` → `2027-05-31`): 16 semanas desde el 9 feb, ya viviendo en Retalhuleu. Adapta el plan del club Atletas Independientes de Retalhuleu (≈47 km/sem sólo a pie, dos días de velocidad, 15K cada domingo) a los datos: arranque en ≈33 km/sem (media previa 26,6) hasta ≈52 en la semana pico, una calidad a pie el martes (umbral ≈5:05/km, intervalos ≈4:45/km, ritmo de media 5:40–5:50/km), medio el miércoles, largo dominical de 10 a 18 km con descargas (1 mar, Semana Santa 22 mar, 19 abr), prueba de 10K el 25 abr, 2 bicis y 2 fuerzas por semana, y carrera el 30 may (`DIAS_EVENTO`, `coban21`). Lo duro y el largo temprano por el calor; el club de las 17:00 sólo encaja algún domingo (choca con el trabajo).
+- `assets/entrenos.js`: bloque «Medio Maratón de Cobán» (9 feb–30 may); «Colegio» termina el 8 feb.
+
+### Actualizado
+- `AGENDA` 7 dic: MTB suave por la mañana (hecha) + milla de la racha + fuerza K de tren superior y core con banda, sin pierna, por el isquiotibial izquierdo cargado. 8 dic: trote fácil 4–5 km sólo si el isquio está normal (si no, la milla); sin series ni rectas esa semana (la calidad del martes se quita; el sábado 12 es la referencia de bici).
+- `assets/notas.js`: nota del 7 dic (lo que contó el usuario; la MTB aún no estaba sincronizada).
+
 ## [0.43.2] — 2026-12-06
 
 ### Corregido

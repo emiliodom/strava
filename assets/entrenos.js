@@ -29,8 +29,10 @@
       foco: 'Contrarreloj 5K del 7 ene (referencia 23:56 del 20 nov) y preparación del regreso a Retalhuleu el 13 ene.' },
     { id: 'barrancas', nom: 'Puente y Reto Las Barrancas', desde: '2027-01-14', hasta: '2027-01-17',
       foco: '14–15 ene suaves y revisión mecánica, reto del 16 ene (55 km, 2.250 m D+) y recuperación el 17.' },
-    { id: 'colegio', nom: 'Colegio · Candelaria, FTP y Panajachel', desde: '2027-01-18', hasta: '2027-02-14',
-      foco: 'Rutina con colegio (correr 5:00–6:00, bici 18:30), prueba de Candelaria (23 ene), FTP (30 ene) y la travesía Tecpanpana (6 feb).' }
+    { id: 'colegio', nom: 'Colegio · Candelaria, FTP y Panajachel', desde: '2027-01-18', hasta: '2027-02-08',
+      foco: 'Rutina con colegio (correr 5:00–6:00, bici 18:30), prueba de Candelaria (23 ene), FTP (30 ene) y la travesía Tecpanpana (6 feb).' },
+    { id: 'medio', nom: 'Medio Maratón de Cobán', desde: '2027-02-09', hasta: '2027-05-30',
+      foco: 'En Retalhuleu, 16 semanas a pie (≈33 → 52 km/sem): una calidad el martes, medio el miércoles, largo el domingo de 10 a 18 km, 2 bicis y 2 fuerzas; prueba de 10K el 25 abr y carrera el 30 may.' }
   ];
 
   /* Objetivos por tema: todos los días del plan que cumplen el criterio. */

@@ -11,7 +11,7 @@
   var RACHA = { inicio: '2026-01-06', meta: '2027-01-06', milla: 1.6 };
   var VIAJE = { ida: '2026-11-25', vuelta: '2027-01-13', aterrizaje: '15:27', regreso: '14:00', llegadaGT: '22:00' };
   var FIN_VERANO = '2026-11-01';          // domingo: EE. UU. vuelve al horario estándar (Guatemala no cambia nunca)
-  var FIN_PLAN = '2027-02-14';            // incluye el fin de semana de Panajachel (6–7 feb)
+  var FIN_PLAN = '2027-05-31';            // hasta el Medio Maratón de Cobán (30 may 2027) y su día de recuperación
   var DESDE_EXTRAS = '2026-10-17';        // natación y boxeo se reparten desde esta fecha en adelante
 
   var DUROS = { Q: 1, H: 1, S: 1, T: 1, L: 1, C: 1 };
@@ -294,7 +294,8 @@
     '2026-12-04': ['B', 7, 60, 'Bici suave ~60 min en Z1–Z2 + trote 7 km (4+ mi) · pendientes: fuerza K (banda y peso corporal, sin pasar piernas al fallo)', 'Si mañana vas al Parkrun + 2 h de bici, no cargues piernas hoy en fuerza K. Calienta en casa 10 min antes de salir en frío.'],
     '2026-12-06': ['R', 4, 0, 'Sin bici · R: trote muy suave 3–5 km a 6:45–7:15/km por sensación (puede ser de noche; si las piernas siguen pesadas, sólo la milla de la racha) + fuerza K sólo tren superior y core con banda (flexiones, remo con banda o toalla, face pull, plancha; sin búlgaras ni zancadas) + prevención lumbar 12 min + V-taper 12 min (hombro posterior y postura; sin pesas: botellas, mochila o banda)', 'Piernas cargadas tras el Parkrun (23:44) + 32 km de bici: hoy nada de bici ni de pierna en la fuerza. Si corres de noche: desde las 18:00 sube la probabilidad de lluvia (30 % → ~70 % a las 20–22 h) con viento de 20–25 km/h y ~19 °C; luz frontal o ropa reflectante. La tirada larga se aplaza; la calidad vuelve el martes.'],
     '2027-01-02': ['F', 3, 50, 'Mediodía (12:00–15:00): referencia de bici 2: la misma prueba del 12 dic, mismo tramo, sentido y hora (anota también la temperatura) · después, trote 3 km fácil', 'Compárala con la del 12 dic: con una temperatura parecida, más velocidad con la misma sensación es mantener o mejorar.'],
-    '2026-12-07': ['R', 3, 0, 'R: trote 3 km fácil por la mañana (recuperación tras el fin de semana)', 'La referencia de bici 1 no se hizo el sábado 5 (fue Parkrun): pasa al sábado 12 dic al mediodía.'],
+    '2026-12-07': ['R', 1.6, 0, 'AM: MTB suave (hecha) · PM: sólo la milla de la racha muy suave (para si el isquio izquierdo tira) + fuerza K de tren superior y core con banda (remo, face pull, flexiones, press Pallof, plancha; nada de peso muerto, puente a una pierna ni zancadas)', 'El isquiotibial izquierdo se siente cargado tras la MTB: hoy no se estira fuerte ni se hacen rectas. Si al caminar rápido o subir escaleras hay dolor punzante, un tirón o moretón, no corras y consúltalo. La referencia de bici 1 sigue el sábado 12 al mediodía.'],
+    '2026-12-08': ['E', 4, 0, 'Trote fácil 4–5 km a 6:30–7:00/km sólo si el isquio izquierdo está normal (sin dolor al caminar rápido ni en el puente de glúteo a dos piernas); si sigue cargado, la milla · sin series ni rectas esta semana + prevención lumbar 12 min', 'La calidad del martes se quita: con el isquio cargado, la velocidad es lo que más lo arriesga, y el sábado 12 es la referencia de bici (piernas frescas).'],
     '2026-12-12': ['F', 3, 50, 'Mediodía (12:00–15:00): referencia de bici 1 (pasó del 5 dic, que fue Parkrun): 15 min suave + 20 min a tope en el Greenway + 15 min suave · anota tramo, sentido y temperatura · después, trote 3 km fácil', 'Es la base para comparar el 2 ene. Hazla con piernas razonablemente frescas: nada de series a pie el jueves 10 ni el viernes 11.'],
     '2027-01-04': ['R', 3, 0, 'R: trote 3 km fácil por la mañana (la referencia de bici 2 pasó al sábado 2 ene al mediodía por el frío)', null],
     '2027-01-07': ['Q', 9, 0, 'AM: contrarreloj 5K en el Greenway: 2 km suaves + 4 rectas de 20 s + 5 km a tope + 2 km suaves', 'Referencia: 23:44 en el Parkrun del 5 dic (tras 32 km de bici y saliendo a 4:14). Fresco y con salida a 4:40–4:45, 23:00–23:30 es razonable. Aprieta desde el km 3.'],
@@ -315,18 +316,67 @@
     ['Q', 8, 0, 'AM 5:00–6:00: calidad corriendo (tempo 3 × 2 km o 5 × 1 km), 8 km en total + PM 18:30: fuerza A'],
     ['B', 5, 75, 'AM 5:00–6:00: trote fácil 5 km + PM 18:30: MTB Z2 75 min + prevención lumbar 12 min'],
     ['H', 7, 0, 'AM 5:00–6:00: HIIT 6 × 3 min, 7 km en total + PM 18:30: fuerza C (boxeo)'],
-    ['F', 4, 60, 'AM 5:00–6:00: trote fácil 4 km + PM 18:30: bici 3 × 10 min a umbral (60 min)'],
+    ['F', 3, 60, 'AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a umbral (60 min)'],
     ['M', 1.6, 180, 'MTB larga 3 h con subidas (7:00–10:00) + trote de la racha 1,6 km'],
     ['L', 12, 0, 'Largo corriendo 12 km fácil desde las 7:00']
   ];
   var RUTINA_DESDE = '2027-01-15';
+  /* Bloque Medio Maratón de Cobán (9 feb–29 may 2027, carrera el 30 may). Decidido el 7 dic 2026 tras revisar el plan del club Atletas
+     Independientes de Retalhuleu (lun 5K, mar velocidad, mié 8K, jue repeticiones, vie trote, sáb descanso, dom 15K ≈ 47 km/sem sólo a pie).
+     Se queda su esqueleto (largo el domingo, medio el miércoles, sábado sin correr fuerte) y se corrige lo que no encaja: 26,6 km/sem de
+     media en las 16 semanas previas → se empieza en ~30 km y se sube ≤ 10 %/sem con descarga cada 3–4 semanas; UNA calidad a pie (martes),
+     no dos (el límite es la resistencia, Riegel 5K→15K ≈ 1,21, no la velocidad); el largo sube de 10 a 18 km; se conservan 2 bicis y 2 fuerzas.
+     Ritmos desde el 5K de 23:44 (VDOT ≈ 40,7): fácil 6:15–6:50/km (más lento con calor), umbral ≈ 5:05/km, intervalo ≈ 4:45/km,
+     ritmo de media 5:40–5:50/km (≈ 2 h 00–2 h 03; se ajusta tras la prueba de 10K del 25 abr). Vive en Retalhuleu: calor y humedad,
+     así que lo duro y el largo van temprano. El club entrena a las 17:00 en el CDAG, que choca con el trabajo (termina a las 18:00 de
+     Guatemala hasta el 13 mar y a las 17:00 después): sirve para algún domingo, no para el día a día.
+     Fila por semana (desde el lunes): [largo dom km, sesión de calidad del martes, km del martes, km del miércoles, km lun, km vie, min bici sáb, nota]. */
+  var MEDIO = { desde: '2027-02-09', hasta: '2027-05-29', lunes0: '2027-02-08', carrera: '2027-05-30' };
+  var MEDIO_SEM = [
+    [10, 'fartlek 8 × 1 min alegre / 1 min suave', 6, 6, 3, 4, 90, 'Semana 1: vuelve a correr tras Panajachel; todo por sensación.'],
+    [11, 'umbral 3 × 1,6 km a ~5:05/km (2 min trotando entre series)', 7, 6, 5, 4, 120, null],
+    [12, 'umbral 4 × 1,6 km a ~5:05/km (2 min trotando)', 8, 7, 5, 5, 120, null],
+    [10, 'umbral 2 × 2 km a ~5:05/km (3 min trotando)', 7, 6, 5, 4, 90, 'Semana de descarga: menos volumen para asimilar.'],
+    [13, 'umbral 3 × 2 km a ~5:05/km (3 min trotando)', 8, 7, 5, 5, 120, null],
+    [14, 'tempo continuo 20 min a ~5:10/km', 8, 8, 5, 5, 120, 'Desde el 14 mar el trabajo acaba a las 17:00 de Guatemala: el club del CDAG queda a tiro algún día.'],
+    [10, '5 × 1 km a ~4:45/km (2 min trotando)', 7, 6, 5, 4, 90, 'Semana Santa: descarga. Calor fuerte: lo duro antes de las 6:30.'],
+    [15, 'umbral 3 × 2,5 km a ~5:05/km (3 min trotando)', 9, 8, 5, 5, 120, 'Primer 15K de entrenamiento: el «domingo 15K» del club, ya con base.'],
+    [16, '6 × 1 km a ~4:45/km (2 min trotando)', 8, 9, 5, 5, 120, null],
+    [17, 'tempo continuo 25 min a ~5:10/km', 9, 9, 5, 5, 120, 'Largo con los 3 últimos km a ritmo de media (5:40–5:50/km).'],
+    [0, 'fácil 6 km + 6 rectas de 20 s (sin series: el domingo es la prueba de 10K)', 6, 7, 5, 4, 60, 'Descarga y prueba de 10K el domingo 25 abr: fija el ritmo de media real.'],
+    [18, 'umbral 4 × 2 km a ~5:05/km (3 min trotando)', 10, 9, 5, 5, 120, null],
+    [16, 'tempo continuo 30 min a ~5:10/km', 10, 9, 5, 5, 120, 'Largo con 8 km a ritmo de media en el medio.'],
+    [18, '3 × 3 km a ritmo de media (5:40–5:50/km; 2 min trotando)', 11, 9, 5, 5, 90, 'Semana pico: el largo de 18 km es el más largo antes de Cobán. Ensaya geles y bebida de la carrera.'],
+    [14, '2 × 3 km a ritmo de media (2 min trotando)', 9, 8, 5, 4, 60, 'Empieza la puesta a punto: baja el volumen, se mantiene algo de ritmo.'],
+    [0, '4 × 1 km a ritmo de media (2 min trotando)', 6, 5, 4, 3, 0, 'Semana de carrera: nada nuevo; duerme y come carbohidrato desde el jueves.']
+  ];
+  function filaMedio(f) {
+    var sem = Math.floor((DT.d(f) - DT.d(MEDIO.lunes0)) / 6048e5), s = MEDIO_SEM[sem], w = dow({ fecha: f });
+    if (!s) return null;
+    var nota = s[7], ult = sem === MEDIO_SEM.length - 1;
+    switch (w) {
+      case 0: return ['E', s[4], 60, 'AM 5:00–6:00: trote fácil ' + s[4] + ' km a 6:15–6:50/km + PM 18:30: bici Z2 60 min + fuerza B', nota];
+      case 1: if (sem === 0) return ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km sin series (aún asimilando Panajachel) + PM: fuerza B ligera', 'Sin intensidad hasta el miércoles, como pide la recuperación tras dos días de montaña.'];
+        return ['Q', s[2], 0, 'AM 5:00–6:00 (antes del calor): ' + s[1] + ', ' + s[2] + ' km en total con calentamiento y enfriamiento + PM: fuerza B ligera o nada', 'La única calidad a pie de la semana: no la conviertas en carrera con el grupo.'];
+      case 2: return ['E', s[3], 0, 'AM 5:00–6:00: trote medio ' + s[3] + ' km fácil (el «8K del miércoles» del club, a tu ritmo)', null];
+      case 3: return ult ? ['R', 3, 30, 'AM: trote 3 km suave + PM: bici 30 min soltando', null]
+        : ['F', 3, 60, 'AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a umbral (60 min) + fuerza A (pierna sin llegar al fallo)', null];
+      case 4: return ['R', s[5], 0, 'AM: trote suave ' + s[5] + ' km + 4 rectas de 20 s + estiramientos y movilidad 10 min', ult ? 'Pasado mañana Cobán: viaja temprano el sábado, cena con carbohidrato.' : null];
+      case 5: return s[6] ? ['B', 1.6, s[6], 'Bici Z2 ' + s[6] + ' min (ruta o MTB, sin series; el largo es mañana) + milla de la racha opcional', 'Sábado sin correr fuerte, como el descanso del club.'] : ['R', 1.6, 0, 'Viaje a Cobán: milla suave para soltar las piernas + recoge el número', 'Mañana medio maratón: 60 g/h de carbohidrato desde el km 5 y sal a ritmo de media, no más rápido.'];
+      case 6:
+        if (sem === 10) return ['Q', 12, 0, 'Prueba de 10K desde las 6:00: 2 km suaves + 10 km a tope controlado (empieza a ~5:15/km y aprieta desde el km 6)', 'Con el tiempo de hoy se fija el ritmo de media para mayo (ritmo de 10K + 20–25 s/km).'];
+        return ['L', s[0], 0, 'Largo ' + s[0] + ' km fácil desde las 5:30 (antes del calor) a 6:30–7:00/km; agua y sal, y 30–60 g/h de carbohidrato si pasa de 75 min · opción: con el club del CDAG si sale temprano o el día está nublado', null];
+    }
+    return null;
+  }
   /* Eventos que caen en días generados (extender no les pone evento). Fila: [tipo, km a pie, min de bici, sesión, id de evento]. */
   var DIAS_EVENTO = {
     '2026-12-05': ['C', 5, 120, 'Parkrun Sugar Creek 5K (tentativo) + 1 h bici antes y 1 h después (~120 min Z2) · si hay trabajo con tu suegro: referencia de bici 1 al mediodía (15 min + 20 min a tope + 15 min + 3 km) o sólo la milla de la racha', 'parkrun_sc'],
     '2027-01-16': ['M', 1.6, 300, 'Reto Las Barrancas (San Juan Ostuncalco, 55 km, 2.250 m D+, salida 6:00): bajada abrigado comiendo 60–90 g/h + subida de 1.440 m (10,6 km al 12,8 %) a ritmo propio + milla de la racha', 'barrancas'],
     '2027-01-17': ['R', 3, 0, 'Recuperación tras Reto Las Barrancas: trote muy suave 3 km o la milla de la racha (5K Bomberos / San Pablo sólo si no corres el sábado)', 'bomberos'],
     '2027-02-06': ['M', 1.6, 240, 'Travesía Tecpanpana (Tecpán → Panajachel), MTB o ruta: por pulso, comiendo 60–90 g/h + milla de la racha', 'tecpanpana'],
-    '2027-02-07': ['B', 1.6, 150, 'Opcional: travesía de la Pana Epic Race (≈25 km, 600 m) en Z2 sin competir; si las piernas no responden, sólo la milla', 'panaepic']
+    '2027-02-07': ['B', 1.6, 150, 'Opcional: travesía de la Pana Epic Race (≈25 km, 600 m) en Z2 sin competir; si las piernas no responden, sólo la milla', 'panaepic'],
+    '2027-05-30': ['C', 21.1, 0, 'Medio Maratón de Cobán 21K: primeros 5 km a 5:50–6:00/km, después ritmo de media (5:40–5:50/km) y aprieta sólo desde el km 16; 60 g/h de carbohidrato desde el km 5, agua en cada puesto', 'coban21']
   };
   function aplicarEventosNuevos(dias) {
     dias.forEach(function (d) {
@@ -339,6 +389,10 @@
     dias.forEach(function (d) {
       if (d.evento) return;
       var r = AGENDA[d.fecha];
+      if (!r && d.fecha >= MEDIO.desde && d.fecha <= MEDIO.hasta) {
+        r = filaMedio(d.fecha);
+        if (r) { r = [r[0], r[1], r[2], r[3], r[4], 0, 0]; d.colegio = 1; d.medio = 1; }
+      }
       if (!r && d.fecha >= RUTINA_DESDE) {
         var base = RUTINA_ENE[dow(d)], conNado = d.fecha >= '2027-02-01' && dow(d) === 6;
         r = [base[0], base[1], base[2], base[3] + (conNado ? ' + natación opcional 30 min' : ''), null, 0, conNado ? 30 : 0];

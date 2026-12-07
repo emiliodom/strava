@@ -1,6 +1,6 @@
 ---
 name: strava-project-state
-description: State of the Strava training-analysis site (v0.43.2: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
+description: State of the Strava training-analysis site (v0.44.0: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
 metadata:
   type: project
 ---
@@ -144,3 +144,5 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 **v0.43.1 (2026-12-06):** domingo 6 sin bici a petición del usuario, manteniendo banda (fuerza K sólo tren superior y core), prevención lumbar y V-taper (W); el trote puede ser de noche. `aplicarVTaper` respeta un V-taper escrito en la fila de `AGENDA` (sólo pone `d.vt`): úsalo para pedir V-taper en domingos (por diseño `VT_RUT` deja el domingo libre). Semana 30 nov–5 dic: 30,1 km a pie y 7 h 44 de bici (×2,4 frente a la anterior).
 
 **v0.43.2 (2026-12-06):** la fuerza en casa (Strava `Workout`, 1 s en movimiento) la marcaba `build.mjs` como anomalía «arrancado y parado»; ahora el grupo `fuerza` con ≥ 5 min totales es válido y `normalizar` usa `elapsed_time` para él (más salvaguarda en el cliente para JSON viejos). No hay `data/raw` en este portátil: no se puede regenerar el JSON aquí; el arreglo de `build.mjs` actúa en el próximo sync del servidor (`actualizar.sh` hace `git pull` antes). El 6 dic: 5,13 km suaves (FC 121) + 20 min de fuerza; V-taper y prevención lumbar sólo se marcan a mano.
+
+**v0.44.0 (2026-12-07):** el usuario **vivirá en Retalhuleu** tras el 13 ene. Revisó el plan del club Atletas Independientes de Retalhuleu (CDAG, 17:00; ≈47 km/sem sólo a pie, 2 días de velocidad, 15K cada domingo) y aceptó adaptarlo para el **Medio Maratón de Cobán (30 may 2027)**: `MEDIO`/`MEDIO_SEM`/`filaMedio` en `ajuste.js` (9 feb–29 may, `FIN_PLAN` = 31 may; ≈33 → 52 km/sem, 1 calidad el martes, largo dom 10 → 18 km, descargas 1 mar / 22 mar Semana Santa / 19 abr, prueba 10K 25 abr, 2 bicis + 2 fuerzas; ritmo de media 5:40–5:50/km a revisar tras el 10K). El club de las 17:00 choca con el trabajo (hasta 18:00 GT antes del 14 mar): sólo algún domingo. Bloque `medio` en `entrenos.js`. 7 dic: isquiotibial izquierdo cargado tras MTB suave → milla + banda tren superior; 8 dic fácil condicional y sin series esa semana. La MTB del 7 dic aún no estaba sincronizada (confirmar en el próximo sync y completar la nota).
