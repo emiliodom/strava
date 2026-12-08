@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.48.1] — 2026-12-08
+
+### Añadido
+- Bitácora del 8 dic: bici de recuperación (16,1 km, 224 m, FC 121, esfuerzo relativo 26) fuera de plan; el trote de 4–5 km queda condicionado al isquiotibial izquierdo y se sugiere un día sin bici antes de la referencia del sábado 12.
+
 ## [0.48.0] — 2026-12-07
 
 ### Cambiado — pestañas en las secciones más largas
