@@ -350,6 +350,8 @@
   /* ---------- vista: diseño y datos visibles (preferencia local) ---------- */
   var CLAVE_VISTA = 'calVista';
   var LAYOUTS = [['cuadricula', 'Cuadrícula'], ['compacta', 'Compacta'], ['agenda', 'Agenda']];
+  var ALCANCES = [['semana', 'Semana'], ['mes', 'Mes'], ['todo', 'Todo']];
+  var SEM_OFF = 0;   // desplazamiento de la vista semanal respecto a la semana actual (no se guarda)
   var CAMPOS = [['ico', 'Iconos'], ['ses', 'Sesión'], ['rit', 'Ritmo'], ['vol', 'Volumen'], ['cum', 'Cumplimiento'], ['evt', 'Competencias']];
   var CAMPOS_DEF = { ico: 1, ses: 1, rit: 0, vol: 1, cum: 1, evt: 1 };
   function vista(ms) {
@@ -358,7 +360,9 @@
     var lay = LAYOUTS.some(function (l) { return l[0] === v.layout; }) ? v.layout : (movil ? 'agenda' : 'cuadricula');
     var mesDef = ms && ms.length ? (ms.indexOf(isoHoy().slice(0, 7)) >= 0 ? isoHoy().slice(0, 7) : ms[0]) : 'todos';
     var mes = v.mes && (v.mes === 'todos' || !ms || ms.indexOf(v.mes) >= 0) ? v.mes : mesDef;
-    return { layout: lay, mes: mes, show: Object.assign({}, CAMPOS_DEF, v.show || {}) };
+    if (mes === 'todos') mes = mesDef === 'todos' ? (ms && ms[0]) || 'todos' : mesDef;
+    var alc = ALCANCES.some(function (a) { return a[0] === v.alcance; }) ? v.alcance : (v.mes === 'todos' ? 'todo' : 'semana');
+    return { layout: lay, mes: mes, alcance: alc, show: Object.assign({}, CAMPOS_DEF, v.show || {}) };
   }
   function guardarVista(v) { App.data.setPref(CLAVE_VISTA, v); }
   function claseVista() {
@@ -381,19 +385,28 @@
   }
   function barraVista(lista) {
     var ms = mesesDe(lista || []), v = vista(ms);
-    return "<div class='calbar'>" +
+    return "<div class='cal-alc'><div class='seg-l' id='calAlc' role='tablist' aria-label='Qué parte del calendario ver'>" + ALCANCES.map(function (x) {
+        var on = v.alcance === x[0];
+        return "<button type='button' role='tab' data-alc='" + x[0] + "' aria-selected='" + on + "'>" + esc(x[1]) + '</button>';
+      }).join('') + '</div>' +
+      (ms.length > 1 ? "<div class='seg mtabs cal-mtabs' id='calMes' role='tablist' aria-label='Meses del calendario'" + (v.alcance === 'mes' ? '' : ' hidden') + '>' +
+        ms.map(function (m) {
+          var sel = v.mes === m;
+          return "<button type='button' role='tab' data-mes='" + m + "' aria-selected='" + sel + "' aria-pressed='" + sel + "'>" + esc(nombreMes(m, true)) + '</button>';
+        }).join('') + '</div>' : '') + '</div>';
+  }
+  function opcionesVista() {
+    var v = vista(), inv = App.data.pref('ordenInvertido', false);
+    return "<details class='cal-opts'><summary>Vista y leyenda</summary>" +
+      "<div class='calbar'>" +
       "<div class='seg' id='calLay' role='toolbar' aria-label='Diseño del calendario'>" + LAYOUTS.map(function (l) {
         return "<button type='button' data-lay='" + l[0] + "' aria-pressed='" + (v.layout === l[0]) + "'>" + esc(l[1]) + '</button>';
       }).join('') + '</div>' +
       "<div class='seg tg' id='calTgl' role='toolbar' aria-label='Datos visibles'>" + CAMPOS.map(function (c) {
         return "<button type='button' data-campo='" + c[0] + "' aria-pressed='" + !!v.show[c[0]] + "'>" + esc(c[1]) + '</button>';
       }).join('') + '</div></div>' +
-      (ms.length > 1 ? "<div class='seg mtabs cal-mtabs' id='calMes' role='tablist' aria-label='Meses del calendario'>" +
-        ms.map(function (m) {
-          var sel = v.mes === m;
-          return "<button type='button' role='tab' data-mes='" + m + "' aria-selected='" + sel + "' aria-pressed='" + sel + "'>" + esc(nombreMes(m, true)) + '</button>';
-        }).join('') +
-        "<button type='button' role='tab' data-mes='todos' aria-selected='" + (v.mes === 'todos') + "' aria-pressed='" + (v.mes === 'todos') + "'>Todos</button></div>" : '');
+      "<div class='ordenSel'><button type='button' id='calOrden' class='secondary outline' aria-pressed='" + (inv ? 'true' : 'false') + "' title='Orden en los días con correr y bici'>Orden en días híbridos: " + (inv ? 'invertido (voltear a la propuesta)' : 'propuesto (voltear)') + '</button></div>' +
+      leyenda() + '</details>';
   }
 
   /* ---------- piezas de una celda ---------- */
@@ -589,10 +602,29 @@
       '</div>' +
       '<p class="cal-mes-lect"><b>Lectura:</b> ' + esc(notas.join(' · ')) + '.</p></div>';
   }
+  /* una sola semana (la actual por defecto), con flechas para moverse */
+  function rejillaSemana(lista, agenda, hoy, D) {
+    var sems = semanasDe(lista); if (!sems.length) return '';
+    var base = 0;
+    sems.forEach(function (s, i) { if (s.lunes <= hoy) base = i; });
+    var idx = Math.max(0, Math.min(sems.length - 1, base + SEM_OFF)); SEM_OFF = idx - base;
+    var s = sems[idx], dom = s.dias[6].k;
+    var sub = lista.filter(function (d) { return d.fecha >= s.lunes && d.fecha <= dom; });
+    var titulo = SEM_OFF === 0 ? 'Esta semana' : SEM_OFF === 1 ? 'La próxima semana' : SEM_OFF === -1 ? 'La semana pasada' : 'Semana ' + s.num;
+    var I = App.icons;
+    return "<section class='cal-mes cal-sem'><header class='cal-mes-cab'><div><h3>" + esc(titulo) + '</h3><span>' +
+      esc(F.fecha(s.lunes) + ' – ' + F.fecha(dom)) + ' · semana ' + esc(s.num) + '</span></div>' +
+      "<nav class='semnav' aria-label='Cambiar de semana'>" +
+      "<button type='button' data-sem='-1' aria-label='Semana anterior'" + (idx === 0 ? ' disabled' : '') + '>' + I.svg('izq') + '</button>' +
+      "<button type='button' data-sem='0'" + (SEM_OFF === 0 ? ' disabled' : '') + '>Hoy</button>' +
+      "<button type='button' data-sem='1' aria-label='Semana siguiente'" + (idx === sems.length - 1 ? ' disabled' : '') + '>' + I.svg('der') + '</button></nav></header>' +
+      rejillaMes(sub, agenda, hoy, D) + '</section>';
+  }
   function rejilla(plan, lista, D) {
     var ms = mesesDe(lista), v = vista(ms), agenda = v.layout === 'agenda', hoy = isoHoy();
     var imprimir = document.body.classList.contains('imprimir-todo') || location.hash === '#imprimir';
-    var activos = (!imprimir && v.mes && v.mes !== 'todos' && ms.indexOf(v.mes) >= 0) ? [v.mes] : ms;
+    if (!imprimir && v.alcance === 'semana') return rejillaSemana(lista, agenda, hoy, D);
+    var activos = (!imprimir && v.alcance === 'mes' && ms.indexOf(v.mes) >= 0) ? [v.mes] : ms;
     return activos.map(function (m) {
       var sub = lista.filter(function (d) { return d.fecha.slice(0, 7) === m; });
       if (!sub.length) return '';
@@ -844,28 +876,21 @@
     return h`
       ${raw(U.modhead('3', 'Octubre a febrero, día por día', 'Tres caminos sobre tu calendario de octubre 2026 a febrero 2027. Toca un día para ver el detalle por deporte y registrar lo que hiciste de verdad.'))}
 
-      ${raw(racha)}
-      ${raw(hitos)}
       ${raw(bannerPausa())}
-      <div id='calCtl' role='group' aria-label='Elegir plan'>
-        ${raw(BOTONES.map(function (b) {
-          return "<button type='button' data-plan='" + b[0] + "' class='" + (plan === b[0] ? '' : 'secondary outline') + "'>" + esc(b[1]) + '</button>';
-        }).join(''))}
+      <div class='cal-top'>
+        ${raw(barraVista(lista))}
+        <div id='calCtl' role='group' aria-label='Elegir plan'>
+          ${raw(BOTONES.map(function (b) {
+            return "<button type='button' data-plan='" + b[0] + "' class='" + (plan === b[0] ? '' : 'secondary outline') + "'>" + esc(b[1]) + '</button>';
+          }).join(''))}
+        </div>
       </div>
-      <div class='ordenSel'>
-        <button type='button' id='calOrden' class='secondary outline' aria-pressed='${App.data.pref('ordenInvertido', false) ? 'true' : 'false'}' title='Orden en los días con correr y bici'>Orden en días híbridos: ${App.data.pref('ordenInvertido', false) ? 'invertido (voltear a la propuesta)' : 'propuesto (voltear)'}</button>
-        <button type='button' id='calBuscar' class='secondary outline'>Buscar entrenos ›</button>
-        <button type='button' id='calPdfMes' class='secondary outline'>PDF del mes</button>
-        <button type='button' id='calPdfCentro' class='secondary outline'>Centro de PDFs ›</button>
-      </div>
-      <p class='lede'>${esc(info.resumen)}</p>
-      ${raw(panelAjustes(plan))}
-
-      ${raw(barraVista(lista))}
-      ${raw(leyenda())}
       <div id='calGrid' class='${claseVista()}'>${raw(rejilla(plan, lista, D))}</div>
-      <p><small>Las actividades de Strava marcan automáticamente los días pasados y completan el plan vs. real. Toca cualquier día para ver el detalle o añadir una nota; el registro manual se guarda sólo en este navegador.</small></p>
+      ${raw(panelAjustes(plan))}
+      ${raw(opcionesVista())}
 
+      ${raw(U.tabs('cal', [
+        ['vas', 'Cómo vas', racha + hitos + h`
       ${raw(resumenReciente(D, lista))}
       ${raw(secCalidad)}
       ${raw(U.kpis([
@@ -877,6 +902,30 @@
         U.kpi('Días con actividad', F.num(lista.filter(function (d) { return d.real; }).length, 0), 'Strava o registro manual')
       ]))}
 
+`],
+        ['comp', 'Competencias', h`
+      ${raw(P.CONFLICTOS.map(function (c) { return U.note(c.titulo, esc(c.texto), c.nivel); }).join(''))}
+
+      ${raw(U.tabla(
+        [{ t: 'Fecha' }, { t: 'Competencia' }, { t: 'Prioridad' }, { t: 'Lugar' }, { t: 'Qué dice el plan activo' }, { t: 'Añadir' }],
+        filasEv, { pie: 'Prioridad A es la carrera del año: todo lo demás se subordina a ella.' }
+      ))}
+
+`],
+        ['caminos', 'Los tres caminos', h`
+      <p class='lede'>${esc(info.resumen)}</p>
+      ${raw(gAcwr)}
+      ${raw(gMono)}
+
+      ${raw(U.coach('La diferencia entre los tres caminos', `
+        <p>La ruta estructurada prioriza llegar entero al objetivo A de cada bloque (como el Reto Las Barrancas el 16 de enero) y cuida la progresión del 8 % semanal con semanas de descarga cada cuatro.</p>
+        <p>La ruta intermedia mete más calidad —HIIT, sprints, FTP y montaña fuerte— conservando un día suave y descargas cada cuatro semanas. Es el punto medio que más entrena sin disparar el riesgo.</p>
+        <p>El camino brutal sube el volumen a pie y en bici casi a diario sin descargas reales: arriba ves cómo el ACWR proyectado pasa de 1,5 en las semanas más cargadas, cuando vienes de ${F.num(D.habitos.maxRachaSinDescanso, 0)} días seguidos sin descanso.</p>
+        <p class='lede'>Si eliges el camino brutal, la regla de seguridad es innegociable: si el ritmo fácil sale 30 s/km más lento de lo normal o sube el pulso en reposo, el día siguiente pasa a recuperación.</p>`))}
+
+`],
+        ['exp', 'Exportar', h`
+      <div class='ordenSel'><button type='button' id='calBuscar' class='secondary outline'>Buscar entrenos ›</button><button type='button' id='calPdfMes' class='secondary outline'>PDF de la vista</button><button type='button' id='calPdfCentro' class='secondary outline'>Centro de PDFs ›</button></div>
       <div id='calExp' role='group'>
         <button type='button' data-exp='ics'>Descargar .ics</button>
         <button type='button' data-exp='csv' class='secondary'>Descargar .csv</button>
@@ -888,23 +937,8 @@
         '<b>Apple Calendar / Outlook:</b> abre el .ics con doble clic.'))}
 
       ${raw(U.acc('Horario y rutinas en que se basa el plan', '<p>Cada día tiene su pestaña «Horario». El trabajo es de 8:00 a 17:00 de Utah. Hasta el 1 de nov (verano de Utah): mañana 5:30–6:45. Del 2 al 24 de nov: trabajo 9:00–18:00 de Guatemala, mañana 5:30–8:30. En Charlotte (25 nov–13 ene, trabajo 10:00–19:00 allá): correr por la mañana entre 6:00 y 9:30, bici al mediodía del fin de semana por el frío y fuerza sin pesas (K: peso corporal; O: boxeo de sombra). Desde el 15 ene, rutina del colegio: correr 5:00–6:00 y la bici de noche (14 ene, día suave de vuelta). Las «fuerza A/B/C» son rutinas en casa; la C es boxeo. Las tres zonas horarias, en la página Horarios.</p>'))}
-      <h3>Competencias del bloque</h3>
-      ${raw(P.CONFLICTOS.map(function (c) { return U.note(c.titulo, esc(c.texto), c.nivel); }).join(''))}
-
-      ${raw(U.tabla(
-        [{ t: 'Fecha' }, { t: 'Competencia' }, { t: 'Prioridad' }, { t: 'Lugar' }, { t: 'Qué dice el plan activo' }, { t: 'Añadir' }],
-        filasEv, { pie: 'Prioridad A es la carrera del año: todo lo demás se subordina a ella.' }
-      ))}
-
-      <h3>Lo que cuesta cada camino</h3>
-      ${raw(gAcwr)}
-      ${raw(gMono)}
-
-      ${raw(U.coach('La diferencia entre los tres caminos', `
-        <p>La ruta estructurada prioriza llegar entero al objetivo A de cada bloque (como el Reto Las Barrancas el 16 de enero) y cuida la progresión del 8 % semanal con semanas de descarga cada cuatro.</p>
-        <p>La ruta intermedia mete más calidad —HIIT, sprints, FTP y montaña fuerte— conservando un día suave y descargas cada cuatro semanas. Es el punto medio que más entrena sin disparar el riesgo.</p>
-        <p>El camino brutal sube el volumen a pie y en bici casi a diario sin descargas reales: arriba ves cómo el ACWR proyectado pasa de 1,5 en las semanas más cargadas, cuando vienes de ${F.num(D.habitos.maxRachaSinDescanso, 0)} días seguidos sin descanso.</p>
-        <p class='lede'>Si eliges el camino brutal, la regla de seguridad es innegociable: si el ritmo fácil sale 30 s/km más lento de lo normal o sube el pulso en reposo, el día siguiente pasa a recuperación.</p>`))}
+      <p><small>Las actividades de Strava marcan automáticamente los días pasados y completan el plan vs. real. Toca cualquier día para ver el detalle o añadir una nota; el registro manual se guarda sólo en este navegador.</small></p>`]
+      ]))}
 
       <dialog id='calDlg'>
         <article>
@@ -975,7 +1009,7 @@
     var btnPdfM = root.querySelector('#calPdfMes');
     if (btnPdfM) btnPdfM.addEventListener('click', function () {
       if (!App.pdfs) { location.hash = '#pdfs'; return; }
-      var plan = planActivo(), m = vista(mesesDe(dias(plan))).mes;
+      var plan = planActivo(), vv = vista(mesesDe(dias(plan))), m = vv.alcance === 'todo' ? 'todos' : vv.mes;
       App.pdfs.vistaPrevia(m && m !== 'todos'
         ? { alcance: 'mes', valor: m, plan: plan }
         : { alcance: 'nivel', valor: plan, plan: plan });
@@ -992,6 +1026,18 @@
       var v = vista(), k = b.getAttribute('data-campo'); v.show[k] = v.show[k] ? 0 : 1; guardarVista(v);
       b.setAttribute('aria-pressed', !!v.show[k]);
       root.querySelector('#calGrid').className = claseVista();
+    });
+    var ca = root.querySelector('#calAlc');
+    if (ca) ca.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-alc]'); if (!b) return;
+      var v = vista(); v.alcance = b.getAttribute('data-alc'); guardarVista(v); SEM_OFF = 0;
+      App.$('#calAlc button', root).forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      var mt = root.querySelector('#calMes'); if (mt) mt.hidden = v.alcance !== 'mes';
+      repintar();
+    });
+    root.querySelector('#calGrid').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-sem]'); if (!b) return;
+      var d = +b.getAttribute('data-sem'); SEM_OFF = d === 0 ? 0 : SEM_OFF + d; repintar();
     });
     var cm = root.querySelector('#calMes');
     if (cm) cm.addEventListener('click', function (ev) {

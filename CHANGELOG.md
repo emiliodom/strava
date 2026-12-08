@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.46.0] — 2026-12-07
+
+### Cambiado — calendario por semana y pestañas
+- **El calendario abre en la semana actual** (`calendario.js`: `rejillaSemana`, `SEM_OFF`): selector **Semana · Mes · Todo** (preferencia `calVista.alcance`), flechas ‹ Hoy › para moverse, y en pantalla grande la semana entera cabe sin desplazarse, con celdas altas que muestran la sesión completa. Los meses sólo aparecen en «Mes»; el PDF y la impresión siguen sacando todos.
+- Cabecera compacta: alcance a la izquierda y plan (estructurada / intermedia / brutal) a la derecha en la misma fila. Diseño, datos visibles, orden de los días híbridos y leyenda pasan a un desplegable «Vista y leyenda».
+- **Pestañas debajo del calendario**: Cómo vas (racha, hitos, últimos 7 días, calidad, KPI) · Competencias · Los tres caminos (descripción del plan, ACWR, monotonía, veredicto) · Exportar (.ics/.csv, PDF, buscar).
+- **`App.ui.tabs(id, [[clave, etiqueta, html]])`** (`ui.js`): pestañas reutilizables con teclado (flechas), pestaña recordada por id y todos los paneles con título al imprimir.
+
 ## [0.45.1] — 2026-12-07
 
 ### Corregido — pase móvil (360 px, las 11 páginas)

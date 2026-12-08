@@ -274,3 +274,73 @@ main summary{padding-block:.55rem}
   .hero-race{gap:.4rem;font-size:.66rem}
   .hero-race b{font-size:2rem}
 }
+
+/* =====================================================================
+   PESTAÑAS Y CALENDARIO SEMANAL (v0.46.0)
+   ===================================================================== */
+/* pestañas de módulo (App.ui.tabs): subrayado editorial, deslizable en móvil */
+.tabs{margin:2.5rem 0 1rem}
+.tabs-bar{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--filete);margin-bottom:1.5rem}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tabs-bar>button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;padding:.8rem 0 .7rem;font-size:.86rem;font-weight:500;color:var(--suave);
+  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;min-height:2.75rem}
+.tabs-bar>button:hover{color:var(--tinta)}
+.tabs-bar>button[aria-selected=true]{color:var(--tinta);font-weight:600;border-bottom-color:var(--ascua)}
+.tabs-bar>button:focus-visible{outline:2px solid var(--ascua);outline-offset:2px}
+.tabs-pt{display:none}
+.tabs-p>:first-child+*{margin-top:0}
+
+/* alcance del calendario: Semana · Mes · Todo */
+.cal-alc{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin:1.5rem 0 1rem}
+.seg-l{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(4.5rem,auto);border:1px solid var(--filete);border-radius:.5rem;overflow:hidden}
+.seg-l>button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:.55rem 1rem;font-size:.84rem;font-weight:500;color:var(--suave);min-height:2.5rem}
+.seg-l>button+button{border-left:1px solid var(--filete)}
+.seg-l>button[aria-selected=true]{background:var(--tinta);color:var(--papel);font-weight:600}
+.seg-l>button:focus-visible{outline:2px solid var(--ascua);outline-offset:-2px}
+.cal-alc .cal-mtabs{margin:0}
+.cal-mtabs[hidden]{display:none}
+
+/* semana actual: cabecera con navegación y celdas altas que muestran toda la sesión */
+.cal-sem .cal-mes-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;border-bottom:1px solid var(--filete);padding-bottom:.75rem;margin-bottom:1rem}
+.cal-sem .cal-mes-cab h3{margin:0;font-size:clamp(1.5rem,5vw,2rem)}
+.cal-sem .cal-mes-cab span{font-size:.8rem;color:var(--suave)}
+.semnav{display:flex;gap:.35rem}
+.semnav button{margin:0;width:auto;display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;min-height:2.5rem;padding:.3rem .7rem;
+  background:transparent;border:1px solid var(--filete);color:var(--tinta);--pico-color:var(--tinta);font-size:.8rem;font-weight:500}
+.semnav button:hover:not([disabled]){background:var(--sup2)}
+.semnav button[disabled]{opacity:.35;cursor:default}
+.semnav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){
+  .cal-sem .g8{grid-template-columns:repeat(7,minmax(0,1fr)) 64px;min-width:0;gap:8px}
+  .cal-sem .c{min-height:15rem;padding:.7rem .65rem}
+  .cal-sem .c .p-ses{-webkit-line-clamp:7;font-size:.8rem;line-height:1.4}
+}
+
+/* opciones de vista y leyenda, plegadas */
+.cal-opts{margin:1.25rem 0 0;border-top:1px solid var(--filete)}
+.cal-opts>summary{font-size:.78rem;font-weight:500;color:var(--suave);list-style:none;cursor:pointer;padding:.85rem 0}
+.cal-opts>summary::-webkit-details-marker{display:none}
+.cal-opts>summary::after{content:' +';color:var(--ascua)}
+.cal-opts[open]>summary::after{content:' −'}
+.cal-opts .calbar,.cal-opts .ordenSel{margin-bottom:.75rem}
+
+/* impresión: todos los paneles, con su título */
+@media print{.tabs-bar,.cal-alc,.cal-opts>summary,.semnav{display:none!important}.tabs-p[hidden]{display:block!important}.tabs-pt{display:block}.cal-opts{display:block}}
+body.imprimir-todo .tabs-p[hidden]{display:block!important}
+body.imprimir-todo .tabs-pt{display:block}
+body.imprimir-todo .tabs-bar{display:none}
+/* cabecera del calendario compacta: alcance a la izquierda, plan a la derecha */
+.cal-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.5rem;margin:1.25rem 0 1.25rem}
+.cal-top .cal-alc{margin:0;order:1}
+.cal-top #calCtl{order:2;margin:0;max-width:27rem}
+.cal-top #calCtl>button{min-height:2.5rem;font-size:.8rem}
+.cal-top .cal-mtabs{order:3;flex-basis:100%}
+.cal-mes-cab h3{text-transform:none}
+.cal-mes:not(.cal-sem) .cal-mes-cab h3{text-transform:capitalize}
+@media(min-width:900px){.vista .cal-sem .c .p-ses{-webkit-line-clamp:10}}
+.cal-opts>summary::after{background-image:none!important;width:auto!important;height:auto!important;float:none!important;transform:none!important;margin:0!important}
+#calGrid+.ajustes{margin-top:1.5rem}
+@media(max-width:899px){.cal-top #calCtl{max-width:none;flex-basis:100%}.cal-alc{width:100%}.seg-l{width:100%;grid-auto-columns:minmax(0,1fr)}}
+.cal-sem .ag-sem>header>b,.cal-sem .ag-sem>header>span:not(.kmw){display:none}
+.cal-sem .ag-sem>header{justify-content:flex-end}
+.cal-opts>summary::after{display:inline!important}
