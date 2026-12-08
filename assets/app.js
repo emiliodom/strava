@@ -21,14 +21,36 @@
   var MODELO = null, MODS = {}, PAGINA = null;
 
   /* ---------- tema ---------- */
-  function aplicarTema(t) {
+  /* Tema: claro, oscuro o automático (sigue al sistema). Preferencia 'tema' = 'light' | 'dark' | 'auto'. */
+  var TEMAS = [['light', 'sol', 'Claro'], ['dark', 'luna', 'Oscuro'], ['auto', 'auto', 'Automático (sistema)']];
+  var MQ_OSCURO = global.matchMedia ? global.matchMedia('(prefers-color-scheme: dark)') : null;
+  function modoTema() { var t = App.data.pref('tema', 'auto'); return t === 'light' || t === 'dark' ? t : 'auto'; }
+  function aplicarTema() {
+    var modo = modoTema(), t = modo === 'auto' ? (MQ_OSCURO && MQ_OSCURO.matches ? 'dark' : 'light') : modo;
     document.documentElement.setAttribute('data-theme', t);
-    var b = $('#tm'); if (b) { b.innerHTML = App.icons.svg(t === 'dark' ? 'sol' : 'luna'); b.setAttribute('aria-label', t === 'dark' ? 'Modo claro' : 'Modo oscuro'); }
+    App.$$('#tm [data-tema]').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-tema') === modo)); });
   }
   function iniciarTema() {
-    var t = App.data.pref('tema', null);
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    aplicarTema(t);
+    var box = $('#tm');
+    if (box) {
+      box.innerHTML = TEMAS.map(function (x) {
+        return "<button type='button' role='radio' data-tema='" + x[0] + "' aria-label='Tema " + x[2].toLowerCase() + "' title='" + x[2] + "'>" + App.icons.svg(x[1]) + '</button>';
+      }).join('');
+      box.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-tema]'); if (!b) return;
+        var k = b.getAttribute('data-tema');
+        // en móvil sólo se ve la opción activa: tocarla pasa a la siguiente
+        if (b.getAttribute('aria-checked') === 'true' && global.matchMedia('(max-width:899px)').matches) {
+          var i = TEMAS.map(function (x) { return x[0]; }).indexOf(k); k = TEMAS[(i + 1) % TEMAS.length][0];
+        }
+        App.data.setPref('tema', k); aplicarTema();
+      });
+    }
+    if (MQ_OSCURO) {
+      var cambio = function () { if (modoTema() === 'auto') aplicarTema(); };
+      MQ_OSCURO.addEventListener ? MQ_OSCURO.addEventListener('change', cambio) : MQ_OSCURO.addListener(cambio);
+    }
+    aplicarTema();
   }
 
   /* ---------- navegación por páginas ---------- */
@@ -245,10 +267,6 @@
     iniciarMarca();
     iniciarTema();
     iniciarPlegado();
-    $('#tm').addEventListener('click', function () {
-      var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      App.data.setPref('tema', t); aplicarTema(t);
-    });
     iniciarPerfil();
     iniciarImprimir();
     global.addEventListener('resize', medirCabecera);

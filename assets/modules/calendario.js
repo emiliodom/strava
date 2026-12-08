@@ -1031,7 +1031,7 @@
     if (ca) ca.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-alc]'); if (!b) return;
       var v = vista(); v.alcance = b.getAttribute('data-alc'); guardarVista(v); SEM_OFF = 0;
-      App.$('#calAlc button', root).forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      App.$$('#calAlc button', root).forEach(function (x) { x.setAttribute('aria-selected', x === b); });
       var mt = root.querySelector('#calMes'); if (mt) mt.hidden = v.alcance !== 'mes';
       repintar();
     });

@@ -344,3 +344,19 @@ body.imprimir-todo .tabs-bar{display:none}
 .cal-sem .ag-sem>header>b,.cal-sem .ag-sem>header>span:not(.kmw){display:none}
 .cal-sem .ag-sem>header{justify-content:flex-end}
 .cal-opts>summary::after{display:inline!important}
+
+/* selector de tema: Claro · Oscuro · Auto (en móvil, un solo botón que rota) */
+#tm{display:inline-flex;align-items:stretch;gap:0;padding:0!important;min-width:0!important;min-height:0!important;margin:0;border:1px solid var(--filete);border-radius:.45rem;overflow:hidden;background:transparent}
+#tm:hover{background:transparent}
+#tm>button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;color:var(--suave)}
+#tm>button+button{border-left:1px solid var(--filete)}
+#tm>button:hover{color:var(--tinta);background:var(--sup2)}
+#tm>button[aria-checked=true]{color:var(--tinta);background:var(--sup2)}
+#tm>button:focus-visible{outline:2px solid var(--ascua);outline-offset:-2px}
+#tm svg{width:16px;height:16px}
+@media(max-width:899px){
+  #tm>button{width:2.5rem;height:2.5rem}
+  #tm>button:not([aria-checked=true]){display:none}
+  #tm>button[aria-checked=true]{background:transparent}
+}
+@media(max-width:1439px){#btnPdf span,#btnPerfil span{display:none}#btnPdf,#btnPerfil{padding:.42rem;min-width:2.15rem;justify-content:center}}

@@ -3,6 +3,15 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.46.1] — 2026-12-07
+
+### Añadido
+- **Selector de tema Claro · Oscuro · Auto** (`app.js`: `TEMAS`, `modoTema`; icono `auto` en `icons.js`). «Auto» sigue al sistema y cambia en vivo; es el valor por defecto. En escritorio son tres botones (`#tm`, `role=radiogroup`); en móvil se ve sólo el activo y tocarlo pasa al siguiente.
+
+### Corregido
+- Botones de alcance del calendario: no se marcaba la pestaña elegida (`App.$` en vez de `App.$$`).
+- PDF y Perfil sólo con icono por debajo de 1440 px para que quepa toda la navegación.
+
 ## [0.46.0] — 2026-12-07
 
 ### Cambiado — calendario por semana y pestañas
