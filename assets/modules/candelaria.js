@@ -108,21 +108,20 @@
         U.kpi('Fresco, lluvias 2026', vl ? F.num(vl, 1) + ' km/h' : '—', fl.length + ' pasadas (may–oct)', 'info'),
         U.kpi('Última (' + F.fecha(ult.f) + ')', F.num(ult.v, 1) + ' km/h', 'con ' + F.num(ult.h7, 0) + ' h y ' + F.num(ult.m7, 0) + ' m de bici en los 7 días previos', ult.grupo === 'cargado' ? 'warn' : '')
       ]) +
-      grafica(P) +
+      U.tabs('candelaria', [['datos', 'Tus datos', grafica(P) +
       U.coach('Qué dicen tus datos', '<p><b>No es una caída lineal.</b> Las pasadas rápidas son de temporada seca y llegando fresco: en 2026, ' + (vs ? F.num(vs, 1) : '—') + ' km/h de media en ene–abr frente a ' + (vl ? F.num(vl, 1) : '—') + ' km/h en may–oct con la misma frescura. Tus mejores marcas (nov 2024, mar y abr 2026) caen todas en temporada seca y con menos de 4 h de bici en la semana previa.</p>' +
         '<p><b>La del ' + F.fecha(ult.f) + ' no mide tu forma:</b> llegaste con ' + F.num(ult.h7, 0) + ' h y ' + F.num(ult.m7, 0) + ' m de bici en 7 días' + (ult.f === '2026-11-06' ? ' (los 100 km incluidos)' : '') + ', ' + (rango === 1 ? 'la semana previa más cargada de todas tus pasadas' : 'una de las semanas previas más cargadas de todas tus pasadas') + ', a las ' + ult.hora + ':00' + (ult.hr ? '' : ' y sin banda de pulso') + '. Las pasadas con 10 h o 2.500 m o más en la semana previa promedian ' + (vc ? F.num(vc, 1) : '—') + ' km/h, ' + (vs && vc ? F.num(vs - vc, 1) + ' km/h menos que las frescas de temporada seca' : '') + '.</p>' +
-        '<p><b>Lo que sí parece real:</b> en lluvias, aun fresco, vas ' + (vs && vl ? F.num(vs - vl, 1) : '—') + ' km/h más lento que en seca. Parte es el camino (barro y tierra suelta frenan mucho más que el asfalto o la tierra seca); otra parte puede ser forma, y hoy no se puede separar porque casi nunca la mediste en las mismas condiciones. Tu volumen mensual de bici apenas cambió en el año (15–27 h), así que lo que falta no son horas: es intensidad estructurada, fuerza y llegar fresco a la prueba.</p>') +
-      '<h3>Cómo volver a los 20 km/h</h3>' +
-      "<ol class='pasos'>" +
+        '<p><b>Lo que sí parece real:</b> en lluvias, aun fresco, vas ' + (vs && vl ? F.num(vs - vl, 1) : '—') + ' km/h más lento que en seca. Parte es el camino (barro y tierra suelta frenan mucho más que el asfalto o la tierra seca); otra parte puede ser forma, y hoy no se puede separar porque casi nunca la mediste en las mismas condiciones. Tu volumen mensual de bici apenas cambió en el año (15–27 h), así que lo que falta no son horas: es intensidad estructurada, fuerza y llegar fresco a la prueba.</p>')
+      ], ['volver', 'Cómo volver a los 20 km/h', "<ol class='pasos'>" +
       '<li><b>Mídela bien.</b> Una prueba cada 4–6 semanas en las mismas condiciones: con menos de 6 h y 1.500 m de bici en los 7 días previos y el día anterior suave, a la misma hora que tus mejores marcas (17:00–19:00), con la banda de pulso, la misma presión de llantas y anotando si llovió. La primera está en el calendario el <b>sábado 23 ene 2027</b>, ya en temporada seca y de vuelta de Charlotte. Meta: 19,5 km/h en enero y 20,6 km/h en marzo–abril.</li>' +
       '<li><b>Dos sesiones de calidad por semana, el resto suave.</b> Una de intervalos cortos (3 series de 13 × 30 s fuerte / 15 s suave) y otra de subidas largas a umbral (4–5 × 6–8 min). Lo demás, de verdad en Z2. Rodar casi siempre a ritmo «medio» es lo que estanca.</li>' +
       '<li><b>Fuerza pesada dos veces por semana.</b> Sentadilla, peso muerto rumano y búlgara pesadas (4–8 repeticiones), separadas de los intervalos. En Charlotte, sin pesas, mantén la versión unilateral con lastre; en enero vuelve a cargar.</li>' +
       '<li><b>Menos kilos, sin comer de menos los días clave.</b> En la subida manda la relación vatios/kg. Bajar 5 kg (de ' + masa + ' kg de ciclista y bici) acelera las subidas un ' + F.num(5 / (masa - 5) * 100, 0) + ' % a igual potencia: en esta ruta, unos ' + F.num(ganancia * 100, 1) + ' %, ≈ +' + F.num(17.3 * ganancia, 1) + ' km/h (estimación física, no medida). El déficit va en días suaves; el día de calidad y el de prueba comes lo que gastas.</li>' +
       '<li><b>Una semana de descarga cada 3–4.</b> Baja el volumen un 40–60 % y mantén la intensidad; así llegas fresco a la prueba y a las carreras.</li>' +
       '<li><b>La bici también cuenta.</b> Presión revisada antes de salir, cadena limpia y lubricada, frenos que no rocen. En MTB, una llanta lisa rueda un 21 % más fácil que una de tacos: si la ruta es casi toda asfalto o tierra compacta, la llanta puede valer más que semanas de entreno.</li>' +
-      '</ol>' +
-      U.acc('Todas las pasadas de 2026', tabla(P)) +
-      (refs ? '<h3>La evidencia</h3>' + refs : '') +
+      '</ol>'],
+      ['pasadas', 'Pasadas de 2026', tabla(P)],
+      ['evid', 'La evidencia', refs]]) +
       "<p><small>Clasificación: temporada seca = nov–abr, lluvias = may–oct (Retalhuleu); «cargado» = 10 h o 2.500 m de bici o más en los 7 días previos. Las pasadas de 2024–2025 vienen de la gráfica de Strava porque el archivo empieza en 2026. Las estimaciones de peso usan 77 kg (escaneo del 6 oct) y una bici de ~14 kg.</small></p>";
   }
 

@@ -3,6 +3,16 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.48.0] — 2026-12-07
+
+### Cambiado — pestañas en las secciones más largas
+- **Últimos 15 días**: una semana a la vez (Esta semana · Semana pasada · …) en vez de los 23 días desplegados (de ≈13 300 a ≈1 600 px).
+- **Tu 2026**: Lecciones · Decisiones 2027 · Gráficas · Eventos · Pronósticos (de ≈5 300 a ≈1 200 px).
+- **Ruta Candelaria**: Tus datos · Cómo volver a los 20 km/h · Pasadas de 2026 · La evidencia.
+- **Comida**: Calendario (sólo desde el mes actual) · Esta semana · Reglas.
+- **Pie, espalda y equilibrio**: todos los desplegables cerrados por defecto.
+- Veredictos largos (`.coach` > 900 caracteres) se pliegan por altura con desvanecido y «Leer más», salvo dentro de una pestaña; el texto del veredicto vuelve a la sans para leerse mejor.
+
 ## [0.47.0] — 2026-12-07
 
 ### Cambiado — una sección a la vez

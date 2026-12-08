@@ -373,3 +373,12 @@ main>section.oc{display:none}
 @media print{main>section.oc:not(.off){display:block}}
 body.imprimir-todo main>section.oc{display:block}
 main>section+section{border-top:0}
+
+/* veredictos: sans legible; los muy largos se pliegan por altura */
+.coach p{font-family:var(--f-ui);font-size:.98rem;line-height:1.65}
+.coach>p:first-of-type{font-size:1.02rem}
+.coach.plegado.pl-alto{display:block;-webkit-line-clamp:unset;max-height:17rem;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+.coach.pl-alto+.leer-mas{margin-top:-1.2rem}
+@media print{.coach.plegado.pl-alto{max-height:none;-webkit-mask-image:none;mask-image:none}}
+body.imprimir-todo .coach.plegado.pl-alto{max-height:none;-webkit-mask-image:none;mask-image:none}

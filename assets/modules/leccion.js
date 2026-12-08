@@ -184,15 +184,15 @@
     var X = datos(D);
     return U.modhead('25', 'Tu 2026: lecciones y pronósticos', 'Lo que dicen tus datos de este año, calculado en vivo, y lo que es razonable esperar en las próximas carreras y al cerrar el año.') +
       kpis(X) +
-      U.coach('Siete lecciones del año', '<ol>' +
+      U.tabs('leccion', [['lecc', 'Lecciones', U.coach('Siete lecciones del año', '<ol>' +
         '<li><b>La constancia es tu superpoder.</b> Casi no hay día sin trote y la bici nunca baja de ~15 h al mes. Esa base es la que hizo posible el salto de noviembre.</li>' +
         '<li><b>El volumen funcionó.</b> Entre Senderos frente a la Travesía entre Fincas: misma FC 158, 41 % más distancia, 14 % más velocidad y 36 min más. Eso es durabilidad' + c('maunder') + '.</li>' +
         '<li><b>En bici te falta el «fácil».</b> Casi todas tus horas con banda caen en FC media de 135–149. Más salidas a FC < 135 dejarían frescura para que lo duro sea más duro' + c('seiler') + '.</li>' +
         '<li><b>Compites mucho.</b> Unos dos eventos al mes, y en noviembre cuatro en 15 días. Cada uno cuesta 3–4 días entre víspera y recuperación; elige 4–6 carreras A al año y el resto como entreno.</li>' +
         '<li><b>A pie eres más rápido de lo que dice tu volumen.</b> El 5K del 20 nov en 24:00 (4:48/km, VDOT ≈ 40) y los 4,6 km a 4:46 del 4 oct muestran velocidad; lo que falta es resistencia: la tirada más larga reciente es de 6 km y en octubre hubo un golpe. Sube los kilómetros despacio' + c('lauersen') + '. Ojo: el «10K a 6:19» del 16 oct incluía una parada de ~12 min en el km 2.</li>' +
         '<li><b>La fuerza llegó tarde.</b> Casi toda está en octubre y noviembre. Mantenerla todo el año (incluso sin pesas en Charlotte) es la mejora más barata que te queda' + c('ronnestadMujika') + '.</li>' +
-        '<li><b>Comer es entrenar.</b> El déficit siguió en pleno bloque fuerte y en Entre Senderos comiste poco: dos decisiones que cuestan rendimiento' + c('mountjoy', 'jeukendrup') + '.</li></ol>') +
-      U.coach('Decisiones para 2027 (lo que concluimos)', '<ol>' +
+        '<li><b>Comer es entrenar.</b> El déficit siguió en pleno bloque fuerte y en Entre Senderos comiste poco: dos decisiones que cuestan rendimiento' + c('mountjoy', 'jeukendrup') + '.</li></ol>')
+      ], ['dec', 'Decisiones 2027', U.coach('Decisiones para 2027 (lo que concluimos)', '<ol>' +
         '<li><b>Bici para el volumen, carrera para la velocidad.</b> A pie ya tienes un 5K de 23:56 (VDOT ≈ 40, umbral ≈ 5:04/km); lo que falta es resistencia. Metas: 10K por debajo de 47 min en 2027 y de 45 en 2028; en bici, conocer tu FTP real y acercarte a 3,3 W/kg en 2–3 años (Guía › Bici o correr).</li>' +
         '<li><b>Fácil de verdad en bici:</b> la mayoría de las salidas por debajo de FC 135 y dos sesiones duras de verdad por semana' + c('seiler') + '.</li>' +
         '<li><b>Medir:</b> referencias de bici en el Greenway (12 dic y 2 ene, al mediodía por el frío), 5K contrarreloj (7 ene), Candelaria (23 ene) y FTP de 20 min en subida (30 ene, con la calculadora de la Guía). Repetir cada 6–8 semanas.</li>' +
@@ -201,13 +201,13 @@
         '<li><b>Comer y dormir para absorberlo:</b> 60–90 g/h de carbohidrato en salidas largas, sin déficit en los bloques duros y 7–8 h de sueño' + c('jeukendrup', 'mountjoy') + '.</li>' +
         '<li><b>Durabilidad a pie:</b> el 15K del 21 nov fue tu mejor marca, pero del 5K al 15K perdiste mucho más de lo normal y acabaste con los cuádriceps cargados. Una tirada larga por semana que crezca poco a poco, bajadas y sentadilla búlgara para el cuádriceps, y el día de una carrera a pie, la bici sólo suave.</li>' +
         '<li><b>Ultra a pie, paso a paso:</b> Medio Maratón de Cobán (30 may), Challenge Cobán (5 sep; la etapa de trail en 3 h 30–4 h 30, no 7 h 20) y, si pasas las pruebas de «listo», el primer 50K en noviembre (UTG Antigua) u octubre (UTAM). Maratón en 2028 y 100K hacia 2030. Detalle en Guía › Ultra y Metas › Temporada 2027.</li>' +
-        '<li><b>Fuerza todo el año:</b> 1–2 sesiones por semana, la barra de dominadas por niveles y la prevención lumbar' + c('ronnestadMujika') + '.</li></ol>') +
-      U.acc('El año en gráficas', graficasAno(X), true) +
-      U.acc('Volumen por mes', graficas(X)) +
-      U.acc('¿Polarizado o gris? Tu intensidad', intensidad(X)) +
-      U.acc('Trotes fáciles: pulso y ritmo por mes', trotes(X)) +
-      U.acc('Eventos del año (' + X.eventos.length + ')', eventos(X)) +
-      U.acc('Pronósticos', pronosticos(X), true);
+        '<li><b>Fuerza todo el año:</b> 1–2 sesiones por semana, la barra de dominadas por niveles y la prevención lumbar' + c('ronnestadMujika') + '.</li></ol>')
+      ], ['graf', 'Gráficas', graficasAno(X) +
+        U.acc('Volumen por mes', graficas(X)) +
+        U.acc('¿Polarizado o gris? Tu intensidad', intensidad(X)) +
+        U.acc('Trotes fáciles: pulso y ritmo por mes', trotes(X))],
+      ['ev', 'Eventos (' + X.eventos.length + ')', eventos(X)],
+      ['pron', 'Pronósticos', pronosticos(X)]]);
   }
 
   App.mods.push({ id: 'leccion', nom: 'Tu 2026', tab: 'Tu 2026', icono: 'M4 20V10M10 20V4M16 20v-8M22 20H2', render: render });

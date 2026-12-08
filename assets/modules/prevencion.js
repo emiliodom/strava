@@ -44,7 +44,7 @@
         '<li>¿Bota, zapato rígido o vendaje? ¿Cuántos días sin apoyar?</li>' +
         '<li>¿Puedo nadar? ¿Puedo pedalear (el pedal presiona el antepié) y con qué calzado?</li>' +
         '<li>¿Cuándo caminar sin dolor, cuándo trotar y qué señales me hacen parar?</li>' +
-        '<li>¿Qué analgésicos son seguros para mí? ¿Calcio y vitamina D?</li></ul>'), true) +
+        '<li>¿Qué analgésicos son seguros para mí? ¿Calcio y vitamina D?</li></ul>'), false) +
 
       U.acc('Analgésicos de venta libre: qué suele usarse y qué cuidar', C('Primero paracetamol; el ibuprofeno con criterio',
         '<p><b>Información general para adultos sanos, no una receta.</b> Lee la etiqueta (los nombres comerciales cambian: busca el principio activo) y confirma con el médico o el farmacéutico, sobre todo si tomas otros medicamentos.</p>' +
@@ -85,7 +85,7 @@
         '<li><b>Ajuste:</b> un sillín demasiado alto o muy atrás, o un alcance largo, obligan a la zona lumbar a estirarse. Pide una revisión de la altura del sillín, su retroceso y la longitud de la potencia: es la solución más barata si el dolor se repite.</li>' +
         '<li><b>Activa la espalda</b> con la rutina de abajo antes de una rodada larga y repítela al terminar.</li></ul>' +
         rutina('P', 'Rutina «espalda baja y cadera»') +
-        '<p><small>Todo debe sentirse bien. Si un movimiento duele, reduce el rango o sáltalo.</small></p>'), true) +
+        '<p><small>Todo debe sentirse bien. Si un movimiento duele, reduce el rango o sáltalo.</small></p>'), false) +
 
       U.acc('Calambres: qué dice la evidencia y qué hacer', C('Sobre todo fatiga, y también sodio y calor',
         '<p>La explicación más sólida (Schwellnus) es la <b>fatiga neuromuscular</b>: el músculo se sobrecarga por un esfuerzo mayor al que está preparado y fallan los reflejos que lo relajan. La deshidratación y el sodio influyen sobre todo con calor y sudor abundante, pero no son la única causa.</p>' +

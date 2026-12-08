@@ -244,13 +244,16 @@
   /* Recorta ledes y notas largas a unas líneas con «Leer más»: menos muro de texto, nada se pierde. */
   function plegar(raiz) {
     if (document.body.classList.contains('imprimir-todo')) return;
-    var els = raiz.querySelectorAll('p.lede:not([data-pl]), .note:not([data-pl])');
+    var els = raiz.querySelectorAll('p.lede:not([data-pl]), .note:not([data-pl]), .coach:not([data-pl])');
     for (var i = 0; i < els.length; i++) {
       var el = els[i]; el.setAttribute('data-pl', '1');
-      if (el.closest('dialog, .hero')) continue;
-      var lim = el.classList.contains('lede') ? 220 : 420;
-      if ((el.textContent || '').length < lim) continue;
+      if (el.closest('dialog, .hero') || el.id === 'menuDia' || (el.classList.contains('coach') && el.closest('.tabs-p'))) continue;
+      // los veredictos largos (varios párrafos) se recortan por altura con un desvanecido
+      var alto = el.classList.contains('coach');
+      var lim = el.classList.contains('lede') ? 220 : alto ? 900 : 420;
+      if ((el.textContent || '').length < lim || (alto && el.querySelector('form, .tabs, button'))) continue;
       el.classList.add('plegable', 'plegado');
+      if (alto) el.classList.add('pl-alto');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'leer-mas'; b.textContent = 'Leer más';
       b.setAttribute('aria-expanded', 'false');
       b.addEventListener('click', (function (e, btn) { return function () {

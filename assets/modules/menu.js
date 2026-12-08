@@ -194,12 +194,14 @@
     if (!App.calExport || !App.cuerpo) return '';
     var ds = dias(), hoy = new Date().toISOString().slice(0, 10);
     if (!SEL || ds.every(function (d) { return d.fecha !== SEL; })) SEL = ds.some(function (d) { return d.fecha === hoy; }) ? hoy : (ds[0] && ds[0].fecha);
-    var meses = [[2026, 9], [2026, 10], [2026, 11], [2027, 0]];
+    var hoyD = new Date(), hoyM = hoyD.getFullYear() * 12 + hoyD.getMonth();
+    var meses = [[2026, 9], [2026, 10], [2026, 11], [2027, 0]].filter(function (a, i, t) { return a[0] * 12 + a[1] >= hoyM || i === t.length - 1; });   // desde el mes actual
     return U.modhead('15', 'Comida chapina: calendario con tope', 'El techo de kcal sale de tu plan activo. Hasta el 23 nov es comida de casa; del 24 nov al 14 ene (Charlotte) las mismas bases, con reglas para las porciones de EE. UU. Cada día muestra el tope, las porciones y el menú.') +
-      semana(ds) + guiaRodada() + reglas() + reglasUSA() +
-      "<div class='mlgd'><span class='mc gt'>GT</span> Guatemala <span class='mc ee'>EE. UU.</span> Charlotte <span class='mc lg'>largo</span> día largo o evento</div>" +
+      U.tabs('menu', [['cal', 'Calendario', "<div class='mlgd'><span class='mc gt'>GT</span> Guatemala <span class='mc ee'>EE. UU.</span> Charlotte <span class='mc lg'>largo</span> día largo o evento</div>" +
       meses.map(function (a) { return mes(ds, a[0], a[1]); }).join('') +
-      "<div id='menuDia' class='coach' aria-live='polite'>" + (SEL ? detalle(ds.filter(function (d) { return d.fecha === SEL; })[0]) : '') + '</div>';
+      "<div id='menuDia' class='coach' aria-live='polite'>" + (SEL ? detalle(ds.filter(function (d) { return d.fecha === SEL; })[0]) : '') + '</div>'],
+      ['sem', 'Esta semana', semana(ds)],
+      ['reglas', 'Reglas', guiaRodada() + reglas() + reglasUSA()]]);
   }
 
   function montar(el) {
