@@ -3,6 +3,15 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.45.1] — 2026-12-07
+
+### Corregido — pase móvil (360 px, las 11 páginas)
+- **Sin scroll horizontal**: el selector de plan del calendario («Ruta estructurada / intermedia / Camino brutal») desbordaba 84 px; ahora todos los `main [role=group]` son un control segmentado en rejilla que reparte el ancho y deja que el texto salte de línea. La cabecera desbordaba 1 px en todas las páginas.
+- **Objetivos táctiles ≥ 36 px**: «Leer más», `summary`, botones `.seg` y botones secundarios; iconos de cabecera de 40 px.
+- Subnavegación y barra inferior con desvanecido en el borde derecho para indicar que se deslizan.
+- Hero: botón y cuenta atrás en la misma línea en móvil; libro de filas más estrecho en < 380 px.
+- Racha e hitos del calendario con el lenguaje editorial (cifra serif, filetes) en vez de tarjetas rellenas.
+
 ## [0.45.0] — 2026-12-07
 
 ### Cambiado — rediseño editorial «Cumbre»
