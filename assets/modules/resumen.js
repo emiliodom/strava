@@ -177,11 +177,14 @@
     if (pausa) heroSub = esc(PZ.motivo || '');
     else if (saltadoHoy) heroSub = 'Se reprogramó en los próximos días; revisa qué cambió.';
     else if (hecho) {
-      heroSub = '<b>Calendario:</b> ' + esc((c.plan && c.plan.length ? c.plan.join(' · ') : H.resumenTxt || 'descanso activo')) + '<br>' +
-        (c.hechos && c.hechos.length ? '<b>✓ Cumplido:</b> ' + esc(c.hechos.join(' · ')) : '') +
-        (c.extras && c.extras.length ? (c.hechos && c.hechos.length ? ' · ' : '') + '<b>Extra al plan:</b> ' + esc(c.extras.join(' · ')) : '') +
-        (pendHero.length ? ((c.hechos && c.hechos.length) || (c.extras && c.extras.length) ? ' · ' : '') + '<b>Pendiente:</b> ' + esc(pendHero.join(' · ')) : '') +
-        (hecho === '✓' && H.manana ? '<br><b>Mañana:</b> ' + esc(H.manana.sesion) : '');
+      /* libro del día: una fila por concepto en vez de una frase corrida */
+      var fila = function (k, v, cls) { return v ? "<div class='hl-f" + (cls ? ' ' + cls : '') + "'><dt>" + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
+      heroSub = "<dl class='hero-ledger'>" +
+        fila('Plan', c.plan && c.plan.length ? c.plan.join(' · ') : H.resumenTxt || 'descanso activo') +
+        fila('Hecho', c.hechos && c.hechos.length ? c.hechos.join(' · ') : '', 'ok') +
+        fila('Extra', c.extras && c.extras.length ? c.extras.join(' · ') : '') +
+        fila('Pendiente', pendHero.join(' · '), 'pend') +
+        fila('Mañana', hecho === '✓' && H.manana ? H.manana.sesion : '') + '</dl>';
     } else if (H.hoyDia) {
       heroSub = esc((H.obj ? 'Objetivo ' + H.obj + ' · ' : '') + H.hoyDia.sesion);
     } else {
@@ -191,9 +194,9 @@
     var heroHtml = "<div class='hero" + (pausa ? ' pausa' : '') + "' data-tipo='" + esc(H.hoyDia ? H.hoyDia.tipo : '-') + "'>" +
       "<div class='hero-top'><span class='hero-fecha'>" + esc(App.hoy.fecha(H.hoyISO)) + "</span>" +
       (pausa ? "<span class='hero-chip'>En pausa</span>" : H.hoyDia ? "<span class='hero-chip'>" + esc(H.tipo.nom || 'Sesión') + "</span>" : '') + '</div>' +
-      "<p class='hero-k'>" + (pausa ? 'Hasta nuevo aviso' : saltadoHoy ? 'Hoy' : hecho === '✓' ? 'Hoy · hecho ✓' : hecho ? 'Hoy · en curso' : 'Hoy toca') + '</p>' +
+      "<p class='hero-k'>" + (pausa ? 'Hasta nuevo aviso' : saltadoHoy ? 'Hoy' : hecho === '✓' ? 'Hoy · hecho' : hecho ? 'Hoy · en curso' : 'Hoy toca') + '</p>' +
       "<h2 class='hero-t'>" + (pausa ? 'Pausa' : saltadoHoy ? 'Sesión saltada' : hecho ? esc(H.realHoy) : H.hoyDia ? esc(H.resumenTxt || 'Descanso activo') : 'Sin sesión') + '</h2>' +
-      "<p class='hero-s'>" + heroSub + '</p>' +
+      (/^<dl/.test(heroSub) ? heroSub : "<p class='hero-s'>" + heroSub + '</p>') +
       (function () {   // clima de hoy (Open-Meteo / NWS) y regla del frío para la bici
         var x = App.clima && App.clima.dia(H.hoyISO); if (!x || pausa) return '';
         var bici = H.hoyDia && H.hoyDia.minBici > 0 && !hecho;

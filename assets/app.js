@@ -23,7 +23,7 @@
   /* ---------- tema ---------- */
   function aplicarTema(t) {
     document.documentElement.setAttribute('data-theme', t);
-    var b = $('#tm'); if (b) { b.textContent = t === 'dark' ? '☀' : '☾'; b.setAttribute('aria-label', t === 'dark' ? 'Modo claro' : 'Modo oscuro'); }
+    var b = $('#tm'); if (b) { b.innerHTML = App.icons.svg(t === 'dark' ? 'sol' : 'luna'); b.setAttribute('aria-label', t === 'dark' ? 'Modo claro' : 'Modo oscuro'); }
   }
   function iniciarTema() {
     var t = App.data.pref('tema', null);
@@ -206,9 +206,45 @@
     }
   }
 
+
+  /* ---------- marca y lectura progresiva ---------- */
+  function iniciarMarca() {
+    var a = document.querySelector('.brand a');
+    if (a) a.innerHTML = App.icons.marca() + "<span class='wm'>Cumbre<small>Emilio · temporada 26/27</small></span>";
+    var p = $('#btnPdf'); if (p) p.innerHTML = App.icons.svg('descargar') + '<span>PDF</span>';
+    var q = $('#btnPerfil'); if (q) q.innerHTML = App.icons.svg('perfil') + '<span>Perfil</span>';
+  }
+  /* Recorta ledes y notas largas a unas líneas con «Leer más»: menos muro de texto, nada se pierde. */
+  function plegar(raiz) {
+    if (document.body.classList.contains('imprimir-todo')) return;
+    var els = raiz.querySelectorAll('p.lede:not([data-pl]), .note:not([data-pl])');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i]; el.setAttribute('data-pl', '1');
+      if (el.closest('dialog, .hero')) continue;
+      var lim = el.classList.contains('lede') ? 220 : 420;
+      if ((el.textContent || '').length < lim) continue;
+      el.classList.add('plegable', 'plegado');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'leer-mas'; b.textContent = 'Leer más';
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', (function (e, btn) { return function () {
+        var abierto = e.classList.toggle('plegado') === false;
+        btn.textContent = abierto ? 'Leer menos' : 'Leer más'; btn.setAttribute('aria-expanded', String(abierto));
+      }; })(el, b));
+      el.parentNode.insertBefore(b, el.nextSibling);
+    }
+  }
+  function iniciarPlegado() {
+    var m = $('#main'); if (!m || !global.MutationObserver) return;
+    var t = null;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { plegar(m); }, 60); })
+      .observe(m, { childList: true, subtree: true });
+  }
+
   /* ---------- arranque ---------- */
   function arrancar() {
+    iniciarMarca();
     iniciarTema();
+    iniciarPlegado();
     $('#tm').addEventListener('click', function () {
       var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       App.data.setPref('tema', t); aplicarTema(t);

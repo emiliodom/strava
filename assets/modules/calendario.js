@@ -634,7 +634,7 @@
       var ev = d.evento ? EVT[d.evento] : null;
       var f = d.fecha.replace(/-/g, ''), t = TIPOS[d.tipo] || TIPOS.E;
       var fin = DT.iso(DT.addDays(DT.d(d.fecha), 1)).replace(/-/g, '');
-      var titulo = (ev ? '🏁 ' + ev.nombre : t.nom + ': ' + d.sesion);
+      var titulo = (ev ? ev.nombre : t.nom + ': ' + d.sesion);
       var desc = [d.sesion];
       if (d.km) desc.push(F.num(d.km, 1) + ' km corriendo');
       if (d.minBici) desc.push(F.num(d.minBici, 0) + ' min de bici');

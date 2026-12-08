@@ -3,6 +3,19 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.45.0] — 2026-12-07
+
+### Cambiado — rediseño editorial «Cumbre»
+- **Sistema de diseño nuevo** (`assets/marca.css`, cargado después de `app.css`): papel cálido `#F4EFE6` / tinta `#1D1B17` con un único acento ascua (`#B3401A`, `#F08A5D` en oscuro), tema oscuro carbón cálido en vez de azul marino. Tipografía Fraunces (titulares y cifras) + Inter (interfaz) desde Google Fonts. Filetes finos en vez de sombras, radios pequeños, prosa a ≤ 68ch y más aire entre secciones.
+- **Marca**: logotipo «Cumbre» (cima + sol, `App.icons.marca()`), favicon SVG, título «Cumbre · Emilio» y `theme-color` por tema.
+- **Iconografía propia** (`assets/icons.js`): set de trazo 1,6 en rejilla de 24 con iconos de deporte nuevos (mtb, caminar, core, yoga, equilibrio, lugar, racha) y de interfaz (flechas, sol/luna, perfil, descargar); `App.icons.deporte()` sustituye a los emoji en `actividad.js`, `dia.js` y el título del calendario. Botones PDF / Perfil / tema con icono.
+- **Componentes**: cabecera de módulo tipo revista («N.º 3» + titular serif), KPI como cifras editoriales separadas por filetes, notas con filete lateral sin relleno, veredicto del coach en serif, tablas con filetes, pestañas subrayadas en la navegación y la subnavegación, barra inferior móvil más limpia.
+- **Hero de Hoy**: lámina oscura con curvas de nivel; el texto corrido «Calendario / Cumplido / Extra / Pendiente / Mañana» pasa a un libro de filas (`dl.hero-ledger`).
+- **Lectura progresiva**: ledes de más de ~220 caracteres y notas de más de ~420 se pliegan a 2 / 5 líneas con «Leer más» (`plegar()` en `app.js`); en PDF e impresión todo sale desplegado.
+
+### Actualizado
+- `assets/notas.js`: nota del 7 dic con los datos sincronizados (MTB 16 km / 66 min, 197 m, FC 126; trote PM 5,0 km a 6:29/km, FC 124, con un km a 6:07).
+
 ## [0.44.0] — 2026-12-07
 
 ### Añadido

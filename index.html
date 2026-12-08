@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Análisis de entrenamiento 2026 y plan de octubre 2026–febrero 2027 a partir de los datos reales de Strava.">
-<meta name="theme-color" content="#0b1120">
-<title>Análisis 2026 · Emilio</title>
-<link rel="stylesheet" href="assets/pico.css?v=0.44.0">
-<link rel="stylesheet" href="assets/app.css?v=0.44.0">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='19' font-size='20'>🏃</text></svg>">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)">
+<title>Cumbre · Emilio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/pico.css?v=0.45.0">
+<link rel="stylesheet" href="assets/app.css?v=0.45.0">
+<link rel="stylesheet" href="assets/marca.css?v=0.45.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1B17'/%3E%3Cpath d='M5 24l7.2-11 4 5.6 3.3-4.6L27 24' fill='none' stroke='%23F4EFE6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='22.6' cy='8.6' r='2.6' fill='%23E07A4F'/%3E%3C/svg%3E">
 </head>
 <body>
 
 <header class="top">
   <nav class="container">
     <ul>
-      <li class="brand"><a href="#hoy">Análisis 2026<small>Emilio · Guatemala</small></a></li>
+      <li class="brand"><a href="#hoy" aria-label="Cumbre, inicio"><span class="wm">Cumbre<small>Emilio · temporada 26/27</small></span></a></li>
     </ul>
     <ul class="links" id="nav"></ul>
     <ul>
@@ -28,7 +33,7 @@
 
 <nav class="subnav container" id="sub" aria-label="En esta página" hidden></nav>
 
-<div class="print-title"><b>Análisis 2026 · Emilio</b> <span id="pie-print"></span></div>
+<div class="print-title"><b>Cumbre · Emilio</b> <span id="pie-print"></span></div>
 
 <main class="container" id="main">
   <div class="skel" aria-live="polite">Cargando tus datos de entrenamiento…</div>
@@ -72,58 +77,58 @@
 <script src="datos.js" onerror="this.dataset.missing=1"></script>
 <script src="body360.js" onerror="this.dataset.missing=1"></script>
 
-<script src="assets/core.js?v=0.44.0"></script>
-<script src="assets/ui.js?v=0.44.0"></script>
-<script src="assets/icons.js?v=0.44.0"></script>
-<script src="assets/pictos.js?v=0.44.0"></script>
-<script src="assets/charts.js?v=0.44.0"></script>
-<script src="assets/metrics.js?v=0.44.0"></script>
-<script src="assets/plan.js?v=0.44.0"></script>
-<script src="assets/ajuste.js?v=0.44.0"></script>
-<script src="assets/replan.js?v=0.44.0"></script>
-<script src="assets/actividad.js?v=0.44.0"></script>
-<script src="assets/data.js?v=0.44.0"></script>
-<script src="assets/clima.js?v=0.44.0"></script>
+<script src="assets/core.js?v=0.45.0"></script>
+<script src="assets/ui.js?v=0.45.0"></script>
+<script src="assets/icons.js?v=0.45.0"></script>
+<script src="assets/pictos.js?v=0.45.0"></script>
+<script src="assets/charts.js?v=0.45.0"></script>
+<script src="assets/metrics.js?v=0.45.0"></script>
+<script src="assets/plan.js?v=0.45.0"></script>
+<script src="assets/ajuste.js?v=0.45.0"></script>
+<script src="assets/replan.js?v=0.45.0"></script>
+<script src="assets/actividad.js?v=0.45.0"></script>
+<script src="assets/data.js?v=0.45.0"></script>
+<script src="assets/clima.js?v=0.45.0"></script>
 
-<script src="assets/notas.js?v=0.44.0"></script>
-<script src="assets/entrenos.js?v=0.44.0"></script>
-<script src="assets/modules/hoy.js?v=0.44.0"></script>
-<script src="assets/modules/resumen.js?v=0.44.0"></script>
-<script src="assets/modules/dia.js?v=0.44.0"></script>
-<script src="assets/modules/ano.js?v=0.44.0"></script>
-<script src="assets/modules/carga.js?v=0.44.0"></script>
-<script src="assets/modules/running.js?v=0.44.0"></script>
-<script src="assets/modules/cincok.js?v=0.44.0"></script>
-<script src="assets/modules/bici.js?v=0.44.0"></script>
-<script src="assets/modules/proyeccion.js?v=0.44.0"></script>
-<script src="assets/modules/calendario.js?v=0.44.0"></script>
-<script src="assets/modules/suenos.js?v=0.44.0"></script>
-<script src="assets/modules/prerace.js?v=0.44.0"></script>
-<script src="assets/modules/cuerpo.js?v=0.44.0"></script>
-<script src="assets/modules/ciencia.js?v=0.44.0"></script>
-<script src="assets/modules/calidad.js?v=0.44.0"></script>
-<script src="assets/modules/ejercicios.js?v=0.44.0"></script>
-<script src="assets/modules/entrenos.js?v=0.44.0"></script>
-<script src="assets/modules/pdfs.js?v=0.44.0"></script>
-<script src="assets/modules/prevencion.js?v=0.44.0"></script>
-<script src="assets/modules/vtaper.js?v=0.44.0"></script>
-<script src="assets/modules/preparacion.js?v=0.44.0"></script>
-<script src="assets/modules/registro.js?v=0.44.0"></script>
-<script src="assets/modules/recursos.js?v=0.44.0"></script>
-<script src="assets/modules/menu.js?v=0.44.0"></script>
-<script src="assets/modules/zonas.js?v=0.44.0"></script>
-<script src="assets/modules/candelaria.js?v=0.44.0"></script>
-<script src="assets/modules/bitacora.js?v=0.44.0"></script>
-<script src="assets/modules/guia.js?v=0.44.0"></script>
-<script src="assets/modules/sesiones.js?v=0.44.0"></script>
-<script src="assets/modules/leccion.js?v=0.44.0"></script>
-<script src="assets/modules/barra.js?v=0.44.0"></script>
-<script src="assets/modules/salsa.js?v=0.44.0"></script>
-<script src="assets/modules/charlotte.js?v=0.44.0"></script>
-<script src="assets/modules/barrancas.js?v=0.44.0"></script>
-<script src="assets/modules/ultra.js?v=0.44.0"></script>
-<script src="assets/modules/temporada.js?v=0.44.0"></script>
+<script src="assets/notas.js?v=0.45.0"></script>
+<script src="assets/entrenos.js?v=0.45.0"></script>
+<script src="assets/modules/hoy.js?v=0.45.0"></script>
+<script src="assets/modules/resumen.js?v=0.45.0"></script>
+<script src="assets/modules/dia.js?v=0.45.0"></script>
+<script src="assets/modules/ano.js?v=0.45.0"></script>
+<script src="assets/modules/carga.js?v=0.45.0"></script>
+<script src="assets/modules/running.js?v=0.45.0"></script>
+<script src="assets/modules/cincok.js?v=0.45.0"></script>
+<script src="assets/modules/bici.js?v=0.45.0"></script>
+<script src="assets/modules/proyeccion.js?v=0.45.0"></script>
+<script src="assets/modules/calendario.js?v=0.45.0"></script>
+<script src="assets/modules/suenos.js?v=0.45.0"></script>
+<script src="assets/modules/prerace.js?v=0.45.0"></script>
+<script src="assets/modules/cuerpo.js?v=0.45.0"></script>
+<script src="assets/modules/ciencia.js?v=0.45.0"></script>
+<script src="assets/modules/calidad.js?v=0.45.0"></script>
+<script src="assets/modules/ejercicios.js?v=0.45.0"></script>
+<script src="assets/modules/entrenos.js?v=0.45.0"></script>
+<script src="assets/modules/pdfs.js?v=0.45.0"></script>
+<script src="assets/modules/prevencion.js?v=0.45.0"></script>
+<script src="assets/modules/vtaper.js?v=0.45.0"></script>
+<script src="assets/modules/preparacion.js?v=0.45.0"></script>
+<script src="assets/modules/registro.js?v=0.45.0"></script>
+<script src="assets/modules/recursos.js?v=0.45.0"></script>
+<script src="assets/modules/menu.js?v=0.45.0"></script>
+<script src="assets/modules/zonas.js?v=0.45.0"></script>
+<script src="assets/modules/candelaria.js?v=0.45.0"></script>
+<script src="assets/modules/bitacora.js?v=0.45.0"></script>
+<script src="assets/modules/guia.js?v=0.45.0"></script>
+<script src="assets/modules/sesiones.js?v=0.45.0"></script>
+<script src="assets/modules/leccion.js?v=0.45.0"></script>
+<script src="assets/modules/barra.js?v=0.45.0"></script>
+<script src="assets/modules/salsa.js?v=0.45.0"></script>
+<script src="assets/modules/charlotte.js?v=0.45.0"></script>
+<script src="assets/modules/barrancas.js?v=0.45.0"></script>
+<script src="assets/modules/ultra.js?v=0.45.0"></script>
+<script src="assets/modules/temporada.js?v=0.45.0"></script>
 
-<script src="assets/app.js?v=0.44.0"></script>
+<script src="assets/app.js?v=0.45.0"></script>
 </body>
 </html>

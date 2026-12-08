@@ -6,7 +6,7 @@
   'use strict';
   var App = global.App, U = App.ui, C = App.chart, F = App.fmt, M = App.metrics, esc = App.esc, P = App.plan;
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  var EMO = { running: '🏃', ruta: '🚴', mtb: '🚵', fuerza: '💪', nado: '🏊', otros: '🏋️' };
+  function EMO_(g) { return App.icons.deporte(g || 'otros'); }
   var ZCOL = { z1: 'var(--z1)', z2: 'var(--z3)', z3: 'var(--z5)' };
 
   function fechaLarga(iso) {
@@ -55,7 +55,7 @@
   function kpisDe(a, f) {
     var k = [];
     var esRun = a.grupo === 'running', esBici = a.grupo === 'ruta' || a.grupo === 'mtb';
-    if (a.km >= 0.3) k.push(U.kpi('Distancia', F.km(a.km), EMO[a.grupo] + ' ' + esc(a.deporte)));
+    if (a.km >= 0.3) k.push(U.kpi('Distancia', F.km(a.km), EMO_(a.grupo) + ' ' + esc(a.deporte)));
     k.push(U.kpi('Tiempo en movimiento', F.hms(a.min * 60, a.min >= 60), a.elapsed > a.min + 1 ? F.hms(a.elapsed * 60, a.elapsed >= 60) + ' en total' : 'sin pausas'));
     if (esRun && a.paceSpk) k.push(U.kpi('Ritmo medio', F.paceKm(a.paceSpk), 'media de la salida'));
     if (esBici && a.ms) k.push(U.kpi('Velocidad media', F.kmh(a.ms), a.maxMs ? 'pico ' + F.kmh(a.maxMs) : 'media de la salida'));
@@ -195,12 +195,12 @@
   /* ---------- tarjeta por actividad ---------- */
   function tarjeta(a, D, f) {
     if (a.anomalia) {
-      return "<article class='card'><h4>" + (EMO[a.grupo] || '•') + ' ' + esc(a.nombre || a.deporte) +
+      return "<article class='card'><h4>" + EMO_(a.grupo) + ' ' + esc(a.nombre || a.deporte) +
         '</h4>' + U.note('Datos inconsistentes', esc(a.anomalia) + ' Esta actividad queda fuera de las estadísticas.', 'warn') + '</article>';
     }
     var w = App.clima && App.clima.actividad ? App.clima.actividad(a.id) : null;
     var hora = (a.hora < 10 ? '0' : '') + a.hora + ':00';
-    var out = "<article class='card'><h4>" + (EMO[a.grupo] || '•') + ' ' + esc(a.nombre || a.deporte) +
+    var out = "<article class='card'><h4>" + EMO_(a.grupo) + ' ' + esc(a.nombre || a.deporte) +
       " <small style='font-weight:normal;opacity:.7'>· " + esc(hora) + '</small></h4>';
     if (w) out += "<p class='dia-clima'><b>Clima:</b> " + esc(App.clima.texto(w)) + ' <small>(' + esc(w.f) + ')</small></p>';
     out += U.kpis(kpisDe(a, f), 'k3');
@@ -243,9 +243,9 @@
       return '<option value="' + d + '"' + (d === iso ? ' selected' : '') + '>' + esc(fechaLarga(d)) + (d === ultimo ? ' (último)' : '') + '</option>';
     }).join('');
     return '<div class="dia-sel" style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem">' +
-      '<button type="button" data-dia="prev"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Día anterior">◀</button>' +
+      '<button type="button" data-dia="prev"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Día anterior">' + App.icons.svg('izq') + '</button>' +
       '<select data-dia="sel" aria-label="Elegir día" style="flex:1;min-width:12rem;margin:0">' + opts + '</select>' +
-      '<button type="button" data-dia="next"' + (i >= lista.length - 1 ? ' disabled' : '') + ' aria-label="Día siguiente">▶</button>' +
+      '<button type="button" data-dia="next"' + (i >= lista.length - 1 ? ' disabled' : '') + ' aria-label="Día siguiente">' + App.icons.svg('der') + '</button>' +
       '</div>';
   }
 

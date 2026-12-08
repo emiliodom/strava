@@ -86,20 +86,20 @@
   function detalle(dia, D) {
     var z = D && D.zonas, T = P.TIPOS[dia.tipo] || {}, ev = dia.evento ? EVT[dia.evento] : null, out = '';
 
-    if (ev) out += bloque('🏁', ev.nombre,
+    if (ev) out += bloque(App.icons.deporte('carrera'), ev.nombre,
       ['<b>' + esc(ev.lugar || 'Lugar por confirmar') + '</b> · prioridad ' + esc(ev.prioridad)], null, ev.nota);
 
     var hib = esRun(dia, T) && esBici(dia, T), ord = hib ? primero(dia, T) : '', bRun = '', bBici = '';
     if (esRun(dia, T)) {
       var r = (RUN[dia.tipo] || RUN.E)(z);
-      bRun = bloque('🏃', (hib ? (ord === 'run' ? '1.º ' : '2.º ') : '') + 'Correr — ' + r.nom,
+      bRun = bloque(App.icons.deporte('run'), (hib ? (ord === 'run' ? '1.º ' : '2.º ') : '') + 'Correr — ' + r.nom,
         ['<b>Ritmo objetivo:</b> ' + esc(r.ritmo)].concat(dia.km >= 1 ? ['<b>Distancia:</b> ' + F.num(dia.km, 1) + ' km'] : []),
         r.est, r.nota);
     }
 
     if (esBici(dia, T)) {
       var b = BICI[dia.tipo] || BICI.B;
-      bBici = bloque('🚴', (hib ? (ord === 'bici' ? '1.º ' : '2.º ') : '') + 'Bici — ' + b.nom,
+      bBici = bloque(App.icons.deporte('bici'), (hib ? (ord === 'bici' ? '1.º ' : '2.º ') : '') + 'Bici — ' + b.nom,
         ['<b>Intensidad:</b> ' + esc(b.inten)].concat(dia.minBici ? ['<b>Duración:</b> ' + F.num(dia.minBici, 0) + ' min'] : []),
         b.est, b.nota);
     }
@@ -110,18 +110,18 @@
     var m = /fuerza ([ABCGUKO])/.exec(dia.sesion || '');
     if (m) {
       var ru = P.RUTINAS[m[1]];
-      if (ru) out += bloque('💪', 'Fuerza ' + m[1] + ' — ' + ru.nom + ' (' + ru.min + ' min)', [], ru.items, 'En casa, separada unas 6 h de la calidad si se puede (efecto de interferencia); si no, después del rodaje fácil.');
+      if (ru) out += bloque(App.icons.deporte('fuerza'), 'Fuerza ' + m[1] + ' — ' + ru.nom + ' (' + ru.min + ' min)', [], ru.items, 'En casa, separada unas 6 h de la calidad si se puede (efecto de interferencia); si no, después del rodaje fácil.');
     }
 
-    if (/core sin cargar|core \d+ min/.test(dia.sesion || '')) out += bloque('🧱', 'Core y tren superior sin cargar el pie (' + P.RUTINAS.Z.min + ' min)', [], P.RUTINAS.Z.items, 'Mientras el pie se recupera: nada de zancadas, saltos ni elevaciones de talón.');
-    if (dia.vt && P.RUTINAS[dia.vt]) out += bloque('🔻', 'V-taper — ' + P.RUTINAS[dia.vt].nom + ' (' + P.RUTINAS[dia.vt].min + ' min)', [], P.RUTINAS[dia.vt].items, 'Espalda y hombros anchos contra cintura estrecha: la cintura baja con el déficit y los hombros crecen con esto, tres veces por semana de trabajo fuerte y laterales a diario. Márcalo como hecho y anota tus medidas en Cuerpo y ciencia → V-taper.');
-    if (/prevención lumbar/.test(dia.sesion || '')) out += bloque('🧘', 'Prevención lumbar y cadera (' + P.RUTINAS.P.min + ' min)', [], P.RUTINAS.P.items, 'Protege la espalda en las subidas. Antes o después de la rodada; sin dolor.');
-    if (/equilibrio \d/.test(dia.sesion || '')) out += bloque('⚖️', 'Equilibrio y estabilidad (' + P.RUTINAS.E.min + ' min)', [], P.RUTINAS.E.items, 'Piernas y cadera estables para no perder tracción en la cuesta. En casa, sin pesas.');
-    if (dia.nat) out += bloque('🏊', 'Natación (opcional) — ' + dia.nat + ' min', ['Una vez por semana, sin penalización si no se hace.'], ['Calienta 100 m suaves.', 'Series cómodas a RPE 4–5 con 20 s de pausa.', 'Cierra con 100 m de espalda.'], 'Descarga las piernas: ideal el día siguiente a la calidad.');
-    if (dia.caminar) out += bloque('🚶', 'Caminata de la racha — ' + F.num(dia.caminar, 1) + ' km', ['<b>Ritmo:</b> paso cómodo, sin cojear; calzado de suela firme.'],
+    if (/core sin cargar|core \d+ min/.test(dia.sesion || '')) out += bloque(App.icons.deporte('core'), 'Core y tren superior sin cargar el pie (' + P.RUTINAS.Z.min + ' min)', [], P.RUTINAS.Z.items, 'Mientras el pie se recupera: nada de zancadas, saltos ni elevaciones de talón.');
+    if (dia.vt && P.RUTINAS[dia.vt]) out += bloque(App.icons.deporte('vtaper'), 'V-taper — ' + P.RUTINAS[dia.vt].nom + ' (' + P.RUTINAS[dia.vt].min + ' min)', [], P.RUTINAS[dia.vt].items, 'Espalda y hombros anchos contra cintura estrecha: la cintura baja con el déficit y los hombros crecen con esto, tres veces por semana de trabajo fuerte y laterales a diario. Márcalo como hecho y anota tus medidas en Cuerpo y ciencia → V-taper.');
+    if (/prevención lumbar/.test(dia.sesion || '')) out += bloque(App.icons.deporte('yoga'), 'Prevención lumbar y cadera (' + P.RUTINAS.P.min + ' min)', [], P.RUTINAS.P.items, 'Protege la espalda en las subidas. Antes o después de la rodada; sin dolor.');
+    if (/equilibrio \d/.test(dia.sesion || '')) out += bloque(App.icons.deporte('equilibrio'), 'Equilibrio y estabilidad (' + P.RUTINAS.E.min + ' min)', [], P.RUTINAS.E.items, 'Piernas y cadera estables para no perder tracción en la cuesta. En casa, sin pesas.');
+    if (dia.nat) out += bloque(App.icons.deporte('nado'), 'Natación (opcional) — ' + dia.nat + ' min', ['Una vez por semana, sin penalización si no se hace.'], ['Calienta 100 m suaves.', 'Series cómodas a RPE 4–5 con 20 s de pausa.', 'Cierra con 100 m de espalda.'], 'Descarga las piernas: ideal el día siguiente a la calidad.');
+    if (dia.caminar) out += bloque(App.icons.deporte('caminar'), 'Caminata de la racha — ' + F.num(dia.caminar, 1) + ' km', ['<b>Ritmo:</b> paso cómodo, sin cojear; calzado de suela firme.'],
       ['Si el día dice «trote», sólo con dolor ≤ 2/10 y sin cojear; si sube, camina el resto.', 'Regístrala en Strava como siempre: cuenta para la racha.'], 'El pie manda: si hoy duele más que ayer, camina menos y avisa.');
-    else if (dia.racha && dia.km < 3 && T.deporte !== 'run') out += bloque('🔥', 'La milla de la racha', ['<b>Mínimo del día:</b> 1,6 km (1 milla) a ritmo cómodo.'], null, 'No hay día sin correr: esto protege la racha hasta el 6 de enero.');
-    if (dia.lugar) out += bloque('📍', 'Dónde', [esc(dia.lugar)], null, null);
+    else if (dia.racha && dia.km < 3 && T.deporte !== 'run') out += bloque(App.icons.deporte('racha'), 'La milla de la racha', ['<b>Mínimo del día:</b> 1,6 km (1 milla) a ritmo cómodo.'], null, 'No hay día sin correr: esto protege la racha hasta el 6 de enero.');
+    if (dia.lugar) out += bloque(App.icons.deporte('lugar'), 'Dónde', [esc(dia.lugar)], null, null);
     if (dia.recordatorio) out += bloque('⏰', 'Recordatorio', [esc(dia.recordatorio)], null, null);
 
     return out || "<p><small>Sin sesión programada este día.</small></p>";
