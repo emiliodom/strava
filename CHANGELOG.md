@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.47.0] — 2026-12-07
+
+### Cambiado — una sección a la vez
+- **La subnavegación de cada página funciona como pestañas** (`app.js` `mostrar`: clase `oc` en las secciones no activas): en vez de una página larguísima con todos sus módulos seguidos, se ve sólo el módulo elegido. Los enlaces `#modulo` siguen funcionando (abren esa pestaña) y el título de la ventana dice la sección. Al imprimir «Esta página» salen todas las secciones de la página; «Todo el informe», todo.
+- `connector/contraste.pagina.js` recorre ahora cada sección por separado y abre todas las pestañas internas, para no auditar menos que antes.
+- Navegación de escritorio: los enlaces ya no se encogen ni se montan (Pico les pone margen negativo); caben los 11 desde 1280 px y por debajo se deslizan con desvanecido. El subtítulo de la marca se oculta por debajo de 1440 px.
+
 ## [0.46.1] — 2026-12-07
 
 ### Añadido

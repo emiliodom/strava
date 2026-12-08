@@ -360,3 +360,16 @@ body.imprimir-todo .tabs-bar{display:none}
   #tm>button[aria-checked=true]{background:transparent}
 }
 @media(max-width:1439px){#btnPdf span,#btnPerfil span{display:none}#btnPdf,#btnPerfil{padding:.42rem;min-width:2.15rem;justify-content:center}}
+@media(min-width:900px){header.top .links>li{padding-inline:0}header.top .links{gap:.1rem;justify-content:center}}
+@media(min-width:900px) and (max-width:1279px){.links a{padding-inline:.32rem!important;font-size:.76rem!important}header.top .brand .wm small{display:none}}
+@media(min-width:900px){header.top .links>li{flex:none}header.top .links{justify-content:flex-start}}
+@media(min-width:900px) and (max-width:1439px){header.top .brand .wm small{display:none}}
+@media(min-width:900px) and (max-width:1279px){header.top .links{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 1.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 1.5rem),transparent);padding-right:1.5rem}}
+@media(min-width:900px){header.top .links>li>a{margin:0}}
+@media(min-width:1280px) and (max-width:1439px){header.top .links>li>a{padding-inline:.4rem}}
+
+/* una sección a la vez dentro de cada página (la subnavegación hace de pestañas) */
+main>section.oc{display:none}
+@media print{main>section.oc:not(.off){display:block}}
+body.imprimir-todo main>section.oc{display:block}
+main>section+section{border-top:0}

@@ -41,12 +41,14 @@
 
   const fallos = [];
   const selDe = (el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '');
-  const paginas = ['hoy', 'calendario', 'entrenos', 'rendimiento', 'ruta', 'resistencia', 'metas', 'cuerpo', 'comida', 'horarios', 'registro'];
+  // cada sección por separado (la web muestra una a la vez), con todas sus pestañas internas abiertas
+  const paginas = [...document.querySelectorAll('main > section[id]')].map((x) => x.id);
 
   for (const tema of ['light', 'dark']) {
     document.documentElement.setAttribute('data-theme', tema);
     for (const pagina of paginas) {
       location.hash = '#' + pagina; await new Promise((r) => setTimeout(r, 300));
+      document.querySelectorAll('.tabs-p[hidden]').forEach((p) => { p.hidden = false; });
       const vistos = new Set();
       const anota = (tipo, el, fg, bg, min, texto) => {
         const r = ratio(fg, bg); if (r >= min) return;

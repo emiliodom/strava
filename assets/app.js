@@ -18,7 +18,7 @@
     { id: 'horarios', nom: 'Horarios', corto: 'Horas', icono: 'p_reloj', mods: ['zonas'] },
     { id: 'registro', nom: 'Registro', icono: 'p_registro', mods: ['registro', 'recursos'] }
   ];
-  var MODELO = null, MODS = {}, PAGINA = null;
+  var MODELO = null, MODS = {}, PAGINA = null, ACTIVO = null;
 
   /* ---------- tema ---------- */
   /* Tema: claro, oscuro o automático (sigue al sistema). Preferencia 'tema' = 'light' | 'dark' | 'auto'. */
@@ -75,7 +75,13 @@
   function mostrar(hash, noScroll) {
     var r = paginaDe(hash), cambio = PAGINA !== r.pag.id;
     PAGINA = r.pag.id;
-    $$('main > section').forEach(function (s) { s.classList.toggle('off', r.pag.mods.indexOf(s.id) < 0); });
+    // una sección a la vez: la subnavegación funciona como pestañas (al imprimir salen todas las de la página)
+    var activo = r.mod || r.pag.mods[0], cambioMod = ACTIVO !== activo;
+    ACTIVO = activo;
+    $$('main > section').forEach(function (s) {
+      s.classList.toggle('off', r.pag.mods.indexOf(s.id) < 0);
+      s.classList.toggle('oc', s.id !== activo);
+    });
     $$('#tab a, #nav a').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-p') === r.pag.id ? 'page' : 'false'); });
     var act = $('#tab a[aria-current=page]'); if (act && act.scrollIntoView) try { act.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* navegadores viejos */ }
     // índice interno de la página, sólo si agrupa varios módulos
@@ -85,10 +91,9 @@
       return "<a href='#" + id + "'" + ((r.mod || r.pag.mods[0]) === id ? " aria-current='true'" : '') + '>' + App.esc(MODS[id].nom) + '</a>';
     }).join('');
     var sa = sub.querySelector('[aria-current=true]'); if (sa && sa.scrollIntoView) try { sa.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* navegadores viejos */ }
-    document.title = r.pag.nom + ' · Análisis 2026 · Emilio';
+    document.title = (r.pag.mods.length > 1 && MODS[activo] ? MODS[activo].nom + ' · ' : '') + r.pag.nom + ' · Cumbre';
     if (noScroll) return;
-    var dest = r.mod && document.getElementById(r.mod);
-    if (dest) dest.scrollIntoView(); else if (cambio) global.scrollTo(0, 0);
+    if (cambio || cambioMod) global.scrollTo(0, 0);
   }
 
   function medirCabecera() {
