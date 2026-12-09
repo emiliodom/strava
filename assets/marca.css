@@ -443,3 +443,16 @@ details.acc.ajustes>summary{font-size:.85rem;letter-spacing:.02em;text-transform
   .tabs-bar::-webkit-scrollbar{display:none}
   .tabs-bar>button{flex:none}
 }
+
+/* ---------- Volver de la caída (Alain Robert) ---------- */
+.vlv-l{margin:0 0 1.6rem;max-width:72ch}
+.vlv-l h4{display:flex;align-items:baseline;gap:.6rem;font-family:var(--f-disp);font-weight:500;font-size:1.2rem;margin:0 0 .6rem}
+.vlv-n{font-family:var(--f-disp);font-size:1.6rem;line-height:1;color:var(--ascua);min-width:1.4rem}
+.vlv-l .pr-k{padding-left:.85rem;border-left:2px solid var(--filete);margin:0 0 .6rem;line-height:1.65}
+.vlv-l .pr-k.vlv-c{border-left-color:var(--ascua)}
+.vlv-l .pr-l,.prosa .pr-l{display:block;margin-bottom:.1rem;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.gcard.vlv-no{border-left:3px solid var(--bad)}
+.vlv-fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem 1.5rem;margin:0 0 1rem}
+.vlv-fr blockquote{margin:0;padding:0 0 0 1rem;border-left:2px solid var(--ascua)}
+.vlv-fr blockquote p{font-family:var(--f-disp);font-size:1.1rem;line-height:1.45;margin:0 0 .35rem}
+.vlv-fr blockquote footer{font-size:.75rem;color:var(--suave);letter-spacing:.03em}

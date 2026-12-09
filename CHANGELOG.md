@@ -3,6 +3,16 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.51.0] — 2026-12-09
+
+### Añadido — «Volver de la caída: lo que enseña Alain Robert»
+- Nueva pestaña **Volver** en la Guía de resistencia (`assets/modules/volver.js`, módulo 38, `#volver`; 38 módulos en 11 páginas), a partir de una lectura completa de su autobiografía *With Bare Hands* (el libro no se sube al repositorio: `*.epub` en `.gitignore`).
+  - **Su historia**: las cuatro caídas graves (1982 ×2, 1993, 2003) con lo que dejó cada una, y cómo volvió: 7b+ en solo integral 2 años después del coma, el primer 8b sin cuerda en 1992 y su primer edificio un año después de la caída de 1993. Con la advertencia de su cirujano: buen resultado funcional, no anatómico, y la suerte también contó.
+  - **Cómo volvió**: 8 lecciones (empezar ridículamente pequeño y medir, el muro de ladrillo, la carga y no las ganas, el dolor como límite, compensar en vez de parar, ensayar antes, dividir lo largo, el miedo y saber parar), cada una con lo que dice la ciencia.
+  - **Aplicado a ti**: el isquiotibial esta semana, la vuelta a la velocidad del 15–17 dic y Barrancas por tramos.
+  - **Lo que no** se copia: lesiones agudas forzadas, rechazar la operación, evitar el diagnóstico, fechas públicas, ego, entrenar sin red, alcohol y adelgazar más.
+  - **Frases** (traducción propia) y **11 referencias** comprobadas en Crossref: consenso de Berna, psicología de la vuelta, paradoja carga–lesión, modelo de control del dolor, protocolo L de Askling, nórdico (ensayo y metaanálisis), práctica mental, diálogo interno, RED-S y sueño.
+
 ## [0.50.0] — 2026-12-09
 
 ### Añadido — la calidad se ve en el calendario

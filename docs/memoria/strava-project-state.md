@@ -1,6 +1,6 @@
 ---
 name: strava-project-state
-description: State of the Strava training-analysis site (v0.48.0: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
+description: State of the Strava training-analysis site (v0.51.0: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
 metadata:
   type: project
 ---
@@ -149,3 +149,6 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 ` al buscar.
 
 **v0.44.0 (2026-12-07):** el usuario **vivirá en Retalhuleu** tras el 13 ene. Revisó el plan del club Atletas Independientes de Retalhuleu (CDAG, 17:00; ≈47 km/sem sólo a pie, 2 días de velocidad, 15K cada domingo) y aceptó adaptarlo para el **Medio Maratón de Cobán (30 may 2027)**: `MEDIO`/`MEDIO_SEM`/`filaMedio` en `ajuste.js` (9 feb–29 may, `FIN_PLAN` = 31 may; ≈33 → 52 km/sem, 1 calidad el martes, largo dom 10 → 18 km, descargas 1 mar / 22 mar Semana Santa / 19 abr, prueba 10K 25 abr, 2 bicis + 2 fuerzas; ritmo de media 5:40–5:50/km a revisar tras el 10K). El club de las 17:00 choca con el trabajo (hasta 18:00 GT antes del 14 mar): sólo algún domingo. Bloque `medio` en `entrenos.js`. 7 dic: isquiotibial izquierdo cargado tras MTB suave → milla + banda tren superior; 8 dic fácil condicional y sin series esa semana. La MTB del 7 dic aún no estaba sincronizada (confirmar en el próximo sync y completar la nota).
+
+**v0.49.0–0.51.0 (2026-12-09):** (1) Plan 10–20 dic en `AGENDA`: jue 10 y vie 11 sin bici ni series (isquio izq.), **sáb 12 = trabajo con el suegro por la mañana y referencia de bici 1 por la tarde 13:30–15:30** (si llega cargado: Z2 y referencia al 19 o al 2 ene; la del 2 ene también pasa a la tarde), dom 13 largo 9–11 km, mar 15 umbral cómodo 3 × 6 min a 5:10–5:20, jue 17 cuestas 8 × 45 s (vuelta prudente de la calidad). El usuario hizo bici fuera de plan el 7, 8 y 9 dic (9 dic: 9,5 km, FC 138, RE 45) y mete acelerones en los trotes suaves (km a 5:49 el 8 dic): vigilarlo. (2) UI: `calidadDe(d)` en `calendario.js` = píldora `.p-q` (rayo + tipo; «Prueba» en contorno para referencias/FTP/contrarreloj) + `.c.q` con franja; la columna semanal cuenta con la misma función. `App.ui.prosa(texto, {plegar})`, `App.ui.pasos(sesion)`, `App.ui.sesionCorta`, `App.ui.datos` en `ui.js`; `actividad.detalle(d, D, {sinPlan})` empieza con «El plan del día» (la sesión real de la AGENDA; antes sólo salía la plantilla genérica del tipo). Estilos nuevos al final de `marca.css`. (3) Módulo 38 `volver.js` (#volver, pestaña de `resistencia` tras `barrancas`): Alain Robert, *With Bare Hands*, leído completo; 11 refs verificadas en Crossref. El epub está en la raíz pero `*.epub` va en `.gitignore` (libro con copyright, repo público). **Git:** la cuenta activa de `gh` vuelve a veces a `emiliodparasol` (otra sesión la cambia): hacer `gh auth switch -u emiliodom` justo antes de cada push.
+
