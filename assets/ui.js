@@ -78,6 +78,73 @@
       "<h2>" + esc(titulo) + "</h2></div>" + (lede ? "<p class='lede'>" + lede + "</p>" : '');
   }
 
-  App.ui = { kpi: kpi, kpis: kpis, chip: chip, note: note, coach: coach, acc: acc, tabla: tabla, modhead: modhead, tabs: tabs };
+  /* ---------- textos largos con diseño editorial ----------
+     prosa(texto): un análisis escrito de corrido pasa a entradilla (primera frase) + párrafos cortos; las frases que empiezan con
+     una etiqueta («Lectura:», «Información general…:», «Lo que sigue:»…) salen como bloque con su rótulo, y las cifras con unidad
+     van en seminegrita tabular para que se lean de un vistazo. Sólo cambia la presentación: el texto es el mismo. */
+  var ETIQ = /^(Lectura|Información general, no diagnóstico|Información general|Sin excusas|Lo que sigue|Para la próxima|Por kilómetro|Por km|Ojo|Clave|En resumen|Conclusión|Decisión|Lo controlable|Mañana|Hoy)\s*:\s*/;
+  var DATO = /(\d{1,2}:\d{2}(?:\/km)?|\d+(?:[.,]\d+)?\s?(?:km\/h|kcal|kJ|km|min|lpm|ppm|°C|%|W|h|m|s)(?![A-Za-zÁ-úñ]))/g;
+  function mayus(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function datos(html) { return html.replace(DATO, "<b class='dato'>$1</b>"); }
+  function frases(t) {
+    return String(t || '').replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/g, '$1\u0001').split('\u0001')
+      .map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function prosa(texto, opts) {
+    opts = opts || {};
+    var fs = frases(texto);
+    if (fs.length < 3 && String(texto || '').length < 260) return "<p class='prosa-c'>" + datos(esc(texto)) + '</p>';
+    var out = '', lede = '', parr = [], largo = 0;
+    function cerrar() { if (parr.length) out += '<p>' + datos(parr.map(esc).join(' ')) + '</p>'; parr = []; largo = 0; }
+    fs.forEach(function (s, i) {
+      if (i === 0 && !opts.sinEntradilla) { lede = "<p class='pr-lede'>" + datos(esc(s)) + '</p>'; return; }
+      var m = ETIQ.exec(s);
+      if (m) { cerrar(); out += "<p class='pr-k'><span class='pr-l'>" + esc(m[1]) + '</span>' + datos(esc(mayus(s.slice(m[0].length)))) + '</p>'; return; }
+      if (largo && largo + s.length > 360) cerrar();
+      parr.push(s); largo += s.length;
+    });
+    cerrar();
+    // plegar: entradilla a la vista y el resto tras «Seguir leyendo» (listas de muchos días); en impresión sale todo
+    if (opts.plegar && lede && out) return "<div class='prosa'>" + lede + "<details class='pr-mas'><summary>Seguir leyendo</summary>" + out + '</details></div>';
+    return "<div class='prosa'>" + lede + out + '</div>';
+  }
+
+  /* pasos(sesion): «AM: … · PM: … + fuerza K + prevención lumbar 12 min» → lista de momentos del día con sus piezas.
+     Los paréntesis quedan como aclaración en gris. */
+  var MOMENTO = /^((?:AM|PM|Mediodía|Tarde|Noche|Mañana|Por la mañana|Por la tarde|Por la noche)(?:\s+[\d:–-]+)?(?:\s*\([^)]*\))?)\s*:\s*/;
+  function parentesis(html) { return html.replace(/\(([^()]*)\)/g, "<span class='paren'>($1)</span>"); }
+  function partirFuera(s, sep) {          // parte por sep sin cortar dentro de paréntesis
+    var out = [], prof = 0, ini = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (c === '(') prof++; else if (c === ')') prof = Math.max(0, prof - 1);
+      else if (!prof && s.substr(i, sep.length) === sep) { out.push(s.slice(ini, i)); ini = i + sep.length; i += sep.length - 1; }
+    }
+    out.push(s.slice(ini));
+    return out.map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function pasos(sesion) {
+    var ps = partirFuera(String(sesion || ''), ' · ');
+    if (!ps.length) return '';
+    return "<ol class='pasos'>" + ps.map(function (p) {
+      var m = MOMENTO.exec(p), k = m ? m[1] : '', resto = m ? p.slice(m[0].length) : p;
+      var piezas = partirFuera(resto, ' + ');
+      var cuerpo = piezas.length > 1
+        ? '<p>' + parentesis(datos(esc(piezas[0]))) + "</p><ul class='piezas'>" + piezas.slice(1).map(function (x) { return '<li>' + parentesis(datos(esc(x))) + '</li>'; }).join('') + '</ul>'
+        : '<p>' + parentesis(datos(esc(resto))) + '</p>';
+      return '<li>' + (k ? "<span class='pk'>" + parentesis(esc(k)) + '</span>' : '') + cuerpo + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  /* sesionCorta(sesion): versión para la celda del calendario: sin paréntesis ni los complementos que ya salen como icono. */
+  function sesionCorta(sesion) {
+    var s = String(sesion || '');
+    s = s.replace(/\s*\+\s*(prevención lumbar \d+ min|equilibrio \d+ min|V-taper \d+ min(\s*\([^()]*\))?|natación opcional \d+ min)/g, '');
+    for (var i = 0; i < 2; i++) s = s.replace(/\s*\([^()]*\)/g, '');
+    return s.replace(/\s{2,}/g, ' ').replace(/\s+([,:;])/g, '$1').trim();
+  }
+
+  App.ui = { kpi: kpi, kpis: kpis, chip: chip, note: note, coach: coach, acc: acc, tabla: tabla, modhead: modhead, tabs: tabs,
+    prosa: prosa, pasos: pasos, sesionCorta: sesionCorta, datos: datos };
   App.mods = App.mods || [];
 })(this);

@@ -124,10 +124,8 @@
     document.getElementById('entDlgB').innerHTML =
       "<p class='ent-enc'>" + enc.join(' ') + '</p>' +
       (ev ? U.note('Evento · ' + ev.nombre, esc((ev.lugar ? ev.lugar + ' · ' : '') + 'prioridad ' + ev.prioridad + (ev.desnivel ? ' · ' + F.num(ev.desnivel, 0) + ' m D+' : '')), ev.prioridad === 'A' ? 'warn' : 'ok') : '') +
-      U.note('Plan · ' + (T.nom || 'Sesión'), '<b>' + esc(d.sesion) + '</b>', 'ok') +
       comp +
-      (d.recordatorio ? U.note('Recordatorio', esc(d.recordatorio), 'warn') : '') +
-      (nota ? U.note('Bitácora · ' + nota.t, esc(nota.n), 'ok') : '') +
+      (nota ? "<div class='nota-dia'><b>Bitácora · " + esc(nota.t) + '</b>' + U.prosa(nota.n) + '</div>' : '') +
       (App.actividad && D ? App.actividad.detalle(d, D) : '') +
       (App.pdfs
         ? "<div class='cal-pdf-row'><button type='button' class='secondary outline' data-ent-pdf='dia'>PDF de este día</button>" +

@@ -62,7 +62,7 @@
       modales.push(plantilla('hoy', 'Lo que te toca hoy',
         compHtml +
         U.note(esc(H.tipo.nom || 'Sesión') + ' · ' + esc(App.hoy.fecha(H.hoyISO)),
-          '<b>' + esc(d.sesion) + '</b><br>' + (H.resumenTxt ? esc(H.resumenTxt) + '. ' : '') +
+          (H.resumenTxt ? esc(H.resumenTxt) + '. ' : '') +
           (H.obj ? 'Objetivo: <b>' + esc(H.obj) + '</b>. ' : '') + 'Ventana: ' + esc(H.ventana) + '.', d.tipo === 'C' ? 'warn' : 'ok') +
         H.detalleHtml + hoyPdfBar));
     } else {

@@ -382,3 +382,64 @@ main>section+section{border-top:0}
 .coach.pl-alto+.leer-mas{margin-top:-1.2rem}
 @media print{.coach.plegado.pl-alto{max-height:none;-webkit-mask-image:none;mask-image:none}}
 body.imprimir-todo .coach.plegado.pl-alto{max-height:none;-webkit-mask-image:none;mask-image:none}
+
+/* ---------- calidad visible en el calendario (v0.50) ---------- */
+.c .p-q{display:inline-flex;align-items:center;gap:.25rem;align-self:flex-start;max-width:100%;margin:.15rem 0 .2rem;
+  padding:.12rem .45rem .12rem .35rem;border-radius:999px;background:var(--ascua);color:var(--pico-primary-inverse);
+  font-size:.66rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c .p-q svg{width:.8rem;height:.8rem;flex:none}
+.c .p-q b{font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.c .p-q i{font-style:normal;font-weight:500;opacity:.95}
+.c .p-q i::before{content:'· '}
+.c .p-q.q-prueba{background:transparent;color:var(--ascua);box-shadow:inset 0 0 0 1.5px var(--ascua)}
+.vista .c.q[role=button]{background:color-mix(in srgb,var(--ascua) 7%,var(--sup));box-shadow:inset 0 3px 0 var(--ascua)}
+.vista .c.q.hoy[role=button]{box-shadow:inset 0 3px 0 var(--ascua),0 0 0 2px var(--pico-primary)}
+.ag .c .p-q{margin:0 0 .2rem}
+.kmw small.kmw-q{display:inline-flex;white-space:nowrap;align-items:center;gap:.2rem;color:var(--ascua);font-weight:600}
+.kmw small.kmw-q svg{width:.7rem;height:.7rem}
+.v-compacta .c .p-q b,.v-compacta .c .p-q i{display:none}
+.v-compacta .c .p-q{padding:.12rem}
+
+/* ---------- el plan del día, por momentos ---------- */
+.plan-dia{border:1px solid var(--filete);border-radius:.5rem;padding:.9rem 1rem;margin:0 0 1rem;background:var(--sup)}
+.plan-dia h4{font-family:var(--f-disp);font-weight:500;font-size:1.15rem;margin:0 0 .55rem}
+ol.pasos{list-style:none;padding:0;margin:0}
+ol.pasos>li{list-style:none;position:relative;margin:0 0 0 .3rem;padding:.35rem 0 .55rem 1.1rem;border-left:2px solid var(--filete)}
+ol.pasos>li:last-child{border-left-color:transparent}
+ol.pasos>li::before{content:'';position:absolute;left:-5px;top:.7rem;width:8px;height:8px;border-radius:50%;background:var(--ascua)}
+ol.pasos p{margin:0;line-height:1.55}
+ol.pasos .pk{display:block;margin-bottom:.1rem;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ascua)}
+ol.pasos .pk .paren{text-transform:none;letter-spacing:0;font-weight:500}
+ul.piezas{margin:.3rem 0 0;padding-left:1rem}
+ul.piezas>li{list-style:'+  ';margin:.12rem 0;font-size:.92rem;line-height:1.5}
+.paren{color:var(--suave)}
+.plan-rec{margin:.7rem 0 0;padding-top:.6rem;border-top:1px dashed var(--filete);font-size:.9rem;line-height:1.55;color:var(--suave)}
+.plan-ref{margin:.2rem 0 .5rem;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+
+/* ---------- prosa: análisis largos con entradilla, párrafos cortos y cifras destacadas ---------- */
+.prosa{max-width:68ch}
+.prosa p{margin:0 0 .75rem;line-height:1.68}
+.prosa p:last-child{margin-bottom:0}
+.prosa .pr-lede{font-family:var(--f-disp);font-size:1.1rem;line-height:1.5;font-weight:400}
+.prosa .pr-k{padding-left:.85rem;border-left:2px solid var(--ascua)}
+.prosa .pr-l{display:block;margin-bottom:.1rem;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.prosa b.dato,.plan-dia b.dato,.plan-rec b.dato{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prosa details.pr-mas{margin:0}
+.prosa details.pr-mas>summary{display:inline-block;font-size:.85rem;font-weight:600;color:var(--ascua);cursor:pointer;margin:0 0 .5rem}
+.prosa details.pr-mas[open]>summary{color:var(--suave)}
+.nota-dia .prosa{margin-top:.4rem}
+.nota-dia>b{display:block;font-family:var(--f-disp);font-weight:500;font-size:1.12rem;line-height:1.35}
+.bt-c details.bt-p>summary{font-size:.8rem;color:var(--suave);cursor:pointer}
+.bt-c details.bt-p ol.pasos{margin-top:.4rem;font-size:.88rem}
+.lgd-q>.c{display:inline-flex;padding:0;border:0;background:none;margin-right:.3rem}
+.lgd-q>.c .p-q{margin:0}
+.lgd b.kmw-q{display:inline-flex;align-items:center;gap:.2rem;color:var(--ascua)}
+.lgd b.kmw-q svg{width:.75rem;height:.75rem}
+/* el aviso de reorganización pesa menos que el calendario */
+details.acc.ajustes>summary{font-size:.85rem;letter-spacing:.02em;text-transform:none;font-weight:600}
+/* pestañas internas: en móvil se deslizan con desvanecido, sin cortar la última */
+@media(max-width:899px){
+  .tabs-bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 1.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 1.6rem),transparent);padding-right:1.6rem}
+  .tabs-bar::-webkit-scrollbar{display:none}
+  .tabs-bar>button{flex:none}
+}

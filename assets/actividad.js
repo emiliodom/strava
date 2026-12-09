@@ -83,8 +83,16 @@
   }
 
   /* HTML completo para el modal: tantos bloques como deportes tenga el día. */
-  function detalle(dia, D) {
+  function detalle(dia, D, opts) {
+    opts = opts || {};
     var z = D && D.zonas, T = P.TIPOS[dia.tipo] || {}, ev = dia.evento ? EVT[dia.evento] : null, out = '';
+
+    // Lo que pide el día, tal cual (la AGENDA manda), ordenado por momentos; debajo, la referencia general por deporte.
+    if (dia.sesion && App.ui && App.ui.pasos && !opts.sinPlan) {
+      out += "<section class='plan-dia'><h4>El plan del día</h4>" + App.ui.pasos(dia.sesion) +
+        (dia.recordatorio ? "<p class='plan-rec'>" + App.ui.datos(esc(dia.recordatorio)) + '</p>' : '') + '</section>' +
+        "<p class='plan-ref'>Referencia por deporte</p>";
+    }
 
     if (ev) out += bloque(App.icons.deporte('carrera'), ev.nombre,
       ['<b>' + esc(ev.lugar || 'Lugar por confirmar') + '</b> · prioridad ' + esc(ev.prioridad)], null, ev.nota);

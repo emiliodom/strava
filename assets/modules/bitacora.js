@@ -32,9 +32,9 @@
       var d = planDe(f), acts = D.limpias.filter(function (a) { return a.fechaISO === f; }), dt = new Date(f + 'T12:00:00');
       return "<li class='bt-d'><div class='bt-f'><b>" + DOW[dt.getDay()] + ' ' + dt.getDate() + '</b><small>' + F.fecha(f).replace(/^\d+ /, '') + '</small></div>' +
         "<div class='bt-c'><p class='bt-t'><b>" + esc(N[f].t) + '</b></p>' +
-        '<p>' + esc(N[f].n) + '</p>' +
+        U.prosa(N[f].n, { plegar: true }) +
         (acts.length ? "<p class='bt-a'><small>" + acts.map(actTxt).join(' &nbsp;·&nbsp; ') + '</small></p>' : '') +
-        (d ? "<p class='bt-p'><small><b>Plan:</b> " + esc(d.sesionOriginal || d.sesion) + '</small></p>' : '') + '</div></li>';
+        (d ? "<details class='bt-p'><summary>Lo que decía el plan</summary>" + U.pasos(d.sesionOriginal || d.sesion) + '</details>' : '') + '</div></li>';
     }
     // agrupar por semana (lunes) para enseñar una semana a la vez
     var grupos = [], idx = {};
@@ -46,7 +46,7 @@
     });
     var etiquetas = ['Esta semana', 'Semana pasada', 'Hace 2 semanas', 'Hace 3 semanas'];
     return U.modhead('', 'Los últimos 15 días', esc(F.fecha(R.desde) + ' – ' + F.fecha(R.hasta)) + ': un análisis corto de cada día. También aparece en la pestaña «Análisis» de cada día del calendario.') +
-      U.coach(R.t, '<p>' + esc(R.n) + '</p>') +
+      U.coach(R.t, U.prosa(R.n)) +
       U.tabs('bitacora', grupos.map(function (g, i) {
         var et = i < etiquetas.length ? etiquetas[i] : 'Semana del ' + F.fecha(g.k);
         return [g.k, et + ' (' + g.fs.length + ')', "<ol class='bt'>" + g.fs.map(fila).join('') + '</ol>'];

@@ -3,6 +3,19 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.50.0] — 2026-12-09
+
+### Añadido — la calidad se ve en el calendario
+- **Etiqueta de calidad en cada día** (`calendario.js`: `calidadDe`, `etiquetaCalidad`): píldora de color con rayo y el tipo (**Umbral**, **Intervalos**, **Cuestas**, **Sprints**, **Umbral bici**, **Montaña**…) y, en contorno, **Prueba** para las referencias (bici, contrarreloj, FTP). El día lleva además una franja superior y un fondo teñido. También detecta calidades escritas en la agenda («3 × 8 min fuerte») aunque el tipo del día no lo sea.
+- La columna semanal dice «⚡ 2 calidades» en vez de «Q 2» y cuenta lo mismo que las etiquetas; la leyenda explica ambas.
+
+### Cambiado — textos largos con diseño editorial
+- **`App.ui.prosa`** (`ui.js`): los análisis escritos de corrido se presentan con entradilla en serif, párrafos cortos, rótulos para «Lectura», «Información general», «Lo que sigue»… y cifras con unidad en seminegrita tabular. Se usa en la bitácora (con «Seguir leyendo» para ver una semana de un vistazo), en el resumen de 15 días y en la pestaña «Análisis» del calendario y de Entrenos.
+- **«El plan del día»** (`App.ui.pasos` en `actividad.js`): la sesión real de la agenda, por momentos (AM · Tarde 13:30–15:30 · …) con sus piezas y las aclaraciones entre paréntesis en gris, más el recordatorio. Antes la pestaña «Sesión» sólo mostraba la plantilla genérica del tipo (el 12 dic decía «2–3 × 15–20 min» cuando la agenda pide 20 min a tope); la plantilla queda debajo como «Referencia por deporte». En la bitácora, «Lo que decía el plan» es un desplegable con esos pasos.
+- Celdas del calendario: **`App.ui.sesionCorta`** quita paréntesis y los complementos que ya salen como icono (prevención lumbar, equilibrio, V-taper), así se lee lo esencial; el texto completo sigue en el detalle.
+- «Plan reorganizado» pesa menos (sin mayúsculas); las pestañas internas se deslizan en móvil con desvanecido en vez de cortar la última.
+- Entrenos y el modal de Hoy ya no repiten la sesión dos veces; el PDF de entrenos conserva su formato compacto (`detalle(d, D, { sinPlan: true })`).
+
 ## [0.49.0] — 2026-12-09
 
 ### Plan — semana del 10 al 20 dic

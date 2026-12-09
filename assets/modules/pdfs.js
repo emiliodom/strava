@@ -45,7 +45,7 @@
       "<p class='epdf-p'><b>Plan:</b> " + esc(d.sesion) + '</p>' +
       (d.recordatorio ? "<p class='epdf-p'><b>Recordatorio:</b> " + esc(d.recordatorio) + '</p>' : '') +
       strava + (nota ? "<p class='epdf-p'><b>Bitácora:</b> " + esc(nota.t + '. ' + nota.n) + '</p>' : '') +
-      (App.actividad && D ? App.actividad.detalle(d, D) : '') + '</article>';
+      (App.actividad && D ? App.actividad.detalle(d, D, { sinPlan: true }) : '') + '</article>';
   }
   function semanaHtml(s, completo, hoy, plan) {
     return "<section class='epdf-sem'><h3>" + esc(E.etiquetaSemana(s.lunes)) + ' <small>' + esc(resumenSem(E.stats(s.dias))) + '</small></h3>' +

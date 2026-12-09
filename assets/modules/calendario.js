@@ -461,6 +461,22 @@
     }).join('');
   }
 
+  /* Calidad del día: qué días son «de los que cuentan» (umbral, intervalos, cuestas, pruebas). Se ve como etiqueta en la celda
+     y es lo que cuenta la columna semanal. Las carreras ya tienen su propia etiqueta (p-evt). */
+  var Q_NOM = { Q: 'Umbral', H: 'Intervalos', S: 'Sprints', T: 'Trail duro', F: 'Umbral bici', V: 'Sprints bici', M: 'Montaña' };
+  function calidadDe(d) {
+    if (!d || d.pausa || d.evento) return null;
+    var s = d.sesion || '';
+    if (/referencia de bici|contrarreloj|FTP 20|\btest\b/i.test(s)) return { k: 'prueba', t: 'Prueba', d: 'Prueba de referencia: sal descansado y anota las condiciones' };
+    if (P.CALIDAD[d.tipo]) return { k: 'q', t: /cuestas?\b/i.test(s) ? 'Cuestas' : Q_NOM[d.tipo] || 'Calidad', d: 'Sesión de calidad · ' + (/cuestas?\b/i.test(s) ? 'cuestas' : (Q_NOM[d.tipo] || '').toLowerCase()) + ': llega con piernas frescas' };
+    if (/\d+\s*×\s*\d+\s*(min|s)\b[^·]*(fuerte|a tope|umbral)/.test(s)) return { k: 'q', t: 'Calidad', d: 'Sesión de calidad: llega con piernas frescas' };
+    return null;
+  }
+  function etiquetaCalidad(q) {
+    return q ? "<span class='p-q q-" + q.k + "' title='" + esc(q.d) + "'>" + App.icons.svg(q.k === 'prueba' ? 'tempo' : 'rayo') +
+      '<b>' + esc(q.t) + '</b></span>' : '';
+  }
+
   function celda(d, k, D, agenda, hoyIso) {
     var t = TIPOS[d.tipo] || TIPOS.E, ev = d.evento ? EVT[d.evento] : null, I = App.icons;
     var obj = App.actividad.corto(d, D), evalDia = evaluarDia(d, D);
@@ -471,19 +487,20 @@
     var fam = d.pausa ? 'libre' : I.TIPO_FAMILIA[d.tipo] || 'libre';
     var aria = F.fechaLarga(k) + (d.pausa ? ' (en pausa)' : '') + ': ' + d.sesion + (puntuado ? '. ' + evalDia.cumplidas + ' de ' + evalDia.total + ' componentes cumplidos.' : '') + ' Ver detalles de la actividad, por deporte';
     var dia = DT.d(k).getUTCDate();
-    var cls = 'c f-' + fam + (k === hoyIso ? ' hoy' : '') + (puntuado ? ' pas' : '') + (d.viaje ? ' viaje' : '') + (d.pausa ? ' pausa' : '');
+    var q = calidadDe(d);
+    var cls = 'c f-' + fam + (q ? ' q q-' + q.k : '') + (k === hoyIso ? ' hoy' : '') + (puntuado ? ' pas' : '') + (d.viaje ? ' viaje' : '') + (d.pausa ? ' pausa' : '');
     var tip = esc(t.nom + ' · ' + d.sesion);
     var fecha = agenda ? "<span class='fe'><i>" + F.DOW[DT.dowMon0(DT.d(k))] + '</i><b>' + dia + '</b></span>' : "<b class='fe'>" + dia + '</b>';
     var ico = "<span class='p-ico'>" + iconosDe(d, evalDia, puntuado) + '</span>';
-    var ses = "<span class='p-ses'>" + esc(d.sesion) + '</span>';
+    var ses = "<span class='p-ses'>" + esc(App.ui.sesionCorta(d.sesion)) + '</span>', qtag = etiquetaCalidad(q);
     var rit = obj ? "<span class='p-rit'>" + esc(obj) + '</span>' : '';
     var evt = ev ? "<span class='p-evt'>" + I.svg('carrera') + esc(ev.nombre) + '</span>' : '';
     var vol = "<span class='p-vol'>" + volumen(d, evalDia, puntuado) + '</span>';
     var cum = "<span class='p-cum'>" + (d.pausa ? "<span class='ring pz' role='img' aria-label='En pausa'>" + I.svg('pausa') + '</span>' : puntuado ? anillo(pct) : '') + '</span>';
     var det = puntuado ? "<span class='p-det'>" + detalleComps(evalDia) + '</span>' : '';
     var cuerpo = agenda
-      ? fecha + ico + "<span class='ag-tx'>" + ses + evt + rit + det + '</span>' + vol + cum
-      : fecha + cum + ico + ses + evt + rit + vol;
+      ? fecha + ico + "<span class='ag-tx'>" + qtag + ses + evt + rit + det + '</span>' + vol + cum
+      : fecha + cum + ico + qtag + ses + evt + rit + vol;
     return "<div class='" + cls + "' data-f='" + esc(k) + "' tabindex='0' role='button' title='" + tip + "' aria-label='" + esc(aria) + "'>" + cuerpo + '</div>';
   }
 
@@ -501,7 +518,7 @@
           if (d.pausa) sem.pausa = (sem.pausa || 0) + 1;
           sem.plan += kmRunPlan(d);
           if (!d.pausa && d.minBici) sem.bici += d.minBici;
-          if (!d.pausa && P.CALIDAD[d.tipo]) sem.q++;
+          if (calidadDe(d)) sem.q++;
           if (d.vt) { sem.vt++; if (vtHecho(k)) sem.vtOk++; }
           var r = realDe(k); if (r && r.km) sem.real += r.km;
         }
@@ -515,7 +532,7 @@
     if (s.pausa && !s.plan) return "<span class='kmw'><b>pausa</b>" + (s.real ? "<small>real " + F.num(s.real, 0) + '</small>' : '') + '</span>';
     return "<span class='kmw'><b>" + F.num(s.plan, 0) + " km</b>" + (s.real ? "<small>real " + F.num(s.real, 0) + '</small>' : '') +
       (s.bici ? "<small>bici " + F.num(s.bici / 60, 1) + ' h</small>' : '') +
-      (s.q ? "<small title='Sesiones de calidad de la semana (ver Calidad)'>Q " + s.q + '</small>' : '') +
+      (s.q ? "<small class='kmw-q' title='Sesiones de calidad y pruebas de la semana'>" + App.icons.svg('rayo') + s.q + (s.q === 1 ? ' calidad' : ' calidades') + '</small>' : '') +
       (s.vt ? "<small>V " + s.vtOk + '/' + s.vt + '</small>' : '') + '</span>';
   }
   function rejillaMes(sub, agenda, hoy, D) {
@@ -649,7 +666,9 @@
       I.FAMILIAS.map(function (f) { return "<span class='f-" + f[0] + "'><span class='ico " + f[0] + "'>" + I.svg({ suave: 'run', duro: 'rayo', monte: 'monte', bici: 'bici', carrera: 'carrera', libre: 'descanso' }[f[0]]) + '</span>' + esc(f[1]) + '</span>'; }).join('') +
       "<span class='sep'></span>" +
       "<span><span class='ico vtaper'>" + I.svg('vtaper') + '</span>V-taper (gris: pendiente; verde: hecho)</span>' +
-      "<span><b>Q n</b>&nbsp;sesiones de calidad de la semana (<a href='#calidad'>qué cuenta</a>)</span>" +
+      "<span class='lgd-q'><span class='c'><span class='p-q q-q'>" + I.svg('rayo') + "<b>Umbral</b></span></span>calidad (franja y fondo de color en el día)</span>" +
+      "<span class='lgd-q'><span class='c'><span class='p-q q-prueba'>" + I.svg('tempo') + "<b>Prueba</b></span></span>prueba de referencia</span>" +
+      "<span><b class='kmw-q'>" + I.svg('rayo') + "n calidades</b>&nbsp;por semana (<a href='#calidad'>qué cuenta</a>)</span>" +
       "<span><span class='ring ok' style='--p:100'><b>✓</b></span>hecho (≥ 75 %)</span>" +
       "<span><span class='ring warn' style='--p:55'><b>55</b></span>parcial</span>" +
       "<span><span class='ring bad' style='--p:0'><b>✕</b></span>no hecho</span>" +
@@ -733,7 +752,7 @@
   }
   function notaHtml(f) {
     var n = App.notas && App.notas[f];
-    return n ? "<div class='nota-dia'><b>" + esc(n.t) + '</b><p>' + esc(n.n) + '</p></div>' : '';
+    return n ? "<div class='nota-dia'><b>" + esc(n.t) + '</b>' + App.ui.prosa(n.n) + '</div>' : '';
   }
   function climaHtml(f) {
     if (!App.clima) return '';
