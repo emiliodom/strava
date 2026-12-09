@@ -3,6 +3,15 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.49.0] — 2026-12-09
+
+### Plan — semana del 10 al 20 dic
+- `AGENDA` (`assets/ajuste.js`): **jueves 10** sin bici y sin series (el H del plan se quita: isquio izquierdo y referencia del sábado), trote fácil 5 km a 6:45–7:15/km + fuerza K de tren superior y puente isométrico; **viernes 11** sin bici, 3–4 km muy suaves y bici a punto.
+- **Sábado 12**: por la mañana, trabajo con el suegro; la **referencia de bici 1 pasa a la tarde (13:30–15:30**, 12–13 °C, seco) con regla de salida: si el trabajo dejó piernas o espalda cargadas, Z2 45 min y la referencia al sábado 19 (o al 2 ene). La referencia 2 del **2 ene** también pasa a la tarde para ser comparable.
+- **Domingo 13**: largo 9–11 km a 6:45–7:15/km entre 9:00 y 12:00 (lluvia desde las 14:00). **Lunes 14**: lluvia (≈28 mm), R corto + boxeo de sombra.
+- Vuelta de la calidad a pie: **martes 15** umbral cómodo 3 × 6 min a 5:10–5:20/km (no intervalos) y **jueves 17** cuestas 8 × 45 s en vez de repeticiones en llano.
+- `assets/notas.js`: nota del 9 dic (bici South End 9,5 km, FC 138, esfuerzo 45 en 40 min, fuera de plan; acelerones en los trotes del 7 y 8 dic).
+
 ## [0.48.1] — 2026-12-08
 
 ### Añadido

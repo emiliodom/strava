@@ -41,3 +41,4 @@ artifacts/
 
 # PDF de entrenos generados con connector/pdf-entrenos.mjs (se regeneran).
 pdf/
+*.epub
