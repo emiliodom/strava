@@ -456,3 +456,10 @@ details.acc.ajustes>summary{font-size:.85rem;letter-spacing:.02em;text-transform
 .vlv-fr blockquote{margin:0;padding:0 0 0 1rem;border-left:2px solid var(--ascua)}
 .vlv-fr blockquote p{font-family:var(--f-disp);font-size:1.1rem;line-height:1.45;margin:0 0 .35rem}
 .vlv-fr blockquote footer{font-size:.75rem;color:var(--suave);letter-spacing:.03em}
+.vlv-men{margin:0 0 1.2rem;padding-left:1.1rem;max-width:72ch}
+.vlv-men li{margin:.25rem 0;line-height:1.55}
+ol.vlv-ruta{max-width:72ch;padding-left:1.4rem;margin:0 0 1rem}
+ol.vlv-ruta>li{margin:0 0 .9rem}
+ol.vlv-ruta>li::marker{font-family:var(--f-disp);color:var(--ascua);font-size:1.1rem}
+ol.vlv-ruta>li>b{font-family:var(--f-disp);font-weight:500;font-size:1.08rem}
+ol.vlv-ruta>li>p{margin:.2rem 0 0;line-height:1.6}

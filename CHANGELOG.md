@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.52.0] — 2026-12-09
+
+### Añadido — todo Alain Robert, y la hoja de ruta
+- **`docs/alain-robert.md`**: dossier completo en español de *With Bare Hands*, con la cronología de lesiones (incluidos vértigo, golpe de calor, frío, el semáforo y la epilepsia sin diagnosticar), cómo se recuperó, cómo entrenaba, su mentalidad, la vuelta al máximo nivel con tiempos, lo que no hay que copiar, las incoherencias del propio libro, 14 frases, una tabla de ciencia con DOI y la **hoja de ruta de 12 compromisos** para nuestro camino de fitness funcional.
+- Pestaña **Volver** ampliada (`volver.js`): nuevas pestañas **Cómo entrenaba**, **Mentalidad** y **Hoja de ruta** (los 12 compromisos), avisos menores en «Su historia», 9.ª lección «Calienta en vez de estirar» (Lauersen 2014, Soligard 2008; 13 referencias en total), la rodilla del 9 dic en «Aplicado a ti» y 13 frases.
+- Memoria: `docs/memoria/alain-robert-principios.md`, para que los próximos ajustes del plan y de la bitácora sigan esos principios.
+
 ## [0.51.1] — 2026-12-09
 
 ### Actualizado — rodilla con frío

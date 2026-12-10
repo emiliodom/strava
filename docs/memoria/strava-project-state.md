@@ -1,6 +1,6 @@
 ---
 name: strava-project-state
-description: State of the Strava training-analysis site (v0.51.0: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
+description: State of the Strava training-analysis site (v0.52.0: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
 metadata:
   type: project
 ---
@@ -152,3 +152,4 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 
 **v0.49.0–0.51.0 (2026-12-09):** (1) Plan 10–20 dic en `AGENDA`: jue 10 y vie 11 sin bici ni series (isquio izq.), **sáb 12 = trabajo con el suegro por la mañana y referencia de bici 1 por la tarde 13:30–15:30** (si llega cargado: Z2 y referencia al 19 o al 2 ene; la del 2 ene también pasa a la tarde), dom 13 largo 9–11 km, mar 15 umbral cómodo 3 × 6 min a 5:10–5:20, jue 17 cuestas 8 × 45 s (vuelta prudente de la calidad). El usuario hizo bici fuera de plan el 7, 8 y 9 dic (9 dic: 9,5 km, FC 138, RE 45) y mete acelerones en los trotes suaves (km a 5:49 el 8 dic): vigilarlo. (2) UI: `calidadDe(d)` en `calendario.js` = píldora `.p-q` (rayo + tipo; «Prueba» en contorno para referencias/FTP/contrarreloj) + `.c.q` con franja; la columna semanal cuenta con la misma función. `App.ui.prosa(texto, {plegar})`, `App.ui.pasos(sesion)`, `App.ui.sesionCorta`, `App.ui.datos` en `ui.js`; `actividad.detalle(d, D, {sinPlan})` empieza con «El plan del día» (la sesión real de la AGENDA; antes sólo salía la plantilla genérica del tipo). Estilos nuevos al final de `marca.css`. (3) Módulo 38 `volver.js` (#volver, pestaña de `resistencia` tras `barrancas`): Alain Robert, *With Bare Hands*, leído completo; 11 refs verificadas en Crossref. El epub está en la raíz pero `*.epub` va en `.gitignore` (libro con copyright, repo público). **Git:** la cuenta activa de `gh` vuelve a veces a `emiliodparasol` (otra sesión la cambia): hacer `gh auth switch -u emiliodom` justo antes de cada push.
 
+**v0.51.1–0.52.0 (2026-12-09 noche):** trote del 9 dic de 2,00 km (6:23 y 8:52 por km, 10 °C con viento, cadencia 152): la rodilla se quejó por el frío. El usuario cree que fue por no estirar; le explicamos que la evidencia apunta al calentamiento en movimiento y la fuerza. 10 dic: día de logística (lleva a un trabajador de su suegro a un apartamento), sólo la milla caminando o trotando muy suave, sin bici ni 5 km. 11 dic: 3 km condicionados a la rodilla. 12 dic: la referencia sólo si pedalea sin dolor. Todo Alain Robert queda en `docs/alain-robert.md` + pestañas de `volver.js` + memoria [[alain-robert-principios]].
