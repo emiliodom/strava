@@ -3,6 +3,12 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.51.1] — 2026-12-09
+
+### Actualizado — rodilla con frío
+- `assets/notas.js`: nota del 9 dic con el trote de la tarde (2,00 km en 14:51, 6:23 y 8:52 por km, FC 132, cadencia 152 ppm, 10 °C con viento): la rodilla se quejó al final. Lectura: arranque en frío sin calentar, primer km rápido y zancada larga; la evidencia apunta al calentamiento en movimiento y la fuerza, no al estiramiento (Lauersen 2014, Soligard 2008).
+- `AGENDA`: **9 dic** sin 5 km (racha de 2 km, tren superior); **10 dic** día de logística con el suegro, sin bici, la milla caminando o trotando muy suave tras 10 min de calentamiento; **11 dic** 3 km suaves con pasos cortos sólo si la rodilla está normal; **12 dic** la referencia de bici sólo si la rodilla pedalea sin dolor.
+
 ## [0.51.0] — 2026-12-09
 
 ### Añadido — «Volver de la caída: lo que enseña Alain Robert»
