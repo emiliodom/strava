@@ -57,7 +57,7 @@
       U.kpis([
         U.kpi('Días en Charlotte', dias, '25 nov–13 ene'),
         U.kpi('Meta a pie', '5K 23:00–23:30', 'contrarreloj el 7 ene'),
-        U.kpi('Meta en bici', 'Mantener', 'fin de semana al mediodía · pruebas 12 dic y 2 ene'),
+        U.kpi('Meta en bici', 'Mantener', 'fin de semana al mediodía · pruebas 19 dic y 2 ene'),
         U.kpi('Fuerza', '1–2 por semana', 'peso corporal + barra')
       ]) +
 

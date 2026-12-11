@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.52.1] — 2026-12-10
+
+### Actualizado — la rodilla responde
+- `assets/notas.js`: nota del 10 dic, 5,01 km en Hickory junto al lago (42:51 en movimiento, FC 133, esfuerzo 24): 2 km caminando de paseo como calentamiento y 3 km de trote a ~6:49/km en Z2, sin molestia en la rodilla tras el masaje del 9 dic. El 159 del km 3 y el 175 de máxima se leen como artefacto del sensor de muñeca con frío. Confirma que lo del 9 dic fue el arranque en frío, no una lesión.
+- `AGENDA`: **10 dic** marcado como hecho (5 km); **11 dic** bici suave 45–60 min por la mañana (mejor desde las 10:00, viento 16–22 km/h) + 3 km suaves; **12 dic** sin Parkrun (trabajo con el suegro): la milla o 5 km por la tarde y bici opcional en Z1; **13 dic** el largo sigue, con 10 min de calentamiento caminando; **19 dic** nueva fila con la referencia de bici 1 (movida desde el 12); **2 ene** compara con la del 19 dic.
+- Las menciones a la referencia del 12 dic en `entrenos.js`, `charlotte.js` y `leccion.js` pasan al 19 dic.
+
 ## [0.52.0] — 2026-12-09
 
 ### Añadido — todo Alain Robert, y la hoja de ruta

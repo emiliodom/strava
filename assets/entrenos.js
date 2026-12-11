@@ -22,7 +22,7 @@
     { id: 'guatemala', nom: 'Guatemala · eventos y retorno', desde: '2026-10-05', hasta: '2026-11-24',
       foco: 'Rodada de 100 km, Campanabaj, Entre Senderos y la Guatemágica 15K, con la pausa por el golpe en el pie (21–25 oct) y el retorno gradual.' },
     { id: 'clt1', nom: 'Charlotte I · adaptación al frío', desde: '2026-11-25', hasta: '2026-12-05',
-      foco: 'Llegada a Charlotte, calentamiento en casa, correr por la mañana y bici al mediodía; cierra con la referencia de bici 1 (12 dic; el 5 dic fue Parkrun, 23:44).' },
+      foco: 'Llegada a Charlotte, calentamiento en casa, correr por la mañana y bici al mediodía; cierra con la referencia de bici 1 (19 dic, movida desde el 12 por el trabajo; el 5 dic fue Parkrun, 23:44).' },
     { id: 'clt2', nom: 'Charlotte II · volumen a pie', desde: '2026-12-06', hasta: '2027-01-02',
       foco: 'Kilómetros constantes y tirada larga creciente (de 10 a 14–15 km), calidad en el Greenway y fuerza sin pesas; cierra con la referencia de bici 2 (2 ene).' },
     { id: 'clt3', nom: 'Charlotte III · prueba y regreso', desde: '2027-01-03', hasta: '2027-01-13',
