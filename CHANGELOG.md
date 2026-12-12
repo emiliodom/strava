@@ -3,6 +3,12 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.52.2] — 2026-12-11
+
+### Actualizado — un día civilizado
+- `assets/notas.js`: nota del 11 dic. Bici de ruta por Uptown (17,9 km, 65:35, FC 113, esfuerzo 16 a 7 °C): el pulso medio más bajo de todas las salidas en Charlotte. Trote de 5,16 km al anochecer a 6:33/km (FC 130, cadencia ~164 frente a 152 del 9 dic), con los km 2–3 más lentos al escuchar a la rodilla y sin molestia después. El 149 del km 5 se lee con cautela (sensor con frío o un final menos fácil de lo que pareció). Semana 7–11 dic: 21,4 km a pie y 59,5 km / 4 h de bici.
+- `AGENDA`: **11 dic** marcado como hecho; **12 dic** se recomienda la milla o 3 km por la tarde y se quita la bici opcional, para llegar fresco al largo del domingo 13.
+
 ## [0.52.1] — 2026-12-10
 
 ### Actualizado — la rodilla responde

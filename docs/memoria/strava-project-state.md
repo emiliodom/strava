@@ -1,6 +1,6 @@
 ---
 name: strava-project-state
-description: State of the Strava training-analysis site (v0.52.1: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
+description: State of the Strava training-analysis site (v0.52.2: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
 metadata:
   type: project
 ---
@@ -155,3 +155,5 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 **v0.51.1–0.52.0 (2026-12-09 noche):** trote del 9 dic de 2,00 km (6:23 y 8:52 por km, 10 °C con viento, cadencia 152): la rodilla se quejó por el frío. El usuario cree que fue por no estirar; le explicamos que la evidencia apunta al calentamiento en movimiento y la fuerza. 10 dic: día de logística (lleva a un trabajador de su suegro a un apartamento), sólo la milla caminando o trotando muy suave, sin bici ni 5 km. 11 dic: 3 km condicionados a la rodilla. 12 dic: la referencia sólo si pedalea sin dolor. Todo Alain Robert queda en `docs/alain-robert.md` + pestañas de `volver.js` + memoria [[alain-robert-principios]].
 
 **v0.52.1 (2026-12-10):** 5,01 km en Hickory (lago), 2 km caminando + 3 km a ~6:49/km, FC 133; rodilla sin molestia tras masaje del 9 dic y calentamiento → lo del 9 dic fue arranque en frío, no lesión (FC 159/175 = artefacto de muñeca con frío). AGENDA: vie 11 bici AM suave (desde 10:00, viento) + 3 km; **sáb 12 sin Parkrun** (trabajo con el suegro): milla o 5 km por la tarde + bici opcional Z1; dom 13 largo sigue; **referencia de bici 1 movida al sáb 19 dic** (nueva fila; si Utah, el 2 ene pasa a ser la primera); 2 ene compara con el 19.
+
+**v0.52.2 (2026-12-11):** día suave elegido por el usuario: bici de ruta 66 min a FC 113 (la más baja en Charlotte) + 5,16 km a 6:33/km, cadencia ~164, frenando al sentir la rodilla y sin molestia. Patrón: hace 5 km cuando el plan dice milla/3 km (10 y 11 dic), siempre en Z2. 12 dic: milla o 3 km, sin bici opcional; 13 dic largo 9–11 km antes de las 14:00 (lluvia).
