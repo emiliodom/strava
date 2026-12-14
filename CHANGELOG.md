@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.52.3] — 2026-12-13
+
+### Actualizado — análisis del 12 y 13 dic
+- `assets/notas.js`: notas del **12 dic** (5,00 km de noche en progresión 7:48 → 6:20/km tras el trabajo con el suegro, sin bici) y del **13 dic** (el largo de 9–11 km no salió: bici de 33 min en Z1 + 5,29 km a 6:15/km, FC 137, cadencia ~165). La comparación de las dos grabaciones del trote del 13 (misma FC media, hasta 26 pulsaciones de diferencia por km y 4 % en la distancia) confirma que el pulso de muñeca km a km no sirve con frío.
+- `resumen` de la bitácora pasa al bloque **29 nov–13 dic**: semana del 7 al 13 dic con 31,7 km a pie (FC 128) y 69,9 km / 4 h 35 de bici, sin series; la rodilla tranquila desde el 10; 5 km diarios como mínimo real; el largo pendiente (lo más largo desde el 21 nov: 7,02 km).
+- `connector/anomalias.json`: excluida la segunda grabación del 13 dic (`21336976399`, «Afternoon Run»); se aplica en el próximo sync del servidor.
+- `AGENDA`: 12 y 13 dic marcados con lo hecho.
+
 ## [0.52.2] — 2026-12-11
 
 ### Actualizado — un día civilizado
