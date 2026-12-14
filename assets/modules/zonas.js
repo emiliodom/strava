@@ -29,7 +29,7 @@
       { de: '2026-11-07', a: '2026-11-24', z: 'gt', nom: 'Retalhuleu', ent: 'Mañana 5:30–8:30 (sesión principal) · noche 18:30–20:00 (trote de la racha y pesas)' },
       { de: V.ida, a: V.ida, z: 'clt', nom: 'Vuelo a Charlotte', ent: 'En pie 3:00, despega 6:00 de Guatemala (7:00 de Charlotte); la milla mínima por la noche en Charlotte' },
       { de: '2026-11-26', a: '2027-01-12', z: 'clt', nom: 'Charlotte', ent: 'Mañana 6:00–7:15 (atletismo) y 7:30–9:30 (bici o peso corporal) · noche 19:30 lo pendiente' },
-      { de: ut.fechas[0], a: ut.fechas[1], z: 'ut', nom: 'West Jordan, Utah' + (ut.confirmado ? '' : ' (tentativo)'), ent: 'Sólo la milla mínima los dos días' },
+      { de: ut.ida || ut.fechas[0], a: ut.vuelta || ut.fechas[ut.fechas.length - 1], z: 'ut', nom: 'West Jordan, Utah' + (ut.confirmado ? '' : ' (tentativo)'), ent: 'Bici compartida + milla (sáb), largo de 8–10 km (dom) y 5K de tempo en altura (lun); la milla los días de vuelo' },
       { de: V.vuelta, a: V.vuelta, z: 'clt', nom: 'Regreso a Retalhuleu', ent: 'Vuelo 14:00 de Charlotte; la milla por la noche en Guatemala (o caminata en el aeropuerto)' },
       { de: '2027-01-14', a: null, z: 'gt', nom: 'Retalhuleu, con colegio', ent: 'Correr 5:00–6:00 · respaldo 7:00–9:00 · bici de ruta o MTB 18:30–20:00' }
     ];

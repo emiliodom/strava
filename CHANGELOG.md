@@ -3,6 +3,20 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.0] — 2026-12-13
+
+### Añadido — semana de calidad y viaje a Utah (14–22 dic)
+- `AGENDA` (`assets/ajuste.js`) del 14 al 22 dic, con el pronóstico de Charlotte y de West Jordan:
+  - **Calidad 1 · mar 15**: umbral cómodo 3 × 6 min a 5:10–5:20/km, en la mañana templada de la semana (≈15 °C).
+  - **Calidad 2 · jue 17**: 8 × 45 s en cuesta con 1–3 °C, como ensayo de frío para Utah (calentamiento en casa, cuello sobre la boca).
+  - **Calidad 3 · lun 21 (Utah)**: 5K de tempo en altura, 1,5 km fácil + 2,5 km a umbral cómodo por sensación (5:20–5:35/km esperado a ~1.300 m) + 1 km suave, a las 7:30–8:45, antes del frente frío y de la visita a las oficinas.
+  - **Largo · dom 20**: 8–10 km explorando Salt Lake City a 7:00–7:30/km (el largo pendiente desde el 13 dic).
+  - Lun 14 y mié 16 fáciles (5 km) con fuerza O y K; vie 18 milla por la mañana en Charlotte antes del vuelo de las 14:00; sáb 19 bici compartida en Z1 + la milla como prueba de altura y frío, y fiesta de Navidad 18:00–22:00; mar 22 vuelo a las 6:00 y milla al llegar.
+- `UTAH` confirmado con `ida` (18 dic), `vuelta` (22 dic), `fechas` 19–21, `altitud` y `bloques` del horario en hora de Utah; `aplicarUtah` respeta las filas de `AGENDA` y sólo pone la milla mínima si falta una. `horarioDe` tiene días de viaje propios (ida y vuelta) y la nota de altura y aire seco.
+- Referencias de bici: la 1 pasa al **2 ene** y la 2 al **sáb 9 ene** (fila nueva).
+- `connector/clima.mjs`: lugar `ut` (West Jordan, estación NWS KSLC, `America/Denver`) del 19 al 21 dic; `horasNws` usa la zona horaria del lugar.
+- `zonas.js` (Horarios): el tramo de Utah va del 18 al 22 dic con su resumen de entrenamiento.
+
 ## [0.52.3] — 2026-12-13
 
 ### Actualizado — análisis del 12 y 13 dic

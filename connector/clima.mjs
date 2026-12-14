@@ -20,7 +20,8 @@ const UA = 'strava-clima/1.0 (uso personal)';
 
 export const LUGARES = {
   reu: { nom: 'Retalhuleu', lat: 14.536, lon: -91.678 },
-  clt: { nom: 'Charlotte (Revolution Park)', lat: 35.2085, lon: -80.871, nws: 'KCLT' },
+  clt: { nom: 'Charlotte (Revolution Park)', lat: 35.2085, lon: -80.871, nws: 'KCLT', tz: 'America/New_York' },
+  ut: { nom: 'West Jordan (Utah)', lat: 40.6097, lon: -111.9391, nws: 'KSLC', tz: 'America/Denver' },
   coban: { nom: 'Cobán', lat: 15.470, lon: -90.371 },
   cantel: { nom: 'Cantel', lat: 14.811, lon: -91.457 },
   xela: { nom: 'Quetzaltenango', lat: 14.845, lon: -91.518 },
@@ -31,8 +32,8 @@ export const LUGARES = {
   amatitlan: { nom: 'Amatitlán', lat: 14.477, lon: -90.617 },
   esquipulas: { nom: 'Esquipulas', lat: 14.563, lon: -89.351 }
 };
-// Viajes (copia de VIAJE en assets/ajuste.js): fuera de estas fechas, Retalhuleu salvo que el nombre diga otra cosa.
-const VIAJES = [{ lugar: 'clt', desde: '2026-11-25', hasta: '2027-01-13' }];
+// Viajes (copia de VIAJE y UTAH en assets/ajuste.js; el primero que coincida gana): fuera de estas fechas, Retalhuleu salvo que el nombre diga otra cosa.
+const VIAJES = [{ lugar: 'ut', desde: '2026-12-19', hasta: '2026-12-21' }, { lugar: 'clt', desde: '2026-11-25', hasta: '2027-01-13' }];
 const POR_NOMBRE = [
   [/cob[aá]n/i, 'coban'], [/cantel/i, 'cantel'], [/xela|quetzaltenango/i, 'xela'], [/campanabaj|totonicap/i, 'toto'],
   [/antigua|utg/i, 'antigua'], [/tecp[aá]n/i, 'tecpan'], [/panajachel|pana epic|sibaná?\b.*pana/i, 'pana'],
@@ -127,7 +128,7 @@ async function main() {
     const fechas = lista.map((a) => a.start_local.slice(0, 10)).sort();
     let horas = await horasModelo(L, fechas[0], fechas[fechas.length - 1]);
     if (L.nws) {
-      try { const obs = await horasNws(L.nws, 'America/New_York'); horas = { ...horas, ...obs }; }
+      try { const obs = await horasNws(L.nws, L.tz || 'America/New_York'); horas = { ...horas, ...obs }; }
       catch (e) { console.warn('· NWS no respondió (' + e.message + '); sigo con Open-Meteo'); }
     }
     for (const a of lista) {
