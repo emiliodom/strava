@@ -1,6 +1,6 @@
 ---
 name: strava-project-state
-description: State of the Strava training-analysis site (v0.52.2: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
+description: State of the Strava training-analysis site (v0.53.1: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
 metadata:
   type: project
 ---
@@ -157,3 +157,5 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 **v0.52.1 (2026-12-10):** 5,01 km en Hickory (lago), 2 km caminando + 3 km a ~6:49/km, FC 133; rodilla sin molestia tras masaje del 9 dic y calentamiento → lo del 9 dic fue arranque en frío, no lesión (FC 159/175 = artefacto de muñeca con frío). AGENDA: vie 11 bici AM suave (desde 10:00, viento) + 3 km; **sáb 12 sin Parkrun** (trabajo con el suegro): milla o 5 km por la tarde + bici opcional Z1; dom 13 largo sigue; **referencia de bici 1 movida al sáb 19 dic** (nueva fila; si Utah, el 2 ene pasa a ser la primera); 2 ene compara con el 19.
 
 **v0.52.2 (2026-12-11):** día suave elegido por el usuario: bici de ruta 66 min a FC 113 (la más baja en Charlotte) + 5,16 km a 6:33/km, cadencia ~164, frenando al sentir la rodilla y sin molestia. Patrón: hace 5 km cuando el plan dice milla/3 km (10 y 11 dic), siempre en Z2. 12 dic: milla o 3 km, sin bici opcional; 13 dic largo 9–11 km antes de las 14:00 (lluvia).
+
+**v0.52.3–0.53.1 (2026-12-13):** 12 dic 5 km en progresión de noche; 13 dic el largo NO salió (bici 33 min + 5,29 km a 6:15, FC 137): lo más largo desde el 21 nov sigue siendo 7,02 km (4 dic) → largo al dom 20 en Utah. Trote del 13 grabado dos veces (copia `21336976399` en anomalias.json; aplica en el próximo sync). Semana 7–13 dic: 31,7 km a pie, 69,9 km bici, sin series. **Viaje a Utah confirmado:** vuelo vie 18 dic 14:00 (llega 22:00 SLC), vuelta mar 22 a las 6:00; `UTAH {ida, vuelta, fechas 19–21, bloques}` en ajuste.js, filas de AGENDA 14–22 dic (Q1 mar 15 umbral, Q2 jue 17 cuestas con frío, largo dom 20, Q3 lun 21 5K de tempo en altura 7:30–8:45), lugar `ut` (KSLC) en clima.mjs. Referencias de bici: 2 ene y 9 ene. Sección «Utah: calidad con frío y altura» en charlotte.js. **Privacidad:** el repo es público: el nombre de la empresa del usuario y de la empresa que visita en Utah NO van en el repo («fiesta de Navidad de la empresa», «visita a las oficinas»).

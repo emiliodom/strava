@@ -15,6 +15,8 @@
     ['oksa', 'Oksa J (2002). Neuromuscular performance limitations in cold. Int J Circumpolar Health 61:154–162.', '10.3402/ijch.v61i2.17448'],
     ['castellaniYoung', 'Castellani JW, Young AJ (2016). Human physiological responses to cold exposure: acute responses and acclimatization to prolonged exposure. Auton Neurosci 196:63–74.', '10.1016/j.autneu.2016.02.009'],
     ['carlsen', 'Carlsen KH (2012). Sports in extreme conditions: the impact of exercise in cold temperatures on asthma and bronchial hyper-responsiveness in athletes. Br J Sports Med 46:796–799.', '10.1136/bjsports-2012-091292'],
+    ['wehrlin', 'Wehrlin JP, Hallén J (2006). Linear decrease in VO2max and performance with increasing altitude in endurance athletes. Eur J Appl Physiol 96:404–412.', '10.1007/s00421-005-0081-9'],
+    ['castellani06', 'Castellani JW, Young AJ, Ducharme MB, Giesbrecht GG, Glickman E, Sallis RE (2006). Prevention of cold injuries during exercise (ACSM). Med Sci Sports Exerc 38:2012–2029.', '10.1249/01.mss.0000241641.75101.64'],
     ['osczevski', 'Osczevski R, Bluestein M (2005). The new wind chill equivalent temperature chart. Bull Am Meteorol Soc 86:1453–1458.', '10.1175/BAMS-86-10-1453']
   ];
   var DE_GUIA = ['mujikaPadilla', 'seiler', 'lauersen'];
@@ -40,8 +42,8 @@
 
   // Pruebas de referencia: también están en el plan (AGENDA de ajuste.js).
   var PRUEBAS = [
-    ['2026-12-05', 'Bici · referencia 1 (sábado, mediodía)', 'Greenway, tramo plano, mismo sentido, entre 12:00 y 15:00: 15 min suave + 20 min a tope + 15 min suave. Anota distancia, velocidad, temperatura y viento (el pulso de muñeca falla con frío).', 'Sin potenciómetro no es la FTP: es tu punto de partida en Charlotte.'],
-    ['2027-01-02', 'Bici · referencia 2 (sábado, mediodía)', 'La misma prueba, mismo tramo, sentido y hora; compara con una temperatura parecida.', 'Si vas más rápido con el mismo pulso (o igual de rápido con menos), la bici se mantuvo o mejoró.'],
+    ['2027-01-02', 'Bici · referencia 1 (sábado, 13:30–15:30)', 'Greenway, tramo plano, mismo sentido: 15 min suave + 20 min a tope + 15 min suave. Anota distancia, velocidad, temperatura y viento (el pulso de muñeca falla con frío). Se movió del 5 dic (Parkrun), del 12 (trabajo) y del 19 dic (Utah).', 'Sin potenciómetro no es la FTP: es tu punto de partida en Charlotte.'],
+    ['2027-01-09', 'Bici · referencia 2 (sábado, 13:30–15:30)', 'La misma prueba, mismo tramo, sentido y hora; compara con una temperatura parecida.', 'Si vas más rápido con el mismo pulso (o igual de rápido con menos), la bici se mantuvo o mejoró.'],
     ['2027-01-07', 'Carrera · 5K contrarreloj', 'Greenway: 2 km suaves + 4 rectas + 5 km a tope + 2 km suaves.', 'Compárala con los 23:56 del 20 nov. Con frío y 6 semanas de constancia, 23:00–23:30 es razonable; no es una promesa.'],
     ['2027-01-30', 'Bici · FTP de 20 min en subida', 'En Retalhuleu, en una subida constante de 20 min o más sin bajadas: 20 min de calentamiento con 3 × 1 min fuerte, 5 min suave, 20 min a tope, 15 min suave. Anota tiempo, distancia y desnivel del tramo.', 'Mete los datos en Guía › Bici o correr › «Calculadora de FTP en subida». Repetirla cada 6–8 semanas en la misma subida.']
   ];
@@ -57,7 +59,7 @@
       U.kpis([
         U.kpi('Días en Charlotte', dias, '25 nov–13 ene'),
         U.kpi('Meta a pie', '5K 23:00–23:30', 'contrarreloj el 7 ene'),
-        U.kpi('Meta en bici', 'Mantener', 'fin de semana al mediodía · pruebas 19 dic y 2 ene'),
+        U.kpi('Meta en bici', 'Mantener', 'fin de semana al mediodía · pruebas 2 y 9 ene'),
         U.kpi('Fuerza', '1–2 por semana', 'peso corporal + barra')
       ]) +
 
@@ -93,6 +95,18 @@
         '<li><b>Hidratación:</b> con frío se tiene menos sed pero se sigue sudando; bebe igual en las tiradas largas.</li>' +
         '<li><b>Al volver:</b> quítate la ropa mojada enseguida; el enfriamiento de después es lo que más se nota.</li>' +
         '<li><b>Aire frío y seco:</b> si notas tos o pecho cerrado al esforzarte, cúbrete la boca con un cuello y consúltalo si se repite. Es información general.</li></ul>')) +
+
+      U.acc('Utah: calidad con frío y altura (18–22 dic)', U.coach('Tres calidades en siete días, la última a 1.300 m',
+        '<p><b>La semana:</b> umbral cómodo el martes 15 (3 × 6 min, la mañana templada), cuestas el jueves 17 (8 × 45 s con 1–3 °C, el ensayo de frío) y, en Utah, largo de 8–10 km el domingo 20 y 5K de tempo el lunes 21 antes del frente frío. El viernes 18 y el martes 22 son días de vuelo: la milla y nada más.</p>' +
+        '<p><b>La altura:</b> West Jordan y Salt Lake City están a unos 1.300 m (4.300 ft). En atletas de resistencia el VO₂máx baja de forma lineal desde unos 300 m, alrededor de un 6 % por cada 1.000 m, y el rendimiento también' + c('wehrlin') + ': frente a Charlotte, el mismo ritmo cuesta algo más. En tres días no hay aclimatación útil, así que <b>la calidad se hace por esfuerzo</b> (7 de 10, frases cortas), no por ritmo: si el 5:10 de Charlotte sale a 5:20–5:35, es lo esperado. El aire es seco: más agua de lo que pide la sed.</p>' +
+        '<p><b>El frío:</b> el riesgo real con estas temperaturas (de −2 a 10 °C) no es la congelación, que pide sensaciones térmicas mucho más bajas, sino las manos, la cara y el enfriamiento al parar mojado' + c('castellani06', 'osczevski') + '. Y el aire frío y seco en esfuerzos repetidos irrita los bronquios' + c('carlsen') + '. Por eso:</p>' +
+        '<ul><li><b>Calentamiento dentro</b> (5–10 min, las tres fases de «Entrenar con frío») y 15 min fáciles fuera antes de la primera repetición; las rectas, sólo con el músculo caliente.</li>' +
+        '<li><b>Repeticiones cortas o tramos continuos</b> sin paradas largas: trote suave en las recuperaciones, nunca de pie quieto.</li>' +
+        '<li><b>Cuello o buff sobre la boca</b> en lo rápido: calienta y humedece el aire. Si después hay tos o pecho cerrado, la siguiente calidad más corta y consúltalo si se repite.</li>' +
+        '<li><b>La hora más templada que te deje la agenda</b>; en Utah el lunes es temprano porque a las 9:00 entra el frente (0 °C, viento y lluvia o nieve).</li>' +
+        '<li><b>Plan B:</b> con hielo o aire «poco saludable» (en invierno el valle de Salt Lake tiene inversiones; mira air.utah.gov), la misma sesión en la cinta del hotel al 1 %.</li>' +
+        '<li><b>La fiesta del sábado:</b> agua entre copa y copa; el alcohol, el aire seco y la altura empeoran el sueño, y el domingo hay largo.</li></ul>' +
+        '<p><b>La prueba del sábado:</b> la milla a ritmo de conversación; anota sensación y FC media para compararla con tus fáciles de Charlotte (128–137). Es información general, no un examen médico.</p>')) +
 
       U.acc('Las pruebas para medirlo', cards(PRUEBAS, function (p) {
         return "<article class='gcard'><span class='ses-k'>" + F.fecha(p[0]) + ' ' + p[0].slice(0, 4) + '</span><h5>' + p[1] + '</h5><p>' + p[2] + '</p><p><small>' + p[3] + '</small></p></article>';

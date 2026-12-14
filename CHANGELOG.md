@@ -3,6 +3,12 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.1] — 2026-12-13
+
+### Añadido — guía de Utah y fechas de las pruebas
+- Pestaña **Charlotte** (`charlotte.js`): sección nueva **«Utah: calidad con frío y altura (18–22 dic)»**: la semana de tres calidades, el efecto de ~1.300 m (≈ 6 % menos VO₂máx por cada 1.000 m; Wehrlin y Hallén 2006), la calidad por esfuerzo y no por ritmo, el protocolo de frío (calentamiento dentro, recuperaciones al trote, cuello sobre la boca, plan B en cinta con hielo o mala calidad del aire; Castellani et al. 2006, ACSM) y la prueba de la milla del sábado. 2 referencias nuevas comprobadas en Crossref (15 en total).
+- Pruebas de bici: referencia 1 el **2 ene** y referencia 2 el **9 ene** en `charlotte.js`, `leccion.js` y en los bloques de `entrenos.js` (Charlotte II incluye el viaje a Utah; Charlotte III, la referencia 2 y el Parkrun de 23:44 como marca a batir).
+
 ## [0.53.0] — 2026-12-13
 
 ### Añadido — semana de calidad y viaje a Utah (14–22 dic)
