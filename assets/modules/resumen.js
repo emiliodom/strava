@@ -172,6 +172,71 @@
         "<button type='button' class='secondary outline' data-reset-saltos>Restablecer plan original</button>"));
     }
 
+    /* Divide por un separador ignorando lo que va entre paréntesis. */
+    function partir(s, sep) {
+      var out = [], prof = 0, ini = 0;
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if (ch === '(') prof++; else if (ch === ')') prof = Math.max(0, prof - 1);
+        else if (!prof && s.substr(i, sep.length) === sep) { out.push(s.slice(ini, i)); ini = i + sep.length; i += sep.length - 1; }
+      }
+      out.push(s.slice(ini));
+      return out.map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+    /* La sesión (texto corrido) como mini tablero: fichas, pasos, complemento, avisos y techo. */
+    function sesionDash(sesion, obj, x, bici) {
+      if (!sesion) return '';
+      var tags = [], pasos = [], compl = [], avisos = [], techos = [], notas = [], ventana = '', ventanaSub = '';
+      partir(sesion, ' · ').forEach(function (s) {
+        var partes = partir(s, ' + ');
+        if (partes.length >= 2 && !pasos.length) {
+          var m = /^(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2})\s*(?:\(([^)]*)\))?:\s+/.exec(partes[0]);
+          if (m) { ventana = m[1]; ventanaSub = m[2] || ''; partes[0] = partes[0].slice(m[0].length); }
+          partes.forEach(function (p) { (/v-taper|fuerza|boxeo|core\b|banda|pesas|movilidad|estiramiento/i.test(p) ? compl : pasos).push(p); });
+        } else partes.forEach(function (p) {
+          if (/v-taper|fuerza|boxeo|core\b|banda|pesas|movilidad|estiramiento/i.test(p)) compl.push(p);
+          else if (/^si\s/i.test(p)) avisos.push(p);
+          else if (/^(techo|tope|límite|no pases)/i.test(p)) techos.push(p);
+          else if (p.length <= 34) tags.push(p);
+          else notas.push(p);
+        });
+      });
+      if (!pasos.length && !compl.length) return '';
+      var tarj = function (k, v, sub) {
+        return "<div class='hd-k'><span>" + k + '</span><b>' + v + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+      };
+      var kp = '';
+      if (obj) kp += tarj('Ritmo objetivo', esc(obj.replace(/\/km$/, '')), 'min/km');
+      if (tags.length) kp += tarj('Enfoque', esc(tags[0].replace(/\s+de la semana$/i, '')), esc(tags.slice(1).join(' · ')));
+      if (ventana) kp += tarj('Horario', esc(ventana.replace(/\s/g, '')), esc(ventanaSub.replace(/^[^;]*;\s*/, '')) || 'hora local');
+      if (x) {
+        var sub = [];
+        if (x.am) sub.push('6–10 h ' + F.num(x.am.t, 0) + ' °C');
+        if (x.md) sub.push('viento ' + F.num(x.md.v, 0) + ' km/h');
+        if (x.md && x.md.pp >= 40) sub.push('lluvia ' + x.md.pp + ' %');
+        if (bici && x.md) sub.push(App.clima.veredictoBici(x));
+        kp += tarj('Clima', F.num(x.d.min, 0) + '–' + F.num(x.d.max, 0) + ' °C', esc(sub.join(' · ')));
+      }
+      var paso = function (p, i) {
+        var m = /^(\d+\s*(?:×\s*\d+\s*)?(?:min|s|km|m|rectas|series|reps)\b)\s*(.*)$/i.exec(p);
+        var fuerte = /×|\d:\d\d.*\/km/.test(p) && i > 0;
+        return '<li' + (fuerte ? " class='main'" : '') + '><i>' + (i + 1) + "</i><span class='hd-dur'>" + (m ? esc(m[1]) : '') + "</span><span class='hd-tx'>" + esc(m ? m[2] : p) + '</span></li>';
+      };
+      var sec = function (t, cls, cuerpo) { return "<section class='hd-s " + cls + "'><h4>" + t + '</h4>' + cuerpo + '</section>'; };
+      var lista = function (a) { return a.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); };
+      var cola = '';
+      if (compl.length) cola += sec('Complemento', 'compl', '<ul>' + compl.map(function (t) { return '<li>' + esc(t.replace(/^\+\s*/, '')) + '</li>'; }).join('') + '</ul>');
+      if (techos.length) cola += sec('Techo', 'techo', techos.map(function (t) {
+        var i = t.search(/:\s/);
+        return i > 0 ? '<p><b>' + esc(t.slice(0, i)) + '</b> ' + esc(t.slice(i + 1).trim()) + '</p>' : '<p>' + esc(t) + '</p>';
+      }).join(''));
+      if (avisos.length) cola += sec('Si algo avisa', 'aviso', lista(avisos.map(function (t) { return t.charAt(0).toUpperCase() + t.slice(1); })));
+      if (notas.length) cola += sec('Nota', 'nota', lista(notas));
+      return "<div class='hd'>" + (kp ? "<div class='hd-kpis'>" + kp + '</div>' : '') +
+        "<div class='hd-grid'>" + (pasos.length ? sec('Sesión · ' + pasos.length + ' pasos', 'pasos', '<ol>' + pasos.map(paso).join('') + '</ol>') : '') +
+        (cola ? "<div class='hd-col'>" + cola + '</div>' : '') + '</div></div>';
+    }
+
     var c = H.comp || {}, pendHero = (c.faltan || []).concat(c.faltanCom || []);
     var heroSub = '';
     if (pausa) heroSub = esc(PZ.motivo || '');
@@ -186,7 +251,8 @@
         fila('Pendiente', pendHero.join(' · '), 'pend') +
         fila('Mañana', hecho === '✓' && H.manana ? H.manana.sesion : '') + '</dl>';
     } else if (H.hoyDia) {
-      heroSub = esc((H.obj ? 'Objetivo ' + H.obj + ' · ' : '') + H.hoyDia.sesion);
+      heroSub = sesionDash(H.hoyDia.sesion, H.obj, App.clima && App.clima.dia ? App.clima.dia(H.hoyISO) : null, H.hoyDia.minBici > 0) ||
+        esc((H.obj ? 'Objetivo ' + H.obj + ' · ' : '') + H.hoyDia.sesion);
     } else {
       heroSub = H.sig ? 'Sigue: ' + esc(H.sig.sesion) : 'el plan terminó el 14 feb';
     }
@@ -196,9 +262,9 @@
       (pausa ? "<span class='hero-chip'>En pausa</span>" : H.hoyDia ? "<span class='hero-chip'>" + esc(H.tipo.nom || 'Sesión') + "</span>" : '') + '</div>' +
       "<p class='hero-k'>" + (pausa ? 'Hasta nuevo aviso' : saltadoHoy ? 'Hoy' : hecho === '✓' ? 'Hoy · hecho' : hecho ? 'Hoy · en curso' : 'Hoy toca') + '</p>' +
       "<h2 class='hero-t'>" + (pausa ? 'Pausa' : saltadoHoy ? 'Sesión saltada' : hecho ? esc(H.realHoy) : H.hoyDia ? esc(H.resumenTxt || 'Descanso activo') : 'Sin sesión') + '</h2>' +
-      (/^<dl/.test(heroSub) ? heroSub : "<p class='hero-s'>" + heroSub + '</p>') +
+      (/^<(dl|div)/.test(heroSub) ? heroSub : "<p class='hero-s'>" + heroSub + '</p>') +
       (function () {   // clima de hoy (Open-Meteo / NWS) y regla del frío para la bici
-        var x = App.clima && App.clima.dia(H.hoyISO); if (!x || pausa) return '';
+        var x = App.clima && App.clima.dia(H.hoyISO); if (!x || pausa || /^<div class='hd'/.test(heroSub)) return '';
         var bici = H.hoyDia && H.hoyDia.minBici > 0 && !hecho;
         return "<p class='hero-clima'>" + App.clima.lineaDia(x) + (bici && x.md ? ' · <b>' + esc(App.clima.veredictoBici(x)) + '</b>' : '') + '</p>';
       })() +

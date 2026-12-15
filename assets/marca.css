@@ -177,6 +177,30 @@ svg.ic,svg.dep{width:1.05em;height:1.05em;vertical-align:-.16em;stroke:currentCo
 .hero-ledger dd{margin:0;font-size:.88rem;line-height:1.45;color:#E7DFD1}
 .hero-ledger .ok dt{color:#8FD0AE}
 .hero-ledger .pend dt{color:#F0C27A}
+
+/* mini tablero de la sesión de hoy */
+.hd{display:grid;gap:.8rem;margin:0 0 1.2rem}
+.hd-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.hd-k{background:rgba(241,235,223,.06);border:1px solid rgba(241,235,223,.14);border-radius:.6rem;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.hd-k span{font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#A89E8D}
+.hd-k b{font-family:var(--f-disp);font-weight:400;font-size:1.55rem;line-height:1.1;color:#FBF6EC;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hd-k small{font-size:.74rem;line-height:1.35;color:#BDB4A4}
+.hd-grid{display:grid;gap:.6rem}
+.hd-col{display:grid;gap:.6rem;align-content:start}
+.hd-s{background:rgba(241,235,223,.05);border:1px solid rgba(241,235,223,.12);border-radius:.6rem;padding:.75rem .9rem}
+.hd-s h4{margin:0 0 .5rem;font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#F0A07B}
+.hd-s p,.hd-s li{margin:0;font-size:.86rem;line-height:1.45;color:#E7DFD1}
+.hd-s p+p{margin-top:.4rem}
+.hd-s p b{color:#FBF6EC}
+.hd-s ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.hd-s ol{margin:0;padding:0;list-style:none;display:grid;gap:.35rem}
+.hd-s ol li{display:grid;grid-template-columns:1.5rem 4.6rem 1fr;gap:.5rem;align-items:baseline;padding:.45rem .55rem;border-radius:.4rem;background:rgba(241,235,223,.04)}
+.hd-s ol li.main{background:rgba(240,160,123,.16);box-shadow:inset 3px 0 0 #F0A07B}
+.hd-s ol li i{font-style:normal;font-size:.68rem;color:#A89E8D}
+.hd-dur{font-family:var(--f-disp);font-size:1.05rem;color:#FBF6EC;white-space:nowrap}
+.hd-s.aviso{border-color:rgba(240,194,122,.35)}.hd-s.aviso h4{color:#F0C27A}
+.hd-s.techo{border-color:rgba(143,208,174,.3)}.hd-s.techo h4{color:#8FD0AE}
+@media(min-width:760px){.hd-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.hd-grid{grid-template-columns:1.25fr 1fr}.hd-s ol li{grid-template-columns:1.5rem 5.4rem 1fr}}
 .hero-clima{border-radius:.35rem;background:none;border:1px solid rgba(241,235,223,.18);color:#DCD3C3}
 .hero-cta{border-radius:.45rem;background:#F1EBDF;color:#1D1B17;box-shadow:none;font-weight:600;padding:.7rem 1.2rem}
 .hero-cta:hover{background:#FFFFFF}

@@ -3,6 +3,12 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.3] — 2026-12-15
+
+### Cambiado — portada «Hoy toca» como mini tablero
+- `assets/modules/resumen.js`: la sesión de hoy (texto corrido) se divide en fichas (ritmo objetivo, enfoque, horario, clima) y secciones (pasos numerados con el bloque principal resaltado, complemento, techo y «si algo avisa»). Si el texto no se puede dividir, queda el párrafo de antes.
+- `assets/marca.css`: estilos del tablero (`.hd-*`), 2 columnas en móvil y 4 fichas en escritorio.
+
 ## [0.53.2] — 2026-12-14
 
 ### Actualizado — análisis del 14 dic
