@@ -244,7 +244,7 @@
   /* Recorta ledes y notas largas a unas líneas con «Leer más»: menos muro de texto, nada se pierde. */
   function plegar(raiz) {
     if (document.body.classList.contains('imprimir-todo')) return;
-    var els = raiz.querySelectorAll('p.lede:not([data-pl]), .note:not([data-pl]), .coach:not([data-pl])');
+    var els = raiz.querySelectorAll('p.lede:not([data-pl]), .note:not([data-pl]):not(.est), .coach:not([data-pl])');
     for (var i = 0; i < els.length; i++) {
       var el = els[i]; el.setAttribute('data-pl', '1');
       if (el.closest('dialog, .hero') || el.id === 'menuDia' || (el.classList.contains('coach') && el.closest('.tabs-p'))) continue;

@@ -188,8 +188,9 @@
     }
 
     if (!pts.length) return '';
-    var cuerpo = pts.join(' · ') + '.' + (mejora.length ? '<br><b>Para la próxima:</b> ' + esc(mejora.join('; ')) + '.' : '');
-    return U.note('Análisis de la sesión', cuerpo, nivel);
+    return "<div class='note est " + nivel + " ver'><p class='note-t'>Análisis de la sesión</p>" +
+      "<ul class='ver-pts'>" + pts.map(function (p) { return '<li>' + p.charAt(0).toUpperCase() + p.slice(1) + '</li>'; }).join('') + '</ul>' +
+      (mejora.length ? "<div class='ver-next'><span>Para la próxima</span><ul class='note-l'>" + mejora.map(function (m) { return '<li>' + esc(m.charAt(0).toUpperCase() + m.slice(1)) + '</li>'; }).join('') + '</ul></div>' : '') + '</div>';
   }
 
   /* ---------- tarjeta por actividad ---------- */
@@ -219,21 +220,23 @@
 
     var tipo = (P.TIPOS && P.TIPOS[dia.tipo]) || {};
     var evaluacion = App.calExport.evaluarDia(dia, D);
-    var componentes = evaluacion.componentes.map(function (c) {
+    var filas = evaluacion.componentes.map(function (c) {
       var marca = c.estado === 'ok' ? '✓' : c.estado === 'parcial' ? '≈' : '✗';
       var cantidad = c.manual ? 'registro manual' : c.cantidad + (c.cantidad === 1 ? ' actividad' : ' actividades');
-      return marca + ' ' + c.nombre + ' — ' + cantidad + ' · ' +
-        F.num(c.valor, c.unidad === 'km' ? 1 : 0) + ' / ' + F.num(c.objetivo, c.unidad === 'km' ? 1 : 0) + ' ' + c.unidad;
+      var pct = c.objetivo ? Math.min(100, Math.round(c.valor / c.objetivo * 100)) : 0, d = c.unidad === 'km' ? 1 : 0;
+      return "<li class='cmp " + esc(c.estado) + "'><i>" + marca + '</i><span class="cmp-n">' + esc(c.nombre) + '<small>' + esc(cantidad) + '</small></span>' +
+        '<b>' + F.num(c.valor, d) + ' / ' + F.num(c.objetivo, d) + ' ' + esc(c.unidad) + "</b><span class='cmp-bar'><u style='width:" + pct + "%'></u></span></li>";
     });
     var nivel = !evaluacion.total ? 'ok' : evaluacion.cumplidas === evaluacion.total ? 'ok'
       : evaluacion.cumplidas || evaluacion.parciales ? 'warn' : 'bad';
     var titulo = !evaluacion.total ? 'Día sin exigencia concreta en el plan «' + NOMBRE[pid] + '»'
       : 'Plan «' + NOMBRE[pid] + '» — ' + evaluacion.cumplidas + ' / ' + evaluacion.total + ' actividades cumplidas' +
         (evaluacion.parciales ? ', ' + evaluacion.parciales + ' parciales' : '');
-    var cuerpo = '<b>' + esc(tipo.nom ? tipo.nom + ' · ' : '') + esc(dia.sesion) + '</b>' +
-      (componentes.length ? '<br>' + esc(componentes.join(' · ')) : '<br>Sin componentes puntuables: cualquier movimiento suma.') +
-      '<br><small>Cuenta como cumplida una actividad con al menos el 75 % del volumen previsto (70 % si hubo intensidad o desnivel, o el mínimo del rango; fuerza: 12 min). Se comparan deportes por separado.</small>';
-    return U.note(titulo, cuerpo, nivel);
+    return "<div class='note est " + nivel + "'><p class='note-t'>" + esc(titulo) + '</p>' +
+      "<div class='note-lead'>" + (tipo.nom ? "<p class='note-k'>" + esc(tipo.nom) + '</p>' : '') +
+        (App.ui && App.ui.pasos ? App.ui.pasos(dia.sesion) : '<p>' + esc(dia.sesion) + '</p>') + '</div>' +
+      (filas.length ? "<ul class='cmp-l'>" + filas.join('') + '</ul>' : '<p><small>Sin componentes puntuables: cualquier movimiento suma.</small></p>') +
+      '<p class="note-pie"><small>Cuenta como cumplida una actividad con al menos el 75 % del volumen previsto (70 % si hubo intensidad o desnivel, o el mínimo del rango; fuerza: 12 min). Se comparan deportes por separado.</small></p></div>';
   }
 
   /* ---------- selector de fecha ---------- */

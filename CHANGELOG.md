@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.4] — 2026-12-15
+
+### Cambiado — menos texto denso
+- `assets/ui.js`: las notas largas (≥ 260 caracteres y ≥ 3 frases, sin HTML de bloque) se parten solas en frase principal + viñetas; aplica a todos los módulos que usan `U.note`. Las que no se pueden partir sin romper etiquetas quedan como antes.
+- `assets/modules/dia.js`: «Análisis de la sesión» en viñetas con bloque «Para la próxima»; «Plan vs. Strava» como filas por componente con estado, cantidad y barra de avance.
+- `assets/app.js`: «Leer más» ya no recorta las notas estructuradas.
+- `assets/marca.css`: estilos de `.note.est`, `.ver-*` y `.cmp-*`.
+
 ## [0.53.3] — 2026-12-15
 
 ### Cambiado — portada «Hoy toca» como mini tablero

@@ -14,7 +14,29 @@
   }
   function chip(txt, cls) { return "<span class='chip" + (cls ? ' ' + cls : '') + "'>" + esc(txt) + "</span>"; }
 
+  /* Parte un texto corrido en frases para poder escanearlo. Devuelve null si no conviene (HTML de bloque,
+     texto corto, menos de 3 frases o etiquetas que se romperían al partir). */
+  var ABREV = /^(vs|etc|aprox|núm|pág|ej|Dr|Dra|Sr|Sra)$/i;
+  function frases(html) {
+    if (typeof html !== 'string' || html.length < 260 || /<(p|ul|ol|li|div|table|br|details|h\d)\b/i.test(html)) return null;
+    var partes = html.replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡]|<b>)/g, function (m, p, off) {
+      var w = /(\w+)$/.exec(html.slice(Math.max(0, off - 6), off));
+      return p === '.' && w && ABREV.test(w[1]) ? m : p + '\u0001';
+    }).split('\u0001').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (partes.length < 3) return null;
+    var bien = partes.every(function (s) {
+      return (s.match(/<[a-z]+[^>]*>/gi) || []).length === (s.match(/<\/[a-z]+>/gi) || []).length;
+    });
+    return bien ? partes : null;
+  }
   function note(titulo, cuerpo, nivel) {
+    var fr = frases(cuerpo);
+    if (fr) {
+      return "<div class='note est" + (nivel ? ' ' + nivel : '') + "'>" +
+        (titulo ? "<p class='note-t'>" + esc(titulo) + "</p>" : '') +
+        "<p class='note-lead'>" + fr[0] + "</p><ul class='note-l'>" +
+        fr.slice(1).map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div>';
+    }
     return "<div class='note" + (nivel ? ' ' + nivel : '') + "'>" +
       (titulo ? "<p>" + esc(titulo) + "</p>" : '') + "<p>" + cuerpo + "</p></div>";
   }
