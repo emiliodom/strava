@@ -3,6 +3,12 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.2] — 2026-12-14
+
+### Actualizado — análisis del 14 dic
+- `assets/notas.js`: nota del **14 dic**: el fácil de 5 km salió a **5:06/km con FC 144** (esfuerzo relativo 36), 1:09/km más rápido que el del 13 dic con 7 latidos más; muestra forma aeróbica pero rompe la regla del fácil antes de la calidad. El resumen de la bitácora llega al 14 dic.
+- `assets/ajuste.js`: fila del 14 dic marcada como hecha; **calidad 1 del 15 dic** con techo de 5:15/km y opción de 2 × 6 min si las piernas van pesadas.
+
 ## [0.53.1] — 2026-12-13
 
 ### Añadido — guía de Utah y fechas de las pruebas
