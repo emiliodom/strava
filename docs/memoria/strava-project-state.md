@@ -1,6 +1,6 @@
 ---
 name: strava-project-state
-description: State of the Strava training-analysis site (v0.53.4: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
+description: State of the Strava training-analysis site (v0.53.5: architecture, 10 pages / 33 modules, calendar, tooling, how to verify)
 metadata:
   type: project
 ---
@@ -163,3 +163,5 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 **v0.53.2 (2026-12-14):** el fácil de 5 km del 14 dic salió a 5:06/km, FC 144, RE 36 (plan: 6:45–7:15). Patrón: el usuario corre más rápido que lo prescrito en días fáciles (también 13 dic a 6:15 en vez de largo). Calidad 1 del 15 dic con techo 5:15/km y opción 2 × 6 min; miércoles 16 fácil de verdad antes de las cuestas.
 
 **v0.53.3–0.53.4 (2026-12-15) · UI menos densa:** portada «Hoy toca» como mini tablero (`sesionDash()` en resumen.js: fichas de ritmo/enfoque/horario/clima + secciones pasos, complemento, techo, «si algo avisa»; parsea el texto de `sesion` por « · » y « + » respetando paréntesis; si no puede, cae al párrafo). `U.note` (ui.js) parte solo las notas largas (≥260 car., ≥3 frases, sin HTML de bloque, etiquetas balanceadas) en `.note.est` = frase principal + viñetas; app.js no las recorta con «Leer más». dia.js: análisis en viñetas y plan vs Strava en filas `.cmp-*` con barra. Estilos `.hd-*`, `.note.est`, `.ver-*`, `.cmp-*` en marca.css. Pendiente: coach, ledes y tablas siguen densos. **Servidor Hostinger:** `actualizar.sh` ahora es silencioso (una línea; `-v` detalle; log solo si falla); `git gc --prune=now` en el clon. `gh auth switch -u emiliodom` si el push da 403 (cuenta activa emiliodparasol).
+
+**v0.53.5 (2026-12-15):** la calidad 1 del 15 dic no salió: la mañana templada (16 °C) se fue en 90 min de bici Z1–Z2 (FC 121) y de noche (7 °C, viento 18) sólo 2,27 km a 7:17/km. El usuario lo reconoció («poor excuses») y pidió intentarlo mañana: **16 dic = calidad 1** a las 8:00 (0 °C, viento 5 km/h), **17 dic = fácil** + fuerza K; cuestas fuera de la semana (no encadenar calidades con el isquio); el tempo del 21 en Utah es la 2.ª calidad. Patrón: cambia la sesión que cuesta por bici o por un 5 km rápido (13, 14 y 15 dic); el frío/viento sólo afectaba a la noche.

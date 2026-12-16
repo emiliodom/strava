@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.5] — 2026-12-15
+
+### Actualizado — análisis del 15 dic y calidad movida al miércoles
+- `assets/notas.js`: nota del **15 dic**: la calidad 1 no salió. La mañana templada (16 °C) se usó para 90 min de bici en Z1–Z2 (29,6 km, FC 121) y por la noche, con 7 °C y viento de 18 km/h, sólo 2,27 km a 7:17/km (el primer fácil que de verdad fue fácil). Resumen de la bitácora hasta el 15 dic.
+- `assets/ajuste.js`: **miércoles 16 = calidad 1** (3 × 6 min a 5:15–5:25/km a las 8:00, 0 °C y viento flojo, sin bici antes); **jueves 17 = fácil 5 km** + fuerza K y prevención lumbar; las cuestas salen de la semana (no encadenar dos calidades con el isquio del 7 dic). El tempo del lunes 21 en Utah pasa a ser la segunda calidad.
+- `assets/modules/charlotte.js`, `assets/modules/volver.js`: textos de la semana actualizados.
+
 ## [0.53.4] — 2026-12-15
 
 ### Cambiado — menos texto denso
