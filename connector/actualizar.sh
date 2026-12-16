@@ -8,7 +8,15 @@
 # Requisitos (una sola vez): npm install en connector/, connector/.env con las claves de
 # Strava, connector/.tokens.json copiado tras hacer `npm run auth` en local, y un remoto
 # con permiso de push (PAT o deploy key).
+#
+# Seguro para correr cada hora (el horario se pone en hPanel, no en el repo):
+# una sola corrida a la vez (flock) y el clima sólo se publica si cambió Strava
+# o si el último clima publicado tiene 12 h o más; si no, cada corrida horaria
+# sería un commit + deploy aunque no hubiera actividad nueva.
 set -euo pipefail
+
+# Si el PAT caduca, git debe fallar rápido y no quedarse esperando credenciales.
+export GIT_TERMINAL_PROMPT=0
 
 # nvm no está en el PATH de cron: lo cargamos a mano.
 export NVM_DIR="$HOME/.nvm"
@@ -31,19 +39,54 @@ else
 fi
 resumen() { echo "$1" >&3; }
 
+# Una sola corrida a la vez: si la anterior sigue en el backoff de Strava
+# (429), esta se salta. Sin esto, dos corridas se pisan el git y, peor,
+# el refresco del token de Strava (cada refresco invalida el anterior).
+if command -v flock >/dev/null 2>&1; then
+  exec 9>"$RAIZ/.actualizar.lock"
+  if ! flock -n 9; then
+    resumen "· $(date +%F' '%H:%M) otra corrida en curso, salto esta"
+    exit 0
+  fi
+fi
+
+# El clon del servidor debe estar en main: si alguien lo dejó en otra rama,
+# publicar desde ahí empujaría un main viejo o rebasaría la rama equivocada.
+RAMA="$(git rev-parse --abbrev-ref HEAD)"
+if [ "$RAMA" != "main" ]; then
+  echo "✗ el clon está en '$RAMA', no en main; no publico nada"
+  exit 1
+fi
+
 git pull --rebase --autostash origin main
 ( cd connector && npm run actualizar )   # sync.mjs + build.mjs --js
 # Clima (Open-Meteo + NWS, gratis y sin clave). Si falla la red, no frena el sync de Strava.
 ( cd connector && node clima.mjs ) || echo "· clima no disponible esta vez"
 
 NUEVAS="$(grep -o '([0-9]* nuevas)' "$LOG" | head -1 || true)"
-if git diff --quiet -- ano2026_datos.min.json data/clima.json; then
+# Publicar sólo si cambió Strava, o si el clima publicado ya tiene 12 h
+# (el pronóstico se refresca dos veces al día aunque no haya actividad).
+# El clima cambia en cada corrida (marca de tiempo + pronóstico), así que
+# sin este freno un cron horario haría un commit + deploy cada hora.
+CAMBIO_STRAVA=0
+git diff --quiet -- ano2026_datos.min.json || CAMBIO_STRAVA=1
+ULTIMO_CLIMA="$(git log -1 --format=%ct -- data/clima.json)"
+EDAD_CLIMA=$(( $(date +%s) - ${ULTIMO_CLIMA:-0} ))
+
+if [ "$CAMBIO_STRAVA" -eq 0 ] && [ "$EDAD_CLIMA" -lt 43200 ]; then
+  # Descartar el clima recién generado: si queda sin commitear, el próximo
+  # git pull --autostash lo arrastraría y podría chocar al reaplicarlo.
+  git checkout -- data/clima.json
+  resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
+elif git diff --quiet -- ano2026_datos.min.json data/clima.json; then
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
 else
+  MOTIVO=""
+  [ "$CAMBIO_STRAVA" -eq 0 ] && MOTIVO=" (solo clima)"
   git add ano2026_datos.min.json data/clima.json
   git commit -q -m "datos: sync automático $(date +%F' '%H:%M)"
   # el sync puede tardar y main avanzar entretanto: rebase antes de empujar
   git pull --rebase --autostash origin main
   git push -q origin main
-  resumen "✓ $(date +%F' '%H:%M) publicado ${NUEVAS}"
+  resumen "✓ $(date +%F' '%H:%M) publicado ${NUEVAS}${MOTIVO}"
 fi

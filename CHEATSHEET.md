@@ -82,7 +82,12 @@ tail -f cron.log
 
 ## Cron (Hostinger · Avanzado → Cron Jobs)
 
-Comando (una línea), p. ej. a las 08:00 y 20:00:
+El horario vive en hPanel, no en el repo: si aquí no dice cada hora, no corre
+cada hora. Recomendado: cada hora al minuto 7 (minuto `7`, hora `*`; hPanel
+programa en UTC). El script se protege solo: `flock` salta la corrida si la
+anterior sigue en curso, y el clima sólo se publica si cambió Strava o si el
+último clima tiene 12 h o más, así que una hora sin actividad no genera
+commit ni deploy. Comando (una línea):
 
 ```
 /usr/bin/bash /home/u437428262/domains/lightgray-loris-461230.hostingersite.com/mistrava-cron/connector/actualizar.sh >> /home/u437428262/domains/lightgray-loris-461230.hostingersite.com/mistrava-cron/cron.log 2>&1
@@ -94,6 +99,8 @@ Comando (una línea), p. ej. a las 08:00 y 20:00:
 
 | Síntoma | Causa / arreglo |
 |---|---|
+| `otra corrida en curso, salto esta` en `cron.log` | Normal con cron horario: la corrida anterior sigue en el backoff de Strava (429). La siguiente hora lo recoge. |
+| Cada hora dice `sin cambios en los datos` | Normal si no hay actividad nueva: el clima sólo se publica cada 12 h o junto a un cambio de Strava. |
 | `node: command not found` en el cron | nvm no se cargó; el script hace `source $NVM_DIR/nvm.sh`. Verifica `echo $NVM_DIR` y la ruta de Node. |
 | `No hay sesión de Strava` | Falta `connector/.tokens.json` en el clon. Córrelo con `npm run auth` en tu PC y vuelve a copiarlo. |
 | El push del cron pide usuario/clave | No configuraste el PAT en el remoto (`git remote set-url …github_pat_…`). |

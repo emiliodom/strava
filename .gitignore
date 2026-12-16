@@ -2,6 +2,9 @@
 connector/.env
 connector/.tokens.json
 
+# Candado de actualizar.sh (una sola corrida a la vez en el servidor).
+.actualizar.lock
+
 # Crudo descargado de la API (pesado y regenerable con sync.mjs).
 data/raw/
 
