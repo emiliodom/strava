@@ -30,15 +30,12 @@
     { id: 'parkrun_sc', fecha: '2026-12-05', nombre: 'Parkrun Little Sugar Creek 5K + bici ida/vuelta', deporte: 'atletismo',
       km: 5, prioridad: 'C', lugar: 'Sugar Creek Greenway, Charlotte',
       nota: 'Hecho: 23:44 (4:44/km), récord personal de 5K tras 32 km de bici (ida a tope) y con chaleco cargado; salida a 4:14 y caída hasta 4:59 en el km 4. Análisis en Rendimiento › 5K. Plan original: depende de si sale trabajo con tu suegro. Si vas: 1 h en bici de ida + 5K Parkrun + 1 h en bici de vuelta (~120 min Z2 + 5 km a pie). Lleva capa térmica para la bici de vuelta y calienta 10 min en casa antes de salir (ayer las piernas tardaron 3 km en entrar en calor). Si no puedes ir: si hay hueco al mediodía (22–24 °C), haz la referencia de bici 1 (15 min suave + 20 min a tope + 15 min suave + 3 km fácil); si no, sólo la milla de la racha.' },
-    { id: 'barrancas', fecha: '2027-01-16', nombre: 'Reto Las Barrancas', deporte: 'mtb', temporada: 2027,
-      km: 55, prioridad: 'A', lugar: 'San Juan Ostuncalco, Quetzaltenango (≈2.500 msnm)', desnivel: 2250,
-      nota: 'Objetivo principal del bloque: 55 km y 2.250 m D+ saliendo a las 6:00 a.m. desde San Juan Ostuncalco (~2.500 msnm, rango 1.800–3.200 m; 2–3 °C al salir y 16–17 °C al mediodía). Perfil en V: los primeros ~26 km bajan al fondo del cañón con frío de madrugada (usa el kit térmico de Charlotte); la segunda mitad sube 1.440 m seguidos (segmento Las Barrancas: 10,56 km al 12,8 % de media, más de 2 h a ~5 km/h). Llegas el 13 ene de Charlotte: revisa relación de cambios, come 60–90 g/h desde la bajada y si la rampa patina o pasa de 90 % FC, empuja caminando rápido (ver Guía › Barrancas).' },
     { id: 'bomberos', fecha: '2027-01-17', nombre: '5K por los Bomberos', deporte: 'atletismo', temporada: 2027,
       km: 5, prioridad: 'C', lugar: 'Retalhuleu',
-      nota: 'Cae el día después del Reto Las Barrancas (55 km, 2.250 m D+): prioridad absoluta al sábado. Si las piernas quedaron enteras y vas, tómalo como trote de soltura o control sin buscar marca; si no, sólo la milla de la racha.' },
+      nota: 'Barrancas quedó fuera del plan (decisión 16 dic 2026): este 5K es opcional, como control controlado dentro del largo fácil del domingo o trote de soltura. Sin buscar marca a cualquier costo; si las piernas no van, largo fácil y listo.' },
     { id: 'sanpablo', fecha: '2027-01-17', nombre: 'Travesía San Pablo, San Marcos (MTB)', deporte: 'mtb', temporada: 2027,
       km: 0, prioridad: 'C', lugar: 'San Pablo, San Marcos',
-      nota: 'Distancia y desnivel por confirmar. Cae al día siguiente del Reto Las Barrancas (16 ene): salvo que no corras Barrancas, el domingo es recuperación activa.' },
+      nota: 'Distancia y desnivel por confirmar. Cae el mismo domingo que el 5K Bomberos: elige uno como máximo, en Z2 y sin competir, o ninguno y largo fácil en casa (semana normal de base).' },
     { id: 'tecpanpana', fecha: '2027-02-06', nombre: 'Travesía Tecpanpana (Tecpán → Panajachel)', deporte: 'mtb', temporada: 2027,
       km: 0, prioridad: 'B', lugar: 'Tecpán a Panajachel',
       nota: 'MTB o ruta; distancia y desnivel por confirmar. Sales a unos 2.300 m de altura y llegas al lago (unos 1.560 m): viniendo del nivel del mar, en altura la potencia aeróbica baja aproximadamente un 5–10 % al mismo esfuerzo; dosifica las subidas por pulso y no por la rueda de los demás. Come 60–90 g de carbohidrato por hora y lleva capa para la bajada fría. Es el objetivo B del fin de semana.' },
@@ -351,8 +348,8 @@
 
   /* ---------- Conflictos detectados en el calendario 2027 ---------- */
   var CONFLICTOS = [
-    { nivel: 'bad', titulo: '17 ene cae justo el día después del Reto Las Barrancas',
-      texto: 'El sábado 16 de enero es el Reto Las Barrancas (55 km, 2.250 m D+). El domingo 17 (5K Bomberos y Travesía San Pablo) queda como recuperación activa o trote de la racha salvo que no corras el sábado.' },
+    { nivel: 'warn', titulo: '17 ene: 5K Bomberos y Travesía San Pablo el mismo día',
+      texto: 'Barrancas quedó fuera del plan (16 dic 2026), así que el 14–17 ene es semana normal de base/recuperación. El domingo 17 elige como máximo uno de los dos eventos, controlado y sin competir, o ninguno: largo fácil.' },
     { nivel: 'warn', titulo: '30 may: Medio Maratón de Cobán (A) choca con Ruta Potenz',
       texto: 'Cobán 21K es tu objetivo A a pie del primer semestre; Ruta Potenz se descarta si cae el mismo fin de semana.' },
     { nivel: 'warn', titulo: '7 nov: 21K Esquipulas choca con Campanabaj MTB y 21 nov: Sibaná 9K con UTG 50K',

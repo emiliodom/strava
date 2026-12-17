@@ -1,3 +1,9 @@
+## v0.54.1 — 2026-12-16
+### Cambiado — decisiones de Emilio: Utah tempo, Barrancas fuera
+- **Utah**: el domingo 20 dic ya no es largo (8–10 km fuera); queda fácil corto de 5 km. La calidad del viaje es el **tempo del lunes 21** en altura, por esfuerzo.
+- **Barrancas fuera del todo** (no baja a B): sale de `EVENTOS` en `plan.js` (sin objetivo A ni cuenta atrás A/B; el siguiente A/B es Tecpanpana, 6 feb), de `DIAS_EVENTO`/`MTB_LARGAS` en `ajuste.js` y del conflicto del 17 ene. El 14–17 ene pasa a semana normal de base/recuperación (fácil, base, MTB Z2 2 h, largo fácil 9 km con 5K Bomberos opcional dentro).
+- `docs/framework.md` actualizado con ambas decisiones. La pestaña guía «Barrancas» queda como referencia de montaña, sin evento asociado.
+
 ## v0.54.0 — 2026-12-16
 - Marco de entrenamiento en docs/framework.md (jerarquía A, techos, Utah, Barrancas, cumplimiento).
 - ACWR sin veredicto, clima West Valley City, sync detecta datos.min.json nuevo.

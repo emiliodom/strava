@@ -1,16 +1,16 @@
 # Emilio — Training Framework Draft
-**2026-12-16 · Read-only design, no plan/code changed · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
+**2026-12-16 · Decisions applied in v0.54.1 (Utah tempo; Barrancas off entirely) · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
 
 ## Diagnosis in one line
 Fitness is progressing; execution is the limiter. Speed (5K 23:44) is ahead of run endurance (15K 6:02/km, Riegel exponent ≈1.21 vs normal 1.06–1.08), and easy days keep becoming medium days (14 Dec: 5:06/km vs prescribed 6:45–7:15; 16 Dec: 10.01 km vs 7 planned, reps fading). The framework therefore caps easy days and total quality first, and builds long-run durability second. Nothing else needs to get harder.
 
-## 1. A-goal hierarchy (proposal — Emilio decides; no entry assumed)
+## 1. A-goal hierarchy (Utah/Barrancas decided by Emilio, 2026-12-16; no entry assumed for other events)
 One A-goal per block. Everything else is B (complete, don't peak), C (fun/test), or maintenance. Entry/registration status for every event below is **unconfirmed in the sources** — this hierarchy does not invent one.
 
 | Block | A-goal | B / C | Maintenance only |
 |---|---|---|---|
-| 17 Dec–6 Jan | **Finish the 365-day streak healthy** (day ~345 on 16 Dec; 1.6 km floor). Process goal, not performance. | Utah tempo (optional, effort-cut) | Waist, V-taper, pull-ups, FTP, 5K sub-23 |
-| 7–16 Jan | **None.** Barrancas (16 Jan) is **B: completion**, not A — see §6 gate. | Barrancas; Candelaria test 23 Jan demoted to C/easy or skipped if legs aren't back | Strength 1–2×, easy volume |
+| 17 Dec–6 Jan | **Finish the 365-day streak healthy** (day ~345 on 16 Dec; 1.6 km floor). Process goal, not performance. | Utah tempo Mon 21 Dec — **the trip's quality session (decided; no Utah long)** | Waist, V-taper, pull-ups, FTP, 5K sub-23 |
+| 7–17 Jan | **None. Barrancas is off entirely (decided 16 Dec — not B, not an event, no countdown).** 14–17 Jan = normal base/recovery week at home. | Candelaria test 23 Jan as C/easy, or skipped if legs aren't back; 5K Bomberos 17 Jan optional inside the easy long | Strength 1–2×, easy volume |
 | 17 Jan–14 Mar | **Base/durability block** (this 12-week framework): long run 9→16 km, easy discipline | One 5K/10K test late Feb–early Mar, fresh, to set paces | Bike Z2 support, pull-ups, waist (slow) |
 | 15 Mar–30 May | **Medio Maratón de Cobán, 30 May** (already in plan as `MEDIO`, 9 Feb–29 May — start it, don't stack it on base) | 10K test 25 Apr as pace gate | Bike, strength, V-taper |
 | Jun–Sep | **Challenge Cobán, 5 Sep** (trail-specific build after HM recovery) | Cantel (humility reference, his words) | 5K speed touches |
@@ -40,7 +40,7 @@ Template (post-streak, Retalhuleu/HM base; Charlotte version swaps weights→bod
 - **Mon** — Rest or streak floor + prevention 12 min (lumbar/hip) + pull-up microdose
 - **Tue** — **Q1 run:** threshold/cruise intervals *or* hills (alternate weeks)
 - **Wed** — Easy 30–45 min + Strength A (legs/unilateral) 
-- **Thu** — Bike Z2 45–75 min (torque climbs in Barrancas block) or easy run; balance 10 min
+- **Thu** — Bike Z2 45–75 min (occasional torque climbs as general mountain strength) or easy run; balance 10 min
 - **Fri** — Easy 30–40 min + Strength B (upper/pull) — *or* Q2 if Tue was hills and legs are green
 - **Sat** — Long bike (Barrancas/base weeks) **or** easy + strides (HM weeks)
 - **Sun** — **Long run** (HM weeks) **or** 45–60 min easy (long-bike weeks)
@@ -53,36 +53,36 @@ Rules: never two hard days back-to-back; long bike + long run never the same wee
 - **Quality ceiling:** threshold never faster than 5:15/km until reps are even at 5:20; first rep deliberately slowest. If rep 2 is slower than rep 1 at same RPE, session ends — quality is evenness, not survival.
 - **Hard-day ceiling:** max 2/week, counted across run+bike+strength-heavy. A hard bike day *is* a quality day (15 Dec's 90 min bike is why quality moved).
 - **Long-run ceiling:** ≤35% of weekly run km; grows ≤1.5 km/week, every 4th week cut 30%.
-- **Deficit ceiling:** no calorie deficit in Barrancas week, HM peak/taper, or any week with 2 quality + long. Waist moves in base weeks only, protein ≈2.0 g/kg (existing target), fuel 30–60 g/h on anything >75 min. Audit flagged deficit+build (RED-S monitor): unexplained fatigue, libido/mood drop, or repeated illness = deficit ends.
+- **Deficit ceiling:** no calorie deficit in event weeks, HM peak/taper, or any week with 2 quality + long. Waist moves in base weeks only, protein ≈2.0 g/kg (existing target), fuel 30–60 g/h on anything >75 min. Audit flagged deficit+build (RED-S monitor): unexplained fatigue, libido/mood drop, or repeated illness = deficit ends.
 
 ## 5. Utah, 18–22 Dec (travel, ~1,300 m, cold, work/party)
-Audit verdict stands: **long OR tempo, not both at full size.** Default below = tempo-only quality, long kept short and easy.
+**Decided by Emilio (16 Dec): tempo, not long.** The Sun 20 long is removed (short easy instead); Mon 21 tempo is the trip's quality session.
 - **Thu 17** — Easy truly easy (6:45–7:15) + Strength K. This protects everything after.
 - **Fri 18** — Travel. Streak floor before flying or on arrival; walking counts. No make-up volume.
 - **Sat 19** — Easy explore 30–40 min, strides only if legs feel springy. Early night.
-- **Sun 20** — Long-easy sightseeing, **capped 60–75 min / 8–10 km**, 6:50–7:30 effort (altitude+cold: pace will read slower, ignore it). This is the week's long — it is not quality.
-- **Mon 21** — **Optional tempo, effort-cut by default:** 2–3 × 6 min at RPE 7 (short phrases), total ≤7 km, only if Sun felt easy and sleep was decent. Any amber flag → easy 30 min instead, no guilt, no reschedule.
+- **Sun 20** — **Short easy sightseeing, 5 km (4–6)**, 6:45–7:30 effort, ceiling 6:30/km. No long today — it was removed on purpose to protect the tempo.
+- **Mon 21** — **Tempo (the quality session):** 1.5 km easy + strides + 2.5 km comfortable threshold at RPE 7 (expected 5:20–5:35/km at altitude, never chase 5:10) + 1 km easy, total ~5 km, before the cold front/office visit. Amber flags → cut to 2 × 6 min or easy 5 km, no guilt, no reschedule.
 - **Tue 22** — Travel home. Streak floor only.
 Altitude rule for the whole trip: prescribe by RPE/talk test, expect pace 15–30 s/km slower, hydrate more than feels necessary, dress for the start not the middle.
 
-## 6. Barrancas, 16 Jan — logic and decision gate
-Facts: 55 km, 2,250 m D+, main climb 10.56 km at 12.8%, ~2,500 m altitude, 2–3 °C start, **3 days after returning to Guatemala (13 Jan)**, streak ends 6 Jan, Charlotte cold has cut bike volume, longest recent MTB was 100.5 km/1,871 m on 1 Nov. That November ride proves the engine exists; December does not prove current climbing durability at altitude. Hence **B-goal completion, decided at a gate — not an A-goal peak.**
-- **Gate 1, 6 Jan (streak ends):** streak finished without injury? Any toe/knee/hamstring pain >3/10 or gait change in prior 2 weeks? If yes to pain → downgrade to skip/fun-ride decision with Emilio; do not "test it on the mountain."
-- **Gate 2, 10 Jan:** one 3–4 h bike with sustained climbing/torque (50–60 rpm) completed in prior 3 weeks without next-day fallout? Sleep/travel settled? If no long climbing ride exists, completion pacing gets more conservative, not more hopeful.
-- **13–15 Jan:** travel, bike check, easy spins only, thermal kit from Charlotte, food plan rehearsed. No fitness is gained this week; it can only be spent.
-- **Race execution (if riding):** RPE cap 6–7 on the main climb, walk/hike-a-bike steep pitches before forced to, eat from minute 30 (30–60 g/h), dress for the cold descent first. Success = finish healthy and able to train the following week; time is information, not the goal. (Cutoffs/route options not in sources — confirm with organizer, don't assume.)
-- **17–23 Jan:** recovery week; Candelaria 23 Jan only as easy C-ride if legs and Gate criteria are green, else skip. HM base starts after, not during.
+## 6. Barrancas, 16 Jan — OFF (decided 2026-12-16)
+Emilio's decision: **Barrancas is off entirely — not an A-goal, not a B/completion ride, not an event in the plan, and no A/B countdown to it.** Applied in v0.54.1: removed from `EVENTOS` (`plan.js`, so the hero countdown moves to the next A/B event, Tecpanpana 6 Feb), from `DIAS_EVENTO`/`MTB_LARGAS` (`ajuste.js`), and from the 17 Jan conflict. The «Barrancas» guide tab stays as mountain/torque reference only, with no event attached. Rationale on record: 55 km / 2,250 m D+ at ~2,500 m, 3 days after returning to Guatemala (13 Jan), on December's reduced Charlotte bike volume — the November 100.5 km ride proved the engine, not current climbing durability at altitude.
+- **14 Jan (Thu):** first day home — easy run 4 km + bike Z1–Z2 45 min, heat re-entry.
+- **15 Jan (Fri):** normal base — easy 5 km + bike Z2 45 min + light strength B. No taper, no bike check for an event.
+- **16 Jan (Sat):** normal Saturday base — MTB Z2 2 h, conversational, + streak mile. Not a test.
+- **17 Jan (Sun):** easy long 9 km (8–10); 5K Bomberos optional *inside* that total, controlled; Travesía San Pablo only as a substitute, Z2. Pick at most one.
+- **18–24 Jan:** base/re-entry continues; Candelaria 23 Jan as easy C-test only if legs are green, else skip. HM base builds from here without a recovery hole to climb out of.
 
 ## 7. Twelve-week progression (21 Dec–14 Mar)
 Run volume anchored to actuals: ~30–32 km/week in December, longest recent run 7 km (10 km on 16 Dec). Deload = −30% volume, 1 quality max.
 
 | Wk | Dates | Focus | Run km | Long run | Quality dose | Bike |
 |---|---|---|---|---|---|---|
-| 1 | 21–27 Dec | Utah + re-entry | 24–28 | 8–10 (Utah, easy) | 1× tempo effort-cut (optional) | —/easy spin |
+| 1 | 21–27 Dec | Utah tempo + re-entry | 22–26 | — (no Utah long; short easy Sun 20) | 1× tempo Mon 21 (decided) | —/easy spin |
 | 2 | 28 Dec–3 Jan | Streak close, Charlotte | 28–32 | 9–10 | 1× cruise 3×6 min @5:25–5:35 | 1× Z2 60 |
-| 3 | 4–10 Jan | **Streak ends 5–6 Jan**; Barrancas gate | 26–30 | 9 | 1× hills 6×45 s | 1× torque/Z2 75–90 |
-| 4 | 11–17 Jan | Travel + **Barrancas 16 Jan (B)** | 14–18 + floor | — | None | Barrancas or rest |
-| 5 | 18–24 Jan | Recovery / re-entry Retalhuleu | 22–26 | 8 | Strides only | Easy Z2 ×2 |
+| 3 | 4–10 Jan | **Streak ends 5–6 Jan** | 26–30 | 9 | 1× hills 6×45 s | 1× Z2 75–90 |
+| 4 | 11–17 Jan | Travel home + **normal base/recovery (no Barrancas)** | 24–28 | 9 (Sun 17, easy) | None (re-entry) | Z2; Sat 16 MTB 2 h |
+| 5 | 18–24 Jan | Base / re-entry Retalhuleu | 26–30 | 9–10 | Strides only | Easy Z2 ×2 |
 | 6 | 25–31 Jan | Base 1 | 30–34 | 10–11 | Cruise 4×6 @5:20–5:30 | Z2 60–75 ×2 |
 | 7 | 1–7 Feb | Base 1 | 32–36 | 11–12 | Hills 8×45 s + strides | Z2 + torque |
 | 8 | 8–14 Feb | **Deload**; `MEDIO` block begins 9 Feb — merge, don't stack | 24–28 | 9 | 1× cruise 3×6 | Easy |
@@ -116,8 +116,9 @@ Weekly: **Green ≥85** → progress as planned. **Amber 70–84** → repeat we
 - **Streak exception clause (decide before 6 Jan, not during):** if a stop rule fires, the streak floor becomes a walk, and if walking hurts, the streak ends — 345+ days already prove the point; one day does not. Same logic after: rest days are training.
 - **Escalate to medical review:** pain at rest/night, swelling that persists >48 h, recurrent hamstring/knee episodes, dizziness on effort (noted at Entre Senderos), or fatigue that doesn't lift after a deload week.
 
-## Decisions for Emilio
-1. A-goal hierarchy as above — especially Barrancas as B/completion with 6 + 10 Jan gates, Cobán HM as the spring A.
-2. Utah: tempo-only quality (default here) vs long-only — either is fine, both is the error.
-3. Easy ceiling 6:30/km + overshoot-penalizing score: accept, and should the site alarm on breach (audit decision D)?
-4. Streak exception clause: walk-or-end if a stop rule fires before 6 Jan — agree now, in advance.
+## Decisions
+**Decided by Emilio, 2026-12-16 (applied v0.54.1):** Utah = tempo Mon 21, no long Sun 20. Barrancas = off entirely (not B), 14–17 Jan normal base/recovery.
+Still open:
+1. Cobán HM as the spring A-goal (hierarchy §1).
+2. Easy ceiling 6:30/km + overshoot-penalizing score: accept, and should the site alarm on breach (audit decision D)?
+3. Streak exception clause: walk-or-end if a stop rule fires before 6 Jan — agree now, in advance.
