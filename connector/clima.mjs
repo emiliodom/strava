@@ -21,7 +21,7 @@ const UA = 'strava-clima/1.0 (uso personal)';
 export const LUGARES = {
   reu: { nom: 'Retalhuleu', lat: 14.536, lon: -91.678 },
   clt: { nom: 'Charlotte (Revolution Park)', lat: 35.2085, lon: -80.871, nws: 'KCLT', tz: 'America/New_York' },
-  ut: { nom: 'West Jordan (Utah)', lat: 40.6097, lon: -111.9391, nws: 'KSLC', tz: 'America/Denver' },
+  ut: { nom: 'West Valley City (Utah)', lat: 40.6097, lon: -111.9391, nws: 'KSLC', tz: 'America/Denver' },
   coban: { nom: 'Cobán', lat: 15.470, lon: -90.371 },
   cantel: { nom: 'Cantel', lat: 14.811, lon: -91.457 },
   xela: { nom: 'Quetzaltenango', lat: 14.845, lon: -91.518 },
@@ -33,7 +33,7 @@ export const LUGARES = {
   esquipulas: { nom: 'Esquipulas', lat: 14.563, lon: -89.351 }
 };
 // Viajes (copia de VIAJE y UTAH en assets/ajuste.js; el primero que coincida gana): fuera de estas fechas, Retalhuleu salvo que el nombre diga otra cosa.
-const VIAJES = [{ lugar: 'ut', desde: '2026-12-19', hasta: '2026-12-21' }, { lugar: 'clt', desde: '2026-11-25', hasta: '2027-01-13' }];
+const VIAJES = [{ lugar: 'ut', desde: '2026-12-18', hasta: '2026-12-22' }, { lugar: 'clt', desde: '2026-11-25', hasta: '2027-01-13' }];
 const POR_NOMBRE = [
   [/cob[aá]n/i, 'coban'], [/cantel/i, 'cantel'], [/xela|quetzaltenango/i, 'xela'], [/campanabaj|totonicap/i, 'toto'],
   [/antigua|utg/i, 'antigua'], [/tecp[aá]n/i, 'tecpan'], [/panajachel|pana epic|sibaná?\b.*pana/i, 'pana'],

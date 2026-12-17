@@ -148,10 +148,10 @@
     }
 
     /* ---- Forma ---- */
-    fichas.push(ficha('forma', 'Forma · VDOT', F.num(D.vdot, 1), 'ACWR ' + F.num(hoyAct.acwrEwma, 2) + (acwrOk ? ' en rango' : ' fuera de rango'), acwrOk ? 'ok' : 'bad'));
+    fichas.push(ficha('forma', 'Forma · VDOT', F.num(D.vdot, 1), 'carga reciente (sin veredicto) · días duros cuentan, no ACWR', ''));
     modales.push(plantilla('forma', 'Dónde estás hoy', U.kpis([
       U.kpi('VDOT', F.num(D.vdot, 1), esc(D.vdotFuente)),
-      U.kpi('ACWR hoy', F.num(hoyAct.acwrEwma, 2), acwrOk ? 'en rango' : 'fuera de rango', acwrOk ? 'ok' : 'bad'),
+      U.kpi('Carga reciente', F.num(hoyAct.acwrEwma, 2), 'referencia, no veredicto', ''),
       U.kpi('Monotonía', F.num(ult.monotonia, 2), monoOk ? 'variada' : 'semana plana', monoOk ? 'ok' : 'bad'),
       U.kpi('Salida más larga', F.km(largoRun), 'tope de resistencia corriendo')
     ]) +
@@ -255,7 +255,7 @@
       heroSub = sesionDash(H.hoyDia.sesion, H.obj, App.clima && App.clima.dia ? App.clima.dia(H.hoyISO) : null, H.hoyDia.minBici > 0) ||
         esc((H.obj ? 'Objetivo ' + H.obj + ' · ' : '') + H.hoyDia.sesion);
     } else {
-      heroSub = H.sig ? 'Sigue: ' + esc(H.sig.sesion) : 'el plan terminó el 14 feb';
+      heroSub = H.sig ? 'Sigue: ' + esc(H.sig.sesion) : 'revisa el marco en docs/framework.md';
     }
 
     var heroHtml = "<div class='hero" + (pausa ? ' pausa' : '') + "' data-tipo='" + esc(H.hoyDia ? H.hoyDia.tipo : '-') + "'>" +

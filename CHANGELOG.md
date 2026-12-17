@@ -1,3 +1,7 @@
+## v0.54.0 — 2026-12-16
+- Marco de entrenamiento en docs/framework.md (jerarquía A, techos, Utah, Barrancas, cumplimiento).
+- ACWR sin veredicto, clima West Valley City, sync detecta datos.min.json nuevo.
+
 # Changelog
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).

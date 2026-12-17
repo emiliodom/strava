@@ -69,7 +69,7 @@ NUEVAS="$(grep -o '([0-9]* nuevas)' "$LOG" | head -1 || true)"
 # El clima cambia en cada corrida (marca de tiempo + pronóstico), así que
 # sin este freno un cron horario haría un commit + deploy cada hora.
 CAMBIO_STRAVA=0
-git diff --quiet -- datos.min.json || CAMBIO_STRAVA=1
+[ -n "$(git status --porcelain -- datos.min.json)" ] && CAMBIO_STRAVA=1
 ULTIMO_CLIMA="$(git log -1 --format=%ct -- data/clima.json)"
 EDAD_CLIMA=$(( $(date +%s) - ${ULTIMO_CLIMA:-0} ))
 
@@ -78,7 +78,7 @@ if [ "$CAMBIO_STRAVA" -eq 0 ] && [ "$EDAD_CLIMA" -lt 43200 ]; then
   # git pull --autostash lo arrastraría y podría chocar al reaplicarlo.
   git checkout -- data/clima.json
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
-elif git diff --quiet -- datos.min.json data/clima.json; then
+elif [ -z "$(git status --porcelain -- datos.min.json data/clima.json)" ]; then
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
 else
   MOTIVO=""
