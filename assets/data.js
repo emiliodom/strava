@@ -1,9 +1,10 @@
-/* data.js — carga ano2026_datos.min.json. Con fetch si hay servidor, con datos.js si se abre desde el disco. */
+/* data.js — carga datos.min.json (ventana móvil 2 años; respaldo ano2026_datos.min.json). Con fetch si hay servidor, con datos.js si se abre desde el disco. */
 (function (global) {
   'use strict';
   var App = global.App || (global.App = {});
 
-  var RUTA = 'ano2026_datos.min.json';
+  var RUTA = 'datos.min.json';
+  var RUTA_VIEJA = 'ano2026_datos.min.json';
 
   function cargar() {
     if (location.protocol === 'file:') {
@@ -15,8 +16,11 @@
         'o genera datos.js con "node connector/build.mjs".'));
     }
     return fetch(RUTA, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('No se pudo leer ' + RUTA + ' (HTTP ' + r.status + ')');
-      return r.json();
+      if (r.ok) return r.json();
+      return fetch(RUTA_VIEJA, { cache: 'no-cache' }).then(function (r2) {
+        if (!r2.ok) throw new Error('No se pudo leer ' + RUTA + ' (HTTP ' + r.status + ')');
+        return r2.json();
+      });
     }).catch(function (err) {
       if (global.__DATOS__) return global.__DATOS__;
       throw err;

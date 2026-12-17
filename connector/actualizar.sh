@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# actualizar.sh — tarea de cron del servidor: baja Strava, regenera ano2026_datos.min.json
+# actualizar.sh — tarea de cron del servidor: baja Strava, regenera datos.min.json
 # y lo publica por git para que el deploy de Hostinger lo republique en public_html.
 #
 # Vive en un CLON del repo FUERA de public_html (así sobrevive al deploy y guarda los
@@ -69,7 +69,7 @@ NUEVAS="$(grep -o '([0-9]* nuevas)' "$LOG" | head -1 || true)"
 # El clima cambia en cada corrida (marca de tiempo + pronóstico), así que
 # sin este freno un cron horario haría un commit + deploy cada hora.
 CAMBIO_STRAVA=0
-git diff --quiet -- ano2026_datos.min.json || CAMBIO_STRAVA=1
+git diff --quiet -- datos.min.json || CAMBIO_STRAVA=1
 ULTIMO_CLIMA="$(git log -1 --format=%ct -- data/clima.json)"
 EDAD_CLIMA=$(( $(date +%s) - ${ULTIMO_CLIMA:-0} ))
 
@@ -78,12 +78,12 @@ if [ "$CAMBIO_STRAVA" -eq 0 ] && [ "$EDAD_CLIMA" -lt 43200 ]; then
   # git pull --autostash lo arrastraría y podría chocar al reaplicarlo.
   git checkout -- data/clima.json
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
-elif git diff --quiet -- ano2026_datos.min.json data/clima.json; then
+elif git diff --quiet -- datos.min.json data/clima.json; then
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
 else
   MOTIVO=""
   [ "$CAMBIO_STRAVA" -eq 0 ] && MOTIVO=" (solo clima)"
-  git add ano2026_datos.min.json data/clima.json
+  git add datos.min.json data/clima.json
   git commit -q -m "datos: sync automático $(date +%F' '%H:%M)"
   # el sync puede tardar y main avanzar entretanto: rebase antes de empujar
   git pull --rebase --autostash origin main

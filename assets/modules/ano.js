@@ -90,7 +90,7 @@
     );
 
     return h`
-      ${raw(U.modhead('', 'El año 2026 en una página', 'Todo lo que sigue sale del archivo de ' + D.acts.length + ' actividades; nada está escrito a mano.'))}
+      ${raw(U.modhead('', 'El periodo en una página', 'Todo lo que sigue sale del archivo de ' + D.acts.length + ' actividades; nada está escrito a mano.'))}
       ${raw(kpiTop)}
       <div class='cols'>
         <article><h3>En qué se fue el tiempo</h3>${raw(barrasGrupo)}</article>

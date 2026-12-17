@@ -10,7 +10,7 @@ Todo el cálculo ocurre en el navegador; el conector sólo descarga y transforma
 ```mermaid
 flowchart LR
   S[Strava API] -->|connector/sync.mjs| R[data/raw/*.json]
-  R -->|connector/build.mjs| J[ano2026_datos.min.json]
+  R -->|connector/build.mjs| J[datos.min.json]
   J -->|fetch| P[index.html en el navegador]
 ```
 
@@ -18,7 +18,7 @@ flowchart LR
 
 ## Los datos son públicos a propósito
 
-`ano2026_datos.min.json` está en el repositorio como **ejemplo real** de un análisis de ciencia del deporte aplicado
+`datos.min.json` está en el repositorio como **ejemplo real** de un análisis de ciencia del deporte aplicado
 a Strava: es el resultado de `connector/build.mjs` con las actividades de 2026 de su autor, y toda esa información
 ya es visible en su perfil de Strava. Puedes abrir la página y verla funcionando sin configurar nada.
 
@@ -128,7 +128,7 @@ incluidas las privadas"**: sin ese permiso faltarán entrenamientos.
 
 ```bash
 node connector/sync.mjs          # descarga incremental (la 1.ª vez tarda; después, segundos)
-node connector/build.mjs --js    # genera ano2026_datos.min.json, datos.js y ano2026_datos.json (copia indentada, sólo local)
+node connector/build.mjs --js    # genera datos.min.json, datos.js y datos.json (copia indentada, sólo local)
 ```
 
 ### 5. Ver la página
@@ -173,7 +173,7 @@ node connector/deploy.mjs --simular   # enseña los comandos sin ejecutarlos
 node connector/deploy.mjs
 ```
 
-Sube sólo `index.html`, `ano2026_datos.min.json` y `assets/`. Nunca `.env`, `.tokens.json` ni `data/raw/`.
+Sube sólo `index.html`, `datos.min.json` y `assets/`. Nunca `.env`, `.tokens.json` ni `data/raw/`.
 
 > **Ojo con publicarlo**: el bucket queda accesible para cualquiera que tenga el enlace. Son tus datos de
 > entrenamiento, con fechas y lugares. Si no quieres eso, quédate con `serve.mjs` en tu red local.
@@ -200,7 +200,7 @@ flowchart TB
   PH <-. "api.php sube por el árbol<br/>y lee/escribe aquí" .-> STORE
 ```
 
-- **`public_html/`** — sólo lo que el navegador descarga. `ano2026_datos.min.json` está versionado en el
+- **`public_html/`** — sólo lo que el navegador descarga. `datos.min.json` está versionado en el
   repo, así que llega aquí con cada deploy (queda junto a `index.html` y el `fetch` relativo lo encuentra).
   Que el wipe lo borre da igual: el deploy lo repone al instante.
 - **`mistrava-store/`** (hermana de `public_html`) — el token (`config.php`) y, opcionalmente, las claves de

@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATOS = path.join(RAIZ, 'ano2026_datos.min.json');
+const DATOS = fs.existsSync(path.join(RAIZ, 'datos.min.json')) ? path.join(RAIZ, 'datos.min.json') : path.join(RAIZ, 'ano2026_datos.min.json');
 const SALIDA = path.join(RAIZ, 'data', 'clima.json');
 const UA = 'strava-clima/1.0 (uso personal)';
 

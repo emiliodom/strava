@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.7] — 2026-12-16
+
+### Corregido — P0 de la auditoría: precipicio del 1 ene, Hoy y techo fácil
+- Datos en ventana móvil de 2 años naturales (`datos.min.json`, respaldo `ano2026_datos.min.json`): el 1 ene 2027 las actividades nuevas aparecen sin perder 2026 ni la racha. `build/clima/deploy/actualizar/sync` sin año fijo.
+- Hoy muestra racha día N/365, tira Utah 18–22 dic, techo del día («no objetivo») y fecha de datos.
+- Techo fácil/de volumen: pasarse de +25 % de km o correr el fácil bajo 6:30/km marca ⚠ y degrada ✓ a ≈.
+
 ## [0.53.6] — 2026-12-16
 
 ### Actualizado — análisis del 16 dic: calidad 1 con series que se apagaron

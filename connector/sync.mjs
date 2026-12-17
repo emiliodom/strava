@@ -16,7 +16,7 @@ const escribir = (f, o) => fs.writeFileSync(f, JSON.stringify(o, null, 0));
 const args = new Set(process.argv.slice(2));
 const COMPLETO = args.has('--completo');
 const SIN_DETALLE = args.has('--sin-detalle');
-const DESDE = Number(cfg.SYNC_DESDE_EPOCH || Math.floor(Date.UTC(2026, 0, 1) / 1000));
+const DESDE = Number(cfg.SYNC_DESDE_EPOCH || Math.floor(Date.UTC(new Date().getFullYear() - 1, 0, 1) / 1000));
 
 async function principal() {
   const previas = COMPLETO ? [] : leer(F_ACT, []);

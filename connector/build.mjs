@@ -1,17 +1,18 @@
-/* build.mjs — convierte el crudo de Strava en ano2026_datos.min.json (y opcionalmente datos.js).
+/* build.mjs — convierte el crudo de Strava en datos.min.json (ventana móvil de 2 años naturales; sin precipicio el 1 ene).
    El esquema es exactamente el que consume la aplicación; si cambias algo aquí, revisa assets/metrics.js. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ } from './strava.mjs';
 
 const CRUDO = path.join(RAIZ, 'data', 'raw');
-const SALIDA = path.join(RAIZ, 'ano2026_datos.min.json');
-const SALIDA_LEGIBLE = path.join(RAIZ, 'ano2026_datos.json');
+const SALIDA = path.join(RAIZ, 'datos.min.json');
+const SALIDA_LEGIBLE = path.join(RAIZ, 'datos.json');
 const SALIDA_JS = path.join(RAIZ, 'datos.js');
 const OVERRIDES = path.join(RAIZ, 'connector', 'anomalias.json');
 
 const args = new Set(process.argv.slice(2));
-const ANIO = Number([...args].find((a) => /^\d{4}$/.test(a)) || 2026);
+const ANIO = Number([...args].find((a) => /^\d{4}$/.test(a)) || new Date().getFullYear());
+const DESDE_ANIO = ANIO - 1; // ventana móvil: año en curso + anterior (racha e historial cruzan el 1 ene)
 const CON_JS = args.has('--js');
 
 const leer = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : d);
@@ -133,9 +134,9 @@ function construir() {
   const detalles = leer(path.join(CRUDO, 'detalles.json'), {});
 
   const acts = crudas
-    .filter((a) => a.start_date_local?.startsWith(String(ANIO)))
+    .filter((a) => { const y = Number(String(a.start_date_local || '').slice(0, 4)); return y >= DESDE_ANIO && y <= ANIO; })
     .sort((x, y) => x.start_date_local.localeCompare(y.start_date_local));
-  if (!acts.length) throw new Error(`No hay actividades de ${ANIO} en el crudo.`);
+  if (!acts.length) throw new Error(`No hay actividades de ${DESDE_ANIO}–${ANIO} en el crudo.`);
 
   const fuera = detectarAnomalias(acts);
   const esFuera = (a) => fuera.has(String(a.id));
@@ -263,7 +264,7 @@ function construir() {
 
   /* --- racha --- */
   const fechas = new Set(L.map((v) => v.fecha));
-  const ini = new Date(`${ANIO}-01-01`), fin = new Date(acts.at(-1).start_date_local.slice(0, 10));
+  const ini = new Date(`${DESDE_ANIO}-01-01`), fin = new Date(acts.at(-1).start_date_local.slice(0, 10));
   const todosDias = [];
   for (let d = new Date(ini); d <= fin; d.setUTCDate(d.getUTCDate() + 1)) todosDias.push(iso(d));
   const sinActividad = todosDias.filter((f) => !fechas.has(f));
@@ -314,7 +315,7 @@ function construir() {
       atleta: process.env.ATLETA || 'Emilio',
       fuente: 'Strava',
       generado: iso(new Date()),
-      periodo: `${ANIO}-01-01 a ${acts.at(-1).start_date_local.slice(0, 10)}`,
+      periodo: `${DESDE_ANIO}-01-01 a ${acts.at(-1).start_date_local.slice(0, 10)}`, anios: [DESDE_ANIO, ANIO],
       unidades: { distance: 'm', moving_time: 's', elapsed_time: 's', elevation_gain: 'm', avg_speed: 'm/s', max_speed: 'm/s' },
       nota: `Generado por connector/build.mjs a partir de ${acts.length} actividades. ${fuera.size} marcadas con datos inconsistentes y excluidas de las estadísticas.`
     },

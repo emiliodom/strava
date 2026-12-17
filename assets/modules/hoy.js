@@ -26,7 +26,7 @@
       };
     };
     return {
-      kmRun: d.kmRun, bici: (g.ruta || 0) + (g.mtb || 0), fuerza: g.fuerza || 0, min: d.min,
+      kmRun: d.kmRun, minRun: acts.filter(function(a){return a.grupo==='running';}).reduce(function(s,a){return s+(a.min||0);},0), bici: (g.ruta || 0) + (g.mtb || 0), fuerza: g.fuerza || 0, min: d.min,
       run: stats(function (a) { return a.grupo === 'running'; }),
       biciSt: stats(function (a) { return a.grupo === 'ruta' || a.grupo === 'mtb'; })
     };
@@ -40,7 +40,7 @@
   function metasDia(dia, r) {
     var ses = dia.sesion || '', fz = /fuerza ([ABCGUKO])/i.exec(ses);
     var esIntenso = function (st) { return !!(st && (st.re >= 30 || st.elev >= 150 || st.hr >= 135)); };
-    var out = { plan: [], hechos: [], faltan: [], faltanCom: [], extras: [], vtHecho: false };
+    var out = { plan: [], hechos: [], faltan: [], faltanCom: [], extras: [], exceso: [], vtHecho: false };
     if (dia.km >= 1) {
       var facR = esIntenso(r && r.run) ? 0.7 : 0.75;
       var minKm = rangoMin(ses, /(\d+(?:[.,]\d+)?)\s*[–-]\s*\d+(?:[.,]\d+)?\s*km/i);
@@ -52,6 +52,13 @@
       else out.faltan.push(lblR + ' correr');
     } else if (r && r.kmRun >= 0.5) {
       out.extras.push('+' + F.num(r.kmRun, 1) + ' km correr');
+    }
+    // Techo fácil / de volumen: pasarse no suma, resta (auditoría 16 dic: fácil a 5:06, calidad 10 vs 7 km).
+    if (r && r.kmRun >= 2 && dia.km >= 1 && r.kmRun > Math.max(dia.km * 1.25, dia.km + 1))
+      out.exceso.push('volumen ' + F.num(r.kmRun, 1) + ' km vs ' + F.num(dia.km, 1) + ' km previstos (techo +25 %)');
+    if (r && r.kmRun >= 2 && r.minRun > 0 && /^(R|E|D)$/.test(dia.tipo || '')) {
+      var ritmo = r.minRun * 60 / r.kmRun;
+      if (ritmo < 390) out.exceso.push('ritmo fácil sobre el techo: ' + Math.floor(ritmo/60) + ':' + ('0'+Math.round(ritmo%60)).slice(-2) + '/km (fácil = 6:45–7:15, nunca bajo 6:30)');
     }
     if (dia.minBici >= 20) {
       var facB = esIntenso(r && r.biciSt) ? 0.7 : 0.75;
@@ -90,7 +97,7 @@
   function cumple(dia, r) {
     var m = metasDia(dia, r), req = m.hechos.filter(function (x) { return !/^V-taper/.test(x); }).length + m.faltan.length;
     if (!req) return !r || !r.min ? '✗' : r.min > 90 ? '≈' : '✓';
-    return !m.faltan.length ? '✓' : m.hechos.length ? '≈' : '✗';
+    return !m.faltan.length ? (m.exceso.length ? '≈' : '✓') : m.hechos.length ? '≈' : '✗';
   }
 
   function filaReal(r) {
@@ -113,6 +120,11 @@
     var rHoy = real(D, hoyISO);
     out.realHoy = filaReal(rHoy);
     out.stravaAlDia = !(ultimoDato && ultimoDato < hoyISO);
+    out.generado = D.meta && D.meta.generado ? String(D.meta.generado).slice(0, 10) : null;
+    if (P.RACHA && P.diaRacha) out.racha = { dia: P.diaRacha(hoyISO), meta: 365, faltan: Math.max(0, 365 - P.diaRacha(hoyISO)), fin: P.RACHA.meta };
+    if (P.UTAH && hoyISO >= '2026-12-11' && hoyISO <= P.UTAH.vuelta)
+      out.viaje = dias.filter(function (d) { return d.fecha >= P.UTAH.ida && d.fecha <= P.UTAH.vuelta; })
+        .map(function (d) { return { fecha: d.fecha, tipo: d.tipo, sesion: d.sesion }; });
 
     // Los últimos siete días contra Strava.
     var filas = dias.filter(function (d) { return d.fecha < hoyISO && d.fecha >= '2026-10-06'; }).slice(-7).map(function (d) {
@@ -161,6 +173,8 @@
     if (out.hecho === '✗') out.hecho = null;
     out.comp = metasDia(hoyDia, rHoy);
     out.manana = dias.filter(function (d) { return d.fecha > hoyISO; })[0] || null;
+    var mt = /techo\s+(\d:\d{2})/i.exec(hoyDia.sesion || '');
+    out.techo = mt ? mt[1] : (/^(R|E|D)$/.test(hoyDia.tipo || '') ? '6:30' : null);
     out.notaHoy = App.notas && App.notas[hoyISO] ? App.notas[hoyISO].t : null;
     out.n = App.cuerpo && App.cuerpo.metaDia ? App.cuerpo.metaDia(pid, hoyDia) : null;
     out.talla = App.cuerpo && App.cuerpo.metaTalla ? App.cuerpo.metaTalla(pid, hoyDia) : null;
