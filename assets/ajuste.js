@@ -1,5 +1,5 @@
 /* ajuste.js — reglas de vida real sobre los tres planes base (plan.js), aplicadas una sola vez al cargar:
-   1. Racha: ningún día sin correr. Mínimo 1 milla (1,6 km) hasta la meta del 6 ene 2027; no hay descanso absoluto de correr.
+   1. Racha suave: mínimo 1 milla (1,6 km, caminando vale) hasta la meta del 6 ene 2027; si una regla de parada salta o caminar duele, la racha termina sin negociar. Al cumplir 365 la regla se retira: un día de descanso real por semana.
    2. Extiende cada plan hasta el 31 ene 2027: Charlotte hasta el 13 ene y, desde el 14, la rutina del colegio (correr 5:00–6:00, bici de noche).
    3. Viaje a Charlotte (25 nov – 13 ene): con bici, calidad en el Sugar Creek Greenway por la mañana, un parque de montaña cada sábado, recordatorios.
    4. Natación opcional, una vez por semana. Boxeo (fuerza C) repartido: al menos una vez por semana.
@@ -116,7 +116,7 @@
       d.racha = d.fecha <= RACHA.meta ? 1 : 2;           // 2 = opcional tras la meta
       if (d.tipo === 'D') {
         d.tipo = 'R'; d.km = RACHA.milla; d.minBici = 0;
-        d.sesion = 'Milla de la racha (1,6 km): descanso activo, sin forzar';
+        d.sesion = 'Milla de la racha suave (1,6 km, caminando vale): descanso activo, sin forzar; si duele, la racha termina';
       } else if (!(d.km >= RACHA.milla)) {
         d.km = RACHA.milla;
       }
@@ -308,7 +308,7 @@
     '2026-12-18': ['R', 1.6, 0, 'Viaje a Utah · por la mañana en Charlotte, antes de ir al aeropuerto (vuelo 14:00): la milla mínima o 2–3 km muy suaves tras 10 min de calentamiento · nada más: piernas sueltas para el viaje', 'Llegas a Salt Lake City a las 22:00 de allá (medianoche en Charlotte). En el avión, agua y levantarte cada hora: el aire de cabina y el de Utah son muy secos. Ropa de frío en el equipaje de mano: guantes, gorro, cuello, mallas y cortavientos.'],
     '2026-12-19': ['B', 1.6, 45, 'Utah, día 1 (West Jordan / Salt Lake City, ~1.300 m) · sin despertador tras la llegada · 12:00–15:00 (4–6 °C, viento flojo): bici compartida (GREENbike) 30–60 min por el centro en Z1, de paseo · la milla de la racha a la misma hora: la prueba de altura y frío, a ritmo de conversación y mirando cómo respiras · 18:00–22:00 fiesta de Navidad de la empresa', 'Primera prueba de altura: a 1.300 m el mismo ritmo cuesta algo más (el VO₂máx baja ≈ 6 % frente a Charlotte). Anota la sensación y la FC media de la milla para compararla con tus fáciles de Charlotte (~128–137). En la fiesta, agua entre copa y copa: alcohol + aire seco + altura deshidratan y empeoran el sueño, y el lunes es el tempo de Utah (mañana, fácil corto). La referencia de bici 1 pasa al 2 ene.'],
     '2026-12-20': ['R', 5, 0, 'FÁCIL CORTO explorando Salt Lake City · 5 km (4–6) a 6:45–7:30/km por sensación, techo 6:30/km, entre las 11:00 y las 14:00 (6–9 °C; viento 15–18 km/h: sal contra el viento y vuelve con él a favor) · 10 min caminando antes · paradas para mirar la ciudad · SIN largo hoy: decisión de Emilio (16 dic), la calidad del viaje es el tempo del lunes', 'El largo de 8–10 km quedó fuera a propósito: largo + tempo en altura y frío es la combinación que se quiso evitar. Hoy protege el tempo de mañana. Ritmo de conversación, sin final rápido; si la rodilla o el isquio tiran, corta en 3–4 km y vuelve caminando. Mira la calidad del aire (air.utah.gov): con aire «poco saludable», caminata y milla de la racha.'],
-    '2026-12-21': ['Q', 5, 0, 'TEMPO DE UTAH · la calidad del viaje (decisión 16 dic: tempo, no largo) · 5K de tempo en altura, antes de la visita a las oficinas · 7:30–8:45 (≈6 °C y poco viento; desde las 9:00 entra un frente: 0 °C, viento 17 km/h y lluvia o nieve) · 10 min de calentamiento dentro + 1,5 km fácil + 4 rectas progresivas de 15 s + 2,5 km a umbral cómodo (7 de 10; ritmo esperado 5:20–5:35/km por la altura y el frío, sin perseguir el 5:10) + 1 km suave · cuello sobre la boca en el tramo rápido', 'Segunda calidad de la semana (la primera fue el umbral del miércoles 16) y la primera a 1.300 m: manda el esfuerzo, no el ritmo. Ayer fue fácil corto a propósito para llegar entero. Si las piernas van pesadas o el calentamiento avisa, recorta a 2 × 6 min o 5 km fáciles, sin culpa y sin moverlo a otro día. Con hielo o aire «poco saludable», cinta del hotel al 1 % con el mismo esquema. Después, ducha caliente y desayuno con proteína y carbohidrato antes de la oficina.'],
+    '2026-12-21': ['Q', 5, 0, 'TEMPO DE UTAH · la calidad del viaje (decisión 16 dic: tempo, no largo) · 5K de tempo en altura, antes de la visita a las oficinas · 7:30–8:45 (≈6 °C y poco viento; desde las 9:00 entra un frente: 0 °C, viento 17 km/h y lluvia o nieve) · 10 min de calentamiento dentro + 1,5 km fácil + 4 rectas progresivas de 15 s + 2,5 km a sub-umbral por esfuerzo (7 de 10; a ~1.300 m el mismo esfuerzo sale ~8–12 s/km más lento: no persigas ningún ritmo, exento de cumplimiento por ritmo) + 1 km suave · cuello sobre la boca en el tramo rápido', 'Segunda calidad de la semana (la primera fue el umbral del miércoles 16) y la primera a 1.300 m: manda el esfuerzo, no el ritmo. Ayer fue fácil corto a propósito para llegar entero. Si las piernas van pesadas o el calentamiento avisa, recorta a 2 × 6 min o 5 km fáciles, sin culpa y sin moverlo a otro día. Con hielo o aire «poco saludable», cinta del hotel al 1 % con el mismo esquema. Después, ducha caliente y desayuno con proteína y carbohidrato antes de la oficina.'],
     '2026-12-22': ['R', 1.6, 0, 'Vuelta a Charlotte · vuelo a las 6:00 desde Salt Lake City (en pie hacia las 3:30) · al llegar por la tarde, la milla mínima o 2–3 km muy suaves antes de que anochezca (17:14) · nada más', 'Día de recuperación tras la calidad de ayer y con poco sueño: agua en el vuelo y piernas en movimiento. Mañana vuelve el fácil de Charlotte.'],
     '2027-01-09': ['F', 3, 50, 'Tarde (13:30–15:30): referencia de bici 2: la misma prueba del 2 ene, mismo tramo, sentido y hora · después, trote 3 km fácil', 'Compárala con la del 2 ene con una temperatura parecida: más velocidad con la misma sensación es mejorar. Es la última semana en Charlotte (vuelta el 13 ene).'],
     '2027-01-04': ['R', 3, 0, 'R: trote 3 km fácil por la mañana (la referencia de bici 2 pasó al sábado 2 ene al mediodía por el frío)', null],
@@ -339,9 +339,9 @@
   /* Bloque Medio Maratón de Cobán (9 feb–29 may 2027, carrera el 30 may). Decidido el 7 dic 2026 tras revisar el plan del club Atletas
      Independientes de Retalhuleu (lun 5K, mar velocidad, mié 8K, jue repeticiones, vie trote, sáb descanso, dom 15K ≈ 47 km/sem sólo a pie).
      Se queda su esqueleto (largo el domingo, medio el miércoles, sábado sin correr fuerte) y se corrige lo que no encaja: 26,6 km/sem de
-     media en las 16 semanas previas → se empieza en ~30 km y se sube ≤ 10 %/sem con descarga cada 3–4 semanas; UNA calidad a pie (martes),
+     media en las 16 semanas previas → se empieza en ~30 km con descarga cada 3–4 semanas y el largo nunca >10 % sobre el largo mayor de los 30 días previos (regla de la sesión única, no 10 %/sem); UNA calidad a pie (martes, sub-umbral) + Q2 rotando sólo si el largo va fácil,
      no dos (el límite es la resistencia, Riegel 5K→15K ≈ 1,21, no la velocidad); el largo sube de 10 a 18 km; se conservan 2 bicis y 2 fuerzas.
-     Ritmos desde el 5K de 23:44 (VDOT ≈ 40,7): fácil 6:15–6:50/km (más lento con calor), umbral ≈ 5:05/km, intervalo ≈ 4:45/km,
+     Ritmos re-anclados (ciencia 16 dic): fácil 6:45–7:30/km con techo 6:30 (techo, no objetivo), sub-umbral 5:30–5:35 ganando 5:20 con series parejas (techo 5:20, sin permiso rutinario de 5:15), Q2 rotando VO2/cuestas desde feb/ritmo de media, intervalo ≈ 4:45/km sólo en semanas VO2,
      ritmo de media 5:40–5:50/km (≈ 2 h 00–2 h 03; se ajusta tras la prueba de 10K del 25 abr). Vive en Retalhuleu: calor y humedad,
      así que lo duro y el largo van temprano. El club entrena a las 17:00 en el CDAG, que choca con el trabajo (termina a las 18:00 de
      Guatemala hasta el 13 mar y a las 17:00 después): sirve para algún domingo, no para el día a día.
@@ -349,21 +349,21 @@
   var MEDIO = { desde: '2027-02-09', hasta: '2027-05-29', lunes0: '2027-02-08', carrera: '2027-05-30' };
   var MEDIO_SEM = [
     [10, 'fartlek 8 × 1 min alegre / 1 min suave', 6, 6, 3, 4, 90, 'Semana 1: vuelve a correr tras Panajachel; todo por sensación.'],
-    [11, 'umbral 3 × 1,6 km a ~5:05/km (2 min trotando entre series)', 7, 6, 5, 4, 120, null],
-    [12, 'umbral 4 × 1,6 km a ~5:05/km (2 min trotando)', 8, 7, 5, 5, 120, null],
+    [11, 'sub-umbral 3 × 1,6 km a 5:30–5:35/km (techo 5:20) (2 min trotando entre series)', 7, 6, 5, 4, 120, null],
+    [12, 'sub-umbral 4 × 1,6 km a 5:30–5:35/km (techo 5:20) (2 min trotando)', 8, 7, 5, 5, 120, null],
     [10, 'umbral 2 × 2 km a ~5:05/km (3 min trotando)', 7, 6, 5, 4, 90, 'Semana de descarga: menos volumen para asimilar.'],
-    [13, 'umbral 3 × 2 km a ~5:05/km (3 min trotando)', 8, 7, 5, 5, 120, null],
-    [14, 'tempo continuo 20 min a ~5:10/km', 8, 8, 5, 5, 120, 'Desde el 14 mar el trabajo acaba a las 17:00 de Guatemala: el club del CDAG queda a tiro algún día.'],
+    [13, 'sub-umbral 3 × 2 km a 5:30–5:35/km (techo 5:20) (3 min trotando)', 8, 7, 5, 5, 120, null],
+    [14, 'sub-umbral continuo 20 min a 5:30–5:35/km (techo 5:20)', 8, 8, 5, 5, 120, 'Desde el 14 mar el trabajo acaba a las 17:00 de Guatemala: el club del CDAG queda a tiro algún día.'],
     [10, '5 × 1 km a ~4:45/km (2 min trotando)', 7, 6, 5, 4, 90, 'Semana Santa: descarga. Calor fuerte: lo duro antes de las 6:30.'],
-    [15, 'umbral 3 × 2,5 km a ~5:05/km (3 min trotando)', 9, 8, 5, 5, 120, 'Primer 15K de entrenamiento: el «domingo 15K» del club, ya con base.'],
+    [15, 'sub-umbral 3 × 2,5 km a 5:25–5:35/km (techo 5:20) (3 min trotando)', 9, 8, 5, 5, 120, 'Primer 15K de entrenamiento: el «domingo 15K» del club, ya con base.'],
     [16, '6 × 1 km a ~4:45/km (2 min trotando)', 8, 9, 5, 5, 120, null],
-    [17, 'tempo continuo 25 min a ~5:10/km', 9, 9, 5, 5, 120, 'Largo con los 3 últimos km a ritmo de media (5:40–5:50/km).'],
+    [17, 'sub-umbral continuo 25 min a 5:25–5:35/km (techo 5:20) + cuestas cortas en la semana (Cobán)', 9, 9, 5, 5, 120, 'Largo con los 3 últimos km a ritmo de media (5:40–5:50/km).'],
     [0, 'fácil 6 km + 6 rectas de 20 s (sin series: el domingo es la prueba de 10K)', 6, 7, 5, 4, 60, 'Descarga y prueba de 10K el domingo 25 abr: fija el ritmo de media real.'],
-    [18, 'umbral 4 × 2 km a ~5:05/km (3 min trotando)', 10, 9, 5, 5, 120, null],
-    [16, 'tempo continuo 30 min a ~5:10/km', 10, 9, 5, 5, 120, 'Largo con 8 km a ritmo de media en el medio.'],
+    [18, 'sub-umbral 4 × 2 km a 5:25–5:35/km (techo 5:20) (3 min trotando)', 10, 9, 5, 5, 120, null],
+    [16, 'sub-umbral continuo 30 min a 5:25–5:35/km (techo 5:20)', 10, 9, 5, 5, 120, 'Largo con 8 km a ritmo de media en el medio.'],
     [18, '3 × 3 km a ritmo de media (5:40–5:50/km; 2 min trotando)', 11, 9, 5, 5, 90, 'Semana pico: el largo de 18 km es el más largo antes de Cobán. Ensaya geles y bebida de la carrera.'],
-    [14, '2 × 3 km a ritmo de media (2 min trotando)', 9, 8, 5, 4, 60, 'Empieza la puesta a punto: baja el volumen, se mantiene algo de ritmo.'],
-    [0, '4 × 1 km a ritmo de media (2 min trotando)', 6, 5, 4, 3, 0, 'Semana de carrera: nada nuevo; duerme y come carbohidrato desde el jueves.']
+    [14, '2 × 3 km a ritmo de media (2 min trotando)', 9, 8, 5, 4, 60, 'Puesta a punto (10–14 días): volumen −41–60 %, intensidad mantenida, fuerza 1× mantenimiento.'],
+    [0, '4 × 1 km a ritmo de media (2 min trotando)', 6, 5, 4, 3, 0, 'Semana de carrera (taper): nada nuevo; duerme y come carbohidrato desde el jueves.']
   ];
   function filaMedio(f) {
     var sem = Math.floor((DT.d(f) - DT.d(MEDIO.lunes0)) / 6048e5), s = MEDIO_SEM[sem], w = dow({ fecha: f });
@@ -375,11 +375,11 @@
         return ['Q', s[2], 0, 'AM 5:00–6:00 (antes del calor): ' + s[1] + ', ' + s[2] + ' km en total con calentamiento y enfriamiento + PM: fuerza B ligera o nada', 'La única calidad a pie de la semana: no la conviertas en carrera con el grupo.'];
       case 2: return ['E', s[3], 0, 'AM 5:00–6:00: trote medio ' + s[3] + ' km fácil (el «8K del miércoles» del club, a tu ritmo)', null];
       case 3: return ult ? ['R', 3, 30, 'AM: trote 3 km suave + PM: bici 30 min soltando', null]
-        : ['F', 3, 60, 'AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a umbral (60 min) + fuerza A (pierna sin llegar al fallo)', null];
+        : ['F', 3, 60, 'AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8,5 (sin fallo ni 1RM)', null];
       case 4: return ['R', s[5], 0, 'AM: trote suave ' + s[5] + ' km + 4 rectas de 20 s + estiramientos y movilidad 10 min', ult ? 'Pasado mañana Cobán: viaja temprano el sábado, cena con carbohidrato.' : null];
       case 5: return s[6] ? ['B', 1.6, s[6], 'Bici Z2 ' + s[6] + ' min (ruta o MTB, sin series; el largo es mañana) + milla de la racha opcional', 'Sábado sin correr fuerte, como el descanso del club.'] : ['R', 1.6, 0, 'Viaje a Cobán: milla suave para soltar las piernas + recoge el número', 'Mañana medio maratón: 60 g/h de carbohidrato desde el km 5 y sal a ritmo de media, no más rápido.'];
       case 6:
-        if (sem === 10) return ['Q', 12, 0, 'Prueba de 10K desde las 6:00: 2 km suaves + 10 km a tope controlado (empieza a ~5:15/km y aprieta desde el km 6)', 'Con el tiempo de hoy se fija el ritmo de media para mayo (ritmo de 10K + 20–25 s/km).'];
+        if (sem === 10) return ['Q', 12, 0, 'Prueba de 10K desde las 6:00: 2 km suaves + 10 km a tope controlado (empieza a ~5:25/km y aprieta desde el km 6)', 'Con el tiempo de hoy se fija el ritmo de media para mayo (ritmo de 10K + 20–25 s/km).'];
         return ['L', s[0], 0, 'Largo ' + s[0] + ' km fácil desde las 5:30 (antes del calor) a 6:30–7:00/km; agua y sal, y 30–60 g/h de carbohidrato si pasa de 75 min · opción: con el club del CDAG si sale temprano o el día está nublado', null];
     }
     return null;

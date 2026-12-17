@@ -53,12 +53,13 @@
     } else if (r && r.kmRun >= 0.5) {
       out.extras.push('+' + F.num(r.kmRun, 1) + ' km correr');
     }
-    // Techo fácil / de volumen: pasarse no suma, resta (auditoría 16 dic: fácil a 5:06, calidad 10 vs 7 km).
+    // Deuda de carga (ciencia 16 dic): pasarse no castiga el día; se descuenta del próximo fácil/largo. Utah 21 dic exento por ritmo (esfuerzo en altura).
+    var exentoRitmo = dia.fecha === '2026-12-21';
     if (r && r.kmRun >= 2 && dia.km >= 1 && r.kmRun > Math.max(dia.km * 1.25, dia.km + 1))
-      out.exceso.push('volumen ' + F.num(r.kmRun, 1) + ' km vs ' + F.num(dia.km, 1) + ' km previstos (techo +25 %)');
-    if (r && r.kmRun >= 2 && r.minRun > 0 && /^(R|E|D)$/.test(dia.tipo || '')) {
+      out.exceso.push('deuda de carga: ' + F.num(r.kmRun - dia.km, 1) + ' km de más (' + F.num(r.kmRun, 1) + ' vs ' + F.num(dia.km, 1) + ' previstos) — se descuenta del próximo fácil/largo, sin recuperar nada');
+    if (!exentoRitmo && r && r.kmRun >= 2 && r.minRun > 0 && /^(R|E|D)$/.test(dia.tipo || '')) {
       var ritmo = r.minRun * 60 / r.kmRun;
-      if (ritmo < 390) out.exceso.push('ritmo fácil sobre el techo: ' + Math.floor(ritmo/60) + ':' + ('0'+Math.round(ritmo%60)).slice(-2) + '/km (fácil = 6:45–7:15, nunca bajo 6:30)');
+      if (ritmo < 390) out.exceso.push('deuda de carga: fácil sobre el techo a ' + Math.floor(ritmo/60) + ':' + ('0'+Math.round(ritmo%60)).slice(-2) + '/km (fácil = 6:45–7:30, techo 6:30 que no es objetivo) — mañana más suave, sin castigo');
     }
     if (dia.minBici >= 20) {
       var facB = esIntenso(r && r.biciSt) ? 0.7 : 0.75;
@@ -97,7 +98,7 @@
   function cumple(dia, r) {
     var m = metasDia(dia, r), req = m.hechos.filter(function (x) { return !/^V-taper/.test(x); }).length + m.faltan.length;
     if (!req) return !r || !r.min ? '✗' : r.min > 90 ? '≈' : '✓';
-    return !m.faltan.length ? (m.exceso.length ? '≈' : '✓') : m.hechos.length ? '≈' : '✗';
+    return !m.faltan.length ? '✓' : m.hechos.length ? '≈' : '✗'; // exceso = deuda futura, no degrada el día
   }
 
   function filaReal(r) {

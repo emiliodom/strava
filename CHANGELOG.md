@@ -1,3 +1,11 @@
+## v0.55.0 — 2026-12-16
+### Cambiado — ciencia aplicada al marco y al calendario
+- **Sub-umbral, no umbral:** 5:30–5:35/km para empezar, ganando 5:20 con series parejas; techo 5:20 y **sin permiso rutinario de 5:15**. Bloque Medio re-anclado (fuera el ~5:05/5:10); re-anclaje con test fresco ene/feb.
+- **Calidad diferenciada:** Q1 sub-umbral + Q2 rotando VO2/cuestas (desde feb, para Cobán)/ritmo de media, ~15–20 % del tiempo; largo con ritmo cuenta como calidad. Largo nunca >10 % sobre el mayor de los 30 días previos; pico 18–20 km. **Taper escrito:** 10–14 días, volumen −41–60 %, intensidad mantenida.
+- **Fuerza pesada simple:** 2×30–45 min ≥10–12 sem, RPE 7–8,5 sin 1RM/fallo, pliometría baja tras 4–6 sem sin dolor, tronco McGill; días duros duros, nunca pesado la víspera de la clave.
+- **Deuda de carga, no castigo:** pasarse ya no degrada ✓ a ≈; se descuenta del próximo fácil/largo, sin recuperar sesiones. Tempo de Utah (21 dic) por esfuerzo (+8–12 s/km en altura), exento de cumplimiento por ritmo.
+- **Racha suave con salida:** caminando vale, si duele termina, y al 365 (5–6 ene) la regla se retira. **Sin objetivo de cadencia 180** (sólo +~5 % si el vídeo muestra sobrezancada).
+
 ## v0.54.1 — 2026-12-16
 ### Cambiado — decisiones de Emilio: Utah tempo, Barrancas fuera
 - **Utah**: el domingo 20 dic ya no es largo (8–10 km fuera); queda fácil corto de 5 km. La calidad del viaje es el **tempo del lunes 21** en altura, por esfuerzo.
