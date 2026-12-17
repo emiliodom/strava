@@ -1,3 +1,6 @@
+## v0.55.1 — 2026-12-16
+- Metas (Temporada 2027): fuera los restos de Barrancas — KPI «A de arranque», bloque Ene–may y lista de duras. La guía Barrancas queda como referencia.
+
 ## v0.55.0 — 2026-12-16
 ### Cambiado — ciencia aplicada al marco y al calendario
 - **Sub-umbral, no umbral:** 5:30–5:35/km para empezar, ganando 5:20 con series parejas; techo 5:20 y **sin permiso rutinario de 5:15**. Bloque Medio re-anclado (fuera el ~5:05/5:10); re-anclaje con test fresco ene/feb.
