@@ -1,3 +1,8 @@
+## v0.56.0 — 2026-12-17
+### Añadido — tu coach en cada actividad
+- **Sección de coaching en cada actividad de Sesión del día** (todo el histórico, 620+): veredicto, el plan escrito de ese día (o «sin plan escrito» honesto), lo que salió bien, lo que salió mal, qué mejorar y **cómo habría sido al pie de la letra** (tabla plan / real / estricto estimado + estructura por bloques con minutos y km estimados). Generado en el navegador desde los datos (`assets/coaching.js`), con los techos del marco: fácil 6:30/km, sub-umbral 5:20/km, pasarse = deuda de carga.
+- **Avatar y voz**: Coach Martín / Coach Lucía (SVG en línea, paleta del sitio, parpadeo y estado «hablando», `prefers-reduced-motion`), elección guardada en el navegador. Voz con Web Speech API: perfiles masculina/femenina que eligen la mejor voz en español instalada, velocidad ajustable, pausa/detener y resaltado por sección. No es Supertonic: la ruta de mejora (ONNX en el navegador o audio pregenerado) está en `docs/coaching.md`.
+
 ## v0.55.2 — 2026-12-17
 - **Utah: tempo domingo 20, fácil lunes 21** (decisión de Emilio): el tempo se adelanta al domingo seco (~13 °C) y el lunes queda fácil corto con frente de lluvia/nieve y apertura de Bonjou Founding. Exención por ritmo movida al 20 en `hoy.js`; agenda, bloques y framework actualizados.
 

@@ -14,7 +14,7 @@ flowchart LR
   J -->|fetch| P[index.html en el navegador]
 ```
 
-> **Versión 0.55.2** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
+> **Versión 0.56.0** · ver [CHANGELOG.md](CHANGELOG.md) · comandos rápidos en [CHEATSHEET.md](CHEATSHEET.md)
 
 ## Los datos son públicos a propósito
 
@@ -30,7 +30,7 @@ Nunca se publican las credenciales (`connector/.env`, `.tokens.json`) ni el crud
 | Módulo | Contenido |
 |---|---|
 | Resumen y año | Totales, horas por deporte, hábitos, composición semanal y **«Lo que te toca hoy»** (la sesión del día con su detalle por deporte y comparación contra Strava) |
-| Sesión del día | Desglose del **último día con datos** —o de **cualquier día del histórico** con el selector de fecha (◀ ▶ y lista desplegable)—, actividad por actividad: métricas por deporte, intensidad clasificada contra tus zonas (ritmo/FC), **ritmo y FC kilómetro a kilómetro** en las carreras, tiempo en cada zona de FC y veredicto contra el plan activo |
+| Sesión del día | Desglose del **último día con datos** —o de **cualquier día del histórico** con el selector de fecha (◀ ▶ y lista desplegable)—, actividad por actividad: métricas por deporte, intensidad clasificada contra tus zonas (ritmo/FC), **ritmo y FC kilómetro a kilómetro** en las carreras, tiempo en cada zona de FC y veredicto contra el plan activo y **sección de coaching en cada actividad** (plan, lo bien/lo mal, qué mejorar y la versión al pie de la letra, con avatar y voz; ver [docs/coaching.md](docs/coaching.md)) |
 | Carga | Carga diaria, monotonía de Foster, ACWR (EWMA), recuperaciones |
 | Running | VDOT de Daniels, ritmos de entrenamiento, metas, zonas por frecuencia cardiaca, eficiencia aeróbica y deriva |
 | Bici | VAM, desnivel, MTB frente a ruta |

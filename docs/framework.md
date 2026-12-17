@@ -122,3 +122,7 @@ Still open:
 1. Cobán HM as the spring A-goal (hierarchy §1).
 2. ~~Easy ceiling + overshoot score~~ — applied v0.55.0 as load debt, not punishment.
 3. ~~Streak exception~~ — applied v0.55.0: soft streak, walk-or-end, retire at 365.
+
+## Coaching por actividad
+
+La sección «Tu coach» de Sesión del día aplica este marco actividad a actividad (techos, deuda de carga, versión al pie de la letra). Reglas de generación, avatar y voz: ver `docs/coaching.md`.

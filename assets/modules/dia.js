@@ -197,7 +197,8 @@
   function tarjeta(a, D, f) {
     if (a.anomalia) {
       return "<article class='card'><h4>" + EMO_(a.grupo) + ' ' + esc(a.nombre || a.deporte) +
-        '</h4>' + U.note('Datos inconsistentes', esc(a.anomalia) + ' Esta actividad queda fuera de las estadísticas.', 'warn') + '</article>';
+        '</h4>' + U.note('Datos inconsistentes', esc(a.anomalia) + ' Esta actividad queda fuera de las estadísticas.', 'warn') +
+        (App.coaching ? App.coaching.seccion(a, D, f) : '') + '</article>';
     }
     var w = App.clima && App.clima.actividad ? App.clima.actividad(a.id) : null;
     var hora = (a.hora < 10 ? '0' : '') + a.hora + ':00';
@@ -206,6 +207,7 @@
     if (w) out += "<p class='dia-clima'><b>Clima:</b> " + esc(App.clima.texto(w)) + ' <small>(' + esc(w.f) + ')</small></p>';
     out += U.kpis(kpisDe(a, f), 'k3');
     out += veredicto(a, D, f);
+    if (App.coaching) out += App.coaching.seccion(a, D, f);
     if (a.grupo === 'running') out += splits(a, D, f);
     return out + '</article>';
   }
@@ -253,6 +255,7 @@
   }
 
   function montar(el, D) {
+    if (App.coaching) App.coaching.montar(el);
     var lista = diasConDatos(D);
     function ir(iso) { SEL = iso; App.refrescar('dia'); }
     function actual() { return (SEL && lista.indexOf(SEL) >= 0) ? SEL : ultimoDiaISO(D); }
