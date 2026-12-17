@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 Mientras la versión sea `0.x`, la estructura del JSON de datos y de los módulos puede cambiar entre versiones menores.
 
+## [0.53.6] — 2026-12-16
+
+### Actualizado — análisis del 16 dic: calidad 1 con series que se apagaron
+- `assets/notas.js`: nota del **16 dic**: 10,01 km en 1:03:02 (FC 139/164, cadencia ~162, esfuerzo 64) frente a los 7 km con 3 × 6 min a 5:15–5:25/km planificados; los bloques salieron 5:45/5:26, 5:51/5:53 y 6:06/6:15. El 5:10 era el techo, no el objetivo. Causas: fácil del 14 a 5:06/km, bici del 15, volumen +43 % y salida a las 9:41 en vez de las 8:00. Lo bueno: calidad hecha, pulso controlado, sin avisos de rodilla/isquio y 10 km completados. Mejoras: series por esfuerzo con primera repetición conservadora, techo de volumen en días de calidad, fácil real la víspera, rectas/técnica corta y vídeo de forma pendiente. Resumen de la bitácora hasta el 16 dic.
+
 ## [0.53.5] — 2026-12-15
 
 ### Actualizado — análisis del 15 dic y calidad movida al miércoles
