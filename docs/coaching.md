@@ -33,6 +33,14 @@ escrito de ese día si existe.
    salida…) y, si no hay estructura parseable, se cae a la dosis del día a los
    ritmos del marco. Todo lo estimado va etiquetado como estimación.
 
+## Semáforo de autorregulación (v0.57.0)
+
+En Hoy, Emilio marca cada mañana su color (verde/amarillo/rojo, guardado por fecha en
+las preferencias del navegador) y la guía del día sale del tipo de sesión escrita: menú
+extra si verde, plan tal cual si amarillo, mínimo de racha o descanso si rojo. Reglas
+completas en `docs/framework.md` §11. El coaching cita el color cuando existe (verde con
+techo roto = extra no ganado); sin marca, la generación no cambia.
+
 ## Reglas que respeta (docs/framework.md)
 
 - Techo fácil **6:30/km** (nunca objetivo; fácil de verdad 6:45–7:30/km),

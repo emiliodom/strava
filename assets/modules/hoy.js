@@ -182,6 +182,71 @@
     return out;
   }
 
+
+  /* ---------- semáforo de autorregulación (v0.57.0 · docs/framework.md §11) ---------- */
+  var SEMAFORO = [
+    { id: 'verde', nom: 'Verde', crit: 'Dormí bien · piernas frescas · sin dolor' },
+    { id: 'amarillo', nom: 'Amarillo', crit: 'Algo de fatiga · sueño regular · piernas pesadas' },
+    { id: 'rojo', nom: 'Rojo', crit: 'Dolor que cambia la zancada · enfermedad · mareo' }
+  ];
+  function semaforoDe(iso) {
+    var m = App.data && App.data.pref ? App.data.pref('semaforo', {}) : {};
+    return m && /^(verde|amarillo|rojo)$/.test(m[iso] || '') ? m[iso] : null;
+  }
+  /* Menú extra de un día verde, según el tipo de sesión escrita. Un ítem, nunca intensidad la víspera. */
+  function menuExtra(dia, manana) {
+    if (!dia) return ['Sin sesión escrita hoy: verde no inventa entrenamiento. Movilidad, prevención o paseo, y a otra cosa.'];
+    var ses = dia.sesion || '', tipo = dia.tipo || '';
+    var viaje = /viaje|vuelo|utah/i.test(ses) || !!(P.UTAH && dia.fecha >= P.UTAH.ida && dia.fecha <= P.UTAH.vuelta);
+    var taper = tipo === 'C' || /taper|descarga|semana de carrera/i.test(ses);
+    var vispera = !!(manana && /^(Q|H|S|T|L|C)$/.test(manana.tipo || ''));
+    if (taper) return ['Semana de carrera o taper: verde = ejecutar el plan perfecto. Sin menú extra: la forma ya está hecha y sólo se puede estropear.'];
+    if (/^(Q|H|S|T)$/.test(tipo)) {
+      if (viaje) return ['Calidad en viaje o altura: verde = ejecutarla perfecta, sin repetición extra. El extra se gana en casa, con datos.'];
+      return ['Primero las repeticiones como están escritas. Extra: +1 repetición SOLO si la última mantuvo ritmo, forma y pulso controlado; si no, 4 rectas suaves o +10 min de vuelta a la calma.',
+        'Subir el ritmo sobre el techo nunca es el extra: el extra es dosis, no velocidad.'];
+    }
+    if (tipo === 'L') return ['Elige una: +10 % de distancia como máximo, todo fácil — o últimos 10 min steady (no sub-umbral) si la forma aguanta. La regla del largo manda igual.'];
+    if (vispera) return ['Mañana hay sesión clave (' + esc((App.plan.TIPOS[manana.tipo] || {}).nom || 'calidad') + '): extra = sólo volumen zona 2, +20–30 min bajo el techo fácil. Nada de rectas ni fuerza pesada hoy.'];
+    if (viaje) return ['Día de viaje: extra = sólo volumen fácil Z1–Z2 (paseo o rodaje suave un poco más largo). Nada de intensidad: en viaje se protege el sueño y la sesión clave.'];
+    if (dia.minBici >= 20 && !(dia.km >= 2)) return ['Elige una: +15–20 min de rodaje fácil Z1–Z2, o una serie extra de fuerza con el mismo tope de RPE (7–8,5). No las dos.'];
+    if (tipo === 'D') return ['Día de descanso: verde no lo convierte en entrenamiento. Movilidad, prevención lumbar o paseo. El descanso también es el plan.'];
+    return ['Elige UNA: +20–30 min zona 2 bajo el techo 6:30/km · 4–6 rectas de 15 s sueltas · bloque extra de fuerza o movilidad. No las tres.'];
+  }
+  function guiaSemaforo(color, dia, manana) {
+    if (color === 'verde') return { titulo: 'Verde: el plan es el mínimo', items: menuExtra(dia, manana).concat(
+      ['Un solo extra hoy. Si mañana amaneces amarillo, el extra de hoy fue demasiado: se anota y el semáforo se calibra.']) };
+    if (color === 'amarillo') return { titulo: 'Amarillo: plan tal cual', items: [
+      'La sesión como está escrita, techos intactos y sin extra. La mayoría de los días de un atleta que progresa son amarillos: ahí se construye la forma.',
+      'Si en el calentamiento las piernas responden mejor de lo esperado, no se convierte en verde a mitad de sesión: se guarda para mañana.'] };
+    if (color === 'rojo') {
+      var clave = dia && /^(Q|H|S|T|L|C)$/.test(dia.tipo || '');
+      return { titulo: 'Rojo: hoy manda el cuerpo, no el plan', items: [
+        'Mínimo de la racha (1,6 km muy suave, caminando vale) o descanso total. Si caminar duele, la racha termina sin negociar: ya probó lo que tenía que probar.',
+        clave ? 'La sesión clave de hoy se cancela o se mueve a un día suave sin dos duros seguidos. Nunca se «recupera» apilándola mañana.'
+              : 'Nada de convertir el mínimo en sesión encubierta: hoy el entrenamiento es recuperar.',
+        'Dolor que altera la zancada, enfermedad bajo el cuello, fiebre o mareo = no se entrena y se anota. Si se repite, revisión médica (framework §10).'] };
+    }
+    return null;
+  }
+  function semaforoHtml(H) {
+    if (H.pausa) return ''; // en pausa manda la pausa, no el semáforo
+    var color = semaforoDe(H.hoyISO), guia = guiaSemaforo(color, H.hoyDia, H.manana);
+    var btns = SEMAFORO.map(function (s) {
+      var on = color === s.id;
+      return "<button type='button' class='sem-btn " + s.id + (on ? ' activo' : '') + "' data-semaforo='" + s.id +
+        "' data-semaforo-f='" + esc(H.hoyISO) + "' aria-pressed='" + (on ? 'true' : 'false') + "'>" +
+        "<span class='sem-punto' aria-hidden='true'></span><b>" + s.nom + '</b><small>' + esc(s.crit) + '</small></button>';
+    }).join('');
+    return "<section class='sem-card' aria-label='Semáforo de autorregulación de hoy'>" +
+      "<div class='sem-top'><h3>¿Cómo amaneciste?</h3><p>Semáforo del día · chequeo de 1 min: sueño, piernas en la escalera, dolor, pulso en reposo, ánimo. Si dudas, el color más bajo.</p></div>" +
+      "<div class='sem-btns' role='group' aria-label='Elige tu color de hoy'>" + btns + '</div>' +
+      "<div class='sem-guia' aria-live='polite'>" + (guia
+        ? '<b>' + esc(guia.titulo) + '</b><ul>' + guia.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'
+        : '<p class="sem-sin">Sin marcar todavía: por defecto hoy es <b>amarillo</b> (plan tal cual, techos intactos). Marca tu color y la guía del día sale de ahí.</p>') +
+      '</div></section>';
+  }
+
   function botonesPlan(pid) {
     var NOMBRE = { estructurado: 'Normal', intermedio: 'Intermedio', brutal: 'Brutal' };
     return "<div role='group'>" + ['estructurado', 'intermedio', 'brutal'].map(function (id) {
@@ -190,6 +255,16 @@
   }
 
   function montar(el) {
+    Array.prototype.forEach.call(el.querySelectorAll('[data-semaforo]'), function (b) {
+      b.addEventListener('click', function () {
+        var m = App.data.pref('semaforo', {}) || {};
+        m[b.getAttribute('data-semaforo-f')] = b.getAttribute('data-semaforo');
+        var claves = Object.keys(m).sort();
+        while (claves.length > 120) delete m[claves.shift()]; // historia acotada: ~4 meses de semáforos
+        App.data.setPref('semaforo', m);
+        if (App.refrescar) ['resumen', 'dia'].forEach(function (id) { App.refrescar(id); });
+      });
+    });
     var bs = el.querySelectorAll('[data-hoy-plan]');
     Array.prototype.forEach.call(bs, function (b) {
       b.addEventListener('click', function () {
@@ -199,5 +274,5 @@
     });
   }
 
-  App.hoy = { partes: partes, botonesPlan: botonesPlan, montar: montar, fecha: fecha };
+  App.hoy = { partes: partes, botonesPlan: botonesPlan, montar: montar, fecha: fecha, semaforoHtml: semaforoHtml, semaforoDe: semaforoDe };
 })(this);

@@ -143,6 +143,7 @@
     var mejorKm = sp.length ? Math.min.apply(null, sp.map(function (x) { return x.spk; })) : null;
     var zfc = zonaFC(f, a.hr);
     var racha = /Day\s+(\d+)\s*\/\s*365/i.exec(a.nombre || '');
+    var semaforo = App.hoy && App.hoy.semaforoDe ? App.hoy.semaforoDe(a.fechaISO) : null;
 
     if (a.anomalia) {
       return {
@@ -287,6 +288,16 @@
       if (zfc === 'Z3' && a.hr) mal.push('FC media en Z3 (' + F.num(a.hr, 0) + ' lpm): si era descarga, no descargó.');
       mejorar.push('Lo complementario funciona si es regular y suave: misma hora, misma dosis, sin convertirlo en otra sesión dura.');
     }
+
+    /* semáforo del día (v0.57.0): sólo si Emilio lo marcó esa mañana */
+    if (semaforo === 'verde' && esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
+      mal.push('Marcaste verde y aun así rompiste el techo fácil: verde autoriza un extra de dosis, no de ritmo. Extra no ganado — el próximo día parecido entra en amarillo por defecto.');
+    else if (semaforo === 'verde' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
+      mal.push('Día verde, pero el extra era UN ítem del menú, no pasarse de volumen sin techo: eso es deuda de carga, no autorregulación.');
+    else if (semaforo === 'rojo' && dia && /^(Q|H|S|T|L)$/.test(tipo || '') && a.min >= 20)
+      mal.push('Marcaste rojo y la sesión clave salió igual: rojo es mínimo de racha o descanso, no se negocia. Si el cuerpo respondió, anótalo — pero la calibración se hace con datos, no apostando.');
+    else if (semaforo === 'amarillo' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
+      mejorar.push('Era día amarillo (plan tal cual) y hubo extra de volumen: si te sentías verde, márcalo en la mañana y usa el menú; el extra sin marcar es deuda.');
 
     /* contexto: mañana importa */
     if (manana && /^(Q|H|S|L)$/.test(manana.tipo || '') && mal.length)

@@ -282,7 +282,7 @@
       "<span class='hero-wl'>Esta semana · " + (pausa ? 'entrenamiento en pausa' : pendientes + ' días por delante') + "</span><span class='strip'>" + chipSem + '</span></button>' +
       '</div>';
 
-    return "<div class='port'>" + heroHtml +
+    return "<div class='port'>" + heroHtml + (App.hoy.semaforoHtml ? App.hoy.semaforoHtml(H) : '') +
       "<div class='port-top'><div><h3>Tu tablero</h3><p class='lede'>Desliza las fichas · plan activo</p></div>" +
       App.hoy.botonesPlan(H.pid) + '</div>' +
       "<div class='tiles slider' id='slider'>" + fichas.join('') + "</div><div class='dots' id='dots' aria-hidden='true'></div>" + modales.join('') +

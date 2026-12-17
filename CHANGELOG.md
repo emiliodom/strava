@@ -1,3 +1,10 @@
+## v0.57.0 — 2026-12-17
+### Añadido — autorregulación: el semáforo
+- **Framework §11 «Autorregulación: el semáforo»** (decisión de Emilio): los frenos no se quitan, se autorregulan. Verde = el plan es el mínimo + UN ítem del menú extra según el tipo de día (nunca intensidad la víspera de calidad/largo, nunca romper techos); amarillo = plan tal cual; rojo = mínimo de la racha o descanso, calidad cancelada/movida sin apilar. Extra ganado con datos: dos semanas llegando verde a las calidades y ejecutándolas enteras sube la carga un escalón; calidad que se apaga = próximo día parecido en amarillo y menú cerrado esa semana. Tolerar ≠ absorber, con el 14–17 dic como ejemplo de calibración. Ningún techo cambia.
+- **Hoy: tarjeta «¿Cómo amaneciste?»** con los tres colores (criterios de una línea, chequeo de 1 min), guardado por fecha en el navegador y guía del día según la sesión escrita (menú extra específico, plan tal cual o mínimo de racha). Sin marcar = amarillo por defecto; nunca se preselecciona verde.
+- **Coaching** cita el semáforo cuando existe (verde con techo roto o volumen de más = extra no ganado; rojo con sesión clave hecha = no se negocia). Sin marca, generación intacta.
+- **Utah 19–21 dic**: línea de semáforo en la agenda (verde en viaje = volumen Z1, nunca intensidad antes del tempo; el tempo no tiene extra).
+
 ## v0.56.1 — 2026-12-17
 - Coaching: el coach elegido en el toggle Martín/Lucía se marca en ascua (antes ambas píldoras se veían oscuras y no se sabía cuál estaba activo); el no elegido queda apagado sobre la superficie. Mismo refuerzo de fondo/texto en el selector de Velocidad.
 

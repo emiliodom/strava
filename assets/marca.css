@@ -574,3 +574,31 @@ ol.vlv-ruta>li>p{margin:.2rem 0 0;line-height:1.6}
   .coach-avatar-wrap{width:3.9rem;height:3.9rem}
 }
 @media print{.coach-controles{display:none}}
+
+/* ---------- semáforo de autorregulación (v0.57.0) ---------- */
+.sem-card{background:var(--sup);border:1px solid var(--filete);border-radius:.75rem;padding:1.1rem 1.15rem 1rem;margin:-1.1rem 0 1.8rem}
+.sem-top h3{margin:0;font-size:1.2rem}
+.sem-top p{margin:.25rem 0 .9rem;font-size:.85rem;color:var(--suave);max-width:62ch}
+.sem-btns{display:grid;grid-template-columns:1fr;gap:.55rem}
+@media(min-width:640px){.sem-btns{grid-template-columns:repeat(3,1fr)}}
+.sem-btn{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;margin:0;padding:.8rem .9rem;border-radius:.6rem;cursor:pointer;box-shadow:none;background:var(--sup);background-color:var(--sup);color:var(--tinta);border:1.5px solid var(--filete)}
+.sem-btn b{font-size:1rem;font-weight:700}
+.sem-btn small{font-size:.78rem;line-height:1.4;color:var(--suave)}
+.sem-punto{width:.85rem;height:.85rem;border-radius:50%;margin-bottom:.25rem;background:var(--suave)}
+.sem-btn.verde .sem-punto{background:var(--ok)}
+.sem-btn.amarillo .sem-punto{background:var(--warn)}
+.sem-btn.rojo .sem-punto{background:var(--bad)}
+.sem-btn:hover:not(.activo){background:var(--sup2);background-color:var(--sup2)}
+.sem-btn.activo,.sem-btn[aria-pressed=true]{color:var(--pico-primary-inverse)}
+.sem-btn.activo small,.sem-btn[aria-pressed=true] small{color:var(--pico-primary-inverse);opacity:.92}
+.sem-btn.activo .sem-punto,.sem-btn[aria-pressed=true] .sem-punto{background:var(--pico-primary-inverse)}
+.sem-btn.verde.activo,.sem-btn.verde[aria-pressed=true]{background:var(--ok);background-color:var(--ok);border-color:var(--ok)}
+.sem-btn.amarillo.activo,.sem-btn.amarillo[aria-pressed=true]{background:var(--warn);background-color:var(--warn);border-color:var(--warn)}
+.sem-btn.rojo.activo,.sem-btn.rojo[aria-pressed=true]{background:var(--bad);background-color:var(--bad);border-color:var(--bad)}
+.sem-btn:focus-visible{outline:2px solid var(--ascua);outline-offset:2px}
+.sem-guia{margin-top:.9rem;padding:.75rem .9rem;border-left:3px solid var(--ascua);background:var(--sup2);border-radius:0 .5rem .5rem 0}
+.sem-guia b{font-size:.95rem}
+.sem-guia ul{margin:.4rem 0 0;padding-left:1.1rem;display:grid;gap:.35rem}
+.sem-guia li{font-size:.9rem;line-height:1.52;margin:0}
+.sem-guia .sem-sin{margin:0;font-size:.9rem;line-height:1.55}
+@media print{.sem-btns{display:none}}

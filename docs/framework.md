@@ -1,5 +1,5 @@
 # Emilio — Training Framework Draft
-**2026-12-16 · Science guardrails applied in v0.55.0; Utah tempo moved to Sun 20 Dec in v0.55.2 (dry Sunday, easy Mon 21 founding/rain-snow); Barrancas off entirely · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
+**2026-12-16 · Autoregulation semaphore added in v0.57.0 (§11, decided by Emilio 2026-12-17); science guardrails applied in v0.55.0; Utah tempo moved to Sun 20 Dec in v0.55.2 (dry Sunday, easy Mon 21 founding/rain-snow); Barrancas off entirely · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
 
 ## Diagnosis in one line
 Fitness is progressing; execution is the limiter. Speed (5K 23:44) is ahead of run endurance (15K 6:02/km, Riegel exponent ≈1.21 vs normal 1.06–1.08), and easy days keep becoming medium days (14 Dec: 5:06/km vs prescribed 6:45–7:15; 16 Dec: 10.01 km vs 7 planned, reps fading). The framework therefore caps easy days and total quality first, and builds long-run durability second. Nothing else needs to get harder.
@@ -122,6 +122,81 @@ Still open:
 1. Cobán HM as the spring A-goal (hierarchy §1).
 2. ~~Easy ceiling + overshoot score~~ — applied v0.55.0 as load debt, not punishment.
 3. ~~Streak exception~~ — applied v0.55.0: soft streak, walk-or-end, retire at 365.
+
+## 11. Autorregulación: el semáforo (decidido por Emilio, 2026-12-17)
+
+Los élite no entrenan duro todos los días: ~80 % de su volumen es zona 1–2 de verdad
+fácil para ellos, y los días duros son duros *porque* los fáciles fueron fáciles. Lo que
+sí copiamos no es su carga (10–15 años de base, genética, dormir 10 h, fisio y cero
+oficina), es su precisión: **entrenar exacto cada día**. Emilio tiene durabilidad probada
+(racha día 346/365 el 17 dic), así que los frenos de este marco no se quitan: se
+**autorregulan**. Ningún techo cambia (fácil 6:30/km, sub-umbral 5:20/km, pasarse =
+deuda de carga, fuerza 2× pesada simple, largo +10 % sobre el mayor de 30 días, racha
+suave con salida al 365). Lo que cambia es quién decide la dosis del día: el cuerpo de
+esa mañana, con reglas escritas antes de salir.
+
+### El chequeo de la mañana (<1 min, antes de mirar el plan)
+Cinco señales: **sueño** (¿dormí bien?), **piernas** (prueba de la escalera: ¿subo ligero o
+arrastrando?), **dolor** (¿algo que cambie la zancada?), **pulso en reposo** si lo conoces
+(¿en tu rango normal o claramente arriba?) y **ánimo** (¿quiero salir o me arrastro?).
+Si dudas entre dos colores, es el más bajo. **Por defecto, amarillo.**
+
+### Los tres colores
+- **🟢 VERDE — dormí bien, piernas frescas, sin dolor, pulso en reposo normal.** El plan
+  es el **mínimo**, no el máximo: se ejecuta completo y se puede añadir **un** ítem del
+  menú extra (abajo). Verde nunca autoriza romper un techo: el extra es dosis, no ritmo.
+- **🟡 AMARILLO — algo de fatiga, sueño regular, piernas pesadas.** El plan **tal cual**,
+  techos intactos, sin extra y sin recortes por capricho. Es el día normal de un atleta
+  que progresa: la mayoría de los días son amarillos y está bien.
+- **🔴 ROJO — dolor que altera la zancada, enfermedad, pulso en reposo claramente
+  elevado, mareo.** Mínimo de la racha (1,6 km muy suave, caminando vale) o descanso
+  total; no se negocia, ni Pogačar lo negocia. La calidad o el largo de ese día se
+  **cancela o se mueve** a un día suave sin dos duros seguidos — nunca se «recupera»
+  apilándolo mañana. Las reglas de parada de §10 siguen mandando sobre todo esto.
+
+### Menú extra (sólo verde, UN ítem por día)
+- **Día fácil/recuperación:** elige una — +20–30 min zona 2 (bajo el techo 6:30/km),
+  4–6 rectas de 15 s sueltas, o un bloque extra de fuerza/movilidad. No las tres.
+- **Día de calidad:** primero las repeticiones como están escritas. Extra = +1 repetición
+  **sólo si** la última mantuvo ritmo, forma y pulso controlado; si no, rectas suaves o
+  +10 min de vuelta a la calma. Subir el ritmo sobre el techo nunca es el extra.
+- **Día largo:** +10 % de distancia como máximo (la regla de §4 manda), todo fácil — o
+  últimos 10 min steady (no sub-umbral) si la forma aguanta. Una cosa o la otra.
+- **Bici/fuerza:** +15–20 min de rodaje fácil Z1–Z2, o una serie extra de fuerza con el
+  mismo tope de RPE (7–8,5). Una cosa, no las dos.
+- **Víspera de calidad o largo:** extra = sólo volumen zona 2. Nada de rectas ni fuerza
+  pesada: el extra de hoy no puede robar la sesión de mañana.
+- **Viaje:** extra = sólo volumen fácil Z1–Z2 (paseo, rodaje suave); nada de intensidad.
+  El día de calidad en viaje/altura (tempo de Utah) no tiene extra: verde = ejecutarlo
+  perfecto.
+- **Semana de carrera / taper:** sin menú extra. Verde significa ejecutar el plan
+  perfecto; la forma ya está hecha y sólo se puede estropear.
+
+### Ganarse la carga (la regla que lo gobierna todo)
+El extra se gana con datos, no con sensaciones sueltas:
+- Si **dos semanas seguidas** llegas verde a las calidades **y** las ejecutas completas
+  sin apagarte (última repetición pareja a la primera), la carga base sube un escalón:
+  +1 repetición en la calidad principal **o** +5–10 % de volumen semanal fácil — un
+  escalón, no los dos, y se revisa a las dos semanas.
+- Si una calidad **se apaga**, el semáforo estaba mal calibrado: el próximo día parecido
+  entra por defecto en **amarillo** y el menú extra se cierra esa semana. No es castigo:
+  es calibración.
+- **Tolerar ≠ absorber.** Completar una carga no prueba que el cuerpo la convirtió en
+  forma; la prueba es la siguiente calidad ejecutada entera.
+
+### Calibración honesta: el ejemplo del 14–17 dic
+14 dic: «fácil» a 5:06/km. 15 dic: 90 min de bici que se comieron la calidad. 16 dic: la
+calidad (3 × 6 min a 5:15–5:25) se apagó tras el km 4 y salió con +43 % de volumen.
+17 dic: recovery a 5:55/km contra un techo de 6:30. Eso fue un **amarillo leído como
+verde** cuatro días seguidos: el cuerpo toleró todo, pero pagó la única sesión que
+importaba. Con el semáforo, el 14 en amarillo habría sido fácil de verdad, el 15 bici
+suave corta, y el 16 la calidad habría salido entera — que es exactamente como entrena
+un élite: exacto, no máximo.
+
+En la portada (Hoy) el semáforo se marca cada mañana y queda guardado por fecha en el
+navegador; la guía del día (menú extra, plan tal cual o mínimo de racha) sale de ahí y
+del tipo de sesión escrita. La sección de coaching de Sesión del día lo cita cuando
+existe: verde con techo roto = extra no ganado.
 
 ## Coaching por actividad
 
