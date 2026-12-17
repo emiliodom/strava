@@ -169,3 +169,5 @@ Static, no-build site (Spanish UI) analysing Emilio's Strava data; `v0.36.3` on 
 **v0.53.7 (2026-12-16):** nota del 16 dic en `assets/notas.js`: calidad 1 salió como 10,01 km (plan 7 km) en 1:03:02, FC 139/164, cadencia ~162; series 5:45/5:26 → 5:51/5:53 → 6:06/6:15 sin sostener 5:15–5:25 (el 5:10 era techo, no objetivo). Causas: fácil del 14 a 5:06 + bici del 15, volumen +43 %, salida tardía. Forma «sketchy» según el usuario; vídeo pendiente (lado/frente, fresco vs última repetición). Mejoras: series por esfuerzo, techo de volumen en calidad, fácil real la víspera, rectas y técnica corta. Jueves 17 fácil + K; tempo Utah 21 por esfuerzo.
 
 **v0.53.7 (2026-12-16):** P0 auditoría: datos ventana móvil 2 años en `datos.min.json` (respaldo ano2026), Hoy con racha/Utah/techo/fecha datos, techo fácil+volumen degrada ✓→≈. Pendiente: primer sync del servidor crea `datos.min.json`; hasta entonces la web usa el respaldo.
+
+**v0.55.2 (2026-12-17):** Utah swap por pronóstico/founding: tempo dom 20 (seco), fácil lun 21 (lluvia/nieve + apertura Bonjou Founding). Exención por ritmo en hoy.js al 20.

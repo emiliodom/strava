@@ -1,3 +1,6 @@
+## v0.55.2 — 2026-12-17
+- **Utah: tempo domingo 20, fácil lunes 21** (decisión de Emilio): el tempo se adelanta al domingo seco (~13 °C) y el lunes queda fácil corto con frente de lluvia/nieve y apertura de Bonjou Founding. Exención por ritmo movida al 20 en `hoy.js`; agenda, bloques y framework actualizados.
+
 ## v0.55.1 — 2026-12-16
 - Metas (Temporada 2027): fuera los restos de Barrancas — KPI «A de arranque», bloque Ene–may y lista de duras. La guía Barrancas queda como referencia.
 

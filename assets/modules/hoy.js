@@ -53,8 +53,8 @@
     } else if (r && r.kmRun >= 0.5) {
       out.extras.push('+' + F.num(r.kmRun, 1) + ' km correr');
     }
-    // Deuda de carga (ciencia 16 dic): pasarse no castiga el día; se descuenta del próximo fácil/largo. Utah 21 dic exento por ritmo (esfuerzo en altura).
-    var exentoRitmo = dia.fecha === '2026-12-21';
+    // Deuda de carga (ciencia 16 dic): pasarse no castiga el día; se descuenta del próximo fácil/largo. Utah 20 dic exento por ritmo (esfuerzo en altura).
+    var exentoRitmo = dia.fecha === '2026-12-20';
     if (r && r.kmRun >= 2 && dia.km >= 1 && r.kmRun > Math.max(dia.km * 1.25, dia.km + 1))
       out.exceso.push('deuda de carga: ' + F.num(r.kmRun - dia.km, 1) + ' km de más (' + F.num(r.kmRun, 1) + ' vs ' + F.num(dia.km, 1) + ' previstos) — se descuenta del próximo fácil/largo, sin recuperar nada');
     if (!exentoRitmo && r && r.kmRun >= 2 && r.minRun > 0 && /^(R|E|D)$/.test(dia.tipo || '')) {
