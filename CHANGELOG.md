@@ -1,3 +1,6 @@
+## v0.56.1 — 2026-12-17
+- Coaching: el coach elegido en el toggle Martín/Lucía se marca en ascua (antes ambas píldoras se veían oscuras y no se sabía cuál estaba activo); el no elegido queda apagado sobre la superficie. Mismo refuerzo de fondo/texto en el selector de Velocidad.
+
 ## v0.56.0 — 2026-12-17
 ### Añadido — tu coach en cada actividad
 - **Sección de coaching en cada actividad de Sesión del día** (todo el histórico, 620+): veredicto, el plan escrito de ese día (o «sin plan escrito» honesto), lo que salió bien, lo que salió mal, qué mejorar y **cómo habría sido al pie de la letra** (tabla plan / real / estricto estimado + estructura por bloques con minutos y km estimados). Generado en el navegador desde los datos (`assets/coaching.js`), con los techos del marco: fácil 6:30/km, sub-umbral 5:20/km, pasarse = deuda de carga.
