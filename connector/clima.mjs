@@ -33,7 +33,10 @@ export const LUGARES = {
   esquipulas: { nom: 'Esquipulas', lat: 14.563, lon: -89.351 }
 };
 // Viajes (copia de VIAJE y UTAH en assets/ajuste.js; el primero que coincida gana): fuera de estas fechas, Retalhuleu salvo que el nombre diga otra cosa.
-const VIAJES = [{ lugar: 'ut', desde: '2026-12-18', hasta: '2026-12-22' }, { lugar: 'clt', desde: '2026-11-25', hasta: '2027-01-13' }];
+// Los límites llevan hora (reloj de pared local de la actividad): el día de vuelo no es entero del destino.
+// El 18 dic la racha se corrió en Charlotte por la mañana y Utah empieza al aterrizar (~22:08 MT);
+// el 22 dic la mañana es Utah y la tarde/noche ya es Charlotte. Con sólo fecha, el 18 dic salía como Utah.
+const VIAJES = [{ lugar: 'ut', desde: '2026-12-18T22:00', hasta: '2026-12-22T12:00' }, { lugar: 'clt', desde: '2026-11-25T00:00', hasta: '2027-01-13T23:59' }];
 const POR_NOMBRE = [
   [/cob[aá]n/i, 'coban'], [/cantel/i, 'cantel'], [/xela|quetzaltenango/i, 'xela'], [/campanabaj|totonicap/i, 'toto'],
   [/antigua|utg/i, 'antigua'], [/tecp[aá]n/i, 'tecpan'], [/panajachel|pana epic|sibaná?\b.*pana/i, 'pana'],
@@ -43,9 +46,13 @@ const POR_NOMBRE = [
 const HORAS = 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,precipitation';
 const r1 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 10) / 10);
 
-export function lugarDe(fecha, nombre = '') {
+export function lugarDe(fechaHora, nombre = '') {
   for (const [re, k] of POR_NOMBRE) if (re.test(nombre)) return k;
-  const v = VIAJES.find((x) => fecha >= x.desde && fecha <= x.hasta);
+  const f = String(fechaHora).slice(0, 16);
+  // Sólo fecha (pronóstico de hoy): vale cualquier hora de ese día. Con hora: límite exacto del viaje.
+  const v = f.length <= 10
+    ? VIAJES.find((x) => f >= x.desde.slice(0, 10) && f <= x.hasta.slice(0, 10))
+    : VIAJES.find((x) => f >= x.desde && f <= x.hasta);
   return v ? v.lugar : 'reu';
 }
 
@@ -108,7 +115,8 @@ async function horasNws(estacion, zona) {
 }
 
 function horaLocal(iso, minMas = 0) {
-  // start_local viene como hora local con «Z» falsa: se trata como reloj de pared.
+  // start_local es start_date_local de Strava: hora local con «Z» falsa, reloj de pared (NO es UTC;
+  // prueba: 15 dic bici 08:10 a 16 °C y carrera 20:46 a 7 °C en Charlotte). No restar el huso.
   const d = new Date(Date.parse(iso.replace('Z', '') + 'Z') + minMas * 60000);
   return d.toISOString().slice(0, 13) + ':00';
 }
@@ -118,7 +126,7 @@ async function main() {
   const acts = (datos.actividades || []).filter((a) => a.start_local);
   const porLugar = {};
   for (const a of acts) {
-    const f = a.start_local.slice(0, 10), k = lugarDe(f, a.name);
+    const k = lugarDe(a.start_local, a.name);   // con hora: el día de vuelo se reparte entre origen y destino
     (porLugar[k] = porLugar[k] || []).push(a);
   }
   const salida = { meta: { generado: new Date().toISOString(), fuentes: ['Open-Meteo (CC BY 4.0) · open-meteo.com', 'NWS api.weather.gov (EE. UU., dominio público)'], nota: 'Clima del modelo o reanálisis en el punto del lugar; en Charlotte, los últimos ~7 días son observaciones medidas en el aeropuerto (KCLT).' }, lugares: LUGARES, actividades: {}, pronostico: null };

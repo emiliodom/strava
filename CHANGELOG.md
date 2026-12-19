@@ -1,3 +1,8 @@
+## v0.57.1 — 2026-12-18
+### Corregido — clima del día de vuelo
+- `connector/clima.mjs`: los viajes llevan hora límite, no sólo fecha. El 18 dic la racha (08:53, Charlotte) salía con clima de Utah (2 °C, KSLC) porque todo el día contaba como Utah; ahora Utah empieza al aterrizar (~22:00 MT) y el 22 dic la mañana es Utah y la tarde Charlotte. Regenerado `data/clima.json`: sólo cambian las dos actividades del 18 dic (racha: Charlotte, ini 2 °C / mitad 3,9 °C, sensación 2,7 °C, NWS KCLT medido).
+- Aclarado en el código: `start_local` es reloj de pared local con «Z» falsa, no UTC (15 dic: bici 08:10 a 16 °C, carrera 20:46 a 7 °C). La calidad del 16 dic fue a las 14:41 locales con 8,3–9 °C medidos; el 0–1 °C era el pronóstico del plan para las 8:00, no la sesión hecha.
+
 ## v0.57.0 — 2026-12-17
 ### Añadido — autorregulación: el semáforo
 - **Framework §11 «Autorregulación: el semáforo»** (decisión de Emilio): los frenos no se quitan, se autorregulan. Verde = el plan es el mínimo + UN ítem del menú extra según el tipo de día (nunca intensidad la víspera de calidad/largo, nunca romper techos); amarillo = plan tal cual; rojo = mínimo de la racha o descanso, calidad cancelada/movida sin apilar. Extra ganado con datos: dos semanas llegando verde a las calidades y ejecutándolas enteras sube la carga un escalón; calidad que se apaga = próximo día parecido en amarillo y menú cerrado esa semana. Tolerar ≠ absorber, con el 14–17 dic como ejemplo de calibración. Ningún techo cambia.
