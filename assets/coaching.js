@@ -1,5 +1,9 @@
-/* coaching.js — «Tu coach» en cada actividad de Sesión del día.
-   Genera, sólo con los datos de la actividad y el plan escrito de ese día (si lo hay):
+/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.58.0: el día completo).
+   Primero reúne TODAS las actividades del día por categoría (correr, caminar, bici,
+   fuerza, otros), identifica la sesión principal frente a apoyos/desplazamientos/
+   carga adicional y juzga el plan una sola vez a nivel de día; cada tarjeta hereda
+   ese mismo veredicto y añade sólo lo propio de su actividad, sin contradecirse.
+   Genera, sólo con los datos de las actividades y el plan escrito de ese día (si lo hay):
    el plan, lo que salió bien, lo que salió mal, qué mejorar y cómo habría sido la
    sesión seguida al pie de la letra. Reglas del marco (docs/framework.md): techo
    fácil 6:30/km, techo sub-umbral 5:20/km, pasarse = deuda de carga (no castigo),
@@ -121,6 +125,133 @@
     return hr < f.lim.l1 ? 'Z1' : hr < f.lim.l2 ? 'Z2' : 'Z3';
   }
 
+
+  /* ---------- el día completo: categorías, roles, carga e interacciones ---------- */
+  function categoria(a) {
+    var dep = String(a.deporte || ''), nom = String(a.nombre || '');
+    if (esRun(a)) return 'correr';
+    if (esBici(a)) return 'bici';
+    if (a.grupo === 'fuerza' || /weight|workout|fuerza/i.test(dep)) return 'fuerza';
+    if (/walk|hike|camin/i.test(dep) || /\bwalk\b|caminata|paseo/i.test(nom)) return 'caminar';
+    if (a.grupo === 'nado' || /swim|nado/i.test(dep)) return 'nado';
+    return 'otros';
+  }
+  var CAT_NOM = { correr: 'correr', caminar: 'caminar', bici: 'bici', fuerza: 'fuerza', nado: 'nado', otros: 'otros' };
+  function horaTxt(a) {
+    var h = Math.floor(a.hora || 0), m = Math.round(((a.hora || 0) - h) * 60);
+    if (m === 60) { h++; m = 0; }
+    return h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function esDura(a, f) {
+    var z = zonaFC(f, a.hr), cat = categoria(a);
+    if (z === 'Z3') return true;
+    if (a.re != null && a.re >= 45) return true;
+    if (cat === 'correr' && a.paceSpk && a.paceSpk < TECHO_FACIL && a.km >= 3) return true;
+    if (cat === 'bici' && a.min >= 120) return true;
+    if (cat === 'fuerza' && a.min >= 45) return true;
+    return false;
+  }
+  function esSuave(a, f) {
+    var z = zonaFC(f, a.hr), cat = categoria(a);
+    if (esDura(a, f)) return false;
+    if (cat === 'caminar') return !z || z === 'Z1';
+    if (z) return z === 'Z1';
+    if (cat === 'correr') return !a.paceSpk || a.paceSpk >= TECHO_FACIL;
+    return (a.re == null || a.re < 25) && a.min < 90;
+  }
+  function contextoDia(a, D, f, dia) {
+    var acts = D.acts.filter(function (x) { return x.fechaISO === a.fechaISO && !x.anomalia; })
+      .slice().sort(function (x, y) { return (x.hora || 0) - (y.hora || 0); });
+    if (!acts.some(function (x) { return x.id === a.id; }) && !a.anomalia) acts.push(a);
+    var cats = {}, totMin = 0, totRe = 0, conRe = 0, sinFC = 0;
+    acts.forEach(function (x) {
+      var c = categoria(x);
+      cats[c] = cats[c] || { n: 0, km: 0, min: 0, re: 0 };
+      cats[c].n++; cats[c].km += x.km || 0; cats[c].min += x.min || 0; cats[c].re += x.re || 0;
+      totMin += x.min || 0; if (x.re != null) { totRe += x.re; conRe++; } if (!x.hr) sinFC++;
+    });
+    var tipo = dia ? dia.tipo : null;
+    var catPrincipal = null;
+    if (/^(Q|H|S|L|R|E|D|C|T)$/.test(tipo || '')) catPrincipal = 'correr';
+    else if (tipo === 'B') catPrincipal = 'bici';
+    else if (tipo === 'F') catPrincipal = 'fuerza';
+    if (catPrincipal && !cats[catPrincipal]) catPrincipal = null; // plan no hecho: manda lo real
+    if (!catPrincipal && acts.length) {
+      var mejor = acts.slice().sort(function (x, y) {
+        return ((y.re || 0) + y.min) - ((x.re || 0) + x.min);
+      })[0];
+      catPrincipal = categoria(mejor);
+    }
+    var principal = acts.filter(function (x) { return categoria(x) === catPrincipal; })
+      .sort(function (x, y) { return (y.km || 0) - (x.km || 0) || y.min - x.min; })[0] || null;
+    var fuerzaPlan = !!(dia && /fuerza|lumbar|core/i.test(dia.sesion || ''));
+    var roles = {};
+    acts.forEach(function (x) {
+      var c = categoria(x), rol;
+      if (principal && x.id === principal.id) rol = 'principal';
+      else if (c === catPrincipal && (c === 'correr' || c === 'bici')) rol = 'parte';
+      else if (c === 'fuerza' && fuerzaPlan) rol = 'componente';
+      else if (c === 'bici' && dia && dia.minBici >= 20) rol = 'componente';
+      else if (c === 'caminar' && dia && dia.caminar >= 1) rol = 'componente';
+      else if (esDura(x, f)) rol = 'carga';
+      else if (c === 'caminar' && ((x.ms && x.ms * 3.6 < 3.2) || /lunch|afternoon|airport|aeropuerto/i.test(x.nombre || ''))) rol = 'desplazamiento';
+      else rol = 'apoyo';
+      roles[x.id] = rol;
+    });
+    var calidad = /^(Q|H|S)$/.test(tipo || '');
+    var inter = [], deudaDia = [];
+    acts.forEach(function (x) {
+      if (!principal || x.id === principal.id) return;
+      var antes = (x.hora || 0) < (principal.hora || 0), rol = roles[x.id], c = categoria(x);
+      if (rol === 'carga' && antes && calidad)
+        inter.push('Ojo con el orden: ' + CAT_NOM[c] + ' dura (' + F.num(x.min, 0) + ' min, ' + horaTxt(x) + ') antes de la calidad de las ' + horaTxt(principal) + ' — la calidad se hace con piernas frescas o se convierte en supervivencia.');
+      else if (rol === 'carga' && antes)
+        inter.push(CAT_NOM[c].charAt(0).toUpperCase() + CAT_NOM[c].slice(1) + ' dura antes de la sesión principal (' + horaTxt(x) + ' → ' + horaTxt(principal) + '): cuenta en la carga del día, no es un extra gratis.');
+      else if (rol === 'carga' && !antes && calidad)
+        inter.push('Carga adicional después de la calidad (' + CAT_NOM[c] + ', ' + F.num(x.min, 0) + ' min): la recuperación de la calidad empieza al terminar, no después de otra sesión dura.');
+      else if (c === 'fuerza' && antes && calidad && (principal.hora - x.hora) < 6)
+        inter.push('Fuerza a menos de 6 h de la calidad: si fue pierna pesada, compite con las series; tren superior/core, sin problema.');
+      else if (c === 'caminar' && !antes && esSuave(x, f))
+        inter.push('La caminata posterior suave es descarga, no deuda: suma movimiento sin impacto y no se descuenta de nada.');
+    });
+    var resumen = acts.length > 1
+      ? 'Día completo (' + acts.length + ' actividades): ' + Object.keys(cats).map(function (c) {
+          var v = cats[c];
+          return CAT_NOM[c] + ' ' + (v.km >= 0.3 ? F.num(v.km, 1) + ' km · ' : '') + F.num(v.min, 0) + ' min' + (v.n > 1 ? ' en ' + v.n + ' salidas' : '');
+        }).join(' + ') + '. Total ' + F.num(totMin, 0) + ' min en movimiento' +
+        (conRe ? ', esfuerzo relativo sumado ' + F.num(totRe, 0) + (conRe < acts.length ? ' (parcial: alguna actividad no lo trae)' : '') : '') +
+        '. La sesión principal es ' + (principal ? CAT_NOM[categoria(principal)] + ' de las ' + horaTxt(principal) : '—') +
+        '; lo demás se juzga como apoyo, desplazamiento o carga adicional, no como si cada actividad tuviera que cumplir el plan entero.'
+      : null;
+    /* cumplimiento del plan: una sola vez, a nivel de día */
+    var kmRun = cats.correr ? cats.correr.km : 0, minBici = cats.bici ? cats.bici.min : 0;
+    var rangoKm = dia && /(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)\s*km/.exec(dia.sesion || '');
+    var kmMaxPlan = rangoKm ? parseFloat(rangoKm[2].replace(',', '.')) : (dia ? dia.km : 0);
+    var excesoRun = dia && dia.km >= 1 && kmRun > Math.max(kmMaxPlan * 1.25, kmMaxPlan + 1);
+    var cortoRun = dia && dia.km >= 2 && catPrincipal === 'correr' && kmRun > 0 && kmRun < dia.km * 0.6;
+    var sinPrincipal = !!(dia && /^(Q|H|S|L|R|E|D|C|T|B|F)$/.test(tipo || '') && !cats[tipo === 'B' ? 'bici' : tipo === 'F' ? 'fuerza' : 'correr']);
+    var extraDuro = acts.some(function (x) { return roles[x.id] === 'carga'; });
+    if (extraDuro && calidad) deudaDia.push('La carga adicional dura en día de calidad se descuenta del próximo fácil o largo, sin recuperar nada.');
+    var veredictoDia = null;
+    if (acts.length > 1) {
+      if (sinPrincipal) veredictoDia = 'Día de movimiento sin la sesión principal escrita: lo hecho suma, pero el plan de hoy no se cumplió y no se recupera mañana.';
+      else if (excesoRun) veredictoDia = 'Día con más carrera de la escrita (' + F.num(kmRun, 1) + ' km): la dosis manda sobre las ganas, y el exceso es deuda de carga.';
+      else if (cortoRun) veredictoDia = 'Día corto frente al plan (' + F.num(kmRun, 1) + ' km de carrera): si fue señal del cuerpo, bien; la dosis no se persigue mañana.';
+      else if (extraDuro && calidad) veredictoDia = 'Calidad hecha, pero el día llevó carga dura extra: el conjunto cansa más de lo que el plan pedía.';
+      else if (extraDuro) veredictoDia = 'Día completo con una segunda carga dura: válido si era buscado, y mañana toca suave de verdad.';
+      else if (dia) veredictoDia = 'Día bien compuesto: la sesión principal cumplió su papel y lo demás fue apoyo suave, sin robarle nada.';
+      else veredictoDia = 'Día de varias piezas suaves que se complementan: movimiento acumulado sin una sesión que lo domine todo.';
+    }
+    return { acts: acts, cats: cats, totMin: totMin, totRe: totRe, conRe: conRe, sinFC: sinFC,
+      principal: principal, catPrincipal: catPrincipal, roles: roles, rol: roles[a.id] || 'principal',
+      resumen: resumen, inter: inter, deudaDia: deudaDia, veredictoDia: veredictoDia,
+      excesoRun: excesoRun, cortoRun: cortoRun, sinPrincipal: sinPrincipal, kmRun: kmRun, minBici: minBici };
+  }
+  function catsRun(ctx) { return ctx.cats.correr && ctx.cats.correr.n > 0; }
+  var ROL_TXT = { principal: 'sesión principal del día', parte: 'parte de la sesión principal (misma categoría, se suma)',
+    componente: 'componente escrito en el plan', apoyo: 'apoyo suave (no compite con la principal)',
+    desplazamiento: 'desplazamiento / vida diaria suave', carga: 'carga adicional dura (cuenta en el total)' };
+
   /* ---------- generación del análisis ---------- */
   function analizar(a, D, f) {
     var dia = planDe(a.fechaISO);
@@ -144,6 +275,8 @@
     var zfc = zonaFC(f, a.hr);
     var racha = /Day\s+(\d+)\s*\/\s*365/i.exec(a.nombre || '');
     var semaforo = App.hoy && App.hoy.semaforoDe ? App.hoy.semaforoDe(a.fechaISO) : null;
+    var ctx = contextoDia(a, D, f, dia);
+    var esPrincipal = ctx.rol === 'principal', multi = ctx.acts.length > 1;
 
     if (a.anomalia) {
       return {
@@ -165,15 +298,15 @@
       var techoDia = pp.techo || (facil ? TECHO_FACIL : largo ? TECHO_LARGO : tipo === 'Q' ? TECHO_SUBUMBRAL : null);
 
       if (racha) bien.push('Día ' + racha[1] + ' de la racha: saliste, que es lo que protege todo lo demás.');
-      if (dia && dia.km >= 1 && kmRunDia >= dia.km * 0.9 && kmRunDia <= dia.km * 1.15)
+      if (esPrincipal && dia && dia.km >= 1 && kmRunDia >= dia.km * 0.9 && kmRunDia <= dia.km * 1.15)
         bien.push('Volumen clavado: ' + F.num(kmRunDia, 1) + ' km del día frente a ' + F.num(dia.km, 1) + ' km previstos.');
-      if (dia && dia.km >= 1 && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1)) {
+      if (esPrincipal && ctx.excesoRun) {
         mal.push('Te pasaste de volumen: ' + F.num(kmRunDia, 1) + ' km frente a ' + F.num(dia.km, 1) +
           ' km previstos (' + pctTxt(100 * (kmRunDia - dia.km) / dia.km) + '). En un día ' +
           (calidad ? 'de calidad eso mezcla dos sesiones en una' : 'fácil eso roba piernas al día que importa') + '.');
         deuda.push(F.num(kmRunDia - dia.km, 1) + ' km de más se descuentan del próximo fácil o largo, sin recuperar nada.');
         mejorar.push('Pon un techo de volumen antes de salir: el plan dice ' + F.num(dia.km, 1) + ' km y ahí se acaba, aunque te sientas bien.');
-      } else if (dia && dia.km >= 2 && kmRunDia > 0 && kmRunDia < dia.km * 0.6 && delDia.filter(esRun).length === 1) {
+      } else if (esPrincipal && ctx.cortoRun) {
         mal.push('Te quedaste corto: ' + F.num(kmRunDia, 1) + ' km de los ' + F.num(dia.km, 1) + ' km previstos. Si fue por una señal del cuerpo, bien hecho; si fue por el reloj, la sesión no dio su dosis.');
         mejorar.push('Si acortas por molestia, anótalo en el nombre de la actividad: dentro de dos semanas ese dato vale oro.');
       }
@@ -198,7 +331,7 @@
         } else bien.push('Largo a ritmo honesto (' + ritmo(a.paceSpk) + '): resistencia sin convertirlo en calidad encubierta.');
         if (a.min > 75) mejorar.push('Pasó de 75 min: agua y 30–60 g/h de carbohidrato desde temprano, no cuando ya tienes hambre.');
       }
-      if (calidad) {
+      if (calidad && esPrincipal) {
         if (pp.paceMin && mejorKm) {
           if (mejorKm < (pp.techo || TECHO_SUBUMBRAL) - 3)
             mal.push('Hubo un kilómetro a ' + ritmo(mejorKm) + ', más rápido que el techo de ' + ritmo(pp.techo || TECHO_SUBUMBRAL) + '. En sub-umbral, pasarse no suma: resta la siguiente repetición.');
@@ -254,7 +387,7 @@
     if (esBici(a)) {
       var picoKmh = a.maxMs ? a.maxMs * 3.6 : 0;
       if (picoKmh > 75) mal.push('Pico de velocidad irreal (' + F.num(picoKmh, 0) + ' km/h) por fallo de GPS: valen el tiempo y la FC, no la distancia ni los vatios estimados.');
-      if (dia && dia.minBici >= 20) {
+      if (esPrincipal && dia && dia.minBici >= 20) {
         if (minBiciDia >= dia.minBici * 0.85 && minBiciDia <= dia.minBici * 1.2)
           bien.push('Dosis de bici cumplida: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos.');
         else if (minBiciDia > dia.minBici * 1.35) {
@@ -282,7 +415,19 @@
       mejorar.push('Termina cada serie con 2–3 repeticiones en reserva y baja en 3 s: fuerza pesada simple, sin llegar al fallo.');
       if (manana && /^(Q|H|S)$/.test(manana.tipo || '')) mejorar.push('Mañana hay calidad: hoy nada de pierna pesada a última hora; la fuerza se separa de la calidad unas 6 h si se puede.');
     }
-    if (!esRun(a) && !esBici(a) && a.grupo !== 'fuerza') {
+    if (categoria(a) === 'caminar') {
+      var velKmh = a.ms ? a.ms * 3.6 : (a.min ? a.km / (a.min / 60) : 0);
+      if (ctx.rol === 'desplazamiento')
+        bien.push('Esto es desplazamiento/vida diaria (' + F.num(a.km, 1) + ' km en ' + F.num(a.min, 0) + ' min en movimiento' + (pausas > 3 ? ', con ' + F.num(pausas, 0) + ' min de paradas propias de un aeropuerto o un recado' : '') + '): no es una sesión fallida ni tiene que cumplir el plan de carrera; cuenta como movimiento suave del día.');
+      else
+        bien.push('Caminata de apoyo: ' + F.num(a.km, 1) + ' km en ' + F.num(a.min, 0) + ' min. Suma sin impacto y no se descuenta de la carrera.');
+      if (a.hr && zfc === 'Z1') bien.push('FC media ' + F.num(a.hr, 0) + ' lpm (Z1): descarga de verdad.');
+      else if (a.hr && zfc === 'Z3') mal.push('FC media en Z3 (' + F.num(a.hr, 0) + ' lpm): para ser caminata de apoyo, eso ya es carga; si hubo cuestas o prisa, que conste.');
+      if (!catsRun(ctx) && a.km >= 1.6) bien.push('Sin carrera ese día, esta caminata cubre la milla de la racha (caminando vale, según el marco).');
+      if (velKmh && velKmh < 3.2 && a.min >= 30) mejorar.push('En días de viaje, caminar así es oro para las piernas; lo que sí vigila es agua y sueño, que el desplazamiento no se ve en la FC pero cansa.');
+      else mejorar.push('La caminata funciona como apoyo si es regular y suave; no hace falta convertirla en otra sesión.');
+    }
+    if (!esRun(a) && !esBici(a) && a.grupo !== 'fuerza' && categoria(a) !== 'caminar') {
       if (a.min >= 20) bien.push(F.num(a.min, 0) + ' min de movimiento que suma sin impacto: en una racha larga, esto también es entrenar.');
       if (zfc === 'Z1' && a.hr) bien.push('Intensidad suave de verdad (FC media ' + F.num(a.hr, 0) + ' lpm, Z1): descarga, no deuda.');
       if (zfc === 'Z3' && a.hr) mal.push('FC media en Z3 (' + F.num(a.hr, 0) + ' lpm): si era descarga, no descargó.');
@@ -292,11 +437,11 @@
     /* semáforo del día (v0.57.0): sólo si Emilio lo marcó esa mañana */
     if (semaforo === 'verde' && esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
       mal.push('Marcaste verde y aun así rompiste el techo fácil: verde autoriza un extra de dosis, no de ritmo. Extra no ganado — el próximo día parecido entra en amarillo por defecto.');
-    else if (semaforo === 'verde' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
+    else if (esPrincipal && semaforo === 'verde' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
       mal.push('Día verde, pero el extra era UN ítem del menú, no pasarse de volumen sin techo: eso es deuda de carga, no autorregulación.');
     else if (semaforo === 'rojo' && dia && /^(Q|H|S|T|L)$/.test(tipo || '') && a.min >= 20)
       mal.push('Marcaste rojo y la sesión clave salió igual: rojo es mínimo de racha o descanso, no se negocia. Si el cuerpo respondió, anótalo — pero la calibración se hace con datos, no apostando.');
-    else if (semaforo === 'amarillo' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
+    else if (esPrincipal && semaforo === 'amarillo' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
       mejorar.push('Era día amarillo (plan tal cual) y hubo extra de volumen: si te sentías verde, márcalo en la mañana y usa el menú; el extra sin marcar es deuda.');
 
     /* contexto: mañana importa */
@@ -304,13 +449,23 @@
       mejorar.push('Mañana toca ' + (App.plan.TIPOS[manana.tipo] ? App.plan.TIPOS[manana.tipo].nom.toLowerCase() : 'sesión clave') +
         ': esta noche cena con carbohidrato, duerme y no intentes «compensar» nada de hoy.');
 
+    if (multi) {
+      bien.unshift(ctx.resumen);
+      bien.push('Esta actividad: ' + ROL_TXT[ctx.rol] + ' (' + CAT_NOM[categoria(a)] + ', ' + horaTxt(a) + ').');
+      ctx.inter.forEach(function (t) { if (/Ojo|compite|después de la calidad|cuenta en la carga/.test(t)) mal.push(t); else bien.push(t); });
+      ctx.deudaDia.forEach(function (t) { if (deuda.indexOf(t) < 0) deuda.push(t); });
+      if (ctx.sinFC && !a.hr) mejorar.push('Sin FC en esta actividad: el juicio sale de ritmo/tiempo y del conjunto del día, no se inventa pulso.');
+      if (ctx.rol === 'apoyo' || ctx.rol === 'desplazamiento')
+        mejorar.push('Lo de apoyo se queda suave y corto: su trabajo es sumar sin quitarle frescura a la sesión principal ni a mañana.');
+    }
     if (!bien.length) bien.push('Saliste y lo registraste: con datos se puede corregir; sin salir, no hay nada que corregir.');
-    if (!mal.length) mal.push('Nada que reprochar en los datos: ni techo roto, ni volumen de más, ni pausas que partan la sesión.');
+    if (!mal.length) mal.push(multi && !esPrincipal ? 'Nada que reprochar a esta pieza: cumplió su papel de ' + ROL_TXT[ctx.rol] + ' sin competir con la sesión principal.' : 'Nada que reprochar en los datos: ni techo roto, ni volumen de más, ni pausas que partan la sesión.');
     if (!mejorar.length) mejorar.push('Consolida: repite esta ejecución tal cual la próxima vez que toque lo mismo. La mejora ahora es repetirla, no apretarla.');
     mejorar = mejorar.slice(0, 4);
 
     var veredicto;
-    if (esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
+    if (multi && ctx.veredictoDia) veredicto = ctx.veredictoDia;
+    else if (esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
       veredicto = 'El fácil se corrió como si fuera otra cosa, y eso se paga en la próxima calidad.';
     else if (dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
       veredicto = 'Buena sesión, dosis equivocada: hiciste más de lo que el plan pedía y eso genera deuda.';
@@ -324,13 +479,22 @@
     else
       veredicto = 'Sesión hecha, con tarea clara para la próxima: los datos ya dicen dónde apretar y dónde aflojar.';
 
-    return { dia: dia, tipoNom: tipoNom, pp: pp, bien: bien, mal: mal, mejorar: mejorar, deuda: deuda, veredicto: veredicto, kmRunDia: kmRunDia, minBiciDia: minBiciDia };
+    return { dia: dia, tipoNom: tipoNom, pp: pp, bien: bien, mal: mal, mejorar: mejorar, deuda: deuda, veredicto: veredicto, kmRunDia: kmRunDia, minBiciDia: minBiciDia, ctx: ctx };
   }
 
   /* ---------- versión estricta (contrafactual, con estimaciones etiquetadas) ---------- */
   function estricta(a, an) {
     var dia = an.dia, pp = an.pp, bloques = [], km = null, min = null, ritmoTxt = '—', esfuerzo = '—';
     if (an.anomalia) return { bloques: [], km: null, min: null, ritmoTxt: '—', esfuerzo: 'sin datos fiables', nota: 'Con datos inconsistentes no hay contrafactual honesto: primero un registro limpio.' };
+    if (an.ctx && an.ctx.acts.length > 1 && an.ctx.rol !== 'principal') {
+      var rol = an.ctx.rol;
+      return { bloques: [{ nom: rol === 'carga' ? 'Igual, pero suave o otro día' : 'Igual, como apoyo suave',
+          min: a.min, km: a.km >= 0.3 ? a.km : null,
+          det: rol === 'carga' ? 'la carga dura extra no iba en el plan: Z1 o se mueve lejos de la calidad'
+            : 'esta pieza no tenía que cumplir el plan entero; la versión estricta del día está en la tarjeta de la sesión principal' }],
+        km: a.km >= 0.3 ? a.km : null, min: a.min, ritmoTxt: rol === 'carga' ? 'Z1' : 'suave, como salió',
+        esfuerzo: 'sin robarle nada a la sesión principal' };
+    }
     if (esRun(a)) {
       if (pp.reps && pp.repMin && pp.paceMin) {
         var cal = pp.calMin || 15, rec = pp.recMin || 2, vuelta = 10;
@@ -425,7 +589,7 @@
          dia.minBici ? dia.minBici + ' min de bici previstos' : null].filter(Boolean).join(' · ')
       : '';
 
-    var realDist = a.km >= 0.3 ? F.num(a.km, 2) + ' km' : '—';
+    var realDist = (a.km >= 0.3 ? F.num(a.km, 2) + ' km' : '—') + (an.ctx && an.ctx.acts.length > 1 ? ' (esta actividad; día: ' + F.num(an.ctx.totMin, 0) + ' min en total)' : '');
     var realRitmo = esRun(a) && a.paceSpk ? ritmo(a.paceSpk) + ' de media'
       : esBici(a) && a.ms ? F.kmh(a.ms) + ' de media' : '—';
     var filas = [
@@ -459,6 +623,7 @@
       : (est.nota || '');
     REG[uid] = [
       { k: 'veredicto', titulo: 'Veredicto', texto: an.veredicto },
+      { k: 'dia', titulo: 'El día completo', texto: an.ctx && an.ctx.resumen ? 'El día completo. ' + an.ctx.resumen + ' Esta actividad: ' + ROL_TXT[an.ctx.rol] + '.' : '' },
       { k: 'plan', titulo: 'El plan', texto: 'El plan. ' + planTxt },
       { k: 'bien', titulo: 'Lo que salió bien', texto: 'Lo que salió bien. ' + an.bien.join(' ') },
       { k: 'mal', titulo: 'Lo que salió mal', texto: 'Lo que salió mal. ' + an.mal.join(' ') },
@@ -492,6 +657,7 @@
         '</div>' +
       '</header>' +
       '<p class="coach-veredicto" data-coach-sec="veredicto">' + esc(an.veredicto) + '</p>' +
+      (an.ctx && an.ctx.resumen ? '<div class="coach-bloque" data-coach-sec="dia"><h5>El día completo</h5><p>' + esc(an.ctx.resumen) + '</p><p class="coach-meta">Esta actividad: ' + esc(ROL_TXT[an.ctx.rol]) + '.</p></div>' : '') +
       '<div class="coach-grid">' +
         '<div class="coach-bloque" data-coach-sec="plan"><h5>El plan</h5><p>' + esc(planTxt) + '</p>' +
           (planMeta ? '<p class="coach-meta">' + esc(planMeta) + '</p>' : '') + '</div>' +
@@ -541,6 +707,7 @@
     var secciones = REG[uid];
     var caja = document.getElementById(uid);
     if (!secciones || !caja || i >= secciones.length) { detener(); return; }
+    if (!secciones[i].texto) { hablarDesde(uid, i + 1); return; }
     var coach = coachActual();
     var u = new SpeechSynthesisUtterance(paraVoz(secciones[i].texto));
     var voz = elegirVoz(coach.id);
@@ -615,5 +782,5 @@
     });
   }
 
-  App.coaching = { seccion: seccion, montar: montar, avatar: avatar };
+  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta } };
 })(this);

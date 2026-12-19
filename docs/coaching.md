@@ -1,4 +1,4 @@
-# Tu coach en cada actividad (v0.56.0)
+# Tu coach en cada actividad (v0.56.0; día completo v0.58.0)
 
 Cada actividad de **Sesión del día** (`#dia`, selector de fecha = todo el histórico,
 620+ actividades) lleva una sección de coaching generada en el navegador por
@@ -81,3 +81,22 @@ techo roto = extra no ganado); sin marca, la generación no cambia.
   recientes y Web Speech para el histórico; (3) seguir con Web Speech si las
   voces del dispositivo convencen. La interfaz ya está preparada: perfiles con
   nombre, resaltado por sección y estado «hablando» no cambiarían.
+
+
+## El día completo (v0.58.0)
+
+Antes de juzgar una actividad, el coach reúne **todas** las del día por categoría
+(correr, caminar, bici, fuerza, nado, otros), ordenadas por hora, con totales de
+tiempo, distancia por categoría y esfuerzo relativo sumado (etiquetado parcial si
+alguna actividad no lo trae). Cada pieza recibe un rol: **principal** (cumple el
+tipo escrito), **parte** de la principal (doble carrera/bici: se suma, no compite),
+**componente** escrito (fuerza/bici/caminata del plan), **apoyo** suave,
+**desplazamiento** (caminata lenta, de almuerzo o aeropuerto: vida diaria, no
+sesión fallida) o **carga adicional dura**. El plan se juzga una vez a nivel de
+día —incluidos rangos escritos como «2–3 km»— y todas las tarjetas comparten el
+mismo veredicto de día; cada una añade sólo lo propio. Interacciones con orden:
+carga dura antes de la calidad o después de ella se señala (con deuda si toca);
+lo suave extra es descarga, nunca deuda; sin FC se declara y no se inventa.
+Ejemplo 18 dic 2026: racha 2,33 km (principal, viaje) + Lunch Walk + Afternoon
+Walk de aeropuerto = «día bien compuesto», no tres juicios sueltos. Tests con
+mocks: `node tests/coaching-dia.test.mjs` (16 casos, sin tocar datos reales).
