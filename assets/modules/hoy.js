@@ -53,13 +53,13 @@
     } else if (r && r.kmRun >= 0.5) {
       out.extras.push('+' + F.num(r.kmRun, 1) + ' km correr');
     }
-    // Deuda de carga (ciencia 16 dic): pasarse no castiga el día; se descuenta del próximo fácil/largo. Utah 20 dic exento por ritmo (esfuerzo en altura).
-    var exentoRitmo = dia.fecha === '2026-12-20';
+    // Presupuesto (framework A v0.59.0): pasarse no castiga; es sobregasto con precio. Utah 20 dic aventura, exento por ritmo.
+    var exentoRitmo = dia.fecha === '2026-12-20' || /aventura/i.test(dia.sesion||'');
     if (r && r.kmRun >= 2 && dia.km >= 1 && r.kmRun > Math.max(dia.km * 1.25, dia.km + 1))
-      out.exceso.push('deuda de carga: ' + F.num(r.kmRun - dia.km, 1) + ' km de más (' + F.num(r.kmRun, 1) + ' vs ' + F.num(dia.km, 1) + ' previstos) — se descuenta del próximo fácil/largo, sin recuperar nada');
+      out.exceso.push('sobregasto: ' + F.num(r.kmRun - dia.km, 1) + ' km de más (' + F.num(r.kmRun, 1) + ' vs ' + F.num(dia.km, 1) + ' previstos) — se paga bajando el próximo reto a B/C, sin recuperar nada');
     if (!exentoRitmo && r && r.kmRun >= 2 && r.minRun > 0 && /^(R|E|D)$/.test(dia.tipo || '')) {
       var ritmo = r.minRun * 60 / r.kmRun;
-      if (ritmo < 390) out.exceso.push('deuda de carga: fácil sobre el techo a ' + Math.floor(ritmo/60) + ':' + ('0'+Math.round(ritmo%60)).slice(-2) + '/km (fácil = 6:45–7:30, techo 6:30 que no es objetivo) — mañana más suave, sin castigo');
+      if (ritmo < 390) out.exceso.push('sobregasto: fácil sobre el techo a ' + Math.floor(ritmo/60) + ':' + ('0'+Math.round(ritmo%60)).slice(-2) + '/km (fácil = 6:45–7:30, techo 6:30 que no es objetivo) — mañana versión B/C, sin castigo');
     }
     if (dia.minBici >= 20) {
       var facB = esIntenso(r && r.biciSt) ? 0.7 : 0.75;
@@ -98,7 +98,7 @@
   function cumple(dia, r) {
     var m = metasDia(dia, r), req = m.hechos.filter(function (x) { return !/^V-taper/.test(x); }).length + m.faltan.length;
     if (!req) return !r || !r.min ? '✗' : r.min > 90 ? '≈' : '✓';
-    return !m.faltan.length ? '✓' : m.hechos.length ? '≈' : '✗'; // exceso = deuda futura, no degrada el día
+    return !m.faltan.length ? '✓' : m.hechos.length ? '≈' : '✗'; // sobregasto futuro, no degrada el día elegido
   }
 
   function filaReal(r) {
@@ -203,8 +203,8 @@
     if (taper) return ['Semana de carrera o taper: verde = ejecutar el plan perfecto. Sin menú extra: la forma ya está hecha y sólo se puede estropear.'];
     if (/^(Q|H|S|T)$/.test(tipo)) {
       if (viaje) return ['Calidad en viaje o altura: verde = ejecutarla perfecta, sin repetición extra. El extra se gana en casa, con datos.'];
-      return ['Primero las repeticiones como están escritas. Extra: +1 repetición SOLO si la última mantuvo ritmo, forma y pulso controlado; si no, 4 rectas suaves o +10 min de vuelta a la calma.',
-        'Subir el ritmo sobre el techo nunca es el extra: el extra es dosis, no velocidad.'];
+      return ['Firma/calidad: reto A es ejecutar parejo bajo techo. La rep extra no está en el menú; verde no la compra.',
+        'Progresión 3→4→5 tras 2–3 sesiones repetibles. Subir ritmo sobre el techo nunca es el reto.'];
     }
     if (tipo === 'L') return ['Elige una: +10 % de distancia como máximo, todo fácil — o últimos 10 min steady (no sub-umbral) si la forma aguanta. La regla del largo manda igual.'];
     if (vispera) return ['Mañana hay sesión clave (' + esc((App.plan.TIPOS[manana.tipo] || {}).nom || 'calidad') + '): extra = sólo volumen zona 2, +20–30 min bajo el techo fácil. Nada de rectas ni fuerza pesada hoy.'];
@@ -214,14 +214,14 @@
     return ['Elige UNA: +20–30 min zona 2 bajo el techo 6:30/km · 4–6 rectas de 15 s sueltas · bloque extra de fuerza o movilidad. No las tres.'];
   }
   function guiaSemaforo(color, dia, manana) {
-    if (color === 'verde') return { titulo: 'Verde: el plan es el mínimo', items: menuExtra(dia, manana).concat(
-      ['Un solo extra hoy. Si mañana amaneces amarillo, el extra de hoy fue demasiado: se anota y el semáforo se calibra.']) };
-    if (color === 'amarillo') return { titulo: 'Amarillo: plan tal cual', items: [
-      'La sesión como está escrita, techos intactos y sin extra. La mayoría de los días de un atleta que progresa son amarillos: ahí se construye la forma.',
+    if (color === 'verde') return { titulo: 'Verde: coach pone precio, tú eliges reto A/B/C', items: menuExtra(dia, manana).concat(
+      ['Presupuesto semanal: 3 fichas (firma/calidad/largo/aventura grande = 1; media/fuerza pesada/complicación menor = 0,5). Sobregasto permitido si fue elegido; se paga bajando la próxima semana o convirtiendo un reto en mantenimiento.']) };
+    if (color === 'amarillo') return { titulo: 'Amarillo: versión B recomendada', items: [
+      'Versión B sólida, techos intactos. Si tus ganas son atacar, el reto cambia a precisión y A cuesta +0,5 ficha: las ganas no cambian el precio del cuerpo.',
       'Si en el calentamiento las piernas responden mejor de lo esperado, no se convierte en verde a mitad de sesión: se guarda para mañana.'] };
     if (color === 'rojo') {
       var clave = dia && /^(Q|H|S|T|L|C)$/.test(dia.tipo || '');
-      return { titulo: 'Rojo: hoy manda el cuerpo, no el plan', items: [
+      return { titulo: 'Rojo: bandera dura, solo versión C', items: [
         'Mínimo de la racha (1,6 km muy suave, caminando vale) o descanso total. Si caminar duele, la racha termina sin negociar: ya probó lo que tenía que probar.',
         clave ? 'La sesión clave de hoy se cancela o se mueve a un día suave sin dos duros seguidos. Nunca se «recupera» apilándola mañana.'
               : 'Nada de convertir el mínimo en sesión encubierta: hoy el entrenamiento es recuperar.',
@@ -238,8 +238,9 @@
         "' data-semaforo-f='" + esc(H.hoyISO) + "' aria-pressed='" + (on ? 'true' : 'false') + "'>" +
         "<span class='sem-punto' aria-hidden='true'></span><b>" + s.nom + '</b><small>' + esc(s.crit) + '</small></button>';
     }).join('');
+    var tipoDia = /aventura/i.test((H.hoyDia&&H.hoyDia.sesion)||'') ? 'Aventura' : (!H.hoyDia || /^(R|D)$/.test(H.hoyDia.tipo||'')) ? 'Mantenimiento' : 'Entrenamiento';
     return "<section class='sem-card' aria-label='Semáforo de autorregulación de hoy'>" +
-      "<div class='sem-top'><h3>¿Cómo amaneciste?</h3><p>Semáforo del día · chequeo de 1 min: sueño, piernas en la escalera, dolor, pulso en reposo, ánimo. Si dudas, el color más bajo.</p></div>" +
+      "<div class='sem-top'><h3>Coach pone precio. Tú eliges el reto.</h3><p>Tipo de día: <b>"+tipoDia+"</b> · Presupuesto semanal <b>3 fichas</b> · Versiones A reto / B sólida / C protectora. Cuerpo × ganas: las ganas no cambian el precio del cuerpo. Banderas duras (dolor que cambia zancada, agudo, fiebre, mareo, pecho) = solo C.</p></div>" +
       "<div class='sem-btns' role='group' aria-label='Elige tu color de hoy'>" + btns + '</div>' +
       "<div class='sem-guia' aria-live='polite'>" + (guia
         ? '<b>' + esc(guia.titulo) + '</b><ul>' + guia.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'

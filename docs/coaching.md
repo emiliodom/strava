@@ -46,7 +46,7 @@ techo roto = extra no ganado); sin marca, la generación no cambia.
 - Techo fácil **6:30/km** (nunca objetivo; fácil de verdad 6:45–7:30/km),
   techo de largo 6:40/km, techo sub-umbral **5:20/km** sin permiso de 5:15.
 - Pasarse de volumen (> +25 % o > +1 km) o correr el fácil bajo el techo genera
-  **deuda de carga**: se descuenta del próximo fácil/largo, sin castigo ni
+  **sobregasto de presupuesto**: se descuenta del próximo fácil/largo, sin castigo ni
   recuperación de sesiones.
 - Calidad: primera repetición la más lenta, series parejas, recuperaciones al
   trote nunca parado; si la segunda repetición sale más lenta al mismo esfuerzo,
@@ -95,8 +95,12 @@ tipo escrito), **parte** de la principal (doble carrera/bici: se suma, no compit
 sesión fallida) o **carga adicional dura**. El plan se juzga una vez a nivel de
 día —incluidos rangos escritos como «2–3 km»— y todas las tarjetas comparten el
 mismo veredicto de día; cada una añade sólo lo propio. Interacciones con orden:
-carga dura antes de la calidad o después de ella se señala (con deuda si toca);
-lo suave extra es descarga, nunca deuda; sin FC se declara y no se inventa.
+carga dura antes de la calidad o después de ella se señala (con sobregasto si toca);
+lo suave extra es descarga, nunca sobregasto; sin FC se declara y no se inventa.
 Ejemplo 18 dic 2026: racha 2,33 km (principal, viaje) + Lunch Walk + Afternoon
 Walk de aeropuerto = «día bien compuesto», no tres juicios sueltos. Tests con
 mocks: `node tests/coaching-dia.test.mjs` (16 casos, sin tocar datos reales).
+
+
+## Framework A (v0.59.0)
+Coach pone precio en fichas (3/semana), Emilio elige A/B/C. Tipos Entrenamiento/Aventura/Mantenimiento; aventura no es deuda. Firma se puntúa por repetibilidad, sin lactato inventado, sin rep extra en verde. Banderas duras = solo C.

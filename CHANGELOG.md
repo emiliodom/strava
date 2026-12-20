@@ -1,3 +1,11 @@
+## v0.59.0 — 2026-12-20
+### Framework A: coach pone precio, yo elijo reto
+- Emilio eligió la opción A tras reanálisis de todo 2026: tipos de día Entrenamiento/Aventura/Mantenimiento, versiones A/B/C, presupuesto 3 fichas/semana, sobregasto elegido permitido con precio, banderas duras absolutas.
+- Vocabulario: deuda de carga → sobregasto/presupuesto en coaching y Hoy; aventura se juzga por objetivo/exploración/seguridad/reserva/disfrute.
+- Sesión firma por repetibilidad (3×6→4→5 tras 2–3 parejas, verde no compra rep extra, sin lactato inventado, sin dobles).
+- Ajuste: 20 dic tempo reemplazado por aventura Utah; 21 dic suelo de racha 1,6–2,5 km fácil, 0 fichas.
+- Tests mock nuevos `tests/framework-a.test.mjs` (9) + día completo (16) verdes.
+
 ## v0.58.0 — 2026-12-19
 ### Corregido — el coach lee el día completo, no una actividad suelta
 - Emilio (19 dic): el 18 dic hubo tres actividades (racha 2,33 km en frío + Lunch Walk 0,57 km + Afternoon Walk 2,35 km/65 min de aeropuerto) y el coach juzgaba cada una contra el plan entero, como si las caminatas no fueran parte del día. Ahora `assets/coaching.js` reúne primero todas las actividades del día por categoría (correr, caminar, bici, fuerza, nado, otros), con totales de tiempo/distancia/esfuerzo (parcial etiquetado si falta), secuencia por hora e interacciones.

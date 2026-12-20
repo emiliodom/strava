@@ -1,4 +1,4 @@
-/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.58.0: el día completo).
+/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.59.0: coach pone precio, yo elijo reto).
    Primero reúne TODAS las actividades del día por categoría (correr, caminar, bici,
    fuerza, otros), identifica la sesión principal frente a apoyos/desplazamientos/
    carga adicional y juzga el plan una sola vez a nivel de día; cada tarjeta hereda
@@ -6,7 +6,7 @@
    Genera, sólo con los datos de las actividades y el plan escrito de ese día (si lo hay):
    el plan, lo que salió bien, lo que salió mal, qué mejorar y cómo habría sido la
    sesión seguida al pie de la letra. Reglas del marco (docs/framework.md): techo
-   fácil 6:30/km, techo sub-umbral 5:20/km, pasarse = deuda de carga (no castigo),
+   fácil 6:30/km, techo sub-umbral 5:20/km, pasarse = sobregasto de presupuesto (precio conocido, no castigo),
    recuperaciones al trote, primera repetición la más lenta. Si un dato no existe,
    ese punto no se inventa: se omite.
    Voz: Web Speech API del navegador (perfiles Martín/Lucía). No es Supertonic;
@@ -159,6 +159,55 @@
     if (cat === 'correr') return !a.paceSpk || a.paceSpk >= TECHO_FACIL;
     return (a.re == null || a.re < 25) && a.min < 90;
   }
+
+  /* ---------- Framework A: coach pone precio, yo elijo reto (v0.59.0) ---------- */
+  var PRECIOS = { firma:1, calidad:1, largo:1, aventuraGrande:1, aventuraMedia:0.5,
+    fuerzaPesada:0.5, complicacionMenor:0.5, facil:0, protector:0 };
+  var BANDERAS_DURAS = ['dolor-zancada','dolor-agudo','fiebre','enfermedad-sistemica','mareo','dolor-pecho'];
+  function tipoDiaMarco(dia, eleccion) {
+    if (eleccion && /^(entrenamiento|aventura|mantenimiento)$/.test(eleccion)) return eleccion;
+    var ses = (dia && dia.sesion) || '';
+    if (/aventura|lodestone|explor|canal trail|cementerio/i.test(ses)) return 'aventura';
+    if (!dia || /^(R|D)$/.test(dia.tipo || '') || /racha mínima|protector|viaje|vuelo/i.test(ses)) return 'mantenimiento';
+    return 'entrenamiento';
+  }
+  function precioReto(reto, cuerpo, deseo, banderas) {
+    banderas = banderas || [];
+    if (banderas.some(function (b) { return BANDERAS_DURAS.indexOf(b) >= 0; }) || cuerpo === 'rojo')
+      return { fichas: null, permitido: false, version: 'C', motivo: 'Bandera dura: esto no tiene precio; hoy solo versión protectora C.' };
+    var base = PRECIOS[reto] != null ? PRECIOS[reto] : 0.5, extra = 0, motivos = [];
+    if (cuerpo === 'amarillo' && deseo === 'atacar' && base >= 1) { extra += 0.5; motivos.push('cuerpo amarillo + ganas de atacar: el reto es precisión, no dosis (+0,5)'); }
+    if (banderas.indexOf('sobregasto-ayer') >= 0) { extra += 0.5; motivos.push('sobregasto ayer (+0,5)'); }
+    if (banderas.indexOf('viaje-altura') >= 0 && base >= 1) { extra += 0.5; motivos.push('viaje/altura (+0,5)'); }
+    if (banderas.indexOf('firma-apagada') >= 0 && reto === 'firma') { extra += 0.5; motivos.push('firma anterior apagada: primero repetible (+0,5)'); }
+    return { fichas: base + extra, permitido: true, version: cuerpo === 'verde' ? 'A' : cuerpo === 'amarillo' ? 'B' : 'C',
+      motivo: motivos.length ? motivos.join('; ') : 'Precio base; tú eliges si lo pagas.' };
+  }
+  function presupuestoSemana(gastos) {
+    var total = (gastos || []).reduce(function (s, g) { return s + (typeof g === 'number' ? g : (g.fichas || 0)); }, 0);
+    return { fichasSemana: 3, gastado: total, saldo: 3 - total,
+      veredicto: total <= 3 ? 'Dentro de presupuesto: elegiste y pagaste.' :
+        'Sobregasto de ' + F.num(total - 3, 1) + ' fichas: permitido si fue elegido; se paga bajando la próxima semana o convirtiendo un reto en mantenimiento.' };
+  }
+  function firmaRepetible(reps, techo) {
+    techo = techo || TECHO_SUBUMBRAL;
+    if (!reps || reps.length < 2) return { estado: 'sin-datos', progresa: false, motivo: 'Sin reps medidas no invento ritmo de repetición ni lactato.' };
+    var primera = reps[0], ultima = reps[reps.length - 1];
+    var parejas = ultima <= primera + 3, techoOk = reps.every(function (r) { return r >= techo; });
+    if (!techoOk) return { estado: 'sobregasto', progresa: false, motivo: 'Bajo el techo: pasarse no suma; la próxima cuenta si sale entera y pareja.' };
+    if (!parejas) return { estado: 'apagada', progresa: false, motivo: 'Última rep más lenta que la primera +3 s/km: no cuenta para progresar.' };
+    return { estado: 'repetible', progresa: true, motivo: 'Pareja y bajo techo: cuenta. Progresión 3→4→5 tras 2–3 repetibles; verde no compra rep extra.' };
+  }
+  function versionesDia(dia) {
+    var t = tipoDiaMarco(dia);
+    if (t === 'aventura') return { A:'Ruta completa elegida, seguridad sin drops y reserva al volver (1 ficha si grande).',
+      B:'Ruta corta o con bailout TRAX/Uber (0,5 ficha).', C:'Racha mínima y guardar la bici (0 fichas).' };
+    if (t === 'mantenimiento') return { A:'Racha fácil completa 1,6–2,5 km, techo 6:30 (0 fichas).',
+      B:'Racha corta fácil (0 fichas).', C:'Mínimo caminando o descanso si hay bandera dura.' };
+    return { A:'Sesión completa como escrita; en firma, reto de ejecución pareja, nunca rep extra (1 ficha).',
+      B:'Versión sólida recortada sin romper techos (0,5 ficha).', C:'Fácil/racha mínima; la calidad se mueve, no se persigue.' };
+  }
+
   function contextoDia(a, D, f, dia) {
     var acts = D.acts.filter(function (x) { return x.fechaISO === a.fechaISO && !x.anomalia; })
       .slice().sort(function (x, y) { return (x.hora || 0) - (y.hora || 0); });
@@ -212,7 +261,7 @@
       else if (c === 'fuerza' && antes && calidad && (principal.hora - x.hora) < 6)
         inter.push('Fuerza a menos de 6 h de la calidad: si fue pierna pesada, compite con las series; tren superior/core, sin problema.');
       else if (c === 'caminar' && !antes && esSuave(x, f))
-        inter.push('La caminata posterior suave es descarga, no deuda: suma movimiento sin impacto y no se descuenta de nada.');
+        inter.push('La caminata posterior suave es descarga, no sobregasto: suma movimiento sin impacto y no se descuenta de nada.');
     });
     var resumen = acts.length > 1
       ? 'Día completo (' + acts.length + ' actividades): ' + Object.keys(cats).map(function (c) {
@@ -231,11 +280,11 @@
     var cortoRun = dia && dia.km >= 2 && catPrincipal === 'correr' && kmRun > 0 && kmRun < dia.km * 0.6;
     var sinPrincipal = !!(dia && /^(Q|H|S|L|R|E|D|C|T|B|F)$/.test(tipo || '') && !cats[tipo === 'B' ? 'bici' : tipo === 'F' ? 'fuerza' : 'correr']);
     var extraDuro = acts.some(function (x) { return roles[x.id] === 'carga'; });
-    if (extraDuro && calidad) deudaDia.push('La carga adicional dura en día de calidad se descuenta del próximo fácil o largo, sin recuperar nada.');
+    if (extraDuro && calidad) deudaDia.push('La carga adicional dura en día de calidad se paga bajando el próximo reto a B/C y protegiendo la calidad 48 h, sin recuperar nada.');
     var veredictoDia = null;
     if (acts.length > 1) {
       if (sinPrincipal) veredictoDia = 'Día de movimiento sin la sesión principal escrita: lo hecho suma, pero el plan de hoy no se cumplió y no se recupera mañana.';
-      else if (excesoRun) veredictoDia = 'Día con más carrera de la escrita (' + F.num(kmRun, 1) + ' km): la dosis manda sobre las ganas, y el exceso es deuda de carga.';
+      else if (excesoRun) veredictoDia = 'Día con más carrera de la escrita (' + F.num(kmRun, 1) + ' km): la dosis manda sobre las ganas, y el exceso es sobregasto: se paga bajando el próximo reto, no castigando.';
       else if (cortoRun) veredictoDia = 'Día corto frente al plan (' + F.num(kmRun, 1) + ' km de carrera): si fue señal del cuerpo, bien; la dosis no se persigue mañana.';
       else if (extraDuro && calidad) veredictoDia = 'Calidad hecha, pero el día llevó carga dura extra: el conjunto cansa más de lo que el plan pedía.';
       else if (extraDuro) veredictoDia = 'Día completo con una segunda carga dura: válido si era buscado, y mañana toca suave de verdad.';
@@ -286,7 +335,7 @@
         mal: ['Lo registrado no es fiable (' + a.anomalia + '), así que ritmo, distancia o FC pueden mentir.'],
         mejorar: ['Espera a que el GPS fije señal antes de arrancar (30 s quieto) o graba con el reloj en vez del móvil.',
           'Si la sesión fue real, anota en el nombre qué hiciste: la bitácora vale más que un número roto.'],
-        deuda: []
+        presupuesto: [], deuda: []
       };
     }
 
@@ -304,7 +353,7 @@
         mal.push('Te pasaste de volumen: ' + F.num(kmRunDia, 1) + ' km frente a ' + F.num(dia.km, 1) +
           ' km previstos (' + pctTxt(100 * (kmRunDia - dia.km) / dia.km) + '). En un día ' +
           (calidad ? 'de calidad eso mezcla dos sesiones en una' : 'fácil eso roba piernas al día que importa') + '.');
-        deuda.push(F.num(kmRunDia - dia.km, 1) + ' km de más se descuentan del próximo fácil o largo, sin recuperar nada.');
+        deuda.push(F.num(kmRunDia - dia.km, 1) + ' km de más: sobregasto elegido o deriva; el próximo fácil/largo baja de precio (versión B/C), sin recuperar nada.');
         mejorar.push('Pon un techo de volumen antes de salir: el plan dice ' + F.num(dia.km, 1) + ' km y ahí se acaba, aunque te sientas bien.');
       } else if (esPrincipal && ctx.cortoRun) {
         mal.push('Te quedaste corto: ' + F.num(kmRunDia, 1) + ' km de los ' + F.num(dia.km, 1) + ' km previstos. Si fue por una señal del cuerpo, bien hecho; si fue por el reloj, la sesión no dio su dosis.');
@@ -314,7 +363,7 @@
       if (facil && a.paceSpk) {
         if (a.paceSpk < TECHO_FACIL) {
           mal.push('El fácil no fue fácil: ' + ritmo(a.paceSpk) + ' de media, por debajo del techo de 6:30/km. El techo no es un objetivo, y este es justo el error que apagó la calidad del 16 dic.');
-          deuda.push('Fácil sobre el techo = deuda de carga: mañana más suave, sin castigo.');
+          deuda.push('Fácil sobre el techo = sobregasto no elegido (deriva, no reto): mañana versión B/C, sin castigo.');
           mejorar.push('Sal con la alarma de ritmo en 6:30/km o corre por conversación: frases completas o vas rápido.');
         } else if (a.paceSpk < 405) {
           bien.push('Respetaste el techo fácil de 6:30/km (' + ritmo(a.paceSpk) + '), aunque cerca del borde: el fácil de verdad vive en 6:45–7:30/km.');
@@ -326,7 +375,7 @@
       if (largo && a.paceSpk) {
         if (a.paceSpk < TECHO_LARGO && !(pp.paceMin && a.paceSpk >= pp.paceMin - 5)) {
           mal.push('El largo salió rápido: ' + ritmo(a.paceSpk) + ' frente al techo de 6:40/km. El largo construye resistencia, no es un segundo día de calidad.');
-          deuda.push('Largo rápido = deuda: el próximo fácil, más corto o más lento.');
+          deuda.push('Largo rápido = sobregasto: el próximo fácil, más corto o más lento.');
           mejorar.push('En el largo manda la conversación de principio a fin; si quieres ritmo, que sea sólo los últimos 10 min y si el plan lo dice.');
         } else bien.push('Largo a ritmo honesto (' + ritmo(a.paceSpk) + '): resistencia sin convertirlo en calidad encubierta.');
         if (a.min > 75) mejorar.push('Pasó de 75 min: agua y 30–60 g/h de carbohidrato desde temprano, no cuando ya tienes hambre.');
@@ -355,7 +404,7 @@
       if (p1 && p2 && !(a.paceSpk && p1 > a.paceSpk + 45)) { // calentamiento/pausas en los primeros km distorsionan las mitades
         if (p2 <= p1 - 8) bien.push('Progresión negativa: ' + ritmo(p1) + ' en la primera mitad y ' + ritmo(p2) + ' en la segunda. Control de principio a fin.');
         else if (p2 >= p1 + 15) {
-          mal.push('Te apagaste en la segunda mitad: ' + ritmo(p1) + ' → ' + ritmo(p2) + '. Casi siempre es salir 10–15 s/km demasiado alegre o llegar con deuda.');
+          mal.push('Te apagaste en la segunda mitad: ' + ritmo(p1) + ' → ' + ritmo(p2) + '. Casi siempre es salir 10–15 s/km demasiado alegre o llegar con sobregasto previo.');
           mejorar.push('Primeros 2 km 10–15 s/km más suaves de lo que pide el cuerpo: el cierre se compra al principio.');
         } else if (sp.length >= 4) bien.push('Ritmo parejo entre mitades (' + ritmo(p1) + ' → ' + ritmo(p2) + '): ejecución limpia.');
       }
@@ -392,9 +441,10 @@
           bien.push('Dosis de bici cumplida: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos.');
         else if (minBiciDia > dia.minBici * 1.35) {
           mal.push('Bici de más: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos. La bici también cansa las piernas que corren mañana.');
-          deuda.push('El exceso de bici se descuenta del próximo fácil: no se recupera la calidad con piernas prestadas.');
+          deuda.push('Bici grande = aventura cobrada en fichas: si fue elegida, se paga protegiendo la próxima calidad 48 h; no se recupera calidad con piernas prestadas.');
         }
       }
+      if (tipoDiaMarco(dia) === 'aventura') bien.push('Día de aventura elegido: se juzga por objetivo, exploración, seguridad sin drops, reserva al volver y disfrute; el gasto se cobra en fichas, no como deuda.');
       if (zfc === 'Z1' && a.min >= 45) bien.push('Fondo en Z1 (' + F.num(a.min, 0) + ' min, FC media ' + F.num(a.hr, 0) + ' lpm): base aeróbica sin robarle nada a la carrera.');
       if (zfc === 'Z3' && tipo === 'B') mal.push('Era fondo Z2 y la FC media (' + F.num(a.hr, 0) + ' lpm) cayó en Z3: la bici suave que se calienta es una calidad que nadie planificó.');
       if (a.elev >= 300) bien.push('Subida de verdad: +' + F.num(a.elev, 0) + ' m. Piernas de montaña sin impacto.');
@@ -429,7 +479,7 @@
     }
     if (!esRun(a) && !esBici(a) && a.grupo !== 'fuerza' && categoria(a) !== 'caminar') {
       if (a.min >= 20) bien.push(F.num(a.min, 0) + ' min de movimiento que suma sin impacto: en una racha larga, esto también es entrenar.');
-      if (zfc === 'Z1' && a.hr) bien.push('Intensidad suave de verdad (FC media ' + F.num(a.hr, 0) + ' lpm, Z1): descarga, no deuda.');
+      if (zfc === 'Z1' && a.hr) bien.push('Intensidad suave de verdad (FC media ' + F.num(a.hr, 0) + ' lpm, Z1): descarga, no sobregasto.');
       if (zfc === 'Z3' && a.hr) mal.push('FC media en Z3 (' + F.num(a.hr, 0) + ' lpm): si era descarga, no descargó.');
       mejorar.push('Lo complementario funciona si es regular y suave: misma hora, misma dosis, sin convertirlo en otra sesión dura.');
     }
@@ -438,11 +488,11 @@
     if (semaforo === 'verde' && esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
       mal.push('Marcaste verde y aun así rompiste el techo fácil: verde autoriza un extra de dosis, no de ritmo. Extra no ganado — el próximo día parecido entra en amarillo por defecto.');
     else if (esPrincipal && semaforo === 'verde' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
-      mal.push('Día verde, pero el extra era UN ítem del menú, no pasarse de volumen sin techo: eso es deuda de carga, no autorregulación.');
+      mal.push('Día verde, pero el extra era UN ítem del menú, no pasarse de volumen sin techo: eso es sobregasto: válido si lo elegiste sabiendo el precio; si no, fue deriva.');
     else if (semaforo === 'rojo' && dia && /^(Q|H|S|T|L)$/.test(tipo || '') && a.min >= 20)
       mal.push('Marcaste rojo y la sesión clave salió igual: rojo es mínimo de racha o descanso, no se negocia. Si el cuerpo respondió, anótalo — pero la calibración se hace con datos, no apostando.');
     else if (esPrincipal && semaforo === 'amarillo' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
-      mejorar.push('Era día amarillo (plan tal cual) y hubo extra de volumen: si te sentías verde, márcalo en la mañana y usa el menú; el extra sin marcar es deuda.');
+      mejorar.push('Era día amarillo (plan tal cual) y hubo extra de volumen: si te sentías verde, márcalo en la mañana y usa el menú; el extra sin marcar es gasto sin precio acordado.');
 
     /* contexto: mañana importa */
     if (manana && /^(Q|H|S|L)$/.test(manana.tipo || '') && mal.length)
@@ -468,7 +518,7 @@
     else if (esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
       veredicto = 'El fácil se corrió como si fuera otra cosa, y eso se paga en la próxima calidad.';
     else if (dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
-      veredicto = 'Buena sesión, dosis equivocada: hiciste más de lo que el plan pedía y eso genera deuda.';
+      veredicto = 'Buena sesión, dosis equivocada: hiciste más de lo que el plan pedía y eso genera sobregasto.';
     else if (calidad && p1 && p2 && p2 >= p1 + 15)
       veredicto = 'La calidad se apagó en la segunda mitad: el limitante fue la ejecución, no la forma.';
     else if (!mal.length || /^Nada que reprochar/.test(mal[0]))
@@ -479,7 +529,7 @@
     else
       veredicto = 'Sesión hecha, con tarea clara para la próxima: los datos ya dicen dónde apretar y dónde aflojar.';
 
-    return { dia: dia, tipoNom: tipoNom, pp: pp, bien: bien, mal: mal, mejorar: mejorar, deuda: deuda, veredicto: veredicto, kmRunDia: kmRunDia, minBiciDia: minBiciDia, ctx: ctx };
+    return { dia: dia, tipoNom: tipoNom, pp: pp, bien: bien, mal: mal, mejorar: mejorar, presupuesto: deuda, deuda: deuda, marco: { tipoDia: tipoDiaMarco(dia), versiones: versionesDia(dia) }, veredicto: veredicto, kmRunDia: kmRunDia, minBiciDia: minBiciDia, ctx: ctx };
   }
 
   /* ---------- versión estricta (contrafactual, con estimaciones etiquetadas) ---------- */
@@ -515,7 +565,7 @@
       } else {
         km = a.km; min = km * FACIL_MEDIO / 60;
         bloques.push({ nom: 'Versión del marco (sin plan escrito)', min: min, km: km, det: 'misma distancia a ritmo fácil honesto, techo 6:30/km' });
-        ritmoTxt = '6:45–7:30/km'; esfuerzo = 'Z1, sin deuda para mañana';
+        ritmoTxt = '6:45–7:30/km'; esfuerzo = 'Z1, sin sobregasto para mañana';
       }
       if (bloques.length && km == null) {
         km = bloques.reduce(function (s, b) { return s + b.km; }, 0);
@@ -535,7 +585,7 @@
     } else {
       min = a.min;
       bloques.push({ nom: 'Igual, pero suave', min: min, km: a.km >= 0.3 ? a.km : null, det: 'Z1 de principio a fin' });
-      ritmoTxt = 'Z1'; esfuerzo = 'descarga, no deuda';
+      ritmoTxt = 'Z1'; esfuerzo = 'descarga, no sobregasto';
     }
     return { bloques: bloques, km: km, min: min, ritmoTxt: ritmoTxt, esfuerzo: esfuerzo };
   }
@@ -583,7 +633,7 @@
 
     var planTxt = dia
       ? (an.tipoNom ? an.tipoNom + '. ' : '') + String(dia.sesion || 'Sin descripción.')
-      : 'Sin plan escrito para este día: el análisis sale de tus zonas, tus splits y el marco (techos y deuda de carga), no de una sesión programada.';
+      : 'Sin plan escrito para este día: el análisis sale de tus zonas, tus splits y el marco (techos y presupuesto de fichas), no de una sesión programada.';
     var planMeta = dia
       ? [dia.km >= 1 ? F.num(dia.km, 1) + ' km previstos' : null,
          dia.minBici ? dia.minBici + ' min de bici previstos' : null].filter(Boolean).join(' · ')
@@ -612,7 +662,7 @@
         }).join('') + '</ol>'
       : '';
     var deudaHtml = an.deuda.length
-      ? '<p class="coach-deuda"><b>Deuda de carga:</b> ' + esc(an.deuda.join(' ')) + '</p>' : '';
+      ? '<p class="coach-deuda"><b>Presupuesto:</b> ' + esc(an.deuda.join(' ')) + '</p>' : '';
 
     var estrictaVoz = est.bloques.length
       ? 'Al pie de la letra habría sido: ' + est.bloques.map(function (b) {
@@ -782,5 +832,5 @@
     });
   }
 
-  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta } };
+  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS } };
 })(this);

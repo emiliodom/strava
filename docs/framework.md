@@ -131,7 +131,7 @@ sí copiamos no es su carga (10–15 años de base, genética, dormir 10 h, fisi
 oficina), es su precisión: **entrenar exacto cada día**. Emilio tiene durabilidad probada
 (racha día 346/365 el 17 dic), así que los frenos de este marco no se quitan: se
 **autorregulan**. Ningún techo cambia (fácil 6:30/km, sub-umbral 5:20/km, pasarse =
-deuda de carga, fuerza 2× pesada simple, largo +10 % sobre el mayor de 30 días, racha
+sobregasto de presupuesto, fuerza 2× pesada simple, largo +10 % sobre el mayor de 30 días, racha
 suave con salida al 365). Lo que cambia es quién decide la dosis del día: el cuerpo de
 esa mañana, con reglas escritas antes de salir.
 
@@ -200,4 +200,56 @@ existe: verde con techo roto = extra no ganado.
 
 ## Coaching por actividad
 
-La sección «Tu coach» de Sesión del día aplica este marco actividad a actividad (techos, deuda de carga, versión al pie de la letra). Reglas de generación, avatar y voz: ver `docs/coaching.md`.
+La sección «Tu coach» de Sesión del día aplica este marco actividad a actividad (techos, sobregasto de presupuesto, versión al pie de la letra). Reglas de generación, avatar y voz: ver `docs/coaching.md`.
+
+## 12. Framework A: coach pone precio, yo elijo reto (decidido por Emilio, 2026-12-20)
+
+Emilio eligió la opción A tras el reanálisis de todo 2026: su motor es volumen bajo en
+intensidad + consistencia diaria; su modo de fallo probado no es la dosis total, es el
+**impacto de carrera que salta** y la **intensidad no planificada junto a la calidad**.
+Por eso el coach ya no prohíbe por umbrales genéricos: **pone precio en fichas y Emilio
+elige el reto**. Esfuerzo máximo = máximo que puedes repetir, absorber y volver a atacar.
+
+### Tipos de día y versiones
+Cada mañana se declara **Entrenamiento / Aventura / Mantenimiento** junto al semáforo
+cuerpo × ganas (Atacar/Ejecutar/Explorar/Proteger). Se juzga contra la intención
+declarada; una re-etiqueta retroactiva por semana. La carga siempre se cobra: la etiqueta
+cambia el veredicto, no la fisiología. Cada día ofrece **A reto / B sólida / C protectora**.
+Aventura se juzga por objetivo, exploración, seguridad sin drops, reserva al volver,
+disfrute y costo justificado.
+
+### Presupuesto: 3 fichas/semana
+Firma/calidad/largo/aventura grande = **1**; aventura media, fuerza pesada o complicación
+menor = **0,5**; fácil/mantenimiento = 0. Sobregasto permitido si fue elegido sabiendo el
+precio; saldo negativo se paga bajando la próxima semana o convirtiendo un reto en
+mantenimiento, elección de Emilio al gastar. Recarga: fácil bajo techo, sueño, fuerza.
+Vocabulario: **deuda → sobregasto/presupuesto**, techo → zona que hace la sesión repetible,
+descanso → recarga, te pasaste → elegiste versión grande, cuesta X.
+
+### Guardarraíles que sí mandan
+- Sin tope genérico a bici Z1 ni a bici back-to-back; manda la respuesta 48 h
+  (semáforo + ritmo fácil/EF). Esfuerzo ≥250 en bici → calidad a 48–72 h si verde;
+  ≥500 o ≥7 h → 3–5 días suprimidos, sin calidad dentro.
+- Impacto de carrera racionado: largo ≥12–15 km o 2 días ≥20 km corriendo → 2–3 días
+  cortos; largo +10 % se mantiene (exposición baja, costo probado 6 sep).
+- Fácil 6:30 es mediana objetivo y regla de colocación: nada rápido 48 h antes/después
+  de calidad. Sub-umbral por temperatura, techo 5:20, se gana por parejas.
+- Fuerza 2×/semana protegida y registrada; semana sin 2× no puntúa verde global.
+
+### Sesión firma: repetibilidad, no heroísmo
+N×6 plan-anchored, hoy 3×6 → 4 → 5 tras 2–3 sesiones **repetibles** (última rep ≤
+primera +3 s/km, bajo techo, veredicto provisional 48 h). Verde no compra rep extra.
+Sin estimación de lactato desde FC/ritmo; sin dobles. Rep pace no se inventa desde
+splits por km. «No se desbloquea por aguantar. Se desbloquea por repetir parejo.»
+
+### Banderas duras (lista completa, absolutas)
+Dolor >3/10 agudo o que altera zancada, pecho/mareo/falta de aire, fiebre bajo el cuello,
+calidad que se apaga 2×, fácil rápido con RPE subiendo, sueño roto 2 noches, agujetas
+>48 h, pulso reposo elevado, presupuesto negativo 2 semanas. Todo lo demás: elección de
+Emilio con precio mostrado. Amarillo+Atacar → complicación barata ruta/técnica;
+Rojo+Atacar → aventura caminando/foto/movilidad, nunca intensidad.
+
+### Utah aplicado
+20 dic: tempo reemplazado por aventura (racha día 349 + Oval/Lodestone XC/canal), 1 ficha,
+no deuda. 21 dic: mantenimiento, suelo de racha 1,6–2,5 km fácil, 0 fichas, verde no
+reabre extra; prioridades Mason/Vox/Nathan/nieve.
