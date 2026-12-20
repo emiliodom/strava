@@ -50,7 +50,7 @@
           '<br><b>Plan del calendario:</b> ' + esc((cp.plan && cp.plan.length ? cp.plan.join(' · ') : H.resumenTxt || 'descanso activo')) +
           (cp.hechos && cp.hechos.length ? '<br><b>✓ Cumplido:</b> ' + esc(cp.hechos.join(' · ')) : '') +
           (cp.extras && cp.extras.length ? '<br><b>Extra al plan:</b> ' + esc(cp.extras.join(' · ')) : '') +
-          (cp.exceso && cp.exceso.length ? '<br><b>↪ Deuda de carga:</b> ' + esc(cp.exceso.join(' · ')) + ' — no castiga hoy; se paga recortando el próximo fácil/largo.' : '') +
+          (cp.exceso && cp.exceso.length ? '<br><b>↪ Sobregasto:</b> ' + esc(cp.exceso.join(' · ')) + ' — no castiga hoy; se paga recortando el próximo fácil/largo.' : '') +
           (pendM.length ? '<br><b>Falta / sin registro en Strava:</b> ' + esc(pendM.join(' · ')) : ''),
           H.hecho === '✓' ? 'ok' : 'warn')
         : '';
@@ -264,7 +264,7 @@
       (H.racha ? "<span class='hero-chip'>Racha suave día " + H.racha.dia + '/365' + (H.racha.faltan ? ' · faltan ' + H.racha.faltan + ' · caminando vale, si duele termina' : ' · meta ✓ · regla retirada') + '</span>' : '') +
       (H.techo ? "<span class='hero-chip'>Techo " + esc(H.techo) + '/km · no objetivo</span>' : '') +
       (H.generado ? "<span class='hero-chip'>Datos " + esc(H.generado) + '</span>' : '') + '</div>' +
-      (H.viaje && H.viaje.length ? "<p class='hero-clima'><b>Utah 18–22 dic:</b> " + H.viaje.map(function (v) { return esc(App.hoy.fecha(v.fecha)) + ' ' + esc(v.tipo); }).join(' · ') + ' · milla mínima en días de viaje, tempo por esfuerzo</p>' : '') +
+      (H.viaje && H.viaje.length ? "<p class='hero-clima'><b>Utah 18–22 dic:</b> " + H.viaje.map(function (v) { return esc(App.hoy.fecha(v.fecha)) + ' ' + esc(v.tipo); }).join(' · ') + ' · aventura 20 dic, suelo de racha 21 dic</p>' : '') +
       "<p class='hero-k'>" + (pausa ? 'Hasta nuevo aviso' : saltadoHoy ? 'Hoy' : hecho === '✓' ? 'Hoy · hecho' : hecho ? 'Hoy · en curso' : 'Hoy toca') + '</p>' +
       "<h2 class='hero-t'>" + (pausa ? 'Pausa' : saltadoHoy ? 'Sesión saltada' : hecho ? esc(H.realHoy) : H.hoyDia ? esc(H.resumenTxt || 'Descanso activo') : 'Sin sesión') + '</h2>' +
       (/^<(dl|div)/.test(heroSub) ? heroSub : "<p class='hero-s'>" + heroSub + '</p>') +

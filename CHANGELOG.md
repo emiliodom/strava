@@ -1,3 +1,6 @@
+## v0.59.2 — 2026-12-20
+- Replan gate Framework A: aventura/mantenimiento no se reprograma ni se cobra dos veces; resumen Utah sin tempo.
+
 ## v0.59.1 — 2026-12-20
 ### Metas por escalones
 - Correr: resistencia → trail Retalhuleu → velocidad. Bici: escalada, equilibrio MTB/piedras sin saltos, century mental 50→60→70→85→100 km por checkpoints.

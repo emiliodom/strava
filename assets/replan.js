@@ -113,6 +113,10 @@
       L.forEach(function (d, k) { if (d.fecha === f) i = k; });
       if (i < 0) return;
       var d = L[i], real = d.real || {}, sinCalidad = saltos[f] === 2;
+      if (/aventura|mantenimiento|suelo de racha/i.test(d.sesion || '')) {
+        nota(f, 'ok', 'Framework A: aventura/mantenimiento no se reprograma ni se cobra dos veces; el precio ya fue elegido.');
+        return;
+      }
       var kmPlan = d.km || 0, biciPlan = d.minBici || 0, sesion = d.sesion || '', tipo = d.tipo;
       if (saltos[f] === 3) {   // calidad parcial: hubo esfuerzo real, se anota y no se reprograma
         d.parcial = true;
