@@ -253,3 +253,64 @@ Rojo+Atacar → aventura caminando/foto/movilidad, nunca intensidad.
 20 dic: tempo reemplazado por aventura (racha día 349 + Oval/Lodestone XC/canal), 1 ficha,
 no deuda. 21 dic: mantenimiento, suelo de racha 1,6–2,5 km fácil, 0 fichas, verde no
 reabre extra; prioridades Mason/Vox/Nathan/nieve.
+
+## 13. Metas de Emilio: superar límites por escalones (2026-12-20)
+
+Orden declarado por Emilio. **Correr: 1) resistencia, 2) trail running en Retalhuleu,
+3) velocidad.** Bici: **subir mejor, equilibrio MTB/piedras sin saltos ni drops, y
+resistencia tipo century** — hoy la cabeza para cerca de 50 km aunque el cuerpo puede.
+Ninguna meta se ataca con un salto imposible: cada límite se supera por escalón repetible,
+con precio en fichas y respuesta 48 h. Si un escalón sale dos veces parejo, sube; si se
+apaga, se repite el mismo escalón, no se castiga.
+
+### Bici — escalada
+- Escalón: +10 % de desnivel o +5 min de subida continua por salida, cadencia ágil,
+  sentado/de pie alternado, nunca sprint de cima. Precio: complicación menor 0,5 ficha;
+  salida grande de montaña 1 ficha.
+- Fuerza que lo sostiene: sentadilla/búlgara, peso muerto rumano, gemelo, core anti-rotación
+  2×/semana RPE 7–8,5, separada 6 h de la firma.
+- Prueba: misma subida repetida; mejora = más desnivel a igual FC/RPE o igual desnivel
+  con piernas para correr fácil al día siguiente.
+
+### MTB — equilibrio y piedras, sin saltos
+- Línea dura permanente: **sin drops, sin saltos, sin features técnicas**. Caminar una
+  piedra es ejecución correcta, no fallo.
+- Escalón técnico: primero equilibrio lento y mirada lejos en verde; luego piedras bajas
+  rodables a velocidad de caminar; luego enlazar 3–5 obstáculos sin pie. Un obstáculo nuevo
+  por sesión, con salida caminable siempre.
+- Fuerza: equilibrio unipodal, tobillo/gemelo, cadera, agarre y core; movilidad de cadera.
+- Precio: técnica 0,5 ficha; aventura MTB grande 1 ficha. Bandera: barro que se pega,
+  piedra mojada o cansancio que quita precisión = versión B/C.
+
+### Bici — resistencia y cabeza de century
+- El límite actual es mental cerca de 50 km, no fisiológico probado. Protocolo por
+  checkpoints: 50 → 60 → 70 → 85 → 100 km, un escalón cada 2–3 semanas si la respuesta
+  48 h es verde/amarilla normal. Nunca 50→100 de golpe.
+- Antes de salir: ruta con bailout escrito, comida 60 g/h desde el minuto 25, agua/sales,
+  hora de regreso y punto de decisión. En el checkpoint se decide con datos: FC/RPE,
+  comida ingerida, dolor, luz/clima. Parar por bandera dura es proteger; parar sólo por
+  aburrimiento se entrena quedándose 15 min más suave hasta el próximo checkpoint.
+- Frase de trabajo: «No tengo que terminar el century hoy; tengo que llegar al próximo
+  checkpoint comiendo». La cabeza se entrena por segmentos, igual que la firma por reps.
+- Precio: 60–70 km = aventura media 0,5–1 ficha según desnivel; 85–100 km = 1 ficha y
+  calidad protegida 48–72 h después.
+
+### Correr — resistencia primero, trail Retalhuleu, velocidad tercera
+- Resistencia: largo +10 % máximo, de 10→16 km hacia Cobán; 2–3 días cortos tras largo
+  ≥12–15 km. Meta no es ritmo del largo, es terminar parejo y correr fácil 48 h después.
+- Trail Retalhuleu: empezar en senderos conocidos, cortos, con salida fácil y calor
+  controlado (temprano, agua, sombra); técnica = pasos cortos, mirada 3 m adelante,
+  bajar caminando lo técnico. Escalón: +10 % tiempo en trail, no distancia y desnivel a
+  la vez. Sin inventar rutas: cada ruta nueva entra primero como aventura B de reconocimiento.
+- Velocidad tercera: firma N×6 repetible manda; velocidad sin resistencia no se compra.
+  Si firma y largo compiten por fichas, gana resistencia en bloque Cobán.
+- Fuerza trail: gemelo excéntrico, tibial, glúteo medio, equilibrio unipodal y core;
+  2×/semana, nunca pierna pesada la víspera del largo/firma.
+
+### Secciones que necesita la app
+1. **Metas** en Hoy: orden correr/bici y escalón actual de cada meta.
+2. **Checkpoint mental** en aventura larga: próximo checkpoint, comida, bailout, decisión.
+3. **Técnica MTB** sin saltos: obstáculo del día, pie/no pie, caminable siempre.
+4. **Escalada**: desnivel repetible a igual FC/RPE.
+5. **Trail Retalhuleu**: rutas reconocidas primero, calor/agua/salida.
+6. **Fuerza integrada**: 2× que sostiene escalada, equilibrio y trail, registrada.

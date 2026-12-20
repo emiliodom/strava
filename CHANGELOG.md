@@ -1,3 +1,8 @@
+## v0.59.1 — 2026-12-20
+### Metas por escalones
+- Correr: resistencia → trail Retalhuleu → velocidad. Bici: escalada, equilibrio MTB/piedras sin saltos, century mental 50→60→70→85→100 km por checkpoints.
+- Fuerza integrada 2× para escalada/equilibrio/trail; secciones app necesarias documentadas en framework §13.
+
 ## v0.59.0 — 2026-12-20
 ### Framework A: coach pone precio, yo elijo reto
 - Emilio eligió la opción A tras reanálisis de todo 2026: tipos de día Entrenamiento/Aventura/Mantenimiento, versiones A/B/C, presupuesto 3 fichas/semana, sobregasto elegido permitido con precio, banderas duras absolutas.

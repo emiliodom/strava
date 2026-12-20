@@ -208,6 +208,22 @@
       B:'Versión sólida recortada sin romper techos (0,5 ficha).', C:'Fácil/racha mínima; la calidad se mueve, no se persigue.' };
   }
 
+
+  var METAS = {
+    correr: ['resistencia','trail Retalhuleu','velocidad'],
+    bici: ['escalada','equilibrio MTB/piedras sin saltos','resistencia century']
+  };
+  function escalonCentury(kmActual, respuesta48h) {
+    var escalones=[50,60,70,85,100];
+    if (respuesta48h==='rojo') return { km: kmActual, motivo:'Respuesta roja: repetir escalón, no subir.' };
+    var sig=escalones.filter(function(x){return x>kmActual;})[0]||100;
+    return { km: sig, motivo:'Próximo checkpoint '+sig+' km: comida 60 g/h, bailout escrito, decidir con datos no con aburrimiento.' };
+  }
+  function escalonTecnico(nivel) {
+    var pasos=['equilibrio lento mirada lejos','piedra baja rodable a paso caminar','enlazar 3-5 obstáculos sin pie'];
+    return { paso: pasos[Math.min(nivel||0,2)], regla:'Sin drops ni saltos; caminar la piedra es ejecución correcta.' };
+  }
+
   function contextoDia(a, D, f, dia) {
     var acts = D.acts.filter(function (x) { return x.fechaISO === a.fechaISO && !x.anomalia; })
       .slice().sort(function (x, y) { return (x.hora || 0) - (y.hora || 0); });
@@ -832,5 +848,5 @@
     });
   }
 
-  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS } };
+  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico } };
 })(this);

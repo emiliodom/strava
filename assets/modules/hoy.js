@@ -240,7 +240,7 @@
     }).join('');
     var tipoDia = /aventura/i.test((H.hoyDia&&H.hoyDia.sesion)||'') ? 'Aventura' : (!H.hoyDia || /^(R|D)$/.test(H.hoyDia.tipo||'')) ? 'Mantenimiento' : 'Entrenamiento';
     return "<section class='sem-card' aria-label='Semáforo de autorregulación de hoy'>" +
-      "<div class='sem-top'><h3>Coach pone precio. Tú eliges el reto.</h3><p>Tipo de día: <b>"+tipoDia+"</b> · Presupuesto semanal <b>3 fichas</b> · Versiones A reto / B sólida / C protectora. Cuerpo × ganas: las ganas no cambian el precio del cuerpo. Banderas duras (dolor que cambia zancada, agudo, fiebre, mareo, pecho) = solo C.</p></div>" +
+      "<div class='sem-top'><h3>Coach pone precio. Tú eliges el reto.</h3><p>Tipo de día: <b>"+tipoDia+"</b> · Presupuesto semanal <b>3 fichas</b> · Versiones A reto / B sólida / C protectora. Cuerpo × ganas: las ganas no cambian el precio del cuerpo. Banderas duras = solo C. Metas: correr resistencia → trail Retalhuleu → velocidad; bici escalada, equilibrio/piedras sin saltos, century por checkpoints 50→60→70→85→100.</p></div>" +
       "<div class='sem-btns' role='group' aria-label='Elige tu color de hoy'>" + btns + '</div>' +
       "<div class='sem-guia' aria-live='polite'>" + (guia
         ? '<b>' + esc(guia.titulo) + '</b><ul>' + guia.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'

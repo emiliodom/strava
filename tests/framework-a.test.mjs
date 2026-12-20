@@ -65,3 +65,11 @@ ok('sin lactato inventado',()=>{
   assert.match(T.firmaRepetible([325]).motivo,/ni lactato/);
 });
 console.log(n+' tests OK');
+ok('metas orden y escalones sin salto imposible',()=>{
+  assert.deepEqual(T.METAS.correr,['resistencia','trail Retalhuleu','velocidad']);
+  assert.equal(T.escalonCentury(50,'verde').km,60);
+  assert.equal(T.escalonCentury(70,'verde').km,85);
+  assert.equal(T.escalonCentury(50,'rojo').km,50);
+  assert.match(T.escalonTecnico(1).regla,/Sin drops ni saltos/);
+});
+console.log('metas OK');
