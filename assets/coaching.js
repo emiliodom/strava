@@ -1,4 +1,4 @@
-/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.61.0: relato humano, coach pone precio, yo elijo reto).
+/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.62.0: relato humano + audio natural por contenedor, coach pone precio, yo elijo reto).
    Primero reúne TODAS las actividades del día por categoría (correr, caminar, bici,
    fuerza, otros), identifica la sesión principal frente a apoyos/desplazamientos/
    carga adicional y juzga el plan una sola vez a nivel de día; cada tarjeta hereda
@@ -687,6 +687,18 @@
     return { historia: historia, lectura: lectura, precio: precio, siguiente: siguiente };
   }
 
+  function audioPara(a, an, seccion) {
+    if (a.fechaISO !== '2026-12-20' || !esBici(a) || !an.marco || an.marco.tipoDia !== 'aventura') return null;
+    return { martin: 'martin-' + seccion, lucia: 'lucia-' + seccion, pregenerado: true };
+  }
+  function cargarAudioCoach(cb) {
+    if (global.COACH_AUDIO_20261220) return cb(global.COACH_AUDIO_20261220);
+    var sc = document.createElement('script'); sc.src = 'assets/audio-coach.js?v=0.62.0';
+    sc.onload = function () { cb(global.COACH_AUDIO_20261220 || null); };
+    sc.onerror = function () { cb(null); };
+    document.head.appendChild(sc);
+  }
+
   /* ---------- render ---------- */
   var REG = {}, contador = 0;
   function lista(items) {
@@ -742,10 +754,10 @@
     var relato = narrar(a, an);
     REG[uid] = [
       { k: 'veredicto', titulo: 'Veredicto', texto: an.veredicto },
-      { k: 'historia', titulo: 'Historia', texto: relato.historia },
-      { k: 'lectura', titulo: 'Lectura', texto: relato.lectura },
-      { k: 'precio', titulo: 'Precio', texto: relato.precio },
-      { k: 'siguiente', titulo: 'Siguiente ruta', texto: relato.siguiente },
+      { k: 'historia', audio: audioPara(a, an, 'historia'), titulo: 'Historia', texto: relato.historia },
+      { k: 'lectura', audio: audioPara(a, an, 'lectura'), titulo: 'Lectura', texto: relato.lectura },
+      { k: 'precio', audio: audioPara(a, an, 'precio'), titulo: 'Precio', texto: relato.precio },
+      { k: 'siguiente', audio: audioPara(a, an, 'siguiente'), titulo: 'Siguiente ruta', texto: relato.siguiente },
       { k: 'plan', titulo: 'El plan', texto: 'El plan. ' + planTxt },
       { k: 'estricta', titulo: 'Al pie de la letra', texto: estrictaVoz }
     ];
@@ -777,10 +789,10 @@
       '</header>' +
       '<p class="coach-veredicto" data-coach-sec="veredicto">' + esc(an.veredicto) + '</p>' +
       '<div class="coach-relato">' +
-        '<div class="coach-bloque relato" data-coach-sec="historia"><h5>Historia</h5><p>' + esc(relato.historia) + '</p></div>' +
-        '<div class="coach-bloque relato" data-coach-sec="lectura"><h5>Lectura</h5><p>' + esc(relato.lectura) + '</p></div>' +
-        '<div class="coach-bloque relato" data-coach-sec="precio"><h5>Precio</h5><p>' + esc(relato.precio) + '</p></div>' +
-        '<div class="coach-bloque relato" data-coach-sec="siguiente"><h5>Siguiente ruta</h5><p>' + esc(relato.siguiente) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="historia"><h5>Historia <button type="button" class="coach-sec-play" data-coach-sec-play="historia" aria-label="Escuchar Historia">▶</button></h5><p>' + esc(relato.historia) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="lectura"><h5>Lectura <button type="button" class="coach-sec-play" data-coach-sec-play="lectura" aria-label="Escuchar Lectura">▶</button></h5><p>' + esc(relato.lectura) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="precio"><h5>Precio <button type="button" class="coach-sec-play" data-coach-sec-play="precio" aria-label="Escuchar Precio">▶</button></h5><p>' + esc(relato.precio) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="siguiente"><h5>Siguiente ruta <button type="button" class="coach-sec-play" data-coach-sec-play="siguiente" aria-label="Escuchar Siguiente ruta">▶</button></h5><p>' + esc(relato.siguiente) + '</p></div>' +
         '<div class="coach-bloque" data-coach-sec="plan"><h5>El plan escrito</h5><p>' + esc(planTxt) + '</p>' +
           (planMeta ? '<p class="coach-meta">' + esc(planMeta) + '</p>' : '') + '</div>' +
       '</div>' +
@@ -819,6 +831,7 @@
     App.$$('[data-coach-play]').forEach(function (b) { b.textContent = '▶ Escuchar'; });
   }
   function detener() {
+    if (hablando && hablando.audio) { hablando.audio.pause(); hablando.audio.src = ''; }
     if (global.speechSynthesis) global.speechSynthesis.cancel();
     hablando = null; limpiarResalte();
   }
@@ -828,6 +841,26 @@
     if (!secciones || !caja || i >= secciones.length) { detener(); return; }
     if (!secciones[i].texto) { hablarDesde(uid, i + 1); return; }
     var coach = coachActual();
+    if (secciones[i].audio) {
+      cargarAudioCoach(function (mapa) {
+        var src = mapa && mapa[secciones[i].audio[coach.id]];
+        if (!src) { secciones[i].audio = null; hablarDesde(uid, i); return; }
+        var au = new Audio(src); au.playbackRate = parseFloat(App.data.pref('coachRate', '1')) || 1;
+        hablando = { uid: uid, i: i, pausado: false, audio: au };
+        limpiarResalte(); caja.classList.add('hablando');
+        var secEl = caja.querySelector('[data-coach-sec="' + secciones[i].k + '"]');
+        if (secEl) secEl.classList.add('leyendo');
+        var nota2 = caja.querySelector('[data-coach-voz-nota]');
+        if (nota2) nota2.textContent = 'Audio natural pregenerado · voz sintética en español · ' + coach.voz;
+        var pausa2 = caja.querySelector('[data-coach-pausa]'), stop2 = caja.querySelector('[data-coach-stop]');
+        if (pausa2) { pausa2.hidden = false; pausa2.textContent = '⏸ Pausa'; }
+        if (stop2) stop2.hidden = false;
+        au.onended = function () { if (hablando && hablando.uid === uid && hablando.i === i) hablarDesde(uid, i + 1); };
+        au.onerror = function () { secciones[i].audio = null; hablarDesde(uid, i); };
+        au.play();
+      });
+      return;
+    }
     var u = new SpeechSynthesisUtterance(paraVoz(secciones[i].texto));
     var voz = elegirVoz(coach.id);
     if (voz) { u.voice = voz; u.lang = voz.lang; } else u.lang = 'es-ES';
@@ -886,9 +919,23 @@
         hablarDesde(caja.getAttribute('data-coach-uid'), 0);
       });
     });
+    App.$$('[data-coach-sec-play]', el).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var caja = b.closest('.coach-act'); if (!caja) return;
+        var uid = caja.getAttribute('data-coach-uid'), secs = REG[uid] || [];
+        var idx = secs.findIndex(function (x) { return x.k === b.getAttribute('data-coach-sec-play'); });
+        detener(); if (idx >= 0) hablarDesde(uid, idx);
+      });
+    });
     App.$$('[data-coach-pausa]', el).forEach(function (b) {
       b.addEventListener('click', function () {
-        if (!global.speechSynthesis || !hablando) return;
+        if (!hablando) return;
+        if (hablando.audio) {
+          if (hablando.pausado) { hablando.audio.play(); hablando.pausado = false; b.textContent = '⏸ Pausa'; }
+          else { hablando.audio.pause(); hablando.pausado = true; b.textContent = '▶ Seguir'; }
+          return;
+        }
+        if (!global.speechSynthesis) return;
         if (hablando.pausado) { global.speechSynthesis.resume(); hablando.pausado = false; b.textContent = '⏸ Pausa'; }
         else { global.speechSynthesis.pause(); hablando.pausado = true; b.textContent = '▶ Seguir'; }
       });
@@ -901,5 +948,5 @@
     });
   }
 
-  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, sueloCalidad: sueloCalidad, precioDesplazarCalidad: precioDesplazarCalidad, BANDERAS_DURAS: BANDERAS_DURAS, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico, narrar: narrar } };
+  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, sueloCalidad: sueloCalidad, precioDesplazarCalidad: precioDesplazarCalidad, BANDERAS_DURAS: BANDERAS_DURAS, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico, narrar: narrar, audioPara: audioPara } };
 })(this);

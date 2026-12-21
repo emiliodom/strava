@@ -1,3 +1,7 @@
+## v0.62.0 — 2026-12-20
+### Audio natural por contenedor
+- Audios pregenerados español MX Martín/Lucía para Historia/Lectura/Precio/Siguiente del 20 dic (Opus 20k mono, carga diferida `assets/audio-coach.js`), botón ▶ en cada contenedor, pausa/stop/velocidad; resto de días fallback TTS navegador por párrafos. Voces sintéticas, no humanas ni clonadas.
+
 ## v0.61.0 — 2026-12-20
 ### Corregido — coach humano, no inventario de bullets (auditoría tres agentes: ciencia/narrativa/UX)
 - Emilio: el coach del 20 dic era «super robótico», sin sustento de qué mejorar ni qué ruta seguir, puros bulletpoints. Ahora `narrar()` compone Historia / Lectura / Precio / Siguiente ruta en prosa, con selección de señales (no acumulación), cierre con decisión/pregunta y voz TTS en párrafos.

@@ -88,3 +88,14 @@ ok('relato sin FC no inventa',()=>{
   const r=App.coaching._test.narrar(acts[0],r0[0]); assert.match(Object.values(r).join(' '),/Sin FC|no se inventa pulso/);
 });
 console.log('relato OK');
+
+ok('audio contenedores Dec20',()=>{
+  const acts=[bike({grupo:'mtb',fechaISO:'2026-12-20',km:51.4,min:281,elapsed:437,hr:122,elev:590})];
+  PLAN={'2026-12-20':{tipo:'B',km:2.5,minBici:240,sesion:'AVENTURA UTAH Lodestone'}};
+  vm.runInContext(fs.readFileSync(root+'assets/coaching.js','utf8'),sandbox);
+  const an=App.coaching._test.analizar(acts[0],{acts},F);
+  assert.equal(App.coaching._test.audioPara(acts[0],an,'historia').martin,'martin-historia');
+  const html=App.coaching.seccion(acts[0],{acts},F);
+  assert.match(html,/data-coach-sec-play="historia"/); assert.match(html,/data-coach-sec-play="siguiente"/);
+});
+console.log('audio OK');

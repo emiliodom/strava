@@ -108,3 +108,5 @@ Coach pone precio en fichas (3/semana), Emilio elige A/B/C. Tipos Entrenamiento/
 
 ## Relato humano v0.61.0
 Historia/Lectura/Precio/Siguiente ruta en prosa; selección no acumulación; sin Z1 sin umbrales, sin vatios estimados como veredicto, sin dosis por minutos, sin carbos genéricos sin registro. Aventura se cierra con precio en fichas, firma protegida, prueba 48 h y pregunta humana.
+
+Audio v0.62: pregenerado solo Dec20 aventura; demás días TTS navegador. No afirmar voz humana.
