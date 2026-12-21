@@ -61,8 +61,12 @@ fi
 git pull --rebase --autostash origin main
 ( cd connector && npm run actualizar )   # sync.mjs + build.mjs --js
 # Feed del plan (plan.json/plan.ics) desde el registro bloqueado: determinista,
-# sólo cambia si cambia el plan. Si la aserción de texto bloqueado falla, no se publica.
-( cd connector && node plan-feed.mjs )
+# sólo cambia si cambia el plan. Si la aserción falla, se restaura el feed anterior
+# (nunca se publica texto negociable) y el sync de Strava sigue.
+if ! ( cd connector && node plan-feed.mjs ); then
+  echo "· plan-feed falló: se conserva el feed anterior"
+  git checkout -- plan.json plan.ics 2>/dev/null || rm -f plan.json plan.ics
+fi
 # Clima (Open-Meteo + NWS, gratis y sin clave). Si falla la red, no frena el sync de Strava.
 ( cd connector && node clima.mjs ) || echo "· clima no disponible esta vez"
 
@@ -87,7 +91,8 @@ elif [ -z "$(git status --porcelain -- datos.min.json data/clima.json plan.json 
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
 else
   MOTIVO=""
-  [ "$CAMBIO_STRAVA" -eq 0 ] && MOTIVO=" (solo clima)"
+  [ "$CAMBIO_STRAVA" -eq 0 ] && [ "$CAMBIO_PLAN" -eq 1 ] && MOTIVO=" (solo plan)"
+  [ "$CAMBIO_STRAVA" -eq 0 ] && [ "$CAMBIO_PLAN" -eq 0 ] && MOTIVO=" (solo clima)"
   git add datos.min.json data/clima.json plan.json plan.ics
   git commit -q -m "datos: sync automático $(date +%F' '%H:%M)"
   # el sync puede tardar y main avanzar entretanto: rebase antes de empujar

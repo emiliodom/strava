@@ -42,19 +42,19 @@
     var esIntenso = function (st) { return !!(st && (st.re >= 30 || st.elev >= 150 || st.hr >= 135)); };
     var out = { plan: [], hechos: [], faltan: [], faltanCom: [], extras: [], exceso: [], vtHecho: false };
     if (dia.km >= 1) {
-      var facR = esIntenso(r && r.run) ? 0.7 : 0.75;
+      var facR = (dia.bloqueada || dia.largoBloqueado) ? 1 : esIntenso(r && r.run) ? 0.7 : 0.75; // parcial bloqueada != cumplida
       var minKm = rangoMin(ses, /(\d+(?:[.,]\d+)?)\s*[–-]\s*\d+(?:[.,]\d+)?\s*km/i);
-      var metaKm = minKm ? Math.min(dia.km * facR, minKm * 0.9) : dia.km * facR;
+      var metaKm = (dia.bloqueada || dia.largoBloqueado) ? dia.km : minKm ? Math.min(dia.km * facR, minKm * 0.9) : dia.km * facR;
       var lblR = F.num(dia.km, 1) + ' km';
       out.plan.push(lblR + ' correr');
       if (r && r.kmRun + 1e-6 >= metaKm) out.hechos.push(F.num(r.kmRun, 1) + ' km correr');
-      else if (r && r.kmRun >= 0.5) out.faltan.push(F.num(Math.max(0.5, dia.km - r.kmRun), 1) + ' km por correr (llevas ' + F.num(r.kmRun, 1) + ')');
+      else if (r && r.kmRun >= 0.5) out.faltan.push(F.num(Math.max(0.5, dia.km - r.kmRun), 1) + ' km por correr (llevas ' + F.num(r.kmRun, 1) + ')' + ((dia.bloqueada||dia.largoBloqueado) ? ' — parcial, no cumplida' : ''));
       else out.faltan.push(lblR + ' correr');
     } else if (r && r.kmRun >= 0.5) {
       out.extras.push('+' + F.num(r.kmRun, 1) + ' km correr');
     }
     // Presupuesto (framework A v0.59.0): pasarse no castiga; es sobregasto con precio. Utah 20 dic aventura, exento por ritmo.
-    var exentoRitmo = dia.fecha === '2026-12-20' || /aventura/i.test(dia.sesion||'');
+    var exentoRitmo = !dia.bloqueada && (dia.fecha === '2026-12-20' || /aventura/i.test(dia.sesion||''));
     if (r && r.kmRun >= 2 && dia.km >= 1 && r.kmRun > Math.max(dia.km * 1.25, dia.km + 1))
       out.exceso.push('sobregasto: ' + F.num(r.kmRun - dia.km, 1) + ' km de más (' + F.num(r.kmRun, 1) + ' vs ' + F.num(dia.km, 1) + ' previstos) — se paga con menos aventura/extras futuros; la calidad bloqueada no se toca');
     if (!exentoRitmo && r && r.kmRun >= 2 && r.minRun > 0 && /^(R|E|D)$/.test(dia.tipo || '')) {

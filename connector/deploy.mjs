@@ -21,7 +21,8 @@ if (!BUCKET) {
 }
 
 /* Lista blanca: todo lo demas se queda en tu disco. */
-const ARCHIVOS = ['index.html', fs.existsSync(path.join(RAIZ, 'datos.min.json')) ? 'datos.min.json' : 'ano2026_datos.min.json'];
+const ARCHIVOS = ['index.html', fs.existsSync(path.join(RAIZ, 'datos.min.json')) ? 'datos.min.json' : 'ano2026_datos.min.json',
+  ...['plan.json', 'plan.ics'].filter(f => fs.existsSync(path.join(RAIZ, f)))];
 const CARPETAS = ['assets'];
 
 for (const f of ARCHIVOS) {

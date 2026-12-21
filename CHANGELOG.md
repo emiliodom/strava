@@ -1,3 +1,7 @@
+## v0.63.1 — 2026-12-21
+- Parcial en día bloqueado/largo ya no cuenta como cumplida en Hoy (meta 100 % de la dosis escrita, etiqueta «parcial, no cumplida»); aventura no exime ritmo en día bloqueado.
+- `actualizar.sh`: si la aserción del plan-feed falla se restaura el feed anterior y el sync de Strava sigue; motivo «solo plan». `deploy.mjs` incluye plan.json/plan.ics. Versión corregida en README/CLAUDE.md.
+
 ## v0.63.0 — 2026-12-21
 ### Calidad bloqueada: el semáforo ya no negocia (decisión de Emilio)
 - Registro canónico único `CALIDAD_BLOQUEADA` en `assets/ajuste.js` (21 dic 2026–14 mar 2027): Firma #1 29 dic 3×6, cuestas 7 ene 6×45 s, Firma #2 26 ene, Firma #3 2 feb, Firma #4 16 feb (4×6 si las dos anteriores repetibles, si no 3×6 misma fecha), test 10K 23 feb, Firma #5 2 mar 4×6, Firma #6 11 mar 4×6. Fecha/dosis/techo/UID inmutables; última pasada sobre los tres volúmenes degrada cualquier otra calidad de la ventana a fácil/aventura flexible (fuera HIIT/tempo/bici-calidad de plantillas, Charlotte, rutina de enero y MEDIO).
