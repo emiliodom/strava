@@ -312,7 +312,7 @@
     '2026-12-19': ['B', 1.6, 45, 'Utah, día 1 (West Jordan / Salt Lake City, ~1.300 m) · sin despertador tras la llegada · 12:00–15:00 (4–6 °C, viento flojo): bici compartida (GREENbike) 30–60 min por el centro en Z1, de paseo · la milla de la racha a la misma hora: la prueba de altura y frío, a ritmo de conversación y mirando cómo respiras · semáforo: verde = paseo Z1 un poco más largo, nunca intensidad la víspera del tempo; amarillo/rojo = milla mínima y a descansar · 18:00–22:00 fiesta de Navidad de la empresa', 'Primera prueba de altura: a 1.300 m el mismo ritmo cuesta algo más (el VO₂máx baja ≈ 6 % frente a Charlotte). Anota la sensación y la FC media de la milla para compararla con tus fáciles de Charlotte (~128–137). En la fiesta, agua entre copa y copa: alcohol + aire seco + altura deshidratan y empeoran el sueño, y mañana domingo es el tempo de Utah (hoy, fácil corto). La referencia de bici 1 pasa al 2 ene.'],
     '2026-12-20': ['B', 2.5, 240, 'AVENTURA UTAH · tempo reemplazado, no debido: racha fácil 1,6–2,5 km techo 6:30 + Oval exterior + Lodestone XC verde sin drops + canal/cementerio · precio: aventura grande 1 ficha flexible · viento SSE fuerte: sur contra viento, norte a favor; no vuelta oscura contra viento', 'Framework A (20 dic): aventura flexible elegida; la calidad bloqueada empieza el 29 dic y no se negocia. Hecho: racha día 349 + bici mixta sightseeing/XC; se juzga como aventura, no como deuda.'],
     '2026-12-21': ['R', 2, 0, 'MANTENIMIENTO · suelo de racha 1,6–2,5 km caminar/trotar 6:45–7:30/km, nunca más rápido que 6:30, plano y despejado · sin rectas, bici ni fuerza · nieve mañana, almuerzo Mason, tour Vox, cena Nathan, apertura Bonjou Founding · precio 0 fichas; sin extra', 'El reto de hoy es llegar fresco a Nathan, no correr. Sólo una bandera médica estrecha cancela; mínimo caminando si no duele.'],
-    '2026-12-22': ['R', 1.6, 0, 'Vuelta a Charlotte · vuelo a las 6:00 desde Salt Lake City (en pie hacia las 3:30) · al llegar por la tarde, la milla mínima o 2–3 km muy suaves antes de que anochezca (17:14) · nada más', 'Día de viaje y poco sueño tras Utah (ayer mantenimiento, sin calidad): agua en el vuelo y piernas en movimiento. Mañana vuelve el fácil de Charlotte.'],
+    '2026-12-22': ['R', 1.6, 0, 'Vuelta a Charlotte · Uber reservado 5:25 desde el Airbnb · vuelo AA 2066 a las 8:17 desde Salt Lake City a Dallas/Fort Worth, conexión AA 1121 y llegada a Charlotte 17:58 · al llegar por la noche, la milla mínima caminando/trotando en calle iluminada · nada más', 'Día de viaje tras Utah (ayer mantenimiento, sin calidad): agua en el vuelo y piernas en movimiento en la conexión. Mañana vuelve el fácil de Charlotte.'],
     '2027-01-09': ['B', 3, 90, 'Bici Z2 75–90 min sin referencia a tope (cancelada) + suelo racha · precio 0,5 ficha libre', 'Última semana en Charlotte (vuelta el 13 ene): proteger cuestas del 7 y largo del 10.'],
     '2027-01-04': ['R', 3, 0, 'R: trote 3 km fácil por la mañana · sin referencia de bici (cancelada el 2 ene: aventura media sin tope)', null],
     '2027-01-07': ['Q', 7, 0, 'Cuestas 6×45 s fuertes-relajadas, bajada caminando, dentro de fácil 7 km techo 6:30 · precio 1 ficha calidad · TT 5K cancelado: sin A en enero, el test fresco es el 10K del 23 feb', 'Calidad bloqueada de forma, no de marca: 6×45 s tal cual.'],
@@ -434,7 +434,7 @@
   }
 
   /* Viaje a West Jordan (Utah), confirmado: vuelo el viernes 18 dic a las 14:00 desde Charlotte (llega 22:00 a Salt Lake City) y vuelta el
-     martes 22 a las 6:00 de allá. Los días 19–21 van en hora de la montaña (MST); el 18 y el 22 son días de viaje con la milla en Charlotte.
+     martes 22 AA 2066 8:17 de allá (Uber 5:25, llegada Charlotte 17:58). Los días 19–21 van en hora de la montaña (MST); el 18 y el 22 son días de viaje con la milla en Charlotte.
      Las sesiones de esos días viven en AGENDA (aventura el domingo 20 (tempo reemplazado); suelo de racha el lunes 21); si falta una fila, queda la milla mínima. `bloques` alimenta
      el horario del día (horas locales de Utah). */
   var UTAH = {
@@ -658,8 +658,8 @@
         bl.push({ h0: 7.5, h1: 8.25, t: 'sesion', txt: 'La milla mínima (o 2–3 km suaves) antes de salir' }, { h0: 14, h1: 24, t: 'viaje', txt: 'Vuelo 14:00 · llega a Salt Lake City a las 22:00 de allá (24:00 de Charlotte)' });
         notas.push('Ropa de frío en el equipaje de mano y agua en el vuelo. Al llegar, a dormir: el sábado sin despertador.');
       } else if (UTAH.confirmado && f === UTAH.vuelta) {
-        titulo = 'Vuelta de Utah'; despertar = '5:30 (3:30 de Utah)';
-        bl.push({ h0: 8, h1: 15, t: 'viaje', txt: 'Vuelo 6:00 de Salt Lake City (8:00 de Charlotte) · llegada por la tarde' }, { h0: 16, h1: 17, t: 'sesion', txt: 'La milla mínima antes de que anochezca (17:14)' });
+        titulo = 'Vuelta de Utah'; despertar = '6:45 (4:45 de Utah)';
+        bl.push({ h0: 7.5, h1: 18, t: 'viaje', txt: 'Uber 5:25 de Utah · AA 2066 8:17 Salt Lake City → Dallas/Fort Worth · AA 1121 llegada Charlotte 17:58' }, { h0: 18.5, h1: 19.5, t: 'sesion', txt: 'La milla mínima por la noche, calle iluminada' });
         notas.push('Poco sueño tras el viaje: hoy sólo la milla. Mañana, el fácil de siempre.');
       } else if (f === VIAJE.ida) {
         titulo = 'Día de vuelo'; despertar = '4:00 (3:00 de Guatemala)';

@@ -1,3 +1,6 @@
+## v0.63.2 — 2026-12-21
+- Corregido texto stale del vuelo de vuelta Dec 22: AA 2066 8:17 Salt Lake City → Dallas/Fort Worth (Uber reservado 5:25), conexión AA 1121, llegada Charlotte 17:58; milla mínima nocturna en calle iluminada (aterriza tras el atardecer). Horario del día y feed plan.json/plan.ics regenerados. Registro de calidad bloqueada sin cambios.
+
 ## v0.63.1 — 2026-12-21
 - Parcial en día bloqueado/largo ya no cuenta como cumplida en Hoy (meta 100 % de la dosis escrita, etiqueta «parcial, no cumplida»); aventura no exime ritmo en día bloqueado.
 - `actualizar.sh`: si la aserción del plan-feed falla se restaura el feed anterior y el sync de Strava sigue; motivo «solo plan». `deploy.mjs` incluye plan.json/plan.ics. Versión corregida en README/CLAUDE.md.

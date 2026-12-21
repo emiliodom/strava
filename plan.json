@@ -28,8 +28,8 @@
    "fecha": "2026-12-22",
    "tipo": "R",
    "tipoDia": "mantenimiento",
-   "sesion": "Vuelta a Charlotte · vuelo a las 6:00 desde Salt Lake City (en pie hacia las 3:30) · al llegar por la tarde, la milla mínima o 2–3 km muy suaves antes de que anochezca (17:14) · nada más + V-taper 12 min (hombro posterior y postura; sin pesas: botellas, mochila o banda)",
-   "recordatorio": "Día de viaje y poco sueño tras Utah (ayer mantenimiento, sin calidad): agua en el vuelo y piernas en movimiento. Mañana vuelve el fácil de Charlotte.",
+   "sesion": "Vuelta a Charlotte · Uber reservado 5:25 desde el Airbnb · vuelo AA 2066 a las 8:17 desde Salt Lake City a Dallas/Fort Worth, conexión AA 1121 y llegada a Charlotte 17:58 · al llegar por la noche, la milla mínima caminando/trotando en calle iluminada · nada más + V-taper 12 min (hombro posterior y postura; sin pesas: botellas, mochila o banda)",
+   "recordatorio": "Día de viaje tras Utah (ayer mantenimiento, sin calidad): agua en el vuelo y piernas en movimiento en la conexión. Mañana vuelve el fácil de Charlotte.",
    "km": 1.6,
    "minBici": 0,
    "fuerza": null,
@@ -40,7 +40,7 @@
    "proteccionHoras": null,
    "uid": "plan-2026-12-22@strava-analyzer",
    "timezone": "America/New_York",
-   "inicioLocal": "16:00"
+   "inicioLocal": "18:30"
   },
   {
    "fecha": "2026-12-23",
