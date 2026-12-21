@@ -64,6 +64,27 @@ ok('sin principal',()=>{const r=run([walk({}),walk({hora:18})],{tipo:'Q',km:8,mi
 ok('exceso no culpa walk',()=>{const r=run([A({km:10,min:65}),walk({hora:19})],{tipo:'E',km:5,minBici:0,sesion:'Fácil 5'});assert.match(r[0].mal.join(' '),/volumen/);assert.ok(!r[1].mal.join(' ').includes('volumen'));});
 console.log(n+' tests OK');
 // extra: render + anomalía no contamina
-ok('render dia completo',()=>{const acts=[A({}),walk({hora:18})];PLAN={'2026-12-18':{tipo:'E',km:5,minBici:0,sesion:'Fácil'}};vm.runInContext(fs.readFileSync(root+'assets/coaching.js','utf8'),sandbox);const html=App.coaching.seccion(acts[1],{acts},F);assert.match(html,/El día completo/);assert.match(html,/apoyo suave/);});
+ok('render dia completo',()=>{const acts=[A({}),walk({hora:18})];PLAN={'2026-12-18':{tipo:'E',km:5,minBici:0,sesion:'Fácil'}};vm.runInContext(fs.readFileSync(root+'assets/coaching.js','utf8'),sandbox);const html=App.coaching.seccion(acts[1],{acts},F);assert.match(html,/Historia/);assert.match(html,/Lectura/);assert.match(html,/Precio/);assert.match(html,/Siguiente ruta/);assert.ok(!html.includes('coach-l'),'sin bullets');assert.ok(!/Lo que salió bien/.test(html));});
 ok('anomalia excluida del dia',()=>{const r=run([A({}),A({anomalia:'GPS roto',km:99,hora:18})],{tipo:'E',km:5,minBici:0,sesion:'Fácil'});assert.equal(r[0].ctx.acts.length,1);assert.match(r[1].veredicto,/inconsistentes/);});
 console.log('extra OK');
+
+// relato humano v0.61: aventura Dec20-like, ciencia sin etiquetas falsas
+ok('relato aventura sin robot',()=>{
+  const acts=[bike({grupo:'mtb',nombre:'Oval Lodestone canal',km:51.4,min:281,elapsed:437,hr:122,elev:590,watts:88,re:127,hora:7,maxMs:16}),
+    A({nombre:'Day 349/365',km:2.2,min:14,elapsed:15,paceSpk:382,hr:null,hrMax:null,re:null,hora:9.2})];
+  PLAN={'2026-12-18':{tipo:'B',km:2.5,minBici:240,sesion:'AVENTURA UTAH tempo reemplazado Lodestone XC'}};
+  vm.runInContext(fs.readFileSync(root+'assets/coaching.js','utf8'),sandbox);
+  const an=App.coaching._test.analizar(acts[0],{acts},F);
+  const r=App.coaching._test.narrar(acts[0],an);
+  const todo=Object.values(r).join(' ');
+  assert.match(todo,/elegiste aventura/); assert.match(todo,/pared mental/); assert.match(todo,/firma del 29/);
+  assert.match(todo,/no partieron el estímulo/); assert.match(todo,/45–60 g\/h/);
+  assert.ok(!/Z1|Dosis de bici cumplida|estímulo también|60 g\/h de carbohidrato desde/.test(todo),'sin afirmaciones robóticas');
+  const html=App.coaching.seccion(acts[0],{acts},F);
+  assert.ok(!html.includes('coach-l')); assert.match(html,/data-coach-sec="historia"/);
+});
+ok('relato sin FC no inventa',()=>{
+  const acts=[A({hr:null,hrMax:null,re:null})]; const r0=run(acts,{tipo:'E',km:5,minBici:0,sesion:'Fácil'});
+  const r=App.coaching._test.narrar(acts[0],r0[0]); assert.match(Object.values(r).join(' '),/Sin FC|no se inventa pulso/);
+});
+console.log('relato OK');

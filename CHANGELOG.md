@@ -1,3 +1,9 @@
+## v0.61.0 — 2026-12-20
+### Corregido — coach humano, no inventario de bullets (auditoría tres agentes: ciencia/narrativa/UX)
+- Emilio: el coach del 20 dic era «super robótico», sin sustento de qué mejorar ni qué ruta seguir, puros bulletpoints. Ahora `narrar()` compone Historia / Lectura / Precio / Siguiente ruta en prosa, con selección de señales (no acumulación), cierre con decisión/pregunta y voz TTS en párrafos.
+- Ciencia: fuera «Z1» sin umbrales medidos, «dosis cumplida» por minutos, vatios estimados como veredicto, «pausas parten el estímulo» y prescripción genérica 60 g/h sin registro de comida. Pausas = exposición larga con continuidad interrumpida; century = experimento 45–60 g/h registrado; precio 1 ficha libre, firma 29 dic protegida, veredicto provisional 48 h.
+- Render sin `coach-l` ni Bien/Mal/Mejorar; plan escrito y tabla estricta se conservan como ficha. Tests relato aventura Dec20-like + sin FC.
+
 ## v0.60.0 — 2026-12-20
 ### Corregido — el semáforo no puede vender la calidad (auditoría tres agentes)
 - Verificación pedida por Emilio: v0.59.2 sí podía sacrificar calidad (fichas fungibles sin suelo, presupuesto sin cobrar, RUTINA_ENE de 5 fichas, firma sin fechar, amarillo recortando contra §11, extra verde gratis).

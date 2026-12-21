@@ -1,4 +1,4 @@
-/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.59.0: coach pone precio, yo elijo reto).
+/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.61.0: relato humano, coach pone precio, yo elijo reto).
    Primero reúne TODAS las actividades del día por categoría (correr, caminar, bici,
    fuerza, otros), identifica la sesión principal frente a apoyos/desplazamientos/
    carga adicional y juzga el plan una sola vez a nivel de día; cada tarjeta hereda
@@ -467,20 +467,19 @@
       if (picoKmh > 75) mal.push('Pico de velocidad irreal (' + F.num(picoKmh, 0) + ' km/h) por fallo de GPS: valen el tiempo y la FC, no la distancia ni los vatios estimados.');
       if (esPrincipal && dia && dia.minBici >= 20) {
         if (minBiciDia >= dia.minBici * 0.85 && minBiciDia <= dia.minBici * 1.2)
-          bien.push('Dosis de bici cumplida: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos.');
+          bien.push('Tiempo de bici cercano a lo escrito: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos; los minutos solos no prueban la dosis, manda cómo respondas en 48 h.');
         else if (minBiciDia > dia.minBici * 1.35) {
           mal.push('Bici de más: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos. La bici también cansa las piernas que corren mañana.');
           deuda.push('Bici grande = aventura cobrada en fichas: si fue elegida, se paga protegiendo la próxima calidad 48 h; no se recupera calidad con piernas prestadas.');
         }
       }
       if (tipoDiaMarco(dia) === 'aventura') bien.push('Día de aventura elegido: se juzga por objetivo, exploración, seguridad sin drops, reserva al volver y disfrute; el gasto se cobra en fichas, no como deuda.');
-      if (zfc === 'Z1' && a.min >= 45) bien.push('Fondo en Z1 (' + F.num(a.min, 0) + ' min, FC media ' + F.num(a.hr, 0) + ' lpm): base aeróbica sin robarle nada a la carrera.');
+      if (zfc === 'Z1' && a.min >= 45) bien.push('Pulso medio tranquilo (' + F.num(a.hr, 0) + ' lpm de muñeca, orientativo en frío): compatible con intensidad baja, sin llamarla zona porque no hay umbrales medidos. La carga vino del tiempo y el terreno, no de perseguir intensidad.');
       if (zfc === 'Z3' && tipo === 'B') mal.push('Era fondo Z2 y la FC media (' + F.num(a.hr, 0) + ' lpm) cayó en Z3: la bici suave que se calienta es una calidad que nadie planificó.');
       if (a.elev >= 300) bien.push('Subida de verdad: +' + F.num(a.elev, 0) + ' m. Piernas de montaña sin impacto.');
-      if (pausas > 15) mal.push('Pausas acumuladas de ' + F.num(pausas, 0) + ' min: la salida se partió y el estímulo también.');
-      if (a.watts && picoKmh <= 75) bien.push('Potencia estimada ' + F.num(a.watts, 0) + ' W sostenida ' + F.num(a.min, 0) + ' min: referencia útil para la próxima salida igual.');
-      mejorar.push(a.min >= 90 ? 'En salidas de más de 90 min: 60 g/h de carbohidrato desde los primeros 25 min, no al final.'
-        : 'Cadencia ágil (80–90 rpm) y guantes/cortavientos: en frío se pierde potencia muscular antes que fondo.');
+      if (pausas > 15) bien.push('Exposición larga con continuidad interrumpida: ' + F.num(pausas, 0) + ' min de pausas dentro de ' + dur(a.elapsed) + ' fuera. Las pausas no borran volumen, frío ni horas; sí entrenan menos la durabilidad continua que pide el century, y sin saber si fueron comida, fotos o técnica no invento el motivo.');
+      if (a.watts && picoKmh <= 75) bien.push('Los ' + F.num(a.watts, 0) + ' W son estimados por Strava sin potenciómetro, con viento y superficie XC el error es grande: no los uso como veredicto ni como meta.');
+      if (a.min >= 150) mejorar.push('No sé qué comiste en ruta, así que no diagnostico déficit. El siguiente escalón century sí es experimento: registrar comida y practicar 45–60 g/h, con nota de estómago 0–10 al volver.');
       if (cargaAyer >= 60 && zfc && zfc !== 'Z1') mal.push('Ayer ya hubo carga (esfuerzo ' + F.num(cargaAyer, 0) + ') y hoy la bici no fue suave: dos días seguidos así se pagan en la calidad.');
     }
 
@@ -538,7 +537,7 @@
         mejorar.push('Lo de apoyo se queda suave y corto: su trabajo es sumar sin quitarle frescura a la sesión principal ni a mañana.');
     }
     if (!bien.length) bien.push('Saliste y lo registraste: con datos se puede corregir; sin salir, no hay nada que corregir.');
-    if (!mal.length) mal.push(multi && !esPrincipal ? 'Nada que reprochar a esta pieza: cumplió su papel de ' + ROL_TXT[ctx.rol] + ' sin competir con la sesión principal.' : 'Nada que reprochar en los datos: ni techo roto, ni volumen de más, ni pausas que partan la sesión.');
+    if (!mal.length) mal.push('Sin señal de alarma en los datos registrados; eso no prueba reserva ni disfrute, que solo tú puedes contar.');
     if (!mejorar.length) mejorar.push('Consolida: repite esta ejecución tal cual la próxima vez que toque lo mismo. La mejora ahora es repetirla, no apretarla.');
     mejorar = mejorar.slice(0, 4);
 
@@ -648,6 +647,46 @@
       .trim();
   }
 
+
+  /* ---------- relato humano (v0.61.0): selección, no acumulación ---------- */
+  function narrar(a, an) {
+    var ctx = an.ctx || {}, dia = an.dia, tipoDia = an.marco ? an.marco.tipoDia : 'entrenamiento';
+    var pausas = Math.max(0, (a.elapsed || a.min) - a.min);
+    var clima = null;
+    try { clima = App.clima && App.clima.actividad ? App.clima.actividad(a.id) : null; } catch (e) { clima = null; }
+    var viento = clima && clima.v >= 20 ? ' El registro marca viento de ' + F.num(clima.v, 0) + ' km/h' + (clima.f ? ' según ' + clima.f : '') + '; no sé de qué lado te pegó en cada tramo, pero suma exposición.' : '';
+    var historia, lectura, precio, siguiente;
+    if (an.anomalia) {
+      historia = 'Este registro salió roto, así que no voy a fingir una historia de entrenamiento con números que pueden mentir.';
+      lectura = 'Lo honesto es apartarlo de las medias y de la carga. Si la sesión fue real, tu nota en el nombre vale más que el GPS.';
+      precio = 'Sin precio: un dato inconsistente no gasta fichas ni prueba nada.';
+      siguiente = 'La próxima vez, espera a que el GPS fije señal antes de arrancar. ¿Qué hiciste de verdad en esta sesión?';
+      return { historia: historia, lectura: lectura, precio: precio, siguiente: siguiente };
+    }
+    var piezas = ctx.acts && ctx.acts.length > 1 ? ctx.resumen + ' ' : '';
+    if (tipoDia === 'aventura' && esBici(a)) {
+      historia = 'Hoy elegiste aventura, no tachar una casilla. ' + piezas + 'Pedaleaste ' + F.num(a.km, 1) + ' km en ' + dur(a.min) + ' en movimiento, dentro de ' + dur(a.elapsed) + ' fuera, con +' + F.num(a.elev || 0, 0) + ' m de subida.' + viento;
+      lectura = (a.hr ? 'El pulso medio de ' + F.num(a.hr, 0) + ' lpm, de muñeca y orientativo, es compatible con intensidad baja; sin umbrales medidos no lo llamo zona. ' : 'Sin FC registrada no invento pulso; el juicio sale de tiempo, terreno y conjunto del día. ') +
+        (pausas > 15 ? 'Las pausas de ' + F.num(pausas, 0) + ' min no partieron el estímulo en pedazos: volumen, frío y horas cuentan enteros. Lo que sí entrenaste menos fue la continuidad, que es justo lo que pide el century. ' : '') +
+        (a.km >= 50 ? 'Y cruzaste los 50 km, tu pared mental declarada: el cuerpo ya estuvo más de siete horas fuera en días así; el escalón siguiente es distancia continua con checkpoints, no repetir esto más grande por euforia.' : 'Esto entrenó volumen bajo y exploración; no sustituye la calidad de carrera ni la técnica fresca.');
+      precio = 'El precio es 1 ficha de la libre por aventura grande. No es deuda y tampoco es gratis: la etiqueta cambia el veredicto, no la fisiología. La calidad desplazada no desaparece; se protege la firma del 29 de diciembre y su ventana de 48 h. El veredicto final llega con cómo amanezcas en 48 h, no hoy.';
+      siguiente = 'Mañana, versión simple: racha corta fácil, comida de verdad y día social. El siguiente escalón con fecha es la firma 3×6 del 29, parejas y bajo techo. Para el century, el experimento que sigue es 60 km por checkpoints registrando comida 45–60 g/h; para piedras, sesión corta y fresca contando pies al suelo, sin drops. ¿Qué momento te quedó grabado: el técnico, el canal o el regreso con viento?';
+    } else {
+      var senales = (an.bien || []).filter(function (t) { return !/^Día completo|^Esta actividad|^Saliste y lo registraste/.test(t); }).slice(0, 2);
+      var alertas = (an.mal || []).filter(function (t) { return !/^Sin señal de alarma/.test(t); }).slice(0, 2);
+      historia = piezas + 'Esta pieza fue ' + (ctx.rol ? ROL_TXT[ctx.rol] : 'la sesión del día') + ': ' + (a.km >= 0.3 ? F.num(a.km, 1) + ' km en ' : '') + dur(a.min) + ' en movimiento' + (a.elev >= 100 ? ', con +' + F.num(a.elev, 0) + ' m' : '') + '.' + viento;
+      lectura = (senales.length ? senales.join(' ') + ' ' : 'No hay una señal específica que merezca inflarse; mejor decirlo corto que inventar épica. ') +
+        (alertas.length ? 'El pero es este: ' + alertas.join(' ') : 'Sin señal de alarma en lo registrado; reserva, disfrute y RPE solo los sabes tú.') +
+        (!a.hr ? ' Sin FC en esta actividad, no se inventa pulso.' : '');
+      precio = an.deuda && an.deuda.length ? an.deuda.join(' ') + ' Coach pone el precio; tú eliges si lo pagas y cómo: bajar el próximo reto o convertirlo en mantenimiento.'
+        : 'Sin sobregasto visible en los datos. Eso no compra una rep extra ni convierte mañana en otro reto: la progresión se desbloquea repitiendo parejo.';
+      var mejoras = (an.mejorar || []).filter(function (t) { return !/Consolida: repite|Lo de apoyo se queda|regular y suave/.test(t); }).slice(0, 2);
+      siguiente = mejoras.length ? mejoras.join(' ') + ' ¿Lo eliges así o prefieres la versión B, más corta y sólida?'
+        : 'La ruta que sigue es repetir esta ejecución cuando toque lo mismo, sin apretarla por aburrimiento. Si amaneces verde de verdad, hablamos de complicación; si no, proteger también es atacar.';
+    }
+    return { historia: historia, lectura: lectura, precio: precio, siguiente: siguiente };
+  }
+
   /* ---------- render ---------- */
   var REG = {}, contador = 0;
   function lista(items) {
@@ -700,13 +739,14 @@
         (est.min ? Math.round(est.min) + ' minutos. ' : '') + 'Esfuerzo esperado: ' + est.esfuerzo + '.' +
         (an.deuda.length ? ' ' + an.deuda.join(' ') : '')
       : (est.nota || '');
+    var relato = narrar(a, an);
     REG[uid] = [
       { k: 'veredicto', titulo: 'Veredicto', texto: an.veredicto },
-      { k: 'dia', titulo: 'El día completo', texto: an.ctx && an.ctx.resumen ? 'El día completo. ' + an.ctx.resumen + ' Esta actividad: ' + ROL_TXT[an.ctx.rol] + '.' : '' },
+      { k: 'historia', titulo: 'Historia', texto: relato.historia },
+      { k: 'lectura', titulo: 'Lectura', texto: relato.lectura },
+      { k: 'precio', titulo: 'Precio', texto: relato.precio },
+      { k: 'siguiente', titulo: 'Siguiente ruta', texto: relato.siguiente },
       { k: 'plan', titulo: 'El plan', texto: 'El plan. ' + planTxt },
-      { k: 'bien', titulo: 'Lo que salió bien', texto: 'Lo que salió bien. ' + an.bien.join(' ') },
-      { k: 'mal', titulo: 'Lo que salió mal', texto: 'Lo que salió mal. ' + an.mal.join(' ') },
-      { k: 'mejorar', titulo: 'Qué mejorar', texto: 'Qué mejorar la próxima vez. ' + an.mejorar.join(' ') },
       { k: 'estricta', titulo: 'Al pie de la letra', texto: estrictaVoz }
     ];
 
@@ -736,13 +776,13 @@
         '</div>' +
       '</header>' +
       '<p class="coach-veredicto" data-coach-sec="veredicto">' + esc(an.veredicto) + '</p>' +
-      (an.ctx && an.ctx.resumen ? '<div class="coach-bloque" data-coach-sec="dia"><h5>El día completo</h5><p>' + esc(an.ctx.resumen) + '</p><p class="coach-meta">Esta actividad: ' + esc(ROL_TXT[an.ctx.rol]) + '.</p></div>' : '') +
-      '<div class="coach-grid">' +
-        '<div class="coach-bloque" data-coach-sec="plan"><h5>El plan</h5><p>' + esc(planTxt) + '</p>' +
+      '<div class="coach-relato">' +
+        '<div class="coach-bloque relato" data-coach-sec="historia"><h5>Historia</h5><p>' + esc(relato.historia) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="lectura"><h5>Lectura</h5><p>' + esc(relato.lectura) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="precio"><h5>Precio</h5><p>' + esc(relato.precio) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="siguiente"><h5>Siguiente ruta</h5><p>' + esc(relato.siguiente) + '</p></div>' +
+        '<div class="coach-bloque" data-coach-sec="plan"><h5>El plan escrito</h5><p>' + esc(planTxt) + '</p>' +
           (planMeta ? '<p class="coach-meta">' + esc(planMeta) + '</p>' : '') + '</div>' +
-        '<div class="coach-bloque bien" data-coach-sec="bien"><h5>Lo que salió bien</h5>' + lista(an.bien) + '</div>' +
-        '<div class="coach-bloque mal" data-coach-sec="mal"><h5>Lo que salió mal</h5>' + lista(an.mal) + '</div>' +
-        '<div class="coach-bloque mejorar" data-coach-sec="mejorar"><h5>Qué mejorar</h5>' + lista(an.mejorar) + '</div>' +
       '</div>' +
       '<div class="coach-estricta" data-coach-sec="estricta"><h5>Si lo hubieras seguido al pie de la letra</h5>' +
         tabla + bloquesHtml + deudaHtml +
@@ -861,5 +901,5 @@
     });
   }
 
-  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, sueloCalidad: sueloCalidad, precioDesplazarCalidad: precioDesplazarCalidad, BANDERAS_DURAS: BANDERAS_DURAS, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico } };
+  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, sueloCalidad: sueloCalidad, precioDesplazarCalidad: precioDesplazarCalidad, BANDERAS_DURAS: BANDERAS_DURAS, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico, narrar: narrar } };
 })(this);
