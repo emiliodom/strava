@@ -293,7 +293,10 @@
     '2026-12-03': ['E', 6, 0, 'Tarde (12:00–17:00, 15–17 °C): trote fácil 5–6 km en Z2 con la banda de pecho · la mañana de 3 °C se salta sin bici (calidad H sustituida por suave antes del test del sábado 5) · pendientes de ayer, sin quitar: fuerza K (banda y peso corporal) + prevención lumbar 12 min + equilibrio 10 min', 'La mañana empezó a 3 °C (sensación −0,1 °C) y al mediodía sube a 15 °C: si sales, que sea a correr por la tarde. Si no sales, sólo la milla de la racha. Jueves y viernes sin bici; el sábado 5 (22 °C) es la referencia de bici 1.'],
     '2026-12-04': ['B', 7, 60, 'Bici suave ~60 min en Z1–Z2 + trote 7 km (4+ mi) · pendientes: fuerza K (banda y peso corporal, sin pasar piernas al fallo)', 'Si mañana vas al Parkrun + 2 h de bici, no cargues piernas hoy en fuerza K. Calienta en casa 10 min antes de salir en frío.'],
     '2026-12-06': ['R', 4, 0, 'Sin bici · R: trote muy suave 3–5 km a 6:45–7:15/km por sensación (puede ser de noche; si las piernas siguen pesadas, sólo la milla de la racha) + fuerza K sólo tren superior y core con banda (flexiones, remo con banda o toalla, face pull, plancha; sin búlgaras ni zancadas) + prevención lumbar 12 min + V-taper 12 min (hombro posterior y postura; sin pesas: botellas, mochila o banda)', 'Piernas cargadas tras el Parkrun (23:44) + 32 km de bici: hoy nada de bici ni de pierna en la fuerza. Si corres de noche: desde las 18:00 sube la probabilidad de lluvia (30 % → ~70 % a las 20–22 h) con viento de 20–25 km/h y ~19 °C; luz frontal o ropa reflectante. La tirada larga se aplaza; la calidad vuelve el martes.'],
-    '2027-01-02': ['F', 3, 50, 'Tarde (13:30–15:30): referencia de bici 1 (la del 19 dic pasó aquí por el viaje a Utah): 10 min de calentamiento en casa + 15 min suave + 20 min a tope en el Greenway + 15 min suave (anota tramo, sentido, hora y temperatura) · después, trote 3 km fácil', 'Es la referencia 1 en Charlotte (la del 19 dic no se hizo por el viaje a Utah): anota tramo, sentido, hora y temperatura, porque la repetirás el sábado 9 ene.'],
+    '2026-12-29': ['Q', 7, 0, 'FIRMA #1 post-Utah · 3×6 min a 5:30–5:35/km (1ª rep la más lenta, techo 5:20, rec. 2 min trote, RPE 7 frases de 2–3 palabras) + calentamiento 15 min con 4 rectas + 10 min fácil · precio 1 ficha etiquetada calidad · verde/amarillo plan tal cual; B sólo con segunda señal = 2×6 suave (0,5, no cuenta para desbloquear); rojo se mueve una vez o se descarta, nunca se apila', 'Primera calidad tras la aventura del 20 dic: 8 días fáciles la protegen. Parejo y repetible manda; verde no compra rep extra. Veredicto provisional a las 48 h.'],
+    '2026-12-27': ['L', 8, 0, 'Fácil largo 8 km techo 6:30/km (sem. 1 §7: sin largo grande) · víspera de firma protegida mañana', 'Resistencia primero sin robar la firma del martes.'],
+    '2027-01-03': ['L', 10, 0, 'Largo 10 km fácil techo 6:40/km · precio 1 ficha etiquetada largo', 'Semana 28 dic–3 ene cierra en 3 fichas: firma 1 + largo 1 + libre 1.'],
+    '2027-01-02': ['B', 3, 75, 'Aventura media: bici Z2 75 min técnica/escalada suave + suelo racha · SIN referencia a tope (cancelada: robaría firma y largo) · precio 0,5 ficha libre', 'Sin A en enero: la referencia a tope queda fuera; escalada repetible a igual RPE sí cuenta.'],
     '2026-12-07': ['R', 1.6, 0, 'AM: MTB suave (hecha) · PM: sólo la milla de la racha muy suave (para si el isquio izquierdo tira) + fuerza K de tren superior y core con banda (remo, face pull, flexiones, press Pallof, plancha; nada de peso muerto, puente a una pierna ni zancadas)', 'El isquiotibial izquierdo se siente cargado tras la MTB: hoy no se estira fuerte ni se hacen rectas. Si al caminar rápido o subir escaleras hay dolor punzante, un tirón o moretón, no corras y consúltalo. La referencia de bici 1 sigue el sábado 12 al mediodía.'],
     '2026-12-08': ['E', 4, 0, 'Trote fácil 4–5 km a 6:30–7:00/km sólo si el isquio izquierdo está normal (sin dolor al caminar rápido ni en el puente de glúteo a dos piernas); si sigue cargado, la milla · sin series ni rectas esta semana + prevención lumbar 12 min', 'La calidad del martes se quita: con el isquio cargado, la velocidad es lo que más lo arriesga, y el sábado 12 es la referencia de bici (piernas frescas).'],
     '2026-12-09': ['R', 2, 0, 'AM: bici South End (hecha, fuera de plan) · PM: trote corto de la racha, 2 km (hecho: la rodilla se quejó con el frío al final) · sin 5 km hoy · fuerza K sólo tren superior y core con banda, sin flexión de rodilla cargada', 'Rodilla: información general, no diagnóstico. Hoy hielo o frío local 10–15 min si molesta, y nada de estirarla a la fuerza. Si mañana hay hinchazón, bloqueo, sensación de que falla o duele al bajar escaleras, no corras y consúltalo.'],
@@ -310,10 +313,10 @@
     '2026-12-20': ['B', 2.5, 240, 'AVENTURA UTAH · tempo reemplazado, no debido: racha fácil 1,6–2,5 km techo 6:30 + Oval exterior + Lodestone XC verde sin drops + canal/cementerio si eliges versión A · precio: aventura grande 1 ficha · A ruta completa con reserva y bailout, B ruta corta/TRAX, C racha mínima · viento SSE fuerte: sur contra viento, norte a favor; no vuelta oscura contra viento', 'Framework A (20 dic): coach pone precio, tú eliges reto. La calidad se mueve, no se apila mañana. Hecho: racha día 349 + bici mixta sightseeing/XC; se juzga como aventura, no como deuda.'],
     '2026-12-21': ['R', 2, 0, 'MANTENIMIENTO · suelo de racha 1,6–2,5 km caminar/trotar 6:45–7:30/km, nunca más rápido que 6:30, plano y despejado · sin rectas, bici ni fuerza · nieve mañana, almuerzo Mason, tour Vox, cena Nathan, apertura Bonjou Founding · precio 0 fichas; verde no reabre menú extra', 'El reto de hoy es llegar fresco a Nathan, no correr. Si hay bandera dura, mínimo caminando o descanso.'],
     '2026-12-22': ['R', 1.6, 0, 'Vuelta a Charlotte · vuelo a las 6:00 desde Salt Lake City (en pie hacia las 3:30) · al llegar por la tarde, la milla mínima o 2–3 km muy suaves antes de que anochezca (17:14) · nada más', 'Día de recuperación tras la calidad de ayer y con poco sueño: agua en el vuelo y piernas en movimiento. Mañana vuelve el fácil de Charlotte.'],
-    '2027-01-09': ['F', 3, 50, 'Tarde (13:30–15:30): referencia de bici 2: la misma prueba del 2 ene, mismo tramo, sentido y hora · después, trote 3 km fácil', 'Compárala con la del 2 ene con una temperatura parecida: más velocidad con la misma sensación es mejorar. Es la última semana en Charlotte (vuelta el 13 ene).'],
+    '2027-01-09': ['B', 3, 90, 'Bici Z2 75–90 min sin referencia a tope (cancelada) + suelo racha · precio 0,5 ficha libre', 'Última semana en Charlotte (vuelta el 13 ene): proteger cuestas del 7 y largo del 10.'],
     '2027-01-04': ['R', 3, 0, 'R: trote 3 km fácil por la mañana (la referencia de bici 2 pasó al sábado 2 ene al mediodía por el frío)', null],
-    '2027-01-07': ['Q', 9, 0, 'AM: contrarreloj 5K en el Greenway: 2 km suaves + 4 rectas de 20 s + 5 km a tope + 2 km suaves', 'Referencia: 23:44 en el Parkrun del 5 dic (tras 32 km de bici y saliendo a 4:14). Fresco y con salida a 4:40–4:45, 23:00–23:30 es razonable. Aprieta desde el km 3.'],
-    '2027-01-30': ['F', 1.6, 75, 'Prueba de FTP de 20 min en subida: 20 min de calentamiento con 3 × 1 min fuerte, 5 min suave, 20 min a tope en una subida constante sin bajadas, 15 min suave + trote de la racha 1,6 km', 'Anota tiempo, distancia y desnivel del tramo y calcúlala en Guía › Bici o correr. Repite cada 6–8 semanas en la misma subida. Si choca con una carrera de enero, se mueve.'],
+    '2027-01-07': ['Q', 7, 0, 'Cuestas 6×45 s fuertes-relajadas, bajada caminando, dentro de fácil 7 km techo 6:30 · precio 1 ficha calidad · TT 5K cancelado: sin A en enero, el test fresco es el 10K del 23 feb', 'Calidad de forma, no de marca. B con segunda señal = 4×45 s.'],
+    '2027-01-30': ['B', 1.6, 75, 'Escalada repetible 2×8 min sub-umbral en la misma subida (sin FTP a tope: cancelado, sin potenciómetro es mantenimiento no A) + racha 1,6 km · precio 0,5 ficha libre', 'Mejora = más desnivel a igual FC/RPE, no un número inventado.'],
     '2027-01-15': ['E', 5, 45, 'Base en casa (Barrancas fuera del plan, decisión 16 dic): trote fácil 5 km a 6:45–7:15/km + bici Z2 45 min + fuerza B suave · semana normal de base/recuperación, sin víspera de evento', 'Reentrada al calor y a la rutina del colegio: volumen normal, nada que descargar. Si el viaje aún pesa, recorta la bici, no el sueño.'],
     '2027-01-16': ['B', 1.6, 120, 'Base de sábado: MTB Z2 2 h con subidas suaves a ritmo de conversación + milla de la racha · sin evento (Barrancas quedó fuera el 16 dic)', 'Sábado normal de base, no una prueba: come y bebe como en cualquier salida larga y termina con piernas para el largo fácil de mañana.'],
     '2027-01-18': ['E', 4, 45, 'Recuperación: trote 4 km fácil + bici Z1 45 min', 'Semana de la prueba de Candelaria (sábado 23): martes y jueves normales, viernes suave.'],
@@ -326,14 +329,16 @@
   };
   /* Rutina del colegio (15 ene en adelante): la hija entra al colegio, así que se corre de 5:00 a 6:00 y la bici (ruta o MTB) va de noche;
      respaldo 7:00–9:00, porque el trabajo empieza a las 8:00 de Utah (9:00 en Guatemala). Lunes…domingo. */
+  /* v0.60.0: máx. 2 calidades/semana y 3 fichas etiquetadas (1 calidad + 1 largo + 1 libre; fuerza 2x fuera).
+     Antes sumaba 5 fichas y se comía la calidad que decía proteger. */
   var RUTINA_ENE = [
-    ['E', 6, 60, 'AM 5:00–6:00: trote fácil 6 km + PM 18:30: bici de ruta Z2 60 min + fuerza B'],
-    ['Q', 8, 0, 'AM 5:00–6:00: calidad corriendo (tempo 3 × 2 km o 5 × 1 km), 8 km en total + PM 18:30: fuerza A'],
-    ['B', 5, 75, 'AM 5:00–6:00: trote fácil 5 km + PM 18:30: MTB Z2 75 min + prevención lumbar 12 min'],
-    ['H', 7, 0, 'AM 5:00–6:00: HIIT 6 × 3 min, 7 km en total + PM 18:30: fuerza C (boxeo)'],
-    ['F', 3, 60, 'AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a umbral (60 min)'],
-    ['M', 1.6, 180, 'MTB larga 3 h con subidas (7:00–10:00) + trote de la racha 1,6 km'],
-    ['L', 12, 0, 'Largo corriendo 12 km fácil desde las 7:00']
+    ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12 min (víspera de firma protegida)'],
+    ['Q', 8, 0, 'AM 5:00–6:00: FIRMA N×6 min a 5:30–5:35/km (techo 5:20, rec. 2 min trote, 1ª rep la más lenta) dentro de 8 km · 1 ficha calidad · PM fuerza A (fuera de presupuesto)'],
+    ['E', 5, 45, 'AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + core'],
+    ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km + 4 rectas sueltas · Q2 cuestas sólo semana alterna y si la firma salió pareja (0,5 ficha libre) · PM fuerza B (fuera de presupuesto)'],
+    ['R', 3, 45, 'AM 5:00–6:00: trote suave 3 km + PM bici Z2 45 min (sin umbral: sería 3ª calidad)'],
+    ['B', 1.6, 120, 'Aventura media MTB Z2 2 h técnica/escalada sin drops + racha 1,6 km · 0,5–1 ficha libre según desnivel; si es grande, el largo de mañana baja a B'],
+    ['L', 11, 0, 'Largo corriendo 10–11 km fácil techo 6:40 desde las 7:00 · 1 ficha largo, +10 % máx. vs mayor de 30 días']
   ];
   var RUTINA_DESDE = '2027-01-15';
   /* Bloque Medio Maratón de Cobán (9 feb–29 may 2027, carrera el 30 may). Decidido el 7 dic 2026 tras revisar el plan del club Atletas
@@ -370,7 +375,7 @@
     if (!s) return null;
     var nota = s[7], ult = sem === MEDIO_SEM.length - 1;
     switch (w) {
-      case 0: return ['E', s[4], 60, 'AM 5:00–6:00: trote fácil ' + s[4] + ' km a 6:15–6:50/km + PM 18:30: bici Z2 60 min + fuerza B', nota];
+      case 0: return ['E', s[4], 60, 'AM 5:00–6:00: trote fácil ' + s[4] + ' km a 6:45–7:30/km (techo 6:30) + PM 18:30: bici Z2 60 min + fuerza B', nota];
       case 1: if (sem === 0) return ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km sin series (aún asimilando Panajachel) + PM: fuerza B ligera', 'Sin intensidad hasta el miércoles, como pide la recuperación tras dos días de montaña.'];
         return ['Q', s[2], 0, 'AM 5:00–6:00 (antes del calor): ' + s[1] + ', ' + s[2] + ' km en total con calentamiento y enfriamiento + PM: fuerza B ligera o nada', 'La única calidad a pie de la semana: no la conviertas en carrera con el grupo.'];
       case 2: return ['E', s[3], 0, 'AM 5:00–6:00: trote medio ' + s[3] + ' km fácil (el «8K del miércoles» del club, a tu ritmo)', null];
@@ -380,7 +385,7 @@
       case 5: return s[6] ? ['B', 1.6, s[6], 'Bici Z2 ' + s[6] + ' min (ruta o MTB, sin series; el largo es mañana) + milla de la racha opcional', 'Sábado sin correr fuerte, como el descanso del club.'] : ['R', 1.6, 0, 'Viaje a Cobán: milla suave para soltar las piernas + recoge el número', 'Mañana medio maratón: 60 g/h de carbohidrato desde el km 5 y sal a ritmo de media, no más rápido.'];
       case 6:
         if (sem === 10) return ['Q', 12, 0, 'Prueba de 10K desde las 6:00: 2 km suaves + 10 km a tope controlado (empieza a ~5:25/km y aprieta desde el km 6)', 'Con el tiempo de hoy se fija el ritmo de media para mayo (ritmo de 10K + 20–25 s/km).'];
-        return ['L', s[0], 0, 'Largo ' + s[0] + ' km fácil desde las 5:30 (antes del calor) a 6:30–7:00/km; agua y sal, y 30–60 g/h de carbohidrato si pasa de 75 min · opción: con el club del CDAG si sale temprano o el día está nublado', null];
+        return ['L', s[0], 0, 'Largo ' + s[0] + ' km fácil desde las 5:30 (antes del calor) a 6:50–7:30/km (techo 6:40); agua y sal, y 30–60 g/h de carbohidrato si pasa de 75 min · opción: con el club del CDAG si sale temprano o el día está nublado', null];
     }
     return null;
   }

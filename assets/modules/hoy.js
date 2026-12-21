@@ -215,9 +215,9 @@
   }
   function guiaSemaforo(color, dia, manana) {
     if (color === 'verde') return { titulo: 'Verde: coach pone precio, tú eliges reto A/B/C', items: menuExtra(dia, manana).concat(
-      ['Presupuesto semanal: 3 fichas (firma/calidad/largo/aventura grande = 1; media/fuerza pesada/complicación menor = 0,5). Sobregasto permitido si fue elegido; se paga bajando la próxima semana o convirtiendo un reto en mantenimiento.']) };
-    if (color === 'amarillo') return { titulo: 'Amarillo: versión B recomendada', items: [
-      'Versión B sólida, techos intactos. Si tus ganas son atacar, el reto cambia a precisión y A cuesta +0,5 ficha: las ganas no cambian el precio del cuerpo.',
+      ['Presupuesto semanal: 3 fichas etiquetadas (1 calidad/firma + 1 largo + 1 libre para aventura/complicación; fuerza 2× protegida fuera de presupuesto). Extra verde = 0,5 de la libre. Desplazar la calidad escala +0,5 por vez en 14 días y la Q abre la semana siguiente.']) };
+    if (color === 'amarillo') return { titulo: 'Amarillo: plan tal cual, sin extra', items: [
+      'Amarillo = plan tal cual (versión A), techos intactos, sin menú extra. Versión B sólo con segunda señal (calentamiento lento, dolor, piernas que no responden): firma B = 2×6 suave y parejo (0,5 ficha) o moverla 48–72 h. Si tus ganas son atacar, el reto es precisión y cuesta +0,5: las ganas no cambian el precio del cuerpo.',
       'Si en el calentamiento las piernas responden mejor de lo esperado, no se convierte en verde a mitad de sesión: se guarda para mañana.'] };
     if (color === 'rojo') {
       var clave = dia && /^(Q|H|S|T|L|C)$/.test(dia.tipo || '');
@@ -240,7 +240,7 @@
     }).join('');
     var tipoDia = /aventura/i.test((H.hoyDia&&H.hoyDia.sesion)||'') ? 'Aventura' : (!H.hoyDia || /^(R|D)$/.test(H.hoyDia.tipo||'')) ? 'Mantenimiento' : 'Entrenamiento';
     return "<section class='sem-card' aria-label='Semáforo de autorregulación de hoy'>" +
-      "<div class='sem-top'><h3>Coach pone precio. Tú eliges el reto.</h3><p>Tipo de día: <b>"+tipoDia+"</b> · Presupuesto semanal <b>3 fichas</b> · Versiones A reto / B sólida / C protectora. Cuerpo × ganas: las ganas no cambian el precio del cuerpo. Banderas duras = solo C. Metas: correr resistencia → trail Retalhuleu → velocidad; bici escalada, equilibrio/piedras sin saltos, century por checkpoints 50→60→70→85→100.</p></div>" +
+      "<div class='sem-top'><h3>Coach pone precio. Tú eliges el reto.</h3><p>Tipo de día: <b>"+tipoDia+"</b> · Presupuesto <b>3 fichas etiquetadas: 1 calidad + 1 largo + 1 libre</b> (fuerza 2× fuera) · Versiones A reto / B sólida / C protectora. Cuerpo × ganas: las ganas no cambian el precio del cuerpo. Banderas duras = solo C. Metas: correr resistencia → trail Retalhuleu → velocidad; bici escalada, equilibrio/piedras sin saltos, century por checkpoints 50→60→70→85→100.</p></div>" +
       "<div class='sem-btns' role='group' aria-label='Elige tu color de hoy'>" + btns + '</div>' +
       "<div class='sem-guia' aria-live='polite'>" + (guia
         ? '<b>' + esc(guia.titulo) + '</b><ul>' + guia.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'

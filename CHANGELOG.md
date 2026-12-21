@@ -1,3 +1,11 @@
+## v0.60.0 — 2026-12-20
+### Corregido — el semáforo no puede vender la calidad (auditoría tres agentes)
+- Verificación pedida por Emilio: v0.59.2 sí podía sacrificar calidad (fichas fungibles sin suelo, presupuesto sin cobrar, RUTINA_ENE de 5 fichas, firma sin fechar, amarillo recortando contra §11, extra verde gratis).
+- Suelo de calidad: fichas etiquetadas 1 calidad/firma + 1 largo + 1 libre; aventura sale de la libre; fuerza 2× protegida fuera de presupuesto; desplazar la Q escala +0,5 por vez en 14 días y la Q abre la semana siguiente (`sueloCalidad`, `precioDesplazarCalidad` en coaching.js, texto en Hoy).
+- Amarillo = plan tal cual (A), B sólo con segunda señal; banderas duras completas de §12 en código; extra verde cuesta 0,5 de la libre.
+- Firma fechada: 29 dic FIRMA #1 3×6, largo 10 el 3 ene; cancelados TT 5K 7 ene (cuestas 6×45 s), referencias bici a tope 2/9 ene y FTP 30 ene (escalada repetible); RUTINA_ENE reescrita a máx. 2 calidades + largo; techos corregidos en MEDIO (fácil 6:45–7:30 techo 6:30, largo techo 6:40).
+- Nueva §14 «Cómo lograr calidad» en docs/framework.md: protocolo firma, scoring/provisional 48 h, protección 48 h, rescate amarillo, métricas 4/8/12 semanas y plan 21 dic–14 mar en divisiones originales §1/§7.
+
 ## v0.59.2 — 2026-12-20
 - Replan gate Framework A: aventura/mantenimiento no se reprograma ni se cobra dos veces; resumen Utah sin tempo.
 

@@ -163,7 +163,20 @@
   /* ---------- Framework A: coach pone precio, yo elijo reto (v0.59.0) ---------- */
   var PRECIOS = { firma:1, calidad:1, largo:1, aventuraGrande:1, aventuraMedia:0.5,
     fuerzaPesada:0.5, complicacionMenor:0.5, facil:0, protector:0 };
-  var BANDERAS_DURAS = ['dolor-zancada','dolor-agudo','fiebre','enfermedad-sistemica','mareo','dolor-pecho'];
+  var BANDERAS_DURAS = ['dolor-zancada','dolor-agudo','fiebre','enfermedad-sistemica','mareo','dolor-pecho','falta-de-aire','calidad-apagada-2x','facil-rapido-rpe-sube','sueno-roto-2-noches','agujetas-48h','pulso-reposo-elevado','presupuesto-negativo-2-semanas'];
+  /* Suelo de calidad (v0.60.0): fichas etiquetadas 1 calidad/firma + 1 largo + 1 libre.
+     La aventura sale de la libre; desplazar la Q cuesta más cada vez en 14 días. Fuerza 2x protegida fuera de presupuesto. */
+  function sueloCalidad(gastos) {
+    var g = gastos || [], tiene = function (r) { return g.some(function (x) { return (x.reto || x) === r; }); };
+    var calidad = tiene('firma') || tiene('calidad'), largo = tiene('largo');
+    return { calidad: calidad, largo: largo, cumple: calidad && largo,
+      veredicto: calidad && largo ? 'Suelo cumplido: calidad y largo pagados; la ficha libre es tuya (aventura/complicación).'
+        : 'Suelo sin cumplir: falta ' + (!calidad && !largo ? 'calidad y largo' : !calidad ? 'la calidad/firma' : 'el largo') + '. La aventura no sustituye el suelo; si eliges desplazarlo, la Q abre la semana siguiente.' };
+  }
+  function precioDesplazarCalidad(desplazamientos14d) {
+    var n = Math.max(0, desplazamientos14d || 0);
+    return { fichas: 0.5 * (n + 1), motivo: 'Desplazar la calidad cuesta +' + (0.5 * (n + 1)) + ' ficha(s) (escala en ventana de 14 días) y la Q queda como primera ficha de la semana siguiente, movida no apilada.' };
+  }
   function tipoDiaMarco(dia, eleccion) {
     if (eleccion && /^(entrenamiento|aventura|mantenimiento)$/.test(eleccion)) return eleccion;
     var ses = (dia && dia.sesion) || '';
@@ -180,7 +193,7 @@
     if (banderas.indexOf('sobregasto-ayer') >= 0) { extra += 0.5; motivos.push('sobregasto ayer (+0,5)'); }
     if (banderas.indexOf('viaje-altura') >= 0 && base >= 1) { extra += 0.5; motivos.push('viaje/altura (+0,5)'); }
     if (banderas.indexOf('firma-apagada') >= 0 && reto === 'firma') { extra += 0.5; motivos.push('firma anterior apagada: primero repetible (+0,5)'); }
-    return { fichas: base + extra, permitido: true, version: cuerpo === 'verde' ? 'A' : cuerpo === 'amarillo' ? 'B' : 'C',
+    return { fichas: base + extra, permitido: true, version: cuerpo === 'rojo' ? 'C' : (cuerpo === 'amarillo' && banderas.indexOf('segunda-senal') >= 0) ? 'B' : 'A',
       motivo: motivos.length ? motivos.join('; ') : 'Precio base; tú eliges si lo pagas.' };
   }
   function presupuestoSemana(gastos) {
@@ -848,5 +861,5 @@
     });
   }
 
-  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico } };
+  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, sueloCalidad: sueloCalidad, precioDesplazarCalidad: precioDesplazarCalidad, BANDERAS_DURAS: BANDERAS_DURAS, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico } };
 })(this);

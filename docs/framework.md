@@ -314,3 +314,85 @@ apaga, se repite el mismo escalón, no se castiga.
 4. **Escalada**: desnivel repetible a igual FC/RPE.
 5. **Trail Retalhuleu**: rutas reconocidas primero, calor/agua/salida.
 6. **Fuerza integrada**: 2× que sostiene escalada, equilibrio y trail, registrada.
+
+## 14. Cómo lograr calidad (v0.60.0 — suelo que el semáforo no puede vender)
+
+Verificación 20 dic (tres agentes): el semáforo tal como salió en v0.59.2 **sí podía
+sacrificar la calidad** — fichas fungibles sin suelo, presupuesto sin cobrar, rutina de
+enero de 5 fichas contra un presupuesto de 3, firma sin fechar. Corregido sin quitar la
+elección de Emilio: **coach pone precio, tú eliges reto, pero la calidad tiene suelo y
+precio de reposición creciente.**
+
+### Suelo de calidad (manda sobre el presupuesto)
+- Fichas **etiquetadas**: 1 calidad/firma + 1 largo + 1 libre (aventura/complicación).
+  La aventura sale de la libre; nunca sustituye el suelo.
+- **Fuerza 2×/semana protegida fuera de presupuesto** (es recarga): así una semana
+  normal del plan cierra en 3 fichas sin recortar lo protegido.
+- Desplazar la calidad es elección de Emilio, con precio escalado: **+0,5 ficha por
+  cada desplazamiento en ventana móvil de 14 días**, y esa Q abre la semana siguiente
+  (movida, nunca apilada). Repetir deja de costar lo mismo.
+- Amarillo = **plan tal cual** (versión A), sin extra; B sólo con segunda señal
+  (calentamiento >20 s/km lento, dolor, piernas que no responden). No marcar = amarillo.
+  2 amarillos en días de calidad en 14 días o 2 rojos/14 días → semana de descarga.
+- Extra verde cuesta **0,5 de la ficha libre**; sin extra en día aventura ni víspera de
+  calidad/largo/aventura grande. Verde en firma compra precisión, nunca rep extra
+  (queda tachado el «+1 repetición» de §11: manda §12/§14).
+- Fácil 6:30 es **techo, nunca objetivo** (corrige «mediana objetivo» de §12).
+
+### Qué es calidad para Emilio
+Velocidad delante de resistencia (5K 23:44; 15K 6:02/km; Riegel ≈1,21): no correr más
+rápido, sostener ritmo sin apagarse rumbo a Cobán 30 may 2027. Calidad = dosis
+sub-umbral **pareja, repetible y absorbible** que deja intactos largo y fuerza.
+Orden: resistencia → trail Retalhuleu → velocidad; si firma y largo compiten, gana el largo.
+
+### Sesión firma: protocolo (1 ficha etiquetada)
+Jakob hace 5×6 y lleva 800+; su post no da ritmo/FC/lactato. Copiamos formato y
+repetición, no números. Sin dobles, sin estimar lactato, rep pace no se inventa desde splits km.
+1. Calentamiento 12–15 min fácil (techo 6:30) + 4 rectas 15–20 s + 2 min trote.
+2. N×6 (hoy 3×6), 1ª rep la más lenta, demás parejas, última igual; queda 1 rep de reserva.
+3. Recuperación 2 min trote, nunca parado. Parar = dosis menor la próxima.
+4. Ritmo 5:30–5:35 ganando techo 5:20 sólo con parejas en fresco. Ajustes: 23–27 °C
+   +8–12 s/km · ≥28 °C/sol Retalhuleu +15–25 y salir temprano · <5 °C +5–10 ·
+   1.200–1.500 m +8–12 · calor+altitud tope +25. Viento/cuestas: manda esfuerzo, no desbloquea por ritmo.
+5. RPE 7/10, frases de 2–3 palabras; si no salen, vas rápido aunque el reloj diga que no.
+6. Enfriamiento 10 min fácil. Nada de volumen extra «porque salió bien».
+
+**Scoring:** repetible = última ≤ primera +3 s/km, ninguna bajo techo ajustado, rec.
+trotadas, RPE ≤7,5. **Provisional 48 h:** cuenta si el fácil sale bajo techo a RPE normal,
+sin agujetas >48 h. Desbloqueo 3→4→5 tras 2 repetibles seguidas confirmadas (3 si alguna
+en amarillo); al subir reps el ritmo vuelve a 5:30–5:35. En 5×6 se gana ritmo/terreno
+Cobán, no una 6ª rep. «No se desbloquea por aguantar. Se desbloquea por repetir parejo.»
+
+**Protección 48 h:** antes nada rápido (fácil 6:45–7:30, bici Z1–Z2 corta, sin aventura
+media/grande ni pierna pesada); después 24 h fácil/mantenimiento y hasta cerrar provisional
+ninguna otra calidad/largo rápido/pierna pesada. Fuerza pesada mismo día ≥6 h después o
+pasadas 48 h, nunca víspera ni día siguiente.
+
+**Cuenta:** firma repetible, Q2 rotando (cuestas/5K/HM) sólo si Q1 salió pareja, test/carrera
+reemplaza calidad. **Gasta sin serlo:** largo con cierre steady, aventura grande, bici
+esfuerzo ≥250 (calidad a 48–72 h; ≥500/≥7 h: 3–5 días sin calidad). **No cuenta:** fácil
+rápido (14 dic 5:06 apagó el 16: EL error), rectas sueltas, fuerza, bici Z2, intensidad escondida.
+
+**Rescate amarillo sin perder la semana:** B = (N−1)×6 suave parejo, rec. 2–3 min, 0,5 ficha,
+o mover firma 48–72 h intercambiando con un fácil. Rojo: C, calidad se mueve una vez si
+caben ≥48 h desde el último duro y ≥72 h hasta el largo cancelando Q2/aventura media; si
+no cabe se descarta y el precio de desplazamiento se cobra igual. Largo en rojo se descarta.
+
+**Mínimos:** sin déficit en semanas calidad+largo, proteína ≈2,0 g/kg, carbohidrato antes,
+30–60 g/h si >75 min, noche previa protegida (2 noches rotas = bandera dura).
+
+**Éxito:** 4 sem ≥3/4 firmas repetibles confirmadas, cero fáciles rápidos en 48 h de la
+firma, fuerza 7–8/8 · 8 sem desbloqueo 4×6 ganado, largo creciendo sin robar firma ·
+12 sem 4–5×6 parejos hacia 5:20, test fresco 10K re-ancla, Riegel bajando de 1,21.
+
+### Plan en divisiones originales (§1/§7, sin estructura nueva)
+21 dic mantenimiento Utah · 22 vuelo · 23–26 fácil/fuerza/aventura media · 27 fácil 8 ·
+**29 dic FIRMA #1 3×6** · 3 ene largo 10 · 5 ene día 365 celebración fácil · 6 ene cierre
+racha · 7 ene cuestas 6×45 s (TT 5K cancelado, sin A enero) · 11–17 viaje/reentrada sin
+calidad, largo 9 el 17 · 18–24 base, Candelaria 23 B controlada · **26 ene FIRMA #2 3×6**,
+largo 11 el 31, escalada repetible 30 (FTP cancelado) · **2 feb FIRMA #3 3×6**, Tecpanpana
+6 aventura grande sustituye largo · 8–14 feb descarga, century 60 el 13 · **16 feb FIRMA
+4×6 si gated**, largo 12 · **23 feb TEST 10K fresco** reemplaza Q1, largo 13 · 2 mar firma
+4×6 #2 + Q2 cuestas sólo verde, largo 14 · 11 mar firma 4×6 #3, **14 mar largo 15** hito
+(16 violaría +10 %). 5×6 no cabe antes del 14 mar sin sacrificar largo/test/descarga:
+finales de marzo en bloque Cobán, gated. Century 70 en próxima descarga, no antes.

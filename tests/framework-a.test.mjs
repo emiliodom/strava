@@ -25,7 +25,7 @@ ok('precios fichas',()=>{
   assert.equal(T.precioReto('facil','verde','proteger').fichas,0);
 });
 ok('amarillo+atacar encarece, ganas no cambian precio cuerpo',()=>{
-  const p=T.precioReto('firma','amarillo','atacar'); assert.equal(p.fichas,1.5); assert.equal(p.version,'B');
+  const p=T.precioReto('firma','amarillo','atacar'); assert.equal(p.fichas,1.5); assert.equal(p.version,'A'); // amarillo=plan tal cual, B solo segunda senal
   assert.match(p.motivo,/precisión/);
 });
 ok('bandera dura y rojo solo C',()=>{
@@ -71,5 +71,17 @@ ok('metas orden y escalones sin salto imposible',()=>{
   assert.equal(T.escalonCentury(70,'verde').km,85);
   assert.equal(T.escalonCentury(50,'rojo').km,50);
   assert.match(T.escalonTecnico(1).regla,/Sin drops ni saltos/);
+});
+ok('suelo calidad: aventura no sustituye firma/largo',()=>{
+  assert.equal(T.sueloCalidad([{reto:'aventuraGrande'},{reto:'largo'}]).cumple,false);
+  assert.equal(T.sueloCalidad([{reto:'firma'},{reto:'largo'},{reto:'aventuraMedia'}]).cumple,true);
+  assert.equal(T.precioDesplazarCalidad(0).fichas,0.5);
+  assert.equal(T.precioDesplazarCalidad(2).fichas,1.5);
+});
+ok('amarillo B solo con segunda senal y banderas completas',()=>{
+  assert.equal(T.precioReto('firma','amarillo','ejecutar').version,'A');
+  assert.equal(T.precioReto('firma','amarillo','ejecutar',['segunda-senal']).version,'B');
+  for(const b of ['calidad-apagada-2x','sueno-roto-2-noches','presupuesto-negativo-2-semanas'])
+    assert.equal(T.precioReto('firma','verde','atacar',[b]).permitido,false);
 });
 console.log('metas OK');
