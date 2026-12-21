@@ -77,8 +77,10 @@ ok('relato aventura sin robot',()=>{
   const an=App.coaching._test.analizar(acts[0],{acts},F);
   const r=App.coaching._test.narrar(acts[0],an);
   const todo=Object.values(r).join(' ');
-  assert.match(todo,/elegiste aventura/); assert.match(todo,/pared mental/); assert.match(todo,/firma del 29/);
-  assert.match(todo,/no partieron el estímulo/); assert.match(todo,/45–60 g\/h/);
+  // aventura genérica: sin narrativa dura del 20 dic (canal/firma 29) fuera de esa fecha
+  assert.match(todo,/aventura elegido/);
+  assert.ok(!/firma del 29|canal o el regreso|pared mental/.test(todo),'sin narrativa Dec20 fuera de Dec20');
+  assert.ok(!/prefieres la versión B/.test(todo),'sin negociacion B');
   assert.ok(!/Z1|Dosis de bici cumplida|estímulo también|60 g\/h de carbohidrato desde/.test(todo),'sin afirmaciones robóticas');
   const html=App.coaching.seccion(acts[0],{acts},F);
   assert.ok(!html.includes('coach-l')); assert.match(html,/data-coach-sec="historia"/);

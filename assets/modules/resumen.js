@@ -166,7 +166,7 @@
     var puedeSaltar = !!(H.hoyDia && (saltadoHoy || H.hoyDia.tipo !== 'D')) && H.hecho !== '✓';   // si ya está hecho, no hay nada que reorganizar
     if (cambios.length) {
       modales.push(plantilla('ajustes', 'Plan reorganizado',
-        '<p>Las sesiones que marcaste como «no la hice» se movieron con reglas fijas, sin IA: una sesión dura pasa al primer día suave sin dos duros seguidos ni competencia cerca; el volumen fácil se reparte con tope de +25 % por día; lo que no cabe se descarta.</p>' +
+        '<p>Reglas fijas, sin IA: la calidad bloqueada y el largo nunca se mueven ni se recuperan; lo flexible se reparte con tope de +25 % por día y la fuerza nunca entra en la protección de 48 h.</p>' +
         '<ul class="ajustes-l">' + cambios.map(function (x) {
           return "<li class='" + esc(x.nivel) + "'><b>" + esc(App.hoy.fecha(x.fecha)) + '</b> ' + esc(x.texto) + '</li>';
         }).join('') + '</ul>' +
@@ -241,7 +241,7 @@
     var c = H.comp || {}, pendHero = (c.faltan || []).concat(c.faltanCom || []);
     var heroSub = '';
     if (pausa) heroSub = esc(PZ.motivo || '');
-    else if (saltadoHoy) heroSub = 'Se reprogramó en los próximos días; revisa qué cambió.';
+    else if (saltadoHoy) heroSub = 'Queda registrada como no hecha; la calidad bloqueada no se reprograma.';
     else if (hecho) {
       /* libro del día: una fila por concepto en vez de una frase corrida */
       var fila = function (k, v, cls) { return v ? "<div class='hl-f" + (cls ? ' ' + cls : '') + "'><dt>" + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
@@ -250,7 +250,7 @@
         fila('Hecho', c.hechos && c.hechos.length ? c.hechos.join(' · ') : '', 'ok') +
         fila('Extra', c.extras && c.extras.length ? c.extras.join(' · ') : '') +
         fila('Pendiente', pendHero.join(' · '), 'pend') +
-        fila('Mañana', hecho === '✓' && H.manana ? H.manana.sesion : '') + '</dl>';
+        fila('Mañana', H.manana ? H.manana.sesion : '') + '</dl>';
     } else if (H.hoyDia) {
       heroSub = sesionDash(H.hoyDia.sesion, H.obj, App.clima && App.clima.dia ? App.clima.dia(H.hoyISO) : null, H.hoyDia.minBici > 0) ||
         esc((H.obj ? 'Objetivo ' + H.obj + ' · ' : '') + H.hoyDia.sesion);
@@ -282,7 +282,7 @@
       "<span class='hero-wl'>Esta semana · " + (pausa ? 'entrenamiento en pausa' : pendientes + ' días por delante') + "</span><span class='strip'>" + chipSem + '</span></button>' +
       '</div>';
 
-    return "<div class='port'>" + heroHtml + (App.hoy.semaforoHtml ? App.hoy.semaforoHtml(H) : '') +
+    return "<div class='port'>" + heroHtml + (App.hoy.mananaHtml ? App.hoy.mananaHtml(H) : '') + (App.hoy.semaforoHtml ? App.hoy.semaforoHtml(H) : '') +
       "<div class='port-top'><div><h3>Tu tablero</h3><p class='lede'>Desliza las fichas · plan activo</p></div>" +
       App.hoy.botonesPlan(H.pid) + '</div>' +
       "<div class='tiles slider' id='slider'>" + fichas.join('') + "</div><div class='dots' id='dots' aria-hidden='true'></div>" + modales.join('') +

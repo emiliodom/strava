@@ -1,4 +1,4 @@
-// Mocks Framework A. Ejecutar: node tests/framework-a.test.mjs
+// Mocks Framework A + calidad bloqueada v0.63.0. Ejecutar: node tests/framework-a.test.mjs
 import fs from 'fs'; import vm from 'vm'; import assert from 'assert';
 const root = new URL('..', import.meta.url).pathname;
 const sandbox = { console }; sandbox.globalThis = sandbox; sandbox.window = sandbox;
@@ -16,7 +16,7 @@ ok('tipo dia aventura/mantenimiento/entrenamiento',()=>{
   assert.equal(T.tipoDiaMarco({tipo:'B',sesion:'AVENTURA Lodestone'}),'aventura');
   assert.equal(T.tipoDiaMarco({tipo:'R',sesion:'suelo racha'}),'mantenimiento');
   assert.equal(T.tipoDiaMarco({tipo:'Q',sesion:'3x6'}),'entrenamiento');
-  assert.equal(T.tipoDiaMarco({tipo:'Q',sesion:'3x6'},'aventura'),'aventura');
+  assert.equal(T.tipoDiaMarco({tipo:'Q',sesion:'3x6',bloqueada:1,tipoDia:'entrenamiento'},'aventura'),'entrenamiento'); // aventura no reetiqueta bloqueada
 });
 ok('precios fichas',()=>{
   assert.equal(T.precioReto('firma','verde','atacar').fichas,1);
@@ -24,21 +24,26 @@ ok('precios fichas',()=>{
   assert.equal(T.precioReto('fuerzaPesada','verde','ejecutar').fichas,0.5);
   assert.equal(T.precioReto('facil','verde','proteger').fichas,0);
 });
-ok('amarillo+atacar encarece, ganas no cambian precio cuerpo',()=>{
-  const p=T.precioReto('firma','amarillo','atacar'); assert.equal(p.fichas,1.5); assert.equal(p.version,'A'); // amarillo=plan tal cual, B solo segunda senal
-  assert.match(p.motivo,/precisión/);
+ok('amarillo/verde: firma obligatoria tal cual, sin recorte ni extra',()=>{
+  for(const c of ['verde','amarillo']){ const p=T.precioReto('firma',c,'atacar');
+    assert.equal(p.permitido,true); assert.equal(p.bloqueada,true); assert.equal(p.estado,'obligatoria');
+    assert.match(p.motivo,/no la recorta, no la mueve/); }
 });
-ok('bandera dura y rojo solo C',()=>{
-  for(const b of [['dolor-zancada'],['fiebre'],['mareo']]){
-    const p=T.precioReto('aventuraGrande','verde','atacar',b);
-    assert.equal(p.permitido,false); assert.equal(p.version,'C');
+ok('bandera medica estrecha cancela sin reprogramar',()=>{
+  for(const b of [['dolor-zancada'],['fiebre'],['mareo'],['dolor-pecho']]){
+    const p=T.precioReto('firma','verde','atacar',b);
+    assert.equal(p.permitido,false); assert.equal(p.estado,'cancelada-medica');
+    assert.match(p.motivo,/no se reprograma/);
   }
   assert.equal(T.precioReto('firma','rojo','atacar').permitido,false);
+  // fatiga/sueno/agujetas NO cancelan ni recortan la bloqueada
+  for(const b of ['calidad-apagada-2x','sueno-roto-2-noches','agujetas-48h','presupuesto-negativo-2-semanas'])
+    assert.equal(T.precioReto('firma','amarillo','ejecutar',[b]).estado,'obligatoria');
 });
 ok('presupuesto semana sobregasto permitido priced',()=>{
   assert.equal(T.presupuestoSemana([1,1,0.5]).saldo,0.5);
   const over=T.presupuestoSemana([1,1,1,1]); assert.equal(over.saldo,-1);
-  assert.match(over.veredicto,/Sobregasto.*permitido si fue elegido/);
+  assert.match(over.veredicto,/Sobregasto flexible.*menos aventura\/extras futuros/);
 });
 ok('firma repetible vs apagada vs techo',()=>{
   assert.equal(T.firmaRepetible([325,323,322]).estado,'repetible');
@@ -75,13 +80,12 @@ ok('metas orden y escalones sin salto imposible',()=>{
 ok('suelo calidad: aventura no sustituye firma/largo',()=>{
   assert.equal(T.sueloCalidad([{reto:'aventuraGrande'},{reto:'largo'}]).cumple,false);
   assert.equal(T.sueloCalidad([{reto:'firma'},{reto:'largo'},{reto:'aventuraMedia'}]).cumple,true);
-  assert.equal(T.precioDesplazarCalidad(0).fichas,0.5);
-  assert.equal(T.precioDesplazarCalidad(2).fichas,1.5);
+  assert.equal(T.precioDesplazarCalidad().permitido,false);
+  assert.equal(T.precioDesplazarCalidad().fichas,null);
 });
-ok('amarillo B solo con segunda senal y banderas completas',()=>{
-  assert.equal(T.precioReto('firma','amarillo','ejecutar').version,'A');
-  assert.equal(T.precioReto('firma','amarillo','ejecutar',['segunda-senal']).version,'B');
-  for(const b of ['calidad-apagada-2x','sueno-roto-2-noches','presupuesto-negativo-2-semanas'])
-    assert.equal(T.precioReto('firma','verde','atacar',[b]).permitido,false);
+ok('sin version negociable en dia bloqueado',()=>{
+  const v=T.versionesDia({tipo:'Q',sesion:'FIRMA',bloqueada:1});
+  assert.ok(v.obligatoria && !v.B && !v.C);
+  assert.match(v.obligatoria,/sin recorte/);
 });
 console.log('metas OK');

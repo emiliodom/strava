@@ -8,7 +8,7 @@
   P.EVENTOS.forEach(function (e) { EVT[e.id] = e; });
 
   var CLAVE_PLAN = 'calPlan', CLAVE_REAL = 'calReal';
-  var BOTONES = [['estructurado', 'Ruta estructurada'], ['intermedio', 'Ruta intermedia'], ['brutal', 'Camino brutal']];
+  var BOTONES = [['estructurado', 'Volumen normal'], ['intermedio', 'Volumen intermedio'], ['brutal', 'Volumen alto']];   // sólo volumen flexible: calidad bloqueada idéntica
   var D0 = null;                 // modelo, lo guarda render()
 
   /* ---------- plan activo ---------- */
@@ -685,22 +685,23 @@
       var ev = d.evento ? EVT[d.evento] : null;
       var f = d.fecha.replace(/-/g, ''), t = TIPOS[d.tipo] || TIPOS.E;
       var fin = DT.iso(DT.addDays(DT.d(d.fecha), 1)).replace(/-/g, '');
-      var titulo = (ev ? ev.nombre : t.nom + ': ' + d.sesion);
-      var desc = [d.sesion];
-      if (d.km) desc.push(F.num(d.km, 1) + ' km corriendo');
-      if (d.minBici) desc.push(F.num(d.minBici, 0) + ' min de bici');
+      var reg = d.bloqueada && P.CALIDAD_BLOQUEADA ? P.CALIDAD_BLOQUEADA.dias[d.fecha] : null;
+      var titulo = reg ? reg.sesion.split(' · ')[0] + ' · ' + reg.sesion.split(' · ')[1] : (ev ? ev.nombre : t.nom + ': ' + d.sesion);
+      var desc = reg ? [reg.sesion, reg.recordatorio] : [d.sesion];
+      if (!reg && d.km) desc.push(F.num(d.km, 1) + ' km corriendo');
+      if (!reg && d.minBici) desc.push(F.num(d.minBici, 0) + ' min de bici');
       if (ev) desc.push(ev.nota);
-      if (d.recordatorio) desc.push('⏰ ' + d.recordatorio);
-      if (d.nat) desc.push('Natación opcional ' + d.nat + ' min');
+      if (!reg && d.recordatorio) desc.push('⏰ ' + d.recordatorio);
+      if (!reg && d.nat) desc.push('Natación opcional ' + d.nat + ' min');
       L.push('BEGIN:VEVENT',
-        'UID:' + plan + '-' + d.fecha + '@strava-analyzer',
+        'UID:' + (reg ? reg.uid : plan + '-' + d.fecha + '@strava-analyzer'),
         'DTSTAMP:' + stamp,
         'DTSTART;VALUE=DATE:' + f,
         'DTEND;VALUE=DATE:' + fin,
         'SUMMARY:' + escIcs(titulo),
         'DESCRIPTION:' + escIcs(desc.join('. ')),
         ev && ev.lugar ? 'LOCATION:' + escIcs(ev.lugar) : 'X-SKIP:1',
-        'CATEGORIES:' + escIcs(t.nom),
+        'CATEGORIES:' + escIcs(reg ? 'Calidad bloqueada' : t.nom),
         'END:VEVENT');
     });
     L.push('END:VCALENDAR');
@@ -724,11 +725,12 @@
   }
   function enlaceGoogle(d) {
     var ev = d.evento ? EVT[d.evento] : null, t = TIPOS[d.tipo] || TIPOS.E;
+    var reg = d.bloqueada && P.CALIDAD_BLOQUEADA ? P.CALIDAD_BLOQUEADA.dias[d.fecha] : null;
     var f = d.fecha.replace(/-/g, ''), fin = DT.iso(DT.addDays(DT.d(d.fecha), 1)).replace(/-/g, '');
     var q = ['action=TEMPLATE',
-      'text=' + encodeURIComponent(ev ? ev.nombre : t.nom + ': ' + d.sesion),
+      'text=' + encodeURIComponent(reg ? reg.sesion.split(' · ').slice(0, 2).join(' · ') : ev ? ev.nombre : t.nom + ': ' + d.sesion),
       'dates=' + f + '/' + fin,
-      'details=' + encodeURIComponent(d.sesion),
+      'details=' + encodeURIComponent(reg ? reg.sesion + ' ' + reg.recordatorio : d.sesion),
       ev && ev.lugar ? 'location=' + encodeURIComponent(ev.lugar) : ''
     ].filter(Boolean);
     return 'https://calendar.google.com/calendar/render?' + q.join('&');
@@ -864,7 +866,7 @@
       height: 240, labelEvery: 1, forceMin: 0.5,
       fmtY: function (v) { return F.num(v, 1); }, fmtVal: function (v) { return F.num(v, 2); },
       label: 'ACWR proyectado de los tres planes',
-      caption: 'Mismo motor que usa el módulo 1, aplicado a la carga que proyecta cada plan. No es una opinión sobre el camino brutal: es su propio número.'
+      caption: 'Mismo motor que usa el módulo 1, aplicado a la carga que proyecta cada plan. No es una opinión sobre el volumen alto: es su propio número.'
     }) + C.legend(comp.map(function (c) { return { name: c.nombre, color: c.color }; }));
 
     var gMono = C.bars({
@@ -872,8 +874,8 @@
       labels: etiquetas, height: 160, labelEvery: 1,
       colorFn: function (v) { var c = M.clasifMonotonia(v); return c === 'ok' ? 'var(--ok)' : c === 'warn' ? 'var(--warn)' : 'var(--bad)'; },
       fmtVal: function (v) { return F.num(v, 2); }, fmtY: function (v) { return F.num(v, 1); },
-      label: 'Monotonía del camino brutal',
-      caption: 'Monotonía semanal proyectada del camino brutal.'
+      label: 'Monotonía del volumen alto',
+      caption: 'Monotonía semanal proyectada del volumen alto.'
     });
 
     var kmTot = lista.reduce(function (s, d) { return s + kmRunPlan(d); }, 0);
@@ -939,8 +941,8 @@
       ${raw(U.coach('La diferencia entre los tres caminos', `
         <p>La ruta estructurada prioriza llegar entero al objetivo A de cada bloque (como el Reto Las Barrancas el 16 de enero) y cuida la progresión del 8 % semanal con semanas de descarga cada cuatro.</p>
         <p>La ruta intermedia mete más calidad —HIIT, sprints, FTP y montaña fuerte— conservando un día suave y descargas cada cuatro semanas. Es el punto medio que más entrena sin disparar el riesgo.</p>
-        <p>El camino brutal sube el volumen a pie y en bici casi a diario sin descargas reales: arriba ves cómo el ACWR proyectado pasa de 1,5 en las semanas más cargadas, cuando vienes de ${F.num(D.habitos.maxRachaSinDescanso, 0)} días seguidos sin descanso.</p>
-        <p class='lede'>Si eliges el camino brutal, la regla de seguridad es innegociable: si el ritmo fácil sale 30 s/km más lento de lo normal o sube el pulso en reposo, el día siguiente pasa a recuperación.</p>`))}
+        <p>El volumen alto sube el volumen a pie y en bici casi a diario sin descargas reales: arriba ves cómo el ACWR proyectado pasa de 1,5 en las semanas más cargadas, cuando vienes de ${F.num(D.habitos.maxRachaSinDescanso, 0)} días seguidos sin descanso.</p>
+        <p class='lede'>Si eliges el volumen alto, la regla de seguridad es innegociable: si el ritmo fácil sale 30 s/km más lento de lo normal o sube el pulso en reposo, el día siguiente pasa a recuperación.</p>`))}
 
 `],
         ['exp', 'Exportar', h`

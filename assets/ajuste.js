@@ -293,8 +293,8 @@
     '2026-12-03': ['E', 6, 0, 'Tarde (12:00–17:00, 15–17 °C): trote fácil 5–6 km en Z2 con la banda de pecho · la mañana de 3 °C se salta sin bici (calidad H sustituida por suave antes del test del sábado 5) · pendientes de ayer, sin quitar: fuerza K (banda y peso corporal) + prevención lumbar 12 min + equilibrio 10 min', 'La mañana empezó a 3 °C (sensación −0,1 °C) y al mediodía sube a 15 °C: si sales, que sea a correr por la tarde. Si no sales, sólo la milla de la racha. Jueves y viernes sin bici; el sábado 5 (22 °C) es la referencia de bici 1.'],
     '2026-12-04': ['B', 7, 60, 'Bici suave ~60 min en Z1–Z2 + trote 7 km (4+ mi) · pendientes: fuerza K (banda y peso corporal, sin pasar piernas al fallo)', 'Si mañana vas al Parkrun + 2 h de bici, no cargues piernas hoy en fuerza K. Calienta en casa 10 min antes de salir en frío.'],
     '2026-12-06': ['R', 4, 0, 'Sin bici · R: trote muy suave 3–5 km a 6:45–7:15/km por sensación (puede ser de noche; si las piernas siguen pesadas, sólo la milla de la racha) + fuerza K sólo tren superior y core con banda (flexiones, remo con banda o toalla, face pull, plancha; sin búlgaras ni zancadas) + prevención lumbar 12 min + V-taper 12 min (hombro posterior y postura; sin pesas: botellas, mochila o banda)', 'Piernas cargadas tras el Parkrun (23:44) + 32 km de bici: hoy nada de bici ni de pierna en la fuerza. Si corres de noche: desde las 18:00 sube la probabilidad de lluvia (30 % → ~70 % a las 20–22 h) con viento de 20–25 km/h y ~19 °C; luz frontal o ropa reflectante. La tirada larga se aplaza; la calidad vuelve el martes.'],
-    '2026-12-29': ['Q', 7, 0, 'FIRMA #1 post-Utah · 3×6 min a 5:30–5:35/km (1ª rep la más lenta, techo 5:20, rec. 2 min trote, RPE 7 frases de 2–3 palabras) + calentamiento 15 min con 4 rectas + 10 min fácil · precio 1 ficha etiquetada calidad · verde/amarillo plan tal cual; B sólo con segunda señal = 2×6 suave (0,5, no cuenta para desbloquear); rojo se mueve una vez o se descarta, nunca se apila', 'Primera calidad tras la aventura del 20 dic: 8 días fáciles la protegen. Parejo y repetible manda; verde no compra rep extra. Veredicto provisional a las 48 h.'],
-    '2026-12-27': ['L', 8, 0, 'Fácil largo 8 km techo 6:30/km (sem. 1 §7: sin largo grande) · víspera de firma protegida mañana', 'Resistencia primero sin robar la firma del martes.'],
+        '2026-12-29': ['Q', 7, 0, 'FIRMA #1 bloqueada 3×6 (texto canónico en el registro CALIDAD_BLOQUEADA)', 'Protección 48 h.'],
+    '2026-12-27': ['L', 8, 0, 'Fácil 8 km techo 6:30/km · dos días antes de la firma bloqueada del martes 29; mañana es la víspera protegida', 'Resistencia primero sin robar la firma bloqueada del martes 29.'],
     '2027-01-03': ['L', 10, 0, 'Largo 10 km fácil techo 6:40/km · precio 1 ficha etiquetada largo', 'Semana 28 dic–3 ene cierra en 3 fichas: firma 1 + largo 1 + libre 1.'],
     '2027-01-02': ['B', 3, 75, 'Aventura media: bici Z2 75 min técnica/escalada suave + suelo racha · SIN referencia a tope (cancelada: robaría firma y largo) · precio 0,5 ficha libre', 'Sin A en enero: la referencia a tope queda fuera; escalada repetible a igual RPE sí cuenta.'],
     '2026-12-07': ['R', 1.6, 0, 'AM: MTB suave (hecha) · PM: sólo la milla de la racha muy suave (para si el isquio izquierdo tira) + fuerza K de tren superior y core con banda (remo, face pull, flexiones, press Pallof, plancha; nada de peso muerto, puente a una pierna ni zancadas)', 'El isquiotibial izquierdo se siente cargado tras la MTB: hoy no se estira fuerte ni se hacen rectas. Si al caminar rápido o subir escaleras hay dolor punzante, un tirón o moretón, no corras y consúltalo. La referencia de bici 1 sigue el sábado 12 al mediodía.'],
@@ -310,12 +310,12 @@
     '2026-12-17': ['R', 5, 0, 'Fácil 5 km a 6:45–7:15/km (sin un solo km por debajo de 6:30) a las 8:00–9:30 (0–2 °C, sensación −3 °C, viento flojo) con 10 min de calentamiento en movimiento · o a mediodía si el trabajo lo permite (7 °C) · fuerza K suave + prevención lumbar · sin cuestas esta semana', 'El fácil que protege la calidad de ayer y el viaje de mañana. Las cuestas salen de la semana: hacerlas hoy serían dos calidades seguidas con el isquio del 7 dic recién calmado, y el domingo en Utah ya está el tempo. Vuelven después de Utah, cuando el umbral no deje rastro (la regla del muro de ladrillos: un escalón a la vez).'],
     '2026-12-18': ['R', 1.6, 0, 'Viaje a Utah · por la mañana en Charlotte, antes de ir al aeropuerto (vuelo 14:00): la milla mínima o 2–3 km muy suaves tras 10 min de calentamiento · nada más: piernas sueltas para el viaje', 'Llegas a Salt Lake City a las 22:00 de allá (medianoche en Charlotte). En el avión, agua y levantarte cada hora: el aire de cabina y el de Utah son muy secos. Ropa de frío en el equipaje de mano: guantes, gorro, cuello, mallas y cortavientos.'],
     '2026-12-19': ['B', 1.6, 45, 'Utah, día 1 (West Jordan / Salt Lake City, ~1.300 m) · sin despertador tras la llegada · 12:00–15:00 (4–6 °C, viento flojo): bici compartida (GREENbike) 30–60 min por el centro en Z1, de paseo · la milla de la racha a la misma hora: la prueba de altura y frío, a ritmo de conversación y mirando cómo respiras · semáforo: verde = paseo Z1 un poco más largo, nunca intensidad la víspera del tempo; amarillo/rojo = milla mínima y a descansar · 18:00–22:00 fiesta de Navidad de la empresa', 'Primera prueba de altura: a 1.300 m el mismo ritmo cuesta algo más (el VO₂máx baja ≈ 6 % frente a Charlotte). Anota la sensación y la FC media de la milla para compararla con tus fáciles de Charlotte (~128–137). En la fiesta, agua entre copa y copa: alcohol + aire seco + altura deshidratan y empeoran el sueño, y mañana domingo es el tempo de Utah (hoy, fácil corto). La referencia de bici 1 pasa al 2 ene.'],
-    '2026-12-20': ['B', 2.5, 240, 'AVENTURA UTAH · tempo reemplazado, no debido: racha fácil 1,6–2,5 km techo 6:30 + Oval exterior + Lodestone XC verde sin drops + canal/cementerio si eliges versión A · precio: aventura grande 1 ficha · A ruta completa con reserva y bailout, B ruta corta/TRAX, C racha mínima · viento SSE fuerte: sur contra viento, norte a favor; no vuelta oscura contra viento', 'Framework A (20 dic): coach pone precio, tú eliges reto. La calidad se mueve, no se apila mañana. Hecho: racha día 349 + bici mixta sightseeing/XC; se juzga como aventura, no como deuda.'],
-    '2026-12-21': ['R', 2, 0, 'MANTENIMIENTO · suelo de racha 1,6–2,5 km caminar/trotar 6:45–7:30/km, nunca más rápido que 6:30, plano y despejado · sin rectas, bici ni fuerza · nieve mañana, almuerzo Mason, tour Vox, cena Nathan, apertura Bonjou Founding · precio 0 fichas; verde no reabre menú extra', 'El reto de hoy es llegar fresco a Nathan, no correr. Si hay bandera dura, mínimo caminando o descanso.'],
-    '2026-12-22': ['R', 1.6, 0, 'Vuelta a Charlotte · vuelo a las 6:00 desde Salt Lake City (en pie hacia las 3:30) · al llegar por la tarde, la milla mínima o 2–3 km muy suaves antes de que anochezca (17:14) · nada más', 'Día de recuperación tras la calidad de ayer y con poco sueño: agua en el vuelo y piernas en movimiento. Mañana vuelve el fácil de Charlotte.'],
+    '2026-12-20': ['B', 2.5, 240, 'AVENTURA UTAH · tempo reemplazado, no debido: racha fácil 1,6–2,5 km techo 6:30 + Oval exterior + Lodestone XC verde sin drops + canal/cementerio · precio: aventura grande 1 ficha flexible · viento SSE fuerte: sur contra viento, norte a favor; no vuelta oscura contra viento', 'Framework A (20 dic): aventura flexible elegida; la calidad bloqueada empieza el 29 dic y no se negocia. Hecho: racha día 349 + bici mixta sightseeing/XC; se juzga como aventura, no como deuda.'],
+    '2026-12-21': ['R', 2, 0, 'MANTENIMIENTO · suelo de racha 1,6–2,5 km caminar/trotar 6:45–7:30/km, nunca más rápido que 6:30, plano y despejado · sin rectas, bici ni fuerza · nieve mañana, almuerzo Mason, tour Vox, cena Nathan, apertura Bonjou Founding · precio 0 fichas; sin extra', 'El reto de hoy es llegar fresco a Nathan, no correr. Sólo una bandera médica estrecha cancela; mínimo caminando si no duele.'],
+    '2026-12-22': ['R', 1.6, 0, 'Vuelta a Charlotte · vuelo a las 6:00 desde Salt Lake City (en pie hacia las 3:30) · al llegar por la tarde, la milla mínima o 2–3 km muy suaves antes de que anochezca (17:14) · nada más', 'Día de viaje y poco sueño tras Utah (ayer mantenimiento, sin calidad): agua en el vuelo y piernas en movimiento. Mañana vuelve el fácil de Charlotte.'],
     '2027-01-09': ['B', 3, 90, 'Bici Z2 75–90 min sin referencia a tope (cancelada) + suelo racha · precio 0,5 ficha libre', 'Última semana en Charlotte (vuelta el 13 ene): proteger cuestas del 7 y largo del 10.'],
-    '2027-01-04': ['R', 3, 0, 'R: trote 3 km fácil por la mañana (la referencia de bici 2 pasó al sábado 2 ene al mediodía por el frío)', null],
-    '2027-01-07': ['Q', 7, 0, 'Cuestas 6×45 s fuertes-relajadas, bajada caminando, dentro de fácil 7 km techo 6:30 · precio 1 ficha calidad · TT 5K cancelado: sin A en enero, el test fresco es el 10K del 23 feb', 'Calidad de forma, no de marca. B con segunda señal = 4×45 s.'],
+    '2027-01-04': ['R', 3, 0, 'R: trote 3 km fácil por la mañana · sin referencia de bici (cancelada el 2 ene: aventura media sin tope)', null],
+    '2027-01-07': ['Q', 7, 0, 'Cuestas 6×45 s fuertes-relajadas, bajada caminando, dentro de fácil 7 km techo 6:30 · precio 1 ficha calidad · TT 5K cancelado: sin A en enero, el test fresco es el 10K del 23 feb', 'Calidad bloqueada de forma, no de marca: 6×45 s tal cual.'],
     '2027-01-30': ['B', 1.6, 75, 'Escalada repetible 2×8 min sub-umbral en la misma subida (sin FTP a tope: cancelado, sin potenciómetro es mantenimiento no A) + racha 1,6 km · precio 0,5 ficha libre', 'Mejora = más desnivel a igual FC/RPE, no un número inventado.'],
     '2027-01-15': ['E', 5, 45, 'Base en casa (Barrancas fuera del plan, decisión 16 dic): trote fácil 5 km a 6:45–7:15/km + bici Z2 45 min + fuerza B suave · semana normal de base/recuperación, sin víspera de evento', 'Reentrada al calor y a la rutina del colegio: volumen normal, nada que descargar. Si el viaje aún pesa, recorta la bici, no el sueño.'],
     '2027-01-16': ['B', 1.6, 120, 'Base de sábado: MTB Z2 2 h con subidas suaves a ritmo de conversación + milla de la racha · sin evento (Barrancas quedó fuera el 16 dic)', 'Sábado normal de base, no una prueba: come y bebe como en cualquier salida larga y termina con piernas para el largo fácil de mañana.'],
@@ -333,9 +333,9 @@
      Antes sumaba 5 fichas y se comía la calidad que decía proteger. */
   var RUTINA_ENE = [
     ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12 min (víspera de firma protegida)'],
-    ['Q', 8, 0, 'AM 5:00–6:00: FIRMA N×6 min a 5:30–5:35/km (techo 5:20, rec. 2 min trote, 1ª rep la más lenta) dentro de 8 km · 1 ficha calidad · PM fuerza A (fuera de presupuesto)'],
+    ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km techo 6:30 (la calidad de los martes sólo existe si el registro bloqueado la pone en esta fecha)'],
     ['E', 5, 45, 'AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + core'],
-    ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km + 4 rectas sueltas · Q2 cuestas sólo semana alterna y si la firma salió pareja (0,5 ficha libre) · PM fuerza B (fuera de presupuesto)'],
+    ['E', 5, 0, 'AM 5:00–6:00: trote fácil 5 km + 4 rectas sueltas  · sin segunda calidad: la única calidad es la bloqueada del registro · PM fuerza B (protegida, no compra ni desplaza calidad)'],
     ['R', 3, 45, 'AM 5:00–6:00: trote suave 3 km + PM bici Z2 45 min (sin umbral: sería 3ª calidad)'],
     ['B', 1.6, 120, 'Aventura media MTB Z2 2 h técnica/escalada sin drops + racha 1,6 km · 0,5–1 ficha libre según desnivel; si es grande, el largo de mañana baja a B'],
     ['L', 11, 0, 'Largo corriendo 10–11 km fácil techo 6:40 desde las 7:00 · 1 ficha largo, +10 % máx. vs mayor de 30 días']
@@ -465,6 +465,130 @@
     dias.forEach(function (d) { if (d.fecha >= PAUSA.desde && (!PAUSA.hasta || d.fecha <= PAUSA.hasta)) d.pausa = 1; });
   }
 
+
+  /* ---------- CALIDAD BLOQUEADA (v0.63.0, decisión de Emilio 21 dic 2026) ----------
+     Registro canónico y ÚNICA fuente de calidad entre el 21 dic 2026 y el 14 mar 2027.
+     Fecha, dosis y techo inmutables: ninguna plantilla, selector de plan, semáforo,
+     aventura, replan o export puede crear, borrar, mover ni alterar estas sesiones,
+     ni generar otra calidad en la ventana. La única salida es médica estrecha
+     (dolor que altera la zancada/agudo, fiebre/enfermedad sistémica, mareo, pecho):
+     cancela la ejecución, se marca cancelada médica y NUNCA se reprograma ni se apila.
+     No hecha por otro motivo = no hecha, sin recuperación. */
+  var CALIDAD_BLOQUEADA = {
+    desde: '2026-12-21', hasta: '2027-03-14', proteccionHoras: 48,
+    dias: {
+      '2026-12-29': { id: 'firma-1', fecha: '2026-12-29', tipo: 'Q', km: 7, minBici: 0, dosis: '3×6 min', techo: '5:20/km',
+        sesion: '🔒 CALIDAD BLOQUEADA · FIRMA #1 · 3×6 min a 5:30–5:35/km (techo 5:20/km, primera repetición la más lenta, recuperación 2 min trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria tal cual: no se mueve, no se recorta, no se sustituye.' },
+      '2027-01-07': { id: 'cuestas-1', fecha: '2027-01-07', tipo: 'Q', km: 7, minBici: 0, dosis: '6×45 s', techo: '6:30/km fuera de las cuestas',
+        sesion: '🔒 CALIDAD BLOQUEADA · CUESTAS 6×45 s fuertes-relajadas, bajada caminando, dentro de 7 km fácil (techo 6:30/km fuera de las cuestas). Obligatoria tal cual: no se mueve, no se recorta, no se sustituye.' },
+      '2027-01-26': { id: 'firma-2', fecha: '2027-01-26', tipo: 'Q', km: 7, minBici: 0, dosis: '3×6 min', techo: '5:20/km',
+        sesion: '🔒 CALIDAD BLOQUEADA · FIRMA #2 · 3×6 min a 5:30–5:35/km (techo 5:20/km, primera repetición la más lenta, recuperación 2 min trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria tal cual: no se mueve, no se recorta, no se sustituye.' },
+      '2027-02-02': { id: 'firma-3', fecha: '2027-02-02', tipo: 'Q', km: 7, minBici: 0, dosis: '3×6 min', techo: '5:20/km',
+        sesion: '🔒 CALIDAD BLOQUEADA · FIRMA #3 · 3×6 min a 5:30–5:35/km (techo 5:20/km, primera repetición la más lenta, recuperación 2 min trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria tal cual: no se mueve, no se recorta, no se sustituye.' },
+      '2027-02-16': { id: 'firma-4', fecha: '2027-02-16', tipo: 'Q', km: 8, minBici: 0, dosis: '4×6 min si las dos firmas anteriores fueron repetibles; si no, 3×6 min en esta misma fecha', techo: '5:20/km',
+        sesion: '🔒 CALIDAD BLOQUEADA · FIRMA #4 · 4×6 min a 5:30–5:35/km sólo si las dos firmas anteriores fueron repetibles; si no, 3×6 min en esta misma fecha (techo 5:20/km, primera repetición la más lenta, recuperación 2 min trotando) + 15 min fácil con 4 rectas + 10 min fácil. La fecha no se mueve y la dosis no se negocia el día.' },
+      '2027-02-23': { id: 'test-10k', fecha: '2027-02-23', tipo: 'Q', km: 13, minBici: 0, dosis: '10 km de test', techo: 'primera mitad controlada, sin esprintar',
+        sesion: '🔒 CALIDAD BLOQUEADA · TEST 10K fresco · 2 km fácil + 10 km controlado progresivo (primera mitad controlada, sin esprintar) + 1 km fácil. Obligatorio tal cual: no se mueve, no se recorta, no se sustituye.' },
+      '2027-03-02': { id: 'firma-5', fecha: '2027-03-02', tipo: 'Q', km: 8, minBici: 0, dosis: '4×6 min', techo: '5:20/km',
+        sesion: '🔒 CALIDAD BLOQUEADA · FIRMA #5 · 4×6 min a 5:30–5:35/km (techo 5:20/km, primera repetición la más lenta, recuperación 2 min trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria tal cual: no se mueve, no se recorta, no se sustituye.' },
+      '2027-03-11': { id: 'firma-6', fecha: '2027-03-11', tipo: 'Q', km: 8, minBici: 0, dosis: '4×6 min', techo: '5:20/km',
+        sesion: '🔒 CALIDAD BLOQUEADA · FIRMA #6 · 4×6 min a 5:30–5:35/km (techo 5:20/km, primera repetición la más lenta, recuperación 2 min trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria tal cual: no se mueve, no se recorta, no se sustituye.' }
+    }
+  };
+  Object.keys(CALIDAD_BLOQUEADA.dias).forEach(function (f) {
+    var r = CALIDAD_BLOQUEADA.dias[f];
+    r.bloqueada = true; r.proteccionHoras = 48;
+    r.uid = 'calidad-bloqueada-' + r.id + '@strava-analyzer';
+    r.recordatorio = 'Protección 48 h antes y después: sin fuerza pesada ni intensidad añadida. Sólo una bandera médica estrecha cancela la ejecución; no se reprograma ni se apila.';
+    Object.freeze(r);
+  });
+  Object.freeze(CALIDAD_BLOQUEADA.dias); Object.freeze(CALIDAD_BLOQUEADA);
+  function diffDias(a, b) { return Math.round((DT.d(a) - DT.d(b)) / 864e5); }
+  function cercaDeBloqueada(f, dias) {
+    return Object.keys(CALIDAD_BLOQUEADA.dias).some(function (q) { return Math.abs(diffDias(f, q)) <= dias; });
+  }
+  // 48 h reales: fuerza de tarde dos días antes cae dentro; dos días después ya salió.
+  function enProteccion48(f) {
+    return Object.keys(CALIDAD_BLOQUEADA.dias).some(function (q) { var dd = diffDias(f, q); return dd >= -2 && dd <= 1; });
+  }
+  function sufijosSuaves(sesion) {
+    var out = [];
+    String(sesion || '').split(' + ').forEach(function (seg) {
+      if (/^(prevención lumbar|equilibrio 10 min|V-taper|natación opcional|core|movilidad)/i.test(seg.trim())) out.push(seg.trim());
+    });
+    return out;
+  }
+  function sinFuerzaPesada(txt) {
+    return String(txt || '')
+      .replace(/\s*\+\s*fuerza [ABCGUKO](\s*PM)?(\s*\([^)]*\))?/gi, '')
+      .replace(/\s*·\s*PM fuerza [ABCGUKO][^·]*/gi, '')
+      .replace(/\s*\+\s*boxeo[^·+]*/gi, '');
+  }
+  function limpiarIntensidad(txt) {
+    return String(txt || '')
+      .replace(/Q2 cuestas[^·]*/gi, 'sin segunda calidad')
+      .replace(/\b(HIIT|tempo|sprints?|umbral|sub-umbral|a tope|referencia a tope|calidad por la mañana)\b/gi, 'fácil')
+      .replace(/3\s*×\s*(8|10) min fuerte[^·+]*/gi, 'rodaje Z1–Z2 continuo')
+      .replace(/3\s*×\s*1 min fuerte/gi, '3 × 1 min suave')
+      .replace(/versión [ABC](\/[ABC])?/gi, 'la sesión escrita')
+      .replace(/precio 0 fichas; sin extra/gi, 'precio 0 fichas; sin extra')
+      .replace(/semáforo[^·]*/gi, 'sin negociación')
+      .replace(/\b(verde|amarillo|rojo)\b/gi, 'el cuerpo')
+      .replace(/se mueve( una vez)?/gi, 'no se reprograma')
+      .replace(/\s{2,}/g, ' ').trim();
+  }
+  /* Última pasada sobre TODOS los planes: impone el registro y degrada cualquier
+     otra calidad de la ventana a fácil/aventura flexible conservando volumen.
+     Los eventos/aventuras se conservan desintensificados (Tecpanpana, Candelaria
+     controlada, escalada repetible): aventura no es calidad bloqueada ni la sustituye. */
+  function aplicarCalidadBloqueada(dias) {
+    dias.forEach(function (d) {
+      if (d.fecha < CALIDAD_BLOQUEADA.desde || d.fecha > CALIDAD_BLOQUEADA.hasta) return;
+      var reg = CALIDAD_BLOQUEADA.dias[d.fecha];
+      var protegido = enProteccion48(d.fecha);
+      if (reg) {
+        var suf = sufijosSuaves(d.sesion);
+        d.tipo = reg.tipo; d.km = reg.km; d.minBici = reg.minBici; d.nat = 0;
+        d.sesion = reg.sesion + (suf.length ? ' + ' + suf.join(' + ') : '');
+        d.recordatorio = reg.recordatorio;
+        d.bloqueada = 1; d.calidadId = reg.id; d.uid = reg.uid; d.dosis = reg.dosis; d.techoCalidad = reg.techo;
+        d.tipoDia = 'entrenamiento'; delete d.evento; delete d.hito;
+        return;
+      }
+      delete d.bloqueada; delete d.calidadId;
+      if (/^(Q|H|S|T|F|V)$/.test(d.tipo || '')) {
+        var suf2 = sufijosSuaves(d.sesion);
+        var fz = RE_FZ.exec(d.sesion || '');
+        if ((d.minBici || 0) >= 20) {
+          d.tipo = 'B';
+          d.sesion = 'Aventura flexible' + (/candelaria/i.test(d.sesion || '') ? ' · Candelaria controlada' : '') + ' · bici Z1–Z2 ' + d.minBici + ' min (sin series ni tope; la calidad sólo vive en el registro bloqueado)' + ((d.km || 0) >= 1 ? ' + trote fácil ' + String(d.km).replace('.', ',') + ' km techo 6:30/km' : '');
+        } else {
+          d.tipo = 'E'; d.minBici = 0;
+          d.sesion = 'Fácil ' + String(d.km || 5).replace('.', ',') + ' km techo 6:30/km (sin calidad: la calidad sólo vive en el registro bloqueado)';
+        }
+        if (fz && !protegido) d.sesion += ' + fuerza ' + fz[1].toUpperCase();
+        if (suf2.length) d.sesion += ' + ' + suf2.join(' + ');
+        d.recordatorio = protegido ? 'Protección 48 h de la calidad bloqueada: fácil de verdad, sin fuerza pesada ni rectas.' : limpiarIntensidad(d.recordatorio);
+      } else {
+        d.sesion = limpiarIntensidad(d.sesion);
+        d.recordatorio = limpiarIntensidad(d.recordatorio);
+        // Aventuras/eventos: se conservan, desintensificados.
+        d.sesion = d.sesion
+          .replace(/a ritmo de prueba[^·]*/gi, 'controlada en Z1–Z2, sin buscar marca')
+          .replace(/opción: 5K Bomberos[^·]*/gi, 'sin 5K dentro del largo')
+          .replace(/escalada repetible 2×8 min[^·]*/gi, 'escalada repetible suave en Z1–Z2, misma subida, sin series')
+          .replace(/por pulso, comiendo/gi, 'aventura grande en Z1–Z2, comiendo');
+        if (d.tipo === 'L') d.largoBloqueado = 1;
+      }
+      if (protegido) {
+        d.sesion = sinFuerzaPesada(d.sesion).replace(/\s*\+\s*\d+[–-]\d+ rectas[^·+]*/gi, '').replace(/\s*·\s*[^·]*rectas[^·]*/gi, '');
+        if (!d.recordatorio) d.recordatorio = 'Protección 48 h de la calidad bloqueada: sin fuerza pesada ni intensidad añadida.';
+      }
+      d.tipoDia = /aventura|travesía|tecpanpana|candelaria/i.test(d.sesion || '') || d.tipo === 'M' ? 'aventura'
+        : (/^(R|D)$/.test(d.tipo || '') || /mantenimiento|suelo de racha/i.test(d.sesion || '')) ? 'mantenimiento' : 'entrenamiento';
+    });
+  }
+
   Object.keys(P.PLANES).forEach(function (id) {
     var dias = P.PLANES[id].dias;
     extender(id, dias);
@@ -480,6 +604,7 @@
     aplicarUtah(dias);
     aplicarVTaper(dias);
     aplicarPausa(dias);
+    aplicarCalidadBloqueada(dias);   // última palabra: el registro manda sobre todo lo anterior
   });
 
   /* ---------- horario del día (hora local de donde estás) ----------
@@ -535,7 +660,7 @@
       } else if (UTAH.confirmado && f === UTAH.vuelta) {
         titulo = 'Vuelta de Utah'; despertar = '5:30 (3:30 de Utah)';
         bl.push({ h0: 8, h1: 15, t: 'viaje', txt: 'Vuelo 6:00 de Salt Lake City (8:00 de Charlotte) · llegada por la tarde' }, { h0: 16, h1: 17, t: 'sesion', txt: 'La milla mínima antes de que anochezca (17:14)' });
-        notas.push('Poco sueño y calidad el día anterior: hoy sólo la milla. Mañana, el fácil de siempre.');
+        notas.push('Poco sueño tras el viaje: hoy sólo la milla. Mañana, el fácil de siempre.');
       } else if (f === VIAJE.ida) {
         titulo = 'Día de vuelo'; despertar = '4:00 (3:00 de Guatemala)';
         bl.push({ h0: 7, h1: 8, t: 'viaje', txt: 'Despega 6:00 de Guatemala = 7:00 de Charlotte' }, { h0: 18, h1: 19, t: 'noche', txt: 'La milla mínima en Charlotte' });
@@ -549,7 +674,7 @@
         bl.push({ h0: 7, h1: 9.5, t: 'sesion', txt: DUROS[d && d.tipo] || (d && (d.tipo === 'M' || d.tipo === 'F' || d.tipo === 'V' || d.tipo === 'B')) ? 'Largo o sesión principal' : 'Sesión del día' }, { h0: 18, h1: 19.5, t: 'noche', txt: 'Peso corporal, boxeo de sombra o la milla si falta' });
       } else {
         titulo = 'Día laboral en Charlotte'; despertar = '5:30';
-        bl.push({ h0: 6, h1: 7.25, t: 'sesion', txt: 'Atletismo (calidad por la mañana)' }, { h0: 7.5, h1: 9.5, t: 'sesion', txt: 'Segunda sesión: bici por el Sugar Creek Greenway o peso corporal' },
+        bl.push({ h0: 6, h1: 7.25, t: 'sesion', txt: d && d.bloqueada ? 'Calidad bloqueada por la mañana (obligatoria tal cual)' : 'Sesión fácil por la mañana (techo 6:30/km)' }, { h0: 7.5, h1: 9.5, t: 'sesion', txt: 'Segunda sesión suave: bici Z1–Z2 por el Sugar Creek Greenway o movilidad' },
           bTrabajo, { h0: 19.5, h1: 20.5, t: 'noche', txt: 'Lo pendiente y la milla si falta' });
         notas.push('Tu cuerpo viene de Guatemala: las 5:30 de Charlotte son las 4:30 de allá. Con el trabajo hasta las 19:00, la mañana es tu ventana grande.');
       }
@@ -585,5 +710,5 @@
   /* ---------- racha: número de día ---------- */
   function diaRacha(f) { return Math.round((DT.d(f) - DT.d(RACHA.inicio)) / 864e5) + 1; }
 
-  P.RACHA = RACHA; P.VIAJE = VIAJE; P.horarioDe = horarioDe; P.diaRacha = diaRacha; P.FIN_VERANO = FIN_VERANO; P.FIN_PLAN = FIN_PLAN; P.PAUSA = PAUSA; P.RETORNO = { desde: RETORNO_DESDE, hasta: RETORNO_HASTA }; P.UTAH = UTAH; P.ZONAS = ZONAS; P.desfase = desfase; P.convertir = convertir; P.TRABAJO_UT = TRABAJO_UT; P.faseDe = fase;
+  P.CALIDAD_BLOQUEADA = CALIDAD_BLOQUEADA; P.RACHA = RACHA; P.VIAJE = VIAJE; P.horarioDe = horarioDe; P.diaRacha = diaRacha; P.FIN_VERANO = FIN_VERANO; P.FIN_PLAN = FIN_PLAN; P.PAUSA = PAUSA; P.RETORNO = { desde: RETORNO_DESDE, hasta: RETORNO_HASTA }; P.UTAH = UTAH; P.ZONAS = ZONAS; P.desfase = desfase; P.convertir = convertir; P.TRABAJO_UT = TRABAJO_UT; P.faseDe = fase;
 })(this);

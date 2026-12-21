@@ -1,5 +1,5 @@
 # Emilio — Training Framework Draft
-**2026-12-16 · Autoregulation semaphore added in v0.57.0 (§11, decided by Emilio 2026-12-17); science guardrails applied in v0.55.0; Utah tempo moved to Sun 20 Dec in v0.55.2 (dry Sunday, easy Mon 21 founding/rain-snow); Barrancas off entirely · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
+**2026-12-16 · Autoregulation semaphore added in v0.57.0 (§11, decided by Emilio 2026-12-17); science guardrails applied in v0.55.0; Utah tempo was replaced by adventure Sun 20 Dec + streak floor Mon 21 (Framework A); locked quality registry added v0.63.0 (§15, decided by Emilio 2026-12-21); Barrancas off entirely · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
 
 ## Diagnosis in one line
 Fitness is progressing; execution is the limiter. Speed (5K 23:44) is ahead of run endurance (15K 6:02/km, Riegel exponent ≈1.21 vs normal 1.06–1.08), and easy days keep becoming medium days (14 Dec: 5:06/km vs prescribed 6:45–7:15; 16 Dec: 10.01 km vs 7 planned, reps fading). The framework therefore caps easy days and total quality first, and builds long-run durability second. Nothing else needs to get harder.
@@ -9,7 +9,7 @@ One A-goal per block. Everything else is B (complete, don't peak), C (fun/test),
 
 | Block | A-goal | B / C | Maintenance only |
 |---|---|---|---|
-| 17 Dec–6 Jan | **Finish the 365-day streak healthy, softly** (day ~345 on 16 Dec; 1.6 km floor, walk counts, exit rules §10; retire the streak rule at 365 on 5–6 Jan). Process goal, not performance. | Utah tempo Sun 20 Dec — **the trip's quality session (moved from Mon 21: dry Sunday vs founding/rain-snow Monday; no Utah long)** | Waist, V-taper, pull-ups, FTP, 5K sub-23 |
+| 17 Dec–6 Jan | **Finish the 365-day streak healthy, softly** (day ~345 on 16 Dec; 1.6 km floor, walk counts, exit rules §10; retire the streak rule at 365 on 5–6 Jan). Process goal, not performance. | Utah adventure Sun 20 Dec (tempo replaced, not owed) + streak floor Mon 21 | Waist, V-taper, pull-ups, FTP, 5K sub-23 |
 | 7–17 Jan | **None. Barrancas is off entirely (decided 16 Dec — not B, not an event, no countdown).** 14–17 Jan = normal base/recovery week at home. | Candelaria test 23 Jan as C/easy, or skipped if legs aren't back; 5K Bomberos 17 Jan optional inside the easy long | Strength 1–2×, easy volume |
 | 17 Jan–14 Mar | **Base/durability block** (this 12-week framework): long run 9→16 km, easy discipline | One 5K/10K test late Feb–early Mar, fresh, to set paces | Bike Z2 support, pull-ups, waist (slow) |
 | 15 Mar–30 May | **Medio Maratón de Cobán, 30 May** (already in plan as `MEDIO`, 9 Feb–29 May — start it, don't stack it on base) | 10K test 25 Apr as pace gate | Bike, strength, V-taper |
@@ -34,6 +34,8 @@ Anchors: 5K **23:44** (5 Dec, 4:45/km, splits 4:14/4:44/4:56/4:59/4:48, after a 
 HRmax 207 is provisional (MTB peak) and wrist HR is unreliable in cold, so **RPE + talk test + pace ceiling govern; HR never overrides them.**
 
 ## 3. Weekly structure
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 **Two differentiated quality sessions per week total, across all sports** (not per sport), capped at ~15–20% of training time: Q1 sub-threshold, Q2 rotating VO2/hills/HM-pace — never two copies of the same session, and in deep base 1 quality + strides is enough. One long session (run *or* bike emphasis, alternating); a long run with pace segments counts as a quality session (no hidden third). Until 6 Jan the soft streak floor (1.6 km, walk counts) replaces rest days; after 6 Jan, one true rest day weekly and the streak rule retires.
 
 Template (post-streak, Retalhuleu/HM base; Charlotte version swaps weights→bodyweight K and moves quality to midday in cold):
@@ -48,6 +50,8 @@ Template (post-streak, Retalhuleu/HM base; Charlotte version swaps weights→bod
 Rules: never two hard days back-to-back; long bike + long run never the same weekend at full size; Q2 (5K reps or bike 3×8) only in weeks with no race/travel and only if Q1 executed evenly. In Charlotte cold, no hard weekday bike outdoors (existing `FRIO` logic) — quality goes to the warmest window.
 
 ## 4. Ceilings (the core fix)
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 - **Easy ceiling:** faster than 6:30/km on an easy/floor day = violation, however good it feels. The 5:06/km "easy" is what killed the 16 Dec quality.
 - **Volume ceiling / load debt:** session cap is a cap. Overshoot is not punished in the score; it is booked as **load debt** borrowed from the future — the next easy/long session shrinks by the excess (16 Dec: +43% ≈ 3 km debt), and missed quality is discarded, never made up. No weekly 10% myth: progress only after a green week (§9).
 - **Quality ceiling:** sub-threshold never faster than 5:20/km, and the old routine 5:15 allowance is removed. Start 5:30–5:35, first rep deliberately slowest; earn 5:20 only with even reps, fresh. If rep 2 is slower than rep 1 at same RPE, session ends — quality is evenness, not survival. Re-anchor paces with a fresh Jan/Feb 30-min TT or 10K (5K and 15K anchors conflict).
@@ -60,8 +64,8 @@ Rules: never two hard days back-to-back; long bike + long run never the same wee
 - **Thu 17** — Easy truly easy (6:45–7:15) + Strength K. This protects everything after.
 - **Fri 18** — Travel. Streak floor before flying or on arrival; walking counts. No make-up volume.
 - **Sat 19** — Easy explore 30–40 min, strides only if legs feel springy. Early night.
-- **Sun 20** — **Tempo (the quality session), dry ~55 °F:** 1.5 km easy + strides + 2.5 km sub-threshold at RPE 7, by effort only (expect ~8–12 s/km slower than at home for the same effort at ~1,300 m; pace is exempt from compliance scoring — no chasing a number) + 1 km easy, total ~5 km, late morning before late showers. No long. Amber flags → cut to 2 × 6 min or easy 5 km, no guilt, no reschedule.
-- **Mon 21** — **Short easy, 5 km (4–6)**, 6:45–7:30 effort, ceiling 6:30/km, waterproof/warm layer for rain/snow front; Bonjou founding opens today — training stays in the background.
+- **Sun 20** — **Adventure (tempo replaced, not owed):** streak run behind the Oval + Lodestone XC/canal bike. Judged as adventure, not quality.
+- **Mon 21** — **Streak floor 1.6–2.5 km easy** in snow; Mason lunch, Vox tour, Nathan dinner, Bonjou founding opening.
 - **Tue 22** — Travel home. Streak floor only.
 Altitude rule for the whole trip: prescribe by RPE/talk test, expect pace ~8–12 s/km slower for the same effort, hydrate more than feels necessary, dress for the start not the middle. The Utah tempo is **exempt from pace compliance** (effort-graded only), and no quality session is scheduled immediately on return (22–23 Dec easy).
 
@@ -74,6 +78,8 @@ Emilio's decision: **Barrancas is off entirely — not an A-goal, not a B/comple
 - **18–24 Jan:** base/re-entry continues; Candelaria 23 Jan as easy C-test only if legs are green, else skip. HM base builds from here without a recovery hole to climb out of.
 
 ## 7. Twelve-week progression (21 Dec–14 Mar)
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 Run volume anchored to actuals: ~30–32 km/week in December, longest recent run 7 km (10 km on 16 Dec). Deload = −30% volume, 1 quality max.
 
 | Wk | Dates | Focus | Run km | Long run | Quality dose | Bike |
@@ -101,6 +107,8 @@ After 14 Mar the existing `MEDIO` progression takes over, re-anchored: sub-thres
 - **Pull-ups:** current max unknown (repo estimator is empty). Test once, fresh, after streak ends; then submaximal sets at 50–60% of max, Mon/Thu microdose + Strength B. No max attempts weekly, no pull work the day before quality if lats/grip affect form.
 
 ## 9. Compliance scoring (load debt, not punishment)
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 Score each day 0–100, capped. Overshoot does **not** subtract points or downgrade the day; it books **load debt** that shrinks the next easy/long session by the excess. No make-ups, no pace-only grading (Utah tempo and heat/hills/altitude are effort-graded):
 - **Completion (40):** planned dose done, capped at 100% of plan. Floor days: 1.6 km = full marks.
 - **Ceiling discipline (30):** easy under 6:30/km (ceiling, never a target — talk test/RPE yield to heat, hills, altitude), sub-threshold under the 5:20 ceiling, volume within plan. A breach books load debt (above) and flags the week amber for progression purposes; it does not cap or punish the day's score.
@@ -109,6 +117,8 @@ Score each day 0–100, capped. Overshoot does **not** subtract points or downgr
 Weekly: **Green ≥85** → progress as planned. **Amber 70–84** → repeat week, no volume increase. **Red <70 or any stop-rule hit** → deload week, quality halved. Missed quality is **discarded, never made up** (existing replan rule — keep it). Hard-day counter displayed next to the score; 3 hard days in a week is red even if every session "succeeded."
 
 ## 10. Stop rules (non-negotiable, override streak and plan)
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 - **Stop the session:** sharp or localized pain, pain >3/10, pain that changes gait/stride, hamstring grab, knee swelling/giving way, toe/bone pain (Oct toe injury history), dizziness, chest pain, unusual breathlessness. Walk home; log it.
 - **Downgrade quality → easy:** two of {poor sleep, resting RPE unusually high, soreness >48 h, easy warm-up pace >20 s/km slow at normal effort, illness above the neck}. One flag = shorten quality by a third.
 - **No quality at all:** illness below the neck or fever, pain still present next morning above baseline, or quality aborted twice in 7 days → easy + strength-light until 2 consecutive green easy days.
@@ -124,6 +134,8 @@ Still open:
 3. ~~Streak exception~~ — applied v0.55.0: soft streak, walk-or-end, retire at 365.
 
 ## 11. Autorregulación: el semáforo (decidido por Emilio, 2026-12-17)
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 
 Los élite no entrenan duro todos los días: ~80 % de su volumen es zona 1–2 de verdad
 fácil para ellos, y los días duros son duros *porque* los fáciles fueron fáciles. Lo que
@@ -203,6 +215,8 @@ existe: verde con techo roto = extra no ganado.
 La sección «Tu coach» de Sesión del día aplica este marco actividad a actividad (techos, sobregasto de presupuesto, versión al pie de la letra). Reglas de generación, avatar y voz: ver `docs/coaching.md`.
 
 ## 12. Framework A: coach pone precio, yo elijo reto (decidido por Emilio, 2026-12-20)
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 
 Emilio eligió la opción A tras el reanálisis de todo 2026: su motor es volumen bajo en
 intensidad + consistencia diaria; su modo de fallo probado no es la dosis total, es el
@@ -316,6 +330,8 @@ apaga, se repite el mismo escalón, no se castiga.
 6. **Fuerza integrada**: 2× que sostiene escalada, equilibrio y trail, registrada.
 
 ## 14. Cómo lograr calidad (v0.60.0 — suelo que el semáforo no puede vender)
+> **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
+
 
 Verificación 20 dic (tres agentes): el semáforo tal como salió en v0.59.2 **sí podía
 sacrificar la calidad** — fichas fungibles sin suelo, presupuesto sin cobrar, rutina de
@@ -396,3 +412,52 @@ largo 11 el 31, escalada repetible 30 (FTP cancelado) · **2 feb FIRMA #3 3×6**
 4×6 #2 + Q2 cuestas sólo verde, largo 14 · 11 mar firma 4×6 #3, **14 mar largo 15** hito
 (16 violaría +10 %). 5×6 no cabe antes del 14 mar sin sacrificar largo/test/descarga:
 finales de marzo en bloque Cobán, gated. Century 70 en próxima descarga, no antes.
+
+
+## 15. Calidad bloqueada (v0.63.0 — decisión de Emilio, 2026-12-21)
+
+Emilio cambia muchas cosas y **no quiere cambiar la calidad otra vez**. El semáforo y el
+coach dejan de negociar: registro canónico único en `assets/ajuste.js`
+(`CALIDAD_BLOQUEADA`), impuesto como última pasada sobre los tres volúmenes flexibles.
+
+| Fecha | Sesión bloqueada | Dosis | Techo |
+|---|---|---|---|
+| 2026-12-29 | Firma #1 | 3×6 min | 5:20/km (ritmo 5:30–5:35) |
+| 2027-01-07 | Cuestas | 6×45 s | 6:30/km fuera de las cuestas |
+| 2027-01-26 | Firma #2 | 3×6 min | 5:20/km |
+| 2027-02-02 | Firma #3 | 3×6 min | 5:20/km |
+| 2027-02-16 | Firma #4 | 4×6 si las dos anteriores fueron repetibles; si no, 3×6 **en la misma fecha** | 5:20/km |
+| 2027-02-23 | Test 10K fresco | 2 km fácil + 10 km controlado + 1 km fácil | primera mitad controlada |
+| 2027-03-02 | Firma #5 | 4×6 min | 5:20/km |
+| 2027-03-11 | Firma #6 | 4×6 min | 5:20/km |
+
+Reglas que mandan sobre §3/§4/§7/§9/§10/§11/§12/§14 en la ventana 21 dic–14 mar:
+
+- **Ninguna otra calidad** en la ventana: plantillas, Charlotte, rutina de enero, bloque
+  MEDIO, selector de volumen, aventura, semáforo, replan y export no crean, borran,
+  mueven ni alteran calidad. Lo demás es fácil, largo, mantenimiento o aventura flexible
+  desintensificada (Tecpanpana/Candelaria controlada/escalada repetible son aventura, no
+  calidad ni sustituto).
+- **Semáforo = información.** Verde/amarillo: la sesión escrita tal cual, sin recorte,
+  sin rep extra, sin mover. Rojo sólo con bandera médica estrecha (dolor que altera la
+  zancada/agudo, fiebre/enfermedad sistémica, mareo, pecho): cancela la ejecución, se
+  marca cancelada médica y **nunca se reprograma ni se apila**. Fatiga, sueño regular o
+  agujetas informan; no cancelan ni recortan. No hecha por otro motivo = no hecha.
+  Parcial = parcial, no cumplida.
+- **Largo bloqueado** en la ventana: tampoco se mueve, baja ni convierte en replan.
+- **Protección 48 h** antes/después de cada bloqueada: sin fuerza pesada, rectas ni
+  intensidad añadida. Fuerza 2×/semana protegida fuera de esa ventana y fuera de
+  presupuesto (resuelve la contradicción «fuera de presupuesto» vs precio 0,5: la fuerza
+  programada no gasta ficha; sólo una complicación flexible extra puede presupuestarse).
+- **Fichas sólo para lo flexible** (aventura/extras). Calidad y largo no se compran ni
+  se desplazan a ningún precio; el sobregasto se paga sólo con menos aventura/extras
+  futuros.
+- **Selector de volumen** (normal/intermedio/alto) sólo cambia volumen flexible; la
+  calidad bloqueada es idéntica en los tres.
+- **Export**: `connector/plan-feed.mjs` genera `plan.json`/`plan.ics` desde plan+ajuste
+  en sandbox vm, con texto templado del registro, UID estable
+  `calidad-bloqueada-<id>@strava-analyzer`, `bloqueada: true` y zona horaria por fase;
+  aserción anti-negociación en el texto bloqueado. La entrega día-antes por Gmail/
+  calendario es un cron aparte, tras verificar el feed; este batch no envía nada.
+- Tras el 14 mar el bloque MEDIO/Cobán retoma su progresión; re-anclar entonces con el
+  test del 23 feb. Pendiente Batch 2: navegación 11→5 y lazy-load.

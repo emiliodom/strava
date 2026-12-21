@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Conector propio de Strava: OAuth, descarga incremental y generacion del JSON que consume la pagina.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "auth": "node auth.mjs",
     "sync": "node sync.mjs",
@@ -14,6 +16,7 @@
     "contraste": "node contraste.mjs",
     "clima": "node clima.mjs",
     "deploy": "node deploy.mjs",
-    "actualizar": "node sync.mjs && node build.mjs --js"
+    "actualizar": "node sync.mjs && node build.mjs --js",
+    "plan-feed": "node plan-feed.mjs"
   }
 }

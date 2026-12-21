@@ -60,6 +60,9 @@ fi
 
 git pull --rebase --autostash origin main
 ( cd connector && npm run actualizar )   # sync.mjs + build.mjs --js
+# Feed del plan (plan.json/plan.ics) desde el registro bloqueado: determinista,
+# sólo cambia si cambia el plan. Si la aserción de texto bloqueado falla, no se publica.
+( cd connector && node plan-feed.mjs )
 # Clima (Open-Meteo + NWS, gratis y sin clave). Si falla la red, no frena el sync de Strava.
 ( cd connector && node clima.mjs ) || echo "· clima no disponible esta vez"
 
@@ -70,20 +73,22 @@ NUEVAS="$(grep -o '([0-9]* nuevas)' "$LOG" | head -1 || true)"
 # sin este freno un cron horario haría un commit + deploy cada hora.
 CAMBIO_STRAVA=0
 [ -n "$(git status --porcelain -- datos.min.json)" ] && CAMBIO_STRAVA=1
+CAMBIO_PLAN=0
+[ -n "$(git status --porcelain -- plan.json plan.ics)" ] && CAMBIO_PLAN=1
 ULTIMO_CLIMA="$(git log -1 --format=%ct -- data/clima.json)"
 EDAD_CLIMA=$(( $(date +%s) - ${ULTIMO_CLIMA:-0} ))
 
-if [ "$CAMBIO_STRAVA" -eq 0 ] && [ "$EDAD_CLIMA" -lt 43200 ]; then
+if [ "$CAMBIO_STRAVA" -eq 0 ] && [ "$CAMBIO_PLAN" -eq 0 ] && [ "$EDAD_CLIMA" -lt 43200 ]; then
   # Descartar el clima recién generado: si queda sin commitear, el próximo
   # git pull --autostash lo arrastraría y podría chocar al reaplicarlo.
   git checkout -- data/clima.json
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
-elif [ -z "$(git status --porcelain -- datos.min.json data/clima.json)" ]; then
+elif [ -z "$(git status --porcelain -- datos.min.json data/clima.json plan.json plan.ics)" ]; then
   resumen "· $(date +%F' '%H:%M) sin cambios en los datos"
 else
   MOTIVO=""
   [ "$CAMBIO_STRAVA" -eq 0 ] && MOTIVO=" (solo clima)"
-  git add datos.min.json data/clima.json
+  git add datos.min.json data/clima.json plan.json plan.ics
   git commit -q -m "datos: sync automático $(date +%F' '%H:%M)"
   # el sync puede tardar y main avanzar entretanto: rebase antes de empujar
   git pull --rebase --autostash origin main

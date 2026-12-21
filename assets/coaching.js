@@ -1,4 +1,4 @@
-/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.62.0: relato humano + audio natural por contenedor, coach pone precio, yo elijo reto).
+/* coaching.js — «Tu coach» en cada actividad de Sesión del día (v0.63.0: calidad bloqueada; v0.62.0 relato humano + audio natural por contenedor, calidad bloqueada, aventura flexible).
    Primero reúne TODAS las actividades del día por categoría (correr, caminar, bici,
    fuerza, otros), identifica la sesión principal frente a apoyos/desplazamientos/
    carga adicional y juzga el plan una sola vez a nivel de día; cada tarjeta hereda
@@ -163,21 +163,23 @@
   /* ---------- Framework A: coach pone precio, yo elijo reto (v0.59.0) ---------- */
   var PRECIOS = { firma:1, calidad:1, largo:1, aventuraGrande:1, aventuraMedia:0.5,
     fuerzaPesada:0.5, complicacionMenor:0.5, facil:0, protector:0 };
-  var BANDERAS_DURAS = ['dolor-zancada','dolor-agudo','fiebre','enfermedad-sistemica','mareo','dolor-pecho','falta-de-aire','calidad-apagada-2x','facil-rapido-rpe-sube','sueno-roto-2-noches','agujetas-48h','pulso-reposo-elevado','presupuesto-negativo-2-semanas'];
-  /* Suelo de calidad (v0.60.0): fichas etiquetadas 1 calidad/firma + 1 largo + 1 libre.
-     La aventura sale de la libre; desplazar la Q cuesta más cada vez en 14 días. Fuerza 2x protegida fuera de presupuesto. */
+  var BANDERAS_MEDICAS = ['dolor-zancada','dolor-agudo','fiebre','enfermedad-sistemica','mareo','dolor-pecho','falta-de-aire'];
+  var BANDERAS_DURAS = BANDERAS_MEDICAS;   // sólo éstas cancelan; fatiga/sueño/agujetas informan, no negocian
+  /* Calidad bloqueada (v0.63.0): calidad y largo obligatorios, no comprables ni
+     desplazables. Las fichas sólo presupuestan aventura/extras flexibles.
+     Fuerza 2× protegida, fuera de presupuesto y fuera de la ventana de 48 h. */
   function sueloCalidad(gastos) {
     var g = gastos || [], tiene = function (r) { return g.some(function (x) { return (x.reto || x) === r; }); };
     var calidad = tiene('firma') || tiene('calidad'), largo = tiene('largo');
     return { calidad: calidad, largo: largo, cumple: calidad && largo,
-      veredicto: calidad && largo ? 'Suelo cumplido: calidad y largo pagados; la ficha libre es tuya (aventura/complicación).'
-        : 'Suelo sin cumplir: falta ' + (!calidad && !largo ? 'calidad y largo' : !calidad ? 'la calidad/firma' : 'el largo') + '. La aventura no sustituye el suelo; si eliges desplazarlo, la Q abre la semana siguiente.' };
+      veredicto: calidad && largo ? 'Calidad bloqueada y largo hechos; lo flexible (aventura/extras) se presupuesta aparte.'
+        : 'Falta ' + (!calidad && !largo ? 'calidad bloqueada y largo' : !calidad ? 'la calidad bloqueada' : 'el largo') + ': queda no hecho, sin recuperación ni sustitución por aventura.' };
   }
-  function precioDesplazarCalidad(desplazamientos14d) {
-    var n = Math.max(0, desplazamientos14d || 0);
-    return { fichas: 0.5 * (n + 1), motivo: 'Desplazar la calidad cuesta +' + (0.5 * (n + 1)) + ' ficha(s) (escala en ventana de 14 días) y la Q queda como primera ficha de la semana siguiente, movida no apilada.' };
+  function precioDesplazarCalidad() {
+    return { fichas: null, permitido: false, motivo: 'La calidad bloqueada no se desplaza a ningún precio: se hace en su fecha, o queda no hecha / cancelada médica sin reprogramar.' };
   }
   function tipoDiaMarco(dia, eleccion) {
+    if (dia && (dia.bloqueada || dia.tipoDia)) return dia.tipoDia || 'entrenamiento';   // el registro manda: aventura no reetiqueta un día de calidad
     if (eleccion && /^(entrenamiento|aventura|mantenimiento)$/.test(eleccion)) return eleccion;
     var ses = (dia && dia.sesion) || '';
     if (/aventura|lodestone|explor|canal trail|cementerio/i.test(ses)) return 'aventura';
@@ -186,21 +188,26 @@
   }
   function precioReto(reto, cuerpo, deseo, banderas) {
     banderas = banderas || [];
-    if (banderas.some(function (b) { return BANDERAS_DURAS.indexOf(b) >= 0; }) || cuerpo === 'rojo')
-      return { fichas: null, permitido: false, version: 'C', motivo: 'Bandera dura: esto no tiene precio; hoy solo versión protectora C.' };
+    var medica = banderas.some(function (b) { return BANDERAS_MEDICAS.indexOf(b) >= 0; });
+    if (reto === 'firma' || reto === 'calidad' || reto === 'largo') {
+      if (medica || cuerpo === 'rojo')
+        return { fichas: null, permitido: false, bloqueada: true, estado: 'cancelada-medica',
+          motivo: 'Bandera médica estrecha: se cancela la ejecución, no se reprograma ni se apila.' };
+      return { fichas: 1, permitido: true, bloqueada: true, estado: 'obligatoria',
+        motivo: 'Obligatoria tal cual en su fecha: el color del día no la recorta, no la mueve y no le añade repeticiones.' };
+    }
+    if (medica || cuerpo === 'rojo')
+      return { fichas: null, permitido: false, estado: 'cancelada-medica', motivo: 'Bandera médica estrecha: hoy descanso o mínimo caminando si no duele.' };
     var base = PRECIOS[reto] != null ? PRECIOS[reto] : 0.5, extra = 0, motivos = [];
-    if (cuerpo === 'amarillo' && deseo === 'atacar' && base >= 1) { extra += 0.5; motivos.push('cuerpo amarillo + ganas de atacar: el reto es precisión, no dosis (+0,5)'); }
-    if (banderas.indexOf('sobregasto-ayer') >= 0) { extra += 0.5; motivos.push('sobregasto ayer (+0,5)'); }
-    if (banderas.indexOf('viaje-altura') >= 0 && base >= 1) { extra += 0.5; motivos.push('viaje/altura (+0,5)'); }
-    if (banderas.indexOf('firma-apagada') >= 0 && reto === 'firma') { extra += 0.5; motivos.push('firma anterior apagada: primero repetible (+0,5)'); }
-    return { fichas: base + extra, permitido: true, version: cuerpo === 'rojo' ? 'C' : (cuerpo === 'amarillo' && banderas.indexOf('segunda-senal') >= 0) ? 'B' : 'A',
-      motivo: motivos.length ? motivos.join('; ') : 'Precio base; tú eliges si lo pagas.' };
+    if (banderas.indexOf('sobregasto-ayer') >= 0) { extra += 0.5; motivos.push('sobregasto ayer (+0,5 de lo flexible)'); }
+    return { fichas: base + extra, permitido: true, estado: 'flexible',
+      motivo: motivos.length ? motivos.join('; ') : 'Flexible: se paga con aventura/extras futuros, nunca con la calidad bloqueada.' };
   }
   function presupuestoSemana(gastos) {
     var total = (gastos || []).reduce(function (s, g) { return s + (typeof g === 'number' ? g : (g.fichas || 0)); }, 0);
     return { fichasSemana: 3, gastado: total, saldo: 3 - total,
       veredicto: total <= 3 ? 'Dentro de presupuesto: elegiste y pagaste.' :
-        'Sobregasto de ' + F.num(total - 3, 1) + ' fichas: permitido si fue elegido; se paga bajando la próxima semana o convirtiendo un reto en mantenimiento.' };
+        'Sobregasto flexible de ' + F.num(total - 3, 1) + ' fichas: se paga sólo con menos aventura/extras futuros. La calidad bloqueada y el largo no se tocan.' };
   }
   function firmaRepetible(reps, techo) {
     techo = techo || TECHO_SUBUMBRAL;
@@ -212,13 +219,14 @@
     return { estado: 'repetible', progresa: true, motivo: 'Pareja y bajo techo: cuenta. Progresión 3→4→5 tras 2–3 repetibles; verde no compra rep extra.' };
   }
   function versionesDia(dia) {
+    if (dia && dia.bloqueada) return { obligatoria: '🔒 Sesión bloqueada tal cual: sin recorte, sin repetición extra, sin mover. Sólo una bandera médica estrecha cancela la ejecución, sin reprogramar.' };
     var t = tipoDiaMarco(dia);
     if (t === 'aventura') return { A:'Ruta completa elegida, seguridad sin drops y reserva al volver (1 ficha si grande).',
       B:'Ruta corta o con bailout TRAX/Uber (0,5 ficha).', C:'Racha mínima y guardar la bici (0 fichas).' };
     if (t === 'mantenimiento') return { A:'Racha fácil completa 1,6–2,5 km, techo 6:30 (0 fichas).',
       B:'Racha corta fácil (0 fichas).', C:'Mínimo caminando o descanso si hay bandera dura.' };
-    return { A:'Sesión completa como escrita; en firma, reto de ejecución pareja, nunca rep extra (1 ficha).',
-      B:'Versión sólida recortada sin romper techos (0,5 ficha).', C:'Fácil/racha mínima; la calidad se mueve, no se persigue.' };
+    return { A:'Sesión completa como escrita, bajo techos.',
+      B:'Flexible más corta sin romper techos (sólo días no bloqueados).', C:'Fácil/racha mínima en día flexible.' };
   }
 
 
@@ -382,7 +390,7 @@
         mal.push('Te pasaste de volumen: ' + F.num(kmRunDia, 1) + ' km frente a ' + F.num(dia.km, 1) +
           ' km previstos (' + pctTxt(100 * (kmRunDia - dia.km) / dia.km) + '). En un día ' +
           (calidad ? 'de calidad eso mezcla dos sesiones en una' : 'fácil eso roba piernas al día que importa') + '.');
-        deuda.push(F.num(kmRunDia - dia.km, 1) + ' km de más: sobregasto elegido o deriva; el próximo fácil/largo baja de precio (versión B/C), sin recuperar nada.');
+        deuda.push(F.num(kmRunDia - dia.km, 1) + ' km de más: sobregasto elegido o deriva; se paga con menos aventura/extras futuros; la calidad bloqueada no se toca.');
         mejorar.push('Pon un techo de volumen antes de salir: el plan dice ' + F.num(dia.km, 1) + ' km y ahí se acaba, aunque te sientas bien.');
       } else if (esPrincipal && ctx.cortoRun) {
         mal.push('Te quedaste corto: ' + F.num(kmRunDia, 1) + ' km de los ' + F.num(dia.km, 1) + ' km previstos. Si fue por una señal del cuerpo, bien hecho; si fue por el reloj, la sesión no dio su dosis.');
@@ -392,7 +400,7 @@
       if (facil && a.paceSpk) {
         if (a.paceSpk < TECHO_FACIL) {
           mal.push('El fácil no fue fácil: ' + ritmo(a.paceSpk) + ' de media, por debajo del techo de 6:30/km. El techo no es un objetivo, y este es justo el error que apagó la calidad del 16 dic.');
-          deuda.push('Fácil sobre el techo = sobregasto no elegido (deriva, no reto): mañana versión B/C, sin castigo.');
+          deuda.push('Fácil sobre el techo = sobregasto no elegido (deriva, no reto): mañana lo escrito, sin extra.');
           mejorar.push('Sal con la alarma de ritmo en 6:30/km o corre por conversación: frases completas o vas rápido.');
         } else if (a.paceSpk < 405) {
           bien.push('Respetaste el techo fácil de 6:30/km (' + ritmo(a.paceSpk) + '), aunque cerca del borde: el fácil de verdad vive en 6:45–7:30/km.');
@@ -470,7 +478,7 @@
           bien.push('Tiempo de bici cercano a lo escrito: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos; los minutos solos no prueban la dosis, manda cómo respondas en 48 h.');
         else if (minBiciDia > dia.minBici * 1.35) {
           mal.push('Bici de más: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos. La bici también cansa las piernas que corren mañana.');
-          deuda.push('Bici grande = aventura cobrada en fichas: si fue elegida, se paga protegiendo la próxima calidad 48 h; no se recupera calidad con piernas prestadas.');
+          deuda.push('Bici grande = aventura cobrada en fichas: si fue elegida, se paga con menos aventura/extras futuros y protegiendo las 48 h de la próxima bloqueada.');
         }
       }
       if (tipoDiaMarco(dia) === 'aventura') bien.push('Día de aventura elegido: se juzga por objetivo, exploración, seguridad sin drops, reserva al volver y disfrute; el gasto se cobra en fichas, no como deuda.');
@@ -514,13 +522,13 @@
 
     /* semáforo del día (v0.57.0): sólo si Emilio lo marcó esa mañana */
     if (semaforo === 'verde' && esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
-      mal.push('Marcaste verde y aun así rompiste el techo fácil: verde autoriza un extra de dosis, no de ritmo. Extra no ganado — el próximo día parecido entra en amarillo por defecto.');
+      mal.push('Marcaste verde y aun así rompiste el techo fácil: el color no autoriza ni dosis ni ritmo extra.');
     else if (esPrincipal && semaforo === 'verde' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
-      mal.push('Día verde, pero el extra era UN ítem del menú, no pasarse de volumen sin techo: eso es sobregasto: válido si lo elegiste sabiendo el precio; si no, fue deriva.');
+      mal.push('Día verde con volumen de más: el color no compra extra; es sobregasto flexible y se paga con menos aventura/extras futuros.');
     else if (semaforo === 'rojo' && dia && /^(Q|H|S|T|L)$/.test(tipo || '') && a.min >= 20)
-      mal.push('Marcaste rojo y la sesión clave salió igual: rojo es mínimo de racha o descanso, no se negocia. Si el cuerpo respondió, anótalo — pero la calibración se hace con datos, no apostando.');
+      mal.push('Marcaste rojo médico y la sesión clave salió igual: con bandera médica estrecha se cancela y no se reprograma.');
     else if (esPrincipal && semaforo === 'amarillo' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
-      mejorar.push('Era día amarillo (plan tal cual) y hubo extra de volumen: si te sentías verde, márcalo en la mañana y usa el menú; el extra sin marcar es gasto sin precio acordado.');
+      mejorar.push('Era día amarillo (plan tal cual) y hubo extra de volumen: el color informa, no autoriza extra.');
 
     /* contexto: mañana importa */
     if (manana && /^(Q|H|S|L)$/.test(manana.tipo || '') && mal.length)
@@ -664,7 +672,7 @@
       return { historia: historia, lectura: lectura, precio: precio, siguiente: siguiente };
     }
     var piezas = ctx.acts && ctx.acts.length > 1 ? ctx.resumen + ' ' : '';
-    if (tipoDia === 'aventura' && esBici(a)) {
+    if (tipoDia === 'aventura' && esBici(a) && a.fechaISO === '2026-12-20') {
       historia = 'Hoy elegiste aventura, no tachar una casilla. ' + piezas + 'Pedaleaste ' + F.num(a.km, 1) + ' km en ' + dur(a.min) + ' en movimiento, dentro de ' + dur(a.elapsed) + ' fuera, con +' + F.num(a.elev || 0, 0) + ' m de subida.' + viento;
       lectura = (a.hr ? 'El pulso medio de ' + F.num(a.hr, 0) + ' lpm, de muñeca y orientativo, es compatible con intensidad baja; sin umbrales medidos no lo llamo zona. ' : 'Sin FC registrada no invento pulso; el juicio sale de tiempo, terreno y conjunto del día. ') +
         (pausas > 15 ? 'Las pausas de ' + F.num(pausas, 0) + ' min no partieron el estímulo en pedazos: volumen, frío y horas cuentan enteros. Lo que sí entrenaste menos fue la continuidad, que es justo lo que pide el century. ' : '') +
@@ -678,11 +686,11 @@
       lectura = (senales.length ? senales.join(' ') + ' ' : 'No hay una señal específica que merezca inflarse; mejor decirlo corto que inventar épica. ') +
         (alertas.length ? 'El pero es este: ' + alertas.join(' ') : 'Sin señal de alarma en lo registrado; reserva, disfrute y RPE solo los sabes tú.') +
         (!a.hr ? ' Sin FC en esta actividad, no se inventa pulso.' : '');
-      precio = an.deuda && an.deuda.length ? an.deuda.join(' ') + ' Coach pone el precio; tú eliges si lo pagas y cómo: bajar el próximo reto o convertirlo en mantenimiento.'
+      precio = an.deuda && an.deuda.length ? an.deuda.join(' ') + ' Se paga sólo con menos aventura/extras futuros; la calidad bloqueada no se toca.'
         : 'Sin sobregasto visible en los datos. Eso no compra una rep extra ni convierte mañana en otro reto: la progresión se desbloquea repitiendo parejo.';
       var mejoras = (an.mejorar || []).filter(function (t) { return !/Consolida: repite|Lo de apoyo se queda|regular y suave/.test(t); }).slice(0, 2);
-      siguiente = mejoras.length ? mejoras.join(' ') + ' ¿Lo eliges así o prefieres la versión B, más corta y sólida?'
-        : 'La ruta que sigue es repetir esta ejecución cuando toque lo mismo, sin apretarla por aburrimiento. Si amaneces verde de verdad, hablamos de complicación; si no, proteger también es atacar.';
+      siguiente = mejoras.length ? mejoras.join(' ') + ' Mañana toca lo escrito, tal cual.'
+        : 'La ruta que sigue es lo escrito mañana, tal cual: la calidad bloqueada no se negocia y lo flexible se ajusta sin tocarla.';
     }
     return { historia: historia, lectura: lectura, precio: precio, siguiente: siguiente };
   }
@@ -693,7 +701,7 @@
   }
   function cargarAudioCoach(cb) {
     if (global.COACH_AUDIO_20261220) return cb(global.COACH_AUDIO_20261220);
-    var sc = document.createElement('script'); sc.src = 'assets/audio-coach.js?v=0.62.0';
+    var sc = document.createElement('script'); sc.src = 'assets/audio-coach.js?v=0.63.0';
     sc.onload = function () { cb(global.COACH_AUDIO_20261220 || null); };
     sc.onerror = function () { cb(null); };
     document.head.appendChild(sc);

@@ -36,7 +36,7 @@ Nunca se publican las credenciales (`connector/.env`, `.tokens.json`) ni el crud
 | Bici | VAM, desnivel, MTB frente a ruta |
 | Proyecciones | Corto, mediano y largo plazo |
 | Pre Race Day | Análisis reciente (14 días) y guías de víspera/race day para MTB, 5K y 10K (ejercicios, notas mentales y checklist) |
-| Calendario | **Tres caminos** (estructurado, intermedio y brutal) de octubre 2026 a mayo 2027 (Medio Maratón de Cobán), dividido en **pestañas por mes** con su bloque de **análisis del mes completado**, y **entrenamiento híbrido** (bici + correr el mismo día): dobles AM/PM y bricks bici→carrera dosificados por nivel. Las actividades de Strava marcan automáticamente los días pasados y puntúan cada componente del plan por separado (carrera, bici, fuerza), además de mostrar un total global y los últimos 7 días frente al plan. Cada día abre el **detalle por deporte** y permite añadir notas o ajustar el registro. Cada día muestra **iconos** de lo que toca y, en los días pasados, un **anillo de cumplimiento**; hay tres diseños (cuadrícula, compacta, agenda) e interruptores para elegir qué datos ver. Exportable a `.ics` |
+| Calendario | **Tres volúmenes flexibles** (normal, intermedio y alto; la calidad bloqueada 21 dic–14 mar es idéntica en los tres) de octubre 2026 a mayo 2027 (Medio Maratón de Cobán), dividido en **pestañas por mes** con su bloque de **análisis del mes completado**, y **entrenamiento híbrido** (bici + correr el mismo día): dobles AM/PM y bricks bici→carrera dosificados por nivel. Las actividades de Strava marcan automáticamente los días pasados y puntúan cada componente del plan por separado (carrera, bici, fuerza), además de mostrar un total global y los últimos 7 días frente al plan. Cada día abre el **detalle por deporte** y permite añadir notas o ajustar el registro. Cada día muestra **iconos** de lo que toca y, en los días pasados, un **anillo de cumplimiento**; hay tres diseños (cuadrícula, compacta, agenda) e interruptores para elegir qué datos ver. Exportable a `.ics` |
 | Sueños | Maratón, 2.000 m D+, 150–200 km, mini Ironman |
 | Cuerpo 360 | Escáner corporal: medidas, % de grasa estimado y rutas de composición (ver abajo) |
 | Ciencia | Lactato, ultradistancia, combustible en carrera, suplementos y comidas favoritas |
@@ -258,7 +258,7 @@ son incrementales y tardan segundos.
 
 ## Exportar el calendario a Google Calendar
 
-Dentro del módulo **Calendario** tienes dos salidas, para el camino que tengas activo (estructurado, intermedio o brutal):
+Dentro del módulo **Calendario** tienes dos salidas, para el volumen flexible que tengas activo (normal, intermedio o alto; la calidad bloqueada no cambia):
 
 - **Descargar .ics** — el archivo que importas en Google Calendar (*Configuración → Importar y exportar*),
   en Apple Calendar o en Outlook. Crea los ~133 días del bloque (oct 2026–feb 2027) como eventos de todo el día.

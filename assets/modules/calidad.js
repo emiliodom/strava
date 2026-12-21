@@ -4,7 +4,7 @@
   'use strict';
   var App = global.App, U = App.ui, F = App.fmt, DT = App.date, P = App.plan, esc = App.esc;
   var C = function (t, h) { return U.coach(t, h); };
-  var PLANES = [['estructurado', 'Estructurado'], ['intermedio', 'Intermedio'], ['brutal', 'Brutal']];
+  var PLANES = [['estructurado', 'Volumen normal'], ['intermedio', 'Volumen intermedio'], ['brutal', 'Volumen alto']];
 
   function isoHoy() { var d = new Date(), m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
 
@@ -53,12 +53,11 @@
   }
 
   function niveles() {
-    return '<ul>' +
-      '<li><b>Nivel 1 · fácil — 1 sesión de calidad + el largo.</b> Para la semana de descarga, la semana siguiente a un evento largo (rodada de 100 km, carrera), pie en recuperación, déficit calórico marcado o sueño malo. Todo lo demás en Z2 de verdad; si el pie o el cuerpo avisan, la calidad se hace en bici, sentado, o se cambia por fácil.</li>' +
-      '<li><b>Nivel 2 · medio — 2 sesiones + el largo.</b> La semana normal de base, la mayoría del tiempo. Una de carrera o montaña y una de bici, o una de calidad y pesas pesadas; nunca dos duras seguidas.</li>' +
-      '<li><b>Nivel 3 · brutal — 3 sesiones + el largo.</b> Sólo 2–3 semanas seguidas, con el pie sano, comida y sueño en regla; después, una semana de nivel 1. Deja un día completo entre sesiones duras; si la FC en reposo sube o el sueño cae, baja a nivel 2 ese mismo día.</li>' +
-      '</ul>' +
-      '<p><small>3/2/1 es una regla práctica para ordenar el plan; ningún estudio fija «3 sesiones» como número mágico. Lo que sí respaldan los estudios es la distribución: la mayor parte del tiempo fácil y pocas sesiones realmente duras.</small></p>';
+    var reg = P.CALIDAD_BLOQUEADA;
+    var filas = reg ? Object.keys(reg.dias).map(function (f) { var r = reg.dias[f];
+      return '<li><b>' + esc(F.fechaLarga ? F.fechaLarga(f) : f) + ':</b> ' + esc(r.dosis) + ' · techo ' + esc(r.techo) + '</li>'; }).join('') : '';
+    return '<p><b>🔒 Registro bloqueado 21 dic 2026–14 mar 2027.</b> Estas son las únicas sesiones de calidad de la ventana, idénticas en los tres volúmenes. No se mueven, no se recortan, no se sustituyen por aventura y no se recuperan si no se hacen. Sólo una bandera médica estrecha (dolor que altera la zancada/agudo, fiebre/enfermedad sistémica, mareo, pecho) cancela la ejecución, sin reprogramar.</p><ul>' + filas + '</ul>' +
+      '<p><small>El selector de volumen sólo cambia lo flexible (fácil/aventura). Fuerza 2× protegida fuera de la ventana de 48 h de cada bloqueada.</small></p>';
   }
 
   function definicion() {
@@ -112,7 +111,7 @@
         '<li><b>Subir a Z2:</b> pon tope a la FC (no a los vatios) y cambia de piñón antes de que la cadencia caiga por debajo de ~70 rpm; subir «a pulso» convierte un fácil en calidad sin querer.</li>' +
         '<li><b>Bajadas:</b> en bici dañan poco el músculo, pero cansan por la técnica y el frío; corriendo, la bajada sí genera daño excéntrico: súbela progresiva antes de una carrera con desnivel.</li>' +
         '<li><b>Altitud:</b> en estudios con atletas entrenados, la VO₂máx baja ~6 % por cada 1.000 m sobre ~300 m, y el rendimiento en contrarreloj, ~14 % por cada 1.000 m (Wehrlin y Hallén, 2006; es un estudio hasta ~2.000 m, el resto es extrapolación). A ~2.500 m espera ritmos claramente menores; guíate por la FC y la sensación, no por los vatios del llano.</li>' +
-        '<li><b>Rodada de 100 km con 2.000 m D+ (1 nov):</b> trátala como un largo con calidad repartida: sube en Z2, evita los picos sobre umbral en la primera mitad, 60–90 g/h de carbohidrato y sodio, y la semana siguiente, nivel 1.</li>' +
+        '<li><b>Rodada de 100 km con 2.000 m D+ (1 nov):</b> trátala como un largo con calidad repartida: sube en Z2, evita los picos sobre umbral en la primera mitad, 60–90 g/h de carbohidrato y sodio, y la semana siguiente, sólo fácil.</li>' +
         '</ul>');
   }
 
@@ -120,8 +119,8 @@
     return C('Frenos que mandan sobre el nivel',
         '<ul>' +
         '<li><b>Pie en recuperación:</b> la calidad va en bici o sentado; nada de series de carrera hasta que el médico lo autorice.</li>' +
-        '<li><b>Déficit de −500 kcal:</b> con una carga alta y poca energía disponible crece el riesgo de RED-S (deficiencia relativa de energía en el deporte: peor recuperación, sueño, hormonas, huesos; consenso del COI 2018). No combines nivel 3 con déficit; en nivel 3 sube la ingesta.</li>' +
-        '<li><b>Señales para bajar de nivel:</b> FC en reposo +5 latidos tres mañanas, sueño corto dos noches, piernas pesadas que no se aflojan en el calentamiento, dolor que sube.</li>' +
+        '<li><b>Déficit de −500 kcal:</b> con una carga alta y poca energía disponible crece el riesgo de RED-S (deficiencia relativa de energía en el deporte: peor recuperación, sueño, hormonas, huesos; consenso del COI 2018). No combines volumen alto con déficit; sube la ingesta.</li>' +
+        '<li><b>Señales para bajar lo flexible (nunca la bloqueada):</b> FC en reposo +5 latidos tres mañanas, sueño corto dos noches, piernas pesadas que no se aflojan en el calentamiento, dolor que sube.</li>' +
         '<li><b>Entre pesas y calidad de carrera:</b> evita las pesas pesadas de pierna en las horas previas; correr interfiere con las ganancias de fuerza y de masa más que pedalear (Wilson et al., 2012).</li>' +
         '</ul>');
   }
@@ -152,9 +151,9 @@
   function render() {
     return U.modhead('8', 'Calidad: cuánta intensidad y cuál', 'Cuántas sesiones duras por semana, qué cuenta como calidad en bici, carrera y pesas, qué pasa con las subidas, y los estudios detrás de cada idea.') +
       U.note('Idea central', 'La calidad es hacer pocas sesiones realmente buenas, no muchas medianas: el resto del tiempo, fácil de verdad. Las pesas también tienen calidad (cercanía al fallo, rango, control, descanso), no sólo carga.') +
-      U.acc('Los tres niveles: 1, 2 y 3 sesiones de calidad', C('Brutal = 3 · medio = 2 · fácil = 1', niveles()), true) +
+      U.acc('Calidad bloqueada: el registro manda', C('🔒 8 sesiones con fecha, dosis y techo', niveles()), true) +
       U.acc('Qué da cada plan en las próximas semanas', C('Conteo real de tus calendarios', tablaPlanes() +
-        '<p><small>El cuadro cuenta las sesiones reales de cada plan (con los ajustes ya aplicados); los nombres de los planes no equivalen a los niveles 1, 2 y 3. Sirve para decidir qué semana bajar a nivel 1 sin tocar el plan.</small></p>'), true) +
+        '<p><small>El cuadro cuenta las sesiones reales de cada plan (con los ajustes ya aplicados); los nombres de los planes no equivalen a los niveles 1, 2 y 3. La calidad bloqueada es idéntica en los tres; sólo cambia el volumen flexible.</small></p>'), true) +
       U.acc('Qué es calidad: bici, carrera y pesas', definicion()) +
       U.acc('¿Las series a pie tienen que pasar de 5 km para 10K, 15K y 21K?', distanciaCarrera(), true) +
       U.acc('Subidas, desnivel y altitud', desnivel()) +

@@ -103,7 +103,7 @@ mocks: `node tests/coaching-dia.test.mjs` (16 casos, sin tocar datos reales).
 
 
 ## Framework A (v0.59.0)
-Coach pone precio en fichas (3/semana), Emilio elige A/B/C. Tipos Entrenamiento/Aventura/Mantenimiento; aventura no es deuda. Firma se puntúa por repetibilidad, sin lactato inventado, sin rep extra en verde. Banderas duras = solo C.
+Calidad bloqueada (v0.63.0): registro con fecha/dosis/techo obligatorio, semáforo sólo informa, rojo sólo médico estrecho cancela sin reprogramar. Fichas sólo para aventura/extras flexibles. Firma se puntúa por repetibilidad, sin lactato inventado, sin rep extra.
 
 
 ## Relato humano v0.61.0

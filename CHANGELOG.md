@@ -1,3 +1,12 @@
+## v0.63.0 — 2026-12-21
+### Calidad bloqueada: el semáforo ya no negocia (decisión de Emilio)
+- Registro canónico único `CALIDAD_BLOQUEADA` en `assets/ajuste.js` (21 dic 2026–14 mar 2027): Firma #1 29 dic 3×6, cuestas 7 ene 6×45 s, Firma #2 26 ene, Firma #3 2 feb, Firma #4 16 feb (4×6 si las dos anteriores repetibles, si no 3×6 misma fecha), test 10K 23 feb, Firma #5 2 mar 4×6, Firma #6 11 mar 4×6. Fecha/dosis/techo/UID inmutables; última pasada sobre los tres volúmenes degrada cualquier otra calidad de la ventana a fácil/aventura flexible (fuera HIIT/tempo/bici-calidad de plantillas, Charlotte, rutina de enero y MEDIO).
+- Semáforo = información: verde/amarillo sesión tal cual sin recorte ni extra; rojo sólo bandera médica estrecha (dolor que altera zancada/agudo, fiebre/sistémica, mareo, pecho) cancela sin reprogramar. No hecha = no hecha; parcial ≠ cumplida. Aventura no reetiqueta día bloqueado; selector = sólo volumen flexible.
+- Replan: bloqueada y largo nunca se mueven/bajan/convierten, ninguna dura aterriza en la ventana fuera del registro, fuerza no entra en protección 48 h, sin truncado 1,25× en bloqueadas. Fichas sólo para aventura/extras; desplazar calidad no tiene precio. Tarjeta Mañana siempre visible en Hoy.
+- Export: `connector/plan-feed.mjs` genera `plan.json`/`plan.ics` (sandbox vm, texto templado, UID estable, `bloqueada:true`, zona por fase, aserción anti-negociación) y `actualizar.sh` lo publica si cambia; ICS/Google del calendario usan el mismo texto bloqueado. Sin envío de correo/eventos en este batch.
+- Coherencia: Dec 27/22 y Jan 4 corregidos, meta index, README selector, notas Dec 16 (14:41, 8,3–9 °C) y claims de tempo en Utah, narrativa aventura genérica (Dec 20 conserva su audio). Framework §15 supersede §3/4/7/9/10/11/12/14.
+- Tests: nuevo `tests/calidad-bloqueada.test.mjs` (8) + framework-a/coaching-dia actualizados.
+
 ## v0.62.0 — 2026-12-20
 ### Audio natural por contenedor
 - Audios pregenerados español MX Martín/Lucía para Historia/Lectura/Precio/Siguiente del 20 dic (Opus 20k mono, carga diferida `assets/audio-coach.js`), botón ▶ en cada contenedor, pausa/stop/velocidad; resto de días fallback TTS navegador por párrafos. Voces sintéticas, no humanas ni clonadas.

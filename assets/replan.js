@@ -3,6 +3,11 @@
    Salida: { dias, cambios } con los días ya reajustados y una bitácora legible.
 
    Reglas (en orden):
+   0. CALIDAD BLOQUEADA (registro 21 dic–14 mar) y largo bloqueado: nunca se mueven,
+      bajan ni convierten. Parcial = parcial, no cumplida. No hecha = no hecha, sin
+      recuperación; cancelada médica tampoco se reprograma ni se apila. Ninguna sesión
+      dura puede aterrizar en la ventana fuera del registro. La fuerza reprogramada
+      nunca entra en la protección de 48 h de una bloqueada. Sin truncado 1,25× en bloqueadas.
    1. Una competencia no se recupera. Un descanso tampoco hay qué recuperar.
    2. Si ya hay algo hecho en Strava ese día, sólo se reprograma lo que falta (plan − real).
    3. Sesión DURA (Q, H, S, T, F, V, M, L): se muda entera al primer día de los próximos 4 que sea suave (E/R/D) y que
@@ -40,6 +45,17 @@
     function nota(fecha, nivel, texto) { cambios.push({ fecha: fecha, nivel: nivel, texto: texto }); }
 
     function duro(d) { return !!d && (DUROS[d.tipo] || d.tipo === 'C' || !!d.evento); }
+    var REG = (App.plan && App.plan.CALIDAD_BLOQUEADA) || null;
+    function enVentana(f) { return !!(REG && f >= REG.desde && f <= REG.hasta); }
+    function esBloqueada(d) { return !!(d && (d.bloqueada || (REG && REG.dias[d.fecha]))); }
+    function esLargoBloqueado(d) { return !!(d && d.tipo === 'L' && (d.largoBloqueado || enVentana(d.fecha))); }
+    function enProteccion48(f) {
+      if (!REG) return false;
+      return Object.keys(REG.dias).some(function (q) {
+        var dd = Math.round((new Date(f + 'T12:00:00') - new Date(q + 'T12:00:00')) / 864e5);
+        return dd >= -2 && dd <= 1;
+      });
+    }
     function protegido(j) {   // demasiado cerca de una competencia como para cargar más
       for (var k = 1; k <= 2; k++) {
         var e = L[j + k];
@@ -61,6 +77,8 @@
     function moverDura(i, kmPlan, biciPlan, sesion, tipo, fecha) {
       var cand = ventana(i, 6).filter(function (j) {
         var t = L[j];
+        if (enVentana(t.fecha) && !esBloqueada(t)) return false;   // ninguna dura nueva en la ventana
+        if (esBloqueada(t) || esLargoBloqueado(t)) return false;
         return SUAVES[t.tipo] && !t.movido && !protegido(j) && !duro(L[j - 1]) && !duro(L[j + 1]);
       });
       if (!cand.length) return false;
@@ -77,7 +95,7 @@
       var restoKm = km, restoBici = bici;
       ventana(i).forEach(function (j) {
         var t = L[j];
-        if (protegido(j) || duro(t) || t.movido) return;
+        if (protegido(j) || duro(t) || t.movido || esBloqueada(t) || esLargoBloqueado(t) || enProteccion48(t.fecha)) return;
         if (restoKm >= 1 && (t.tipo === 'E' || t.tipo === 'R' || t.tipo === 'B')) {
           var topeKm = Math.min(2, Math.max(1, r05(t.km * 0.25)));
           var addKm = Math.min(restoKm, topeKm);
@@ -99,7 +117,8 @@
     function moverFuerza(i, letra, fecha) {
       var cand = ventana(i).filter(function (j) {
         var t = L[j];
-        return (SUAVES[t.tipo] || t.tipo === 'B') && !RE_FUERZA.test(t.sesion || '') && !protegido(j) && !t.movido;
+        return (SUAVES[t.tipo] || t.tipo === 'B') && !RE_FUERZA.test(t.sesion || '') && !protegido(j) && !t.movido
+          && !esBloqueada(t) && !enProteccion48(t.fecha);
       });
       if (!cand.length) { nota(fecha, 'warn', 'La fuerza ' + letra + ' no tiene un día seguro en los próximos ' + VENTANA + ' días: se descarta.'); return; }
       var t = L[cand[0]];
@@ -113,13 +132,23 @@
       L.forEach(function (d, k) { if (d.fecha === f) i = k; });
       if (i < 0) return;
       var d = L[i], real = d.real || {}, sinCalidad = saltos[f] === 2;
+      if (esBloqueada(d) || esLargoBloqueado(d)) {
+        var que = esBloqueada(d) ? 'Calidad bloqueada' : 'Largo bloqueado';
+        if (saltos[f] === 3) { d.parcial = true; d.cumplida = false;
+          nota(f, 'warn', que + ' parcial: cuenta como parcial, no como cumplida. No se reprograma ni se completa otro día.'); }
+        else if (saltos[f] === 4) { d.canceladaMedica = true; d.cumplida = false;
+          nota(f, 'warn', que + ' cancelada por bandera médica estrecha: no se reprograma, no se apila, la siguiente bloqueada sigue en su fecha.'); }
+        else { d.noHecha = true; d.cumplida = false;
+          nota(f, 'warn', que + ' no hecha: queda no hecha, sin recuperación ni sustitución. La siguiente bloqueada sigue en su fecha.'); }
+        return;
+      }
       if (/aventura|mantenimiento|suelo de racha/i.test(d.sesion || '')) {
         nota(f, 'ok', 'Framework A: aventura/mantenimiento no se reprograma ni se cobra dos veces; el precio ya fue elegido.');
         return;
       }
       var kmPlan = d.km || 0, biciPlan = d.minBici || 0, sesion = d.sesion || '', tipo = d.tipo;
       if (saltos[f] === 3) {   // calidad parcial: hubo esfuerzo real, se anota y no se reprograma
-        d.parcial = true;
+        d.parcial = true; d.cumplida = false;
         nota(f, 'warn', 'Calidad parcial (' + d.sesion + '): hubo esfuerzo sostenido pero por debajo de lo que pedía la sesión. No se reprograma; ' + (INFO[f] ? INFO[f].replace(/\.\s*$/, '') + '.' : 'el volumen cuenta.'));
         return;
       }
@@ -169,6 +198,7 @@
       var tope = r05(Math.max(5, ctx.kmMax * 1.25)), fin = iso(new Date(new Date(hoy + 'T12:00:00').getTime() + 14 * 864e5));
       L.forEach(function (t) {
         if (t.fecha <= hoy || t.fecha > fin || t.evento || !/^[QHST]$/.test(t.tipo) || !(t.km > tope)) return;
+        if (esBloqueada(t) || enVentana(t.fecha)) return;   // bloqueada: sin truncado 1,25×
         nota(t.fecha, 'warn', 'Calidad de ' + t.km + ' km bajada a ' + tope + ' km: tu salida más larga en 28 días fue de ' + r05(ctx.kmMax) + ' km y un salto mayor al 25 % sube el riesgo de lesión.');
         t.kmOriginal = t.km; t.km = tope; t.sesion += ' (ajustada a ' + tope + ' km)';
       });
