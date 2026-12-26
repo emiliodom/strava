@@ -964,6 +964,29 @@
       });
       return;
     }
+    /* TTS Piper pregenerado si existe para este texto; si no, navegador. */
+    if (App.tts && !secciones[i]._ttsIntentado) {
+      secciones[i]._ttsIntentado = true;
+      App.tts.buscar(paraVoz(secciones[i].texto), coach.id).then(function (src) {
+        if (src) {
+          var au2 = new Audio(src);
+          au2.playbackRate = parseFloat(App.data.pref('coachRate', '1')) || 1;
+          hablando = { uid: uid, i: i, pausado: false, audio: au2 };
+          limpiarResalte(); caja.classList.add('hablando');
+          var secEl2 = caja.querySelector('[data-coach-sec="' + secciones[i].k + '"]');
+          if (secEl2) secEl2.classList.add('leyendo');
+          var nota3 = caja.querySelector('[data-coach-voz-nota]');
+          if (nota3) nota3.textContent = 'Voz sintética Piper · ' + coach.voz + ' · audio pregenerado';
+          var pausa3 = caja.querySelector('[data-coach-pausa]'), stop3 = caja.querySelector('[data-coach-stop]');
+          if (pausa3) { pausa3.hidden = false; pausa3.textContent = '⏸ Pausa'; }
+          if (stop3) stop3.hidden = false;
+          au2.onended = function () { if (hablando && hablando.uid === uid && hablando.i === i) hablarDesde(uid, i + 1); };
+          au2.onerror = function () { hablarDesde(uid, i); };
+          au2.play();
+        } else { hablarDesde(uid, i); }
+      });
+      return;
+    }
     var u = new SpeechSynthesisUtterance(paraVoz(secciones[i].texto));
     var voz = elegirVoz(coach.id);
     if (voz) { u.voice = voz; u.lang = voz.lang; } else u.lang = 'es-ES';
