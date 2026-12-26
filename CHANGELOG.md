@@ -1,3 +1,6 @@
+## v0.64.1 — 2026-12-26
+- Corregida fuga de código JS crudo en Resumen (semáforo en `hoy.js`): concatenación rota reparada + test de regresión que renderiza el semáforo y exige texto sin código (`H.framework`, `esc(`, `' + (`, `undefined`).
+
 ## v0.64.0 — 2026-12-25
 ### Framework atleta v2 + coach recalibrado (decisión de Emilio)
 - **La racha no para:** día 365 (5 ene 2027) es hito, no salida. Barrido de salida suave/descanso total/días cero en plan, Hoy, resumen, calendario, actividad, cuerpo, sesiones, Guía y docs. Recuperación dentro de la racha: días mínimo/Z1 + descarga cada 4ª semana.

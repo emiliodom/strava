@@ -190,4 +190,14 @@ ok('grep términos prohibidos en superficies generadas', () => {
   assert.ok(rodante.json.dias.filter(d => d.bloqueada).length >= 4);
 });
 
+// Regresión 26 dic 2026: fuga de código JS crudo en Resumen bajo el semáforo
+ok('regresión fuga JS semáforo: texto generado sin código crudo', () => {
+  const H = { hoyISO: '2026-12-26', hoyDia: E['2026-12-26'], manana: E['2026-12-27'], proxBloqueada: E['2026-12-29'],
+    framework: { horasSemana: '6–8', protagonista: 'carrera', desnivelSemana: 120, distribucion: '85–90/8–12/2–5' } };
+  const html = App.hoy.semaforoHtml(H);
+  assert.match(html, /Semana 6–8 h · protagonista carrera · desnivel objetivo 120 m/);
+  for (const fuga of [/H\.framework/, /esc\(/, /' \+ \(/, /\? 'Semana/, /undefined/, /\[object/])
+    assert.ok(!fuga.test(html), 'fuga de código en HTML generado: ' + fuga);
+});
+
 console.log(n + ' tests OK');

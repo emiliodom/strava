@@ -795,7 +795,7 @@
   }
   function cargarAudioCoach(cb) {
     if (global.COACH_AUDIO_20261220) return cb(global.COACH_AUDIO_20261220);
-    var sc = document.createElement('script'); sc.src = 'assets/audio-coach.js?v=0.64.0';
+    var sc = document.createElement('script'); sc.src = 'assets/audio-coach.js?v=0.64.1';
     sc.onload = function () { cb(global.COACH_AUDIO_20261220 || null); };
     sc.onerror = function () { cb(null); };
     document.head.appendChild(sc);
