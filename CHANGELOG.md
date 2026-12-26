@@ -1,3 +1,6 @@
+## v0.64.3 — 2026-12-26
+- Móvil: hero-top envuelve chips (chip de racha ya no se estrecha), tablas de texto envuelven bajo 640 px (3ª columna de «Las tres intensidades» visible). Versión visible en footer («Cumbre v0.64.3»).
+
 ## v0.64.2 — 2026-12-26
 - Racha unificada: hito 365 el 5 ene 2027 en KPI de calendario y docs/framework (fuera «meta 6 ene» y «6 ene cierre»); la racha sigue, año 2 desde el 6 ene. Test de regresión anti-stale.
 

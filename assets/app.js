@@ -289,7 +289,7 @@
       global.__MODELO__ = MODELO;              // para inspeccionar desde la consola
       pintar(MODELO);
       var m = MODELO.meta || {};
-      $('#pie').innerHTML = 'Datos de ' + App.esc(String(m.generado || '').slice(0, 10) || '2026') +
+      $('#pie').innerHTML = 'Cumbre v0.64.3 · Datos de ' + App.esc(String(m.generado || '').slice(0, 10) || '2026') +
         ' · ' + MODELO.acts.length + ' actividades · ' +
         (MODELO.acts.length - MODELO.limpias.length) + ' descartadas. ' +
         'Para actualizar: <code>node connector/sync.mjs &amp;&amp; node connector/build.mjs</code>.' +
