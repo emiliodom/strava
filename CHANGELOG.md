@@ -1,3 +1,6 @@
+## v0.64.2 — 2026-12-26
+- Racha unificada: hito 365 el 5 ene 2027 en KPI de calendario y docs/framework (fuera «meta 6 ene» y «6 ene cierre»); la racha sigue, año 2 desde el 6 ene. Test de regresión anti-stale.
+
 ## v0.64.1 — 2026-12-26
 - Corregida fuga de código JS crudo en Resumen (semáforo en `hoy.js`): concatenación rota reparada + test de regresión que renderiza el semáforo y exige texto sin código (`H.framework`, `esc(`, `' + (`, `undefined`).
 

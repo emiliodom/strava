@@ -403,7 +403,7 @@ firma, fuerza 7–8/8 · 8 sem desbloqueo 4×6 ganado, largo creciendo sin robar
 
 ### Plan en divisiones originales (§1/§7, sin estructura nueva)
 21 dic mantenimiento Utah · 22 vuelo · 23–26 fácil/fuerza/aventura media · 27 fácil 8 ·
-**29 dic FIRMA #1 3×6** · 3 ene largo 10 · 5 ene día 365 celebración fácil · 6 ene cierre
+**29 dic FIRMA #1 3×6** · 3 ene largo 10 · 5 ene día 365 hito celebración fácil · la racha sigue (año 2 desde el 6 ene)
 racha · 7 ene cuestas 6×45 s (TT 5K cancelado, sin A enero) · 11–17 viaje/reentrada sin
 calidad, largo 9 el 17 · 18–24 base, Candelaria 23 B controlada · **26 ene FIRMA #2 3×6**,
 largo 11 el 31, escalada repetible 30 (FTP cancelado) · **2 feb FIRMA #3 3×6**, Tecpanpana

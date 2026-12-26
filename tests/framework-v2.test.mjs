@@ -201,3 +201,6 @@ ok('regresión fuga JS semáforo: texto generado sin código crudo', () => {
 });
 
 console.log(n + ' tests OK');
+
+// regresión v0.64.2: hito 365 unificado 5 ene, sin meta/cierre 6 ene
+{ const fs=await import('node:fs'); for (const f of ['assets/modules/calendario.js','docs/framework.md']) { const t=fs.readFileSync(f,'utf8'); if (/meta 6 ene|6 ene cierre/.test(t)) throw new Error('racha stale en '+f); } console.log('ok regresión hito 365 5 ene unificado'); }

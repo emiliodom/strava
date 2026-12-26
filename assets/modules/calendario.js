@@ -954,7 +954,7 @@
         U.kpi('Kilómetros del bloque', F.num(kmTot, 0), 'corriendo, del ' + F.fecha(lista[0].fecha) + ' al ' + F.fecha(lista[lista.length - 1].fecha)),
         U.kpi('ACWR máximo proyectado', F.num(pico, 2), pico > 1.5 ? 'zona de riesgo alto' : pico > 1.3 ? 'vigilar' : 'dentro de rango',
           pico > 1.5 ? 'bad' : pico > 1.3 ? '' : 'ok'),
-        U.kpi('Racha', 'Día ' + hoyN, 'meta 6 ene 2027 · mínimo 1 milla al día', 'ok'),
+        U.kpi('Racha', 'Día ' + hoyN, 'hito 365 el 5 ene 2027 · la racha sigue · mínimo 1 milla al día', 'ok'),
         U.kpi('Natación y boxeo', lista.filter(function (d) { return d.nat; }).length + ' · ' + lista.filter(function (d) { return /fuerza C/i.test(d.sesion || ''); }).length, 'sesiones previstas: natación opcional · boxeo'),
         U.kpi('Días con actividad', F.num(lista.filter(function (d) { return d.real; }).length, 0), 'Strava o registro manual')
       ]))}
