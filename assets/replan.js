@@ -8,7 +8,7 @@
       recuperación; cancelada médica tampoco se reprograma ni se apila. Ninguna sesión
       dura puede aterrizar en la ventana fuera del registro. La fuerza reprogramada
       nunca entra en la protección de 48 h de una bloqueada. Sin truncado 1,25× en bloqueadas.
-   1. Una competencia no se recupera. Un descanso tampoco hay qué recuperar.
+   1. Una competencia no se recupera. Un día mínimo/Z1 de la racha tampoco hay qué recuperar: la racha sigue.
    2. Si ya hay algo hecho en Strava ese día, sólo se reprograma lo que falta (plan − real).
    3. Sesión DURA (Q, H, S, T, F, V, M, L): se muda entera al primer día de los próximos 4 que sea suave (E/R/D) y que
       no deje dos días duros seguidos, ni caiga a ≤2 días de una competencia A/B (≤1 de cualquier otra).
@@ -79,7 +79,7 @@
         var t = L[j];
         if (enVentana(t.fecha) && !esBloqueada(t)) return false;   // ninguna dura nueva en la ventana
         if (esBloqueada(t) || esLargoBloqueado(t)) return false;
-        return SUAVES[t.tipo] && !t.movido && !protegido(j) && !duro(L[j - 1]) && !duro(L[j + 1]);
+        return SUAVES[t.tipo] && !t.movido && !protegido(j) && !enProteccion48(t.fecha) && !duro(L[j - 1]) && !duro(L[j + 1]);
       });
       if (!cand.length) return false;
       var j = cand[0], t = L[j];
@@ -97,14 +97,20 @@
         var t = L[j];
         if (protegido(j) || duro(t) || t.movido || esBloqueada(t) || esLargoBloqueado(t) || enProteccion48(t.fecha)) return;
         if (restoKm >= 1 && (t.tipo === 'E' || t.tipo === 'R' || t.tipo === 'B')) {
-          var topeKm = Math.min(2, Math.max(1, r05(t.km * 0.25)));
-          var addKm = Math.min(restoKm, topeKm);
+          var topeKm = Math.min(2, Math.max(1, r05((t.kmOriginalReparto || t.km) * 0.25)));
+          if (t.kmOriginalReparto == null) t.kmOriginalReparto = t.km;
+          var addKm = Math.min(restoKm, Math.max(0, topeKm - (t.repartoKm || 0)));   // tope acumulado por día, no por salto
+          if (addKm > 0) t.repartoKm = (t.repartoKm || 0) + addKm;
+          if (addKm <= 0) return;
           t.km = r05(t.km + addKm); restoKm -= addKm;
           t.sesion += ' (+' + addKm + ' km del ' + corta(fecha) + ')';
           nota(t.fecha, 'ok', '+' + addKm + ' km fáciles del ' + corta(fecha) + '.');
         }
         if (restoBici >= 20 && t.minBici >= 20) {
-          var addB = Math.min(restoBici, Math.min(20, Math.max(5, r5(t.minBici * 0.25))));
+          if (t.biciOriginalReparto == null) t.biciOriginalReparto = t.minBici;
+          var topeB = Math.min(20, Math.max(5, r5(t.biciOriginalReparto * 0.25)));
+          var addB = Math.min(restoBici, Math.max(0, topeB - (t.repartoBici || 0)));
+          if (addB > 0) t.repartoBici = (t.repartoBici || 0) + addB;
           t.minBici += addB; restoBici -= addB;
           t.sesion += ' (+' + addB + ' min bici del ' + corta(fecha) + ')';
           nota(t.fecha, 'ok', '+' + addB + ' min de bici del ' + corta(fecha) + '.');
@@ -164,7 +170,7 @@
       }
 
       if (d.evento) { nota(f, 'warn', 'Una competencia no se reprograma: queda como no realizada.'); return; }
-      if (tipo === 'D') { nota(f, 'ok', 'Era un día de descanso: no hay nada que reorganizar.'); d.saltado = false; return; }
+      if (tipo === 'D') { nota(f, 'ok', 'Era un día mínimo/Z1 de la racha: no hay nada que reorganizar.'); d.saltado = false; return; }
 
       var kmHecho = real.km || 0, biciHecha = real.minBici || 0;
       var hecho = kmHecho >= 1 || biciHecha >= 20;

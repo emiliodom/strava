@@ -37,8 +37,8 @@
     return m ? parseFloat(m[1].replace(',', '.')) : null;
   }
 
-  function metasDia(dia, r) {
-    var ses = dia.sesion || '', fz = /fuerza ([ABCGUKO])/i.exec(ses);
+  function metasDia(dia, r, proxHoras) {
+    var ses = dia.sesion || '', fz = (dia.fuerzaPM && [null,'A']) || (dia.fuerzaB && [null,'B']) || /fuerza ([ABCGUKO])/i.exec(ses);
     var esIntenso = function (st) { return !!(st && (st.re >= 30 || st.elev >= 150 || st.hr >= 135)); };
     var out = { plan: [], hechos: [], faltan: [], faltanCom: [], extras: [], exceso: [], vtHecho: false };
     if (dia.km >= 1) {
@@ -54,12 +54,16 @@
       out.extras.push('+' + F.num(r.kmRun, 1) + ' km correr');
     }
     // Presupuesto (framework A v0.59.0): pasarse no castiga; es sobregasto con precio. Utah 20 dic aventura, exento por ritmo.
+    // Precio proporcional (v0.64.0): desviación leve se anota en el coach, no se cobra en Hoy.
     var exentoRitmo = !dia.bloqueada && (dia.fecha === '2026-12-20' || /aventura/i.test(dia.sesion||''));
-    if (r && r.kmRun >= 2 && dia.km >= 1 && r.kmRun > Math.max(dia.km * 1.25, dia.km + 1))
-      out.exceso.push('sobregasto: ' + F.num(r.kmRun - dia.km, 1) + ' km de más (' + F.num(r.kmRun, 1) + ' vs ' + F.num(dia.km, 1) + ' previstos) — se paga con menos aventura/extras futuros; la calidad bloqueada no se toca');
-    if (!exentoRitmo && r && r.kmRun >= 2 && r.minRun > 0 && /^(R|E|D)$/.test(dia.tipo || '')) {
-      var ritmo = r.minRun * 60 / r.kmRun;
-      if (ritmo < 390) out.exceso.push('sobregasto: fácil sobre el techo a ' + Math.floor(ritmo/60) + ':' + ('0'+Math.round(ritmo%60)).slice(-2) + '/km (fácil = 6:45–7:30, techo 6:30 que no es objetivo) — mañana lo escrito, sin extra');
+    if (!exentoRitmo && r && r.kmRun >= 2 && dia.km >= 1 && /^(R|E|D|L)$/.test(dia.tipo || '')) {
+      var ritmoHoy = r.minRun > 0 ? r.minRun * 60 / r.kmRun : null;
+      var precioHoy = App.coaching && App.coaching._test && App.coaching._test.precioDesviacion
+        ? App.coaching._test.precioDesviacion({ planKm: dia.km, realKm: r.kmRun, realMin: r.minRun, paceSpk: ritmoHoy,
+            techo: dia.tipo === 'L' ? 400 : 390, horasCalidad: proxHoras != null ? proxHoras : null })
+        : null;
+      if (precioHoy && precioHoy.hayDesviacion && precioHoy.nivel !== 'leve')
+        out.exceso.push(precioHoy.texto + ' (' + F.num(r.kmRun, 1) + ' km en ' + F.num(r.minRun, 0) + ' min vs ' + F.num(dia.km, 1) + ' km escritos)');
     }
     if (dia.minBici >= 20) {
       var facB = esIntenso(r && r.biciSt) ? 0.7 : 0.75;
@@ -96,6 +100,9 @@
 
   /* ¿Se cumplió? '✓' todo, '≈' parte, '✗' nada, '·' sin requisitos */
   function cumple(dia, r) {
+    // Firma/test/cuestas hechos fáciles = parcial/no cumplida, igual que coach y calendario.
+    if (dia.bloqueada && r && r.kmRun >= dia.km * 0.9 && r.minRun > 0 && (r.minRun * 60 / r.kmRun) >= 390 &&
+        r.run && r.run.hr && r.run.hr < 135 && !/cuestas/i.test(dia.sesion || '')) return '≈';
     var m = metasDia(dia, r), req = m.hechos.filter(function (x) { return !/^V-taper/.test(x); }).length + m.faltan.length;
     if (!req) return !r || !r.min ? '✗' : r.min > 90 ? '≈' : '✓';
     return !m.faltan.length ? '✓' : m.hechos.length ? '≈' : '✗'; // sobregasto futuro, no degrada el día elegido
@@ -122,7 +129,8 @@
     out.realHoy = filaReal(rHoy);
     out.stravaAlDia = !(ultimoDato && ultimoDato < hoyISO);
     out.generado = D.meta && D.meta.generado ? String(D.meta.generado).slice(0, 10) : null;
-    if (P.RACHA && P.diaRacha) out.racha = { dia: P.diaRacha(hoyISO), meta: 365, faltan: Math.max(0, 365 - P.diaRacha(hoyISO)), fin: P.RACHA.meta };
+    if (P.RACHA && P.diaRacha) out.racha = { dia: P.diaRacha(hoyISO), hito: 365, faltan: Math.max(0, 365 - P.diaRacha(hoyISO)), hitoFecha: P.RACHA.hito365, sigue: true };
+    if (hoyDia && hoyDia.horasSemana) out.framework = { horasSemana: hoyDia.horasSemana, protagonista: hoyDia.protagonista, desnivelSemana: hoyDia.desnivelSemana, distribucion: hoyDia.distribucion };
     if (P.UTAH && hoyISO >= '2026-12-11' && hoyISO <= P.UTAH.vuelta)
       out.viaje = dias.filter(function (d) { return d.fecha >= P.UTAH.ida && d.fecha <= P.UTAH.vuelta; })
         .map(function (d) { return { fecha: d.fecha, tipo: d.tipo, sesion: d.sesion }; });
@@ -172,7 +180,9 @@
     // ¿Ya está hecho? Si Strava trae lo de hoy, la portada pasa a «hecho» y enseña lo de mañana.
     out.hecho = rHoy && rHoy.min ? cumple(hoyDia, rHoy) : null;
     if (out.hecho === '✗') out.hecho = null;
-    out.comp = metasDia(hoyDia, rHoy);
+    var proxBloqHoy = dias.filter(function (d) { return d.fecha > hoyISO && d.bloqueada; })[0];
+    out.proxBloqueada = proxBloqHoy ? { fecha: proxBloqHoy.fecha, sesion: proxBloqHoy.sesion, horas: Math.round((new Date(proxBloqHoy.fecha) - new Date(hoyISO)) / 36e5) } : null;
+    out.comp = metasDia(hoyDia, rHoy, proxBloqHoy ? Math.round((new Date(proxBloqHoy.fecha) - new Date(hoyISO)) / 36e5) : null);
     var mt = /techo\s+(\d:\d{2})/i.exec(hoyDia.sesion || '');
     out.techo = mt ? mt[1] : (/^(R|E|D)$/.test(hoyDia.tipo || '') ? '6:30' : null);
     out.notaHoy = App.notas && App.notas[hoyISO] ? App.notas[hoyISO].t : null;
@@ -197,20 +207,20 @@
      recorte, sin rep extra, sin mover. Rojo sólo con bandera médica estrecha
      (dolor que altera la zancada/agudo, fiebre/enfermedad sistémica, mareo, pecho):
      cancela la ejecución y no se reprograma. Fatiga/sueño regular no es rojo. */
-  function guiaSemaforo(color, dia, manana) {
+  function guiaSemaforo(color, dia, manana, prox) {
     var bloqueada = !!(dia && dia.bloqueada);
     if (color === 'verde' || color === 'amarillo') return {
       titulo: (color === 'verde' ? 'Verde' : 'Amarillo') + ': la sesión escrita, tal cual',
       items: [
         bloqueada ? '🔒 Calidad bloqueada obligatoria hoy: se ejecuta exactamente como está escrita. Sin recorte, sin repetición extra, sin moverla y sin sustituirla por aventura.'
           : 'Hoy toca lo escrito, con sus techos. El color no añade intensidad ni cambia la sesión.',
-        manana && manana.bloqueada ? 'Mañana hay calidad bloqueada: hoy fácil de verdad, sin fuerza pesada ni rectas (protección 48 h).'
+        (prox && prox.horas <= 48) || (manana && manana.bloqueada) ? 'Calidad bloqueada dentro de 48 h (' + ((prox && prox.fecha) || 'mañana') + '): hoy fácil de verdad, sin intensidad añadida ni rectas; la fuerza consolidada programada es la única excepción.'
           : 'La aventura y los extras son lo flexible; la calidad bloqueada y el largo no se compran ni se desplazan.'
       ] };
     if (color === 'rojo') return { titulo: 'Rojo médico: se cancela, no se reprograma', items: [
       'Sólo es rojo con dolor que altera la zancada o agudo, fiebre/enfermedad sistémica, mareo o síntomas de pecho. Fatiga o sueño regular no cancelan nada.',
       bloqueada ? 'La calidad bloqueada de hoy queda cancelada médica: no se mueve, no se apila y la siguiente sigue en su fecha.'
-        : 'Hoy descanso o mínimo caminando si no duele. Nada se recupera mañana.',
+        : 'Hoy mínimo caminando de la racha si no duele (la racha sigue, sin intensidad). Nada se recupera mañana.',
       'Si se repite, revisión médica.'] };
     return null;
   }
@@ -219,19 +229,19 @@
     var m = H && H.manana;
     if (!m) return '';
     var tipo = (P.TIPOS[m.tipo] || {}).nom || m.tipo;
-    var fz = /fuerza ([ABCGUKO])/i.exec(m.sesion || '');
+    var fz = (m.fuerzaPM && [null,'A']) || (m.fuerzaB && [null,'B']) || /fuerza ([ABCGUKO])/i.exec(m.sesion || '');
     var tipoDia = m.tipoDia || (m.bloqueada ? 'entrenamiento' : /aventura/i.test(m.sesion || '') ? 'aventura' : /^(R|D)$/.test(m.tipo || '') ? 'mantenimiento' : 'entrenamiento');
     return "<section class='sem-card manana-card' aria-label='Mañana'>" +
       "<div class='sem-top'><h3>Mañana · " + esc(fecha(m.fecha)) + (m.bloqueada ? ' · 🔒 calidad bloqueada' : '') + '</h3>' +
       '<p><b>' + esc(tipoDia) + '</b> · ' + esc(tipo) + (m.km ? ' · ' + F.num(m.km, 1) + ' km' : '') + (m.minBici ? ' · ' + m.minBici + ' min bici' : '') +
-      (fz ? ' · fuerza ' + fz[1].toUpperCase() : ' · sin fuerza pesada') + '</p>' +
+      (fz ? ' · fuerza ' + fz[1].toUpperCase() + (m.fuerzaPM ? ' PM consolidada' : m.fuerzaB ? ' corta' : '') : ' · sin fuerza pesada') + (m.horasSemana ? ' · semana ' + esc(m.horasSemana) + ' h · protagonista ' + esc(m.protagonista || '') : '') + '</p>' +
       '<p>' + esc(m.sesion) + '</p>' +
-      (m.bloqueada ? '<p><b>Obligatoria tal cual:</b> no se mueve, no se recorta, no se sustituye. Protección 48 h.</p>' : '') +
+      (m.bloqueada ? '<p><b>Obligatoria tal cual:</b> no se mueve, no se recorta, no se sustituye. Protección 48 h contra intensidad añadida en días separados; la fuerza A PM consolidada del mismo día sí va.</p>' : '') +
       '</div></section>';
   }
   function semaforoHtml(H) {
     if (H.pausa) return ''; // en pausa manda la pausa, no el semáforo
-    var color = semaforoDe(H.hoyISO), guia = guiaSemaforo(color, H.hoyDia, H.manana);
+    var color = semaforoDe(H.hoyISO), guia = guiaSemaforo(color, H.hoyDia, H.manana, H.proxBloqueada);
     var btns = SEMAFORO.map(function (s) {
       var on = color === s.id;
       return "<button type='button' class='sem-btn " + s.id + (on ? ' activo' : '') + "' data-semaforo='" + s.id +
@@ -240,7 +250,7 @@
     }).join('');
     var tipoDia = (H.hoyDia && H.hoyDia.tipoDia) ? H.hoyDia.tipoDia : (H.hoyDia && H.hoyDia.bloqueada) ? 'entrenamiento' : /aventura/i.test((H.hoyDia&&H.hoyDia.sesion)||'') ? 'aventura' : (!H.hoyDia || /^(R|D)$/.test(H.hoyDia.tipo||'')) ? 'mantenimiento' : 'entrenamiento';
     return "<section class='sem-card' aria-label='Semáforo de autorregulación de hoy'>" +
-      "<div class='sem-top'><h3>Calidad bloqueada. Lo flexible es la aventura.</h3><p>Tipo de día: <b>"+tipoDia+"</b> · La calidad del registro y el largo son obligatorios y no se compran ni se desplazan; el semáforo sólo informa. Fuerza 2× protegida fuera de las 48 h de calidad. Metas: correr resistencia → trail Retalhuleu → velocidad; bici escalada, equilibrio/piedras sin saltos, century por checkpoints 50→60→70→85→100.</p></div>" +
+      "<div class='sem-top'><h3>Calidad bloqueada. Lo flexible es la aventura.</h3><p>Tipo de día: <b>"+tipoDia+"</b> · La calidad del registro y el largo son obligatorios y no se compran ni se desplazan; el semáforo sólo informa. Fuerza A martes PM consolidada + B corta viernes (la protección 48 h es contra intensidad en días separados). La racha no para: día 365 = hito, recuperación con días mínimo/Z1. ' + (H.framework ? 'Semana ' + esc(H.framework.horasSemana) + ' h · protagonista ' + esc(H.framework.protagonista || '') + ' · desnivel objetivo ' + H.framework.desnivelSemana + ' m · ' + esc(H.framework.distribucion || '') + '. ' : '') + 'Metas: correr resistencia → trail Retalhuleu → velocidad; bici escalada, equilibrio/piedras sin saltos, century por checkpoints 50→60→70→85→100.</p></div>" +
       "<div class='sem-btns' role='group' aria-label='Elige tu color de hoy'>" + btns + '</div>' +
       "<div class='sem-guia' aria-live='polite'>" + (guia
         ? '<b>' + esc(guia.titulo) + '</b><ul>' + guia.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'
@@ -275,5 +285,5 @@
     });
   }
 
-  App.hoy = { partes: partes, botonesPlan: botonesPlan, montar: montar, fecha: fecha, semaforoHtml: semaforoHtml, semaforoDe: semaforoDe, mananaHtml: mananaHtml, _test: { guiaSemaforo: guiaSemaforo, mananaHtml: mananaHtml } };
+  App.hoy = { partes: partes, botonesPlan: botonesPlan, montar: montar, fecha: fecha, semaforoHtml: semaforoHtml, semaforoDe: semaforoDe, mananaHtml: mananaHtml, _test: { guiaSemaforo: guiaSemaforo, mananaHtml: mananaHtml, metasDia: metasDia, cumple: cumple } };
 })(this);

@@ -1,5 +1,5 @@
 /* ajuste.js — reglas de vida real sobre los tres planes base (plan.js), aplicadas una sola vez al cargar:
-   1. Racha suave: mínimo 1 milla (1,6 km, caminando vale) hasta la meta del 6 ene 2027; si una regla de parada salta o caminar duele, la racha termina sin negociar. Al cumplir 365 la regla se retira: un día de descanso real por semana.
+   1. La racha no para: mínimo 1 milla (1,6 km, caminando vale) cada día; el día 365 (5 ene 2027) es un hito, no una salida. La recuperación vive dentro de la racha (días mínimo/Z1 y descarga cada 4ª semana), nunca como días en cero. Sólo una bandera médica estrecha cancela una sesión.
    2. Extiende cada plan hasta el 31 ene 2027: Charlotte hasta el 13 ene y, desde el 14, la rutina del colegio (correr 5:00–6:00, bici de noche).
    3. Viaje a Charlotte (25 nov – 13 ene): con bici, calidad en el Sugar Creek Greenway por la mañana, un parque de montaña cada sábado, recordatorios.
    4. Natación opcional, una vez por semana. Boxeo (fuerza C) repartido: al menos una vez por semana.
@@ -8,7 +8,7 @@
   'use strict';
   var App = global.App, P = App.plan, DT = App.date;
 
-  var RACHA = { inicio: '2026-01-06', meta: '2027-01-06', milla: 1.6 };
+  var RACHA = { inicio: '2026-01-06', hito365: '2027-01-05', meta: '2027-01-05', milla: 1.6, sigue: true };
   var VIAJE = { ida: '2026-11-25', vuelta: '2027-01-13', aterrizaje: '15:27', regreso: '14:00', llegadaGT: '22:00' };
   var FIN_VERANO = '2026-11-01';          // domingo: EE. UU. vuelve al horario estándar (Guatemala no cambia nunca)
   var FIN_PLAN = '2027-05-31';            // hasta el Medio Maratón de Cobán (30 may 2027) y su día de recuperación
@@ -69,7 +69,7 @@
           } else if (/Whitewater/.test(m)) {   // a ~20 km de Barfield Dr: se llega en bici (senderos gratis; el parking sólo si vas en coche)
             d.minBici = 120;
             d.sesion = 'Bici + trail: ~1 h en bici hasta el ' + m + ' (de día, sin avenidas grandes), 60–90 min de trail (subidas caminando fuerte, bajadas con pasos cortos) y vuelta en bici · plan B: en coche con la familia';
-            d.lugar = m + ': senderos gratis; sólo se paga el parking si vas en coche. Lleva agua, algo de comer y luz trasera para la vuelta.';
+            d.lugar = m + ': senderos gratis; sólo cuesta el parking si vas en coche. Lleva agua, algo de comer y luz trasera para la vuelta.';
           } else {
             d.sesion = 'Trail de montaña: ' + m + ' (≈50 km, en coche y con la familia): 1 h 30–2 h en pie, subidas caminando fuerte y bajadas técnicas';
             d.lugar = m + '. Sal temprano: el desnivel manda, no el ritmo.';
@@ -113,10 +113,10 @@
   /* ---------- 2. racha ---------- */
   function aplicarRacha(dias) {
     dias.forEach(function (d) {
-      d.racha = d.fecha <= RACHA.meta ? 1 : 2;           // 2 = opcional tras la meta
+      d.racha = 1;   // la racha sigue tras el hito 365: nunca opcional, nunca día en cero
       if (d.tipo === 'D') {
         d.tipo = 'R'; d.km = RACHA.milla; d.minBici = 0;
-        d.sesion = 'Milla de la racha suave (1,6 km, caminando vale): descanso activo, sin forzar; si duele, la racha termina';
+        d.sesion = 'Día mínimo de la racha (1,6 km, caminando vale) + movilidad: recuperación dentro de la racha, sin forzar';
       } else if (!(d.km >= RACHA.milla)) {
         d.km = RACHA.milla;
       }
@@ -310,7 +310,7 @@
     '2026-12-17': ['R', 5, 0, 'Fácil 5 km a 6:45–7:15/km (sin un solo km por debajo de 6:30) a las 8:00–9:30 (0–2 °C, sensación −3 °C, viento flojo) con 10 min de calentamiento en movimiento · o a mediodía si el trabajo lo permite (7 °C) · fuerza K suave + prevención lumbar · sin cuestas esta semana', 'El fácil que protege la calidad de ayer y el viaje de mañana. Las cuestas salen de la semana: hacerlas hoy serían dos calidades seguidas con el isquio del 7 dic recién calmado, y el domingo en Utah ya está el tempo. Vuelven después de Utah, cuando el umbral no deje rastro (la regla del muro de ladrillos: un escalón a la vez).'],
     '2026-12-18': ['R', 1.6, 0, 'Viaje a Utah · por la mañana en Charlotte, antes de ir al aeropuerto (vuelo 14:00): la milla mínima o 2–3 km muy suaves tras 10 min de calentamiento · nada más: piernas sueltas para el viaje', 'Llegas a Salt Lake City a las 22:00 de allá (medianoche en Charlotte). En el avión, agua y levantarte cada hora: el aire de cabina y el de Utah son muy secos. Ropa de frío en el equipaje de mano: guantes, gorro, cuello, mallas y cortavientos.'],
     '2026-12-19': ['B', 1.6, 45, 'Utah, día 1 (West Jordan / Salt Lake City, ~1.300 m) · sin despertador tras la llegada · 12:00–15:00 (4–6 °C, viento flojo): bici compartida (GREENbike) 30–60 min por el centro en Z1, de paseo · la milla de la racha a la misma hora: la prueba de altura y frío, a ritmo de conversación y mirando cómo respiras · semáforo: verde = paseo Z1 un poco más largo, nunca intensidad la víspera del tempo; amarillo/rojo = milla mínima y a descansar · 18:00–22:00 fiesta de Navidad de la empresa', 'Primera prueba de altura: a 1.300 m el mismo ritmo cuesta algo más (el VO₂máx baja ≈ 6 % frente a Charlotte). Anota la sensación y la FC media de la milla para compararla con tus fáciles de Charlotte (~128–137). En la fiesta, agua entre copa y copa: alcohol + aire seco + altura deshidratan y empeoran el sueño, y mañana domingo es el tempo de Utah (hoy, fácil corto). La referencia de bici 1 pasa al 2 ene.'],
-    '2026-12-20': ['B', 2.5, 240, 'AVENTURA UTAH · tempo reemplazado, no debido: racha fácil 1,6–2,5 km techo 6:30 + Oval exterior + Lodestone XC verde sin drops + canal/cementerio · precio: aventura grande 1 ficha flexible · viento SSE fuerte: sur contra viento, norte a favor; no vuelta oscura contra viento', 'Framework A (20 dic): aventura flexible elegida; la calidad bloqueada empieza el 29 dic y no se negocia. Hecho: racha día 349 + bici mixta sightseeing/XC; se juzga como aventura, no como deuda.'],
+    '2026-12-20': ['B', 2.5, 240, 'AVENTURA UTAH · tempo reemplazado, no debido: racha fácil 1,6–2,5 km techo 6:30 + Oval exterior + Lodestone XC verde sin drops + canal/cementerio · precio: aventura grande 1 ficha flexible · viento SSE fuerte: sur contra viento, norte a favor; no vuelta oscura contra viento', 'Framework A (20 dic): aventura flexible elegida; la calidad bloqueada empieza el 29 dic y no se negocia. Hecho: racha día 349 + bici mixta sightseeing/XC; se juzga como aventura, con su precio en fichas.'],
     '2026-12-21': ['R', 2, 0, 'MANTENIMIENTO · suelo de racha 1,6–2,5 km caminar/trotar 6:45–7:30/km, nunca más rápido que 6:30, plano y despejado · sin rectas, bici ni fuerza · nieve mañana, almuerzo Mason, tour Vox, cena Nathan, apertura Bonjou Founding · precio 0 fichas; sin extra', 'El reto de hoy es llegar fresco a Nathan, no correr. Sólo una bandera médica estrecha cancela; mínimo caminando si no duele.'],
     '2026-12-22': ['R', 1.6, 0, 'Vuelta a Charlotte · Uber reservado 5:25 desde el Airbnb · vuelo AA 2066 a las 8:17 desde Salt Lake City a Dallas/Fort Worth, conexión AA 1121 y llegada a Charlotte 17:58 · al llegar por la noche, la milla mínima caminando/trotando en calle iluminada · nada más', 'Día de viaje tras Utah (ayer mantenimiento, sin calidad): agua en el vuelo y piernas en movimiento en la conexión. Mañana vuelve el fácil de Charlotte.'],
     '2027-01-09': ['B', 3, 90, 'Bici Z2 75–90 min sin referencia a tope (cancelada) + suelo racha · precio 0,5 ficha libre', 'Última semana en Charlotte (vuelta el 13 ene): proteger cuestas del 7 y largo del 10.'],
@@ -589,6 +589,133 @@
     });
   }
 
+  /* ---------- FRAMEWORK ATLETA v2 (v0.64.0, decisión de Emilio 25 dic 2026) ----------
+     80/20 es distribución de intensidad, no techo de volumen. Métrica titular:
+     horas semanales con suelo y progresión por fases; distribución por tiempo
+     ~85–90 % bajo LT1 / 8–12 % sub-umbral / 2–5 % alto. La bici Z1–Z2 es volumen
+     base programado (0 fichas; ficha sólo si hay complicación: desnivel, técnica
+     o checkpoint). Escalera de impacto: carrera 25–30 → 50–58 km/sem, larga
+     10 → 19–20 km, +3 km/sem máx. frente a la última semana de carga comparable,
+     larga ≤35 % del km semanal y ≤+10 % sobre la mayor de los 30 días previos,
+     desnivel semanal 100 → 350 m+. Desbloqueo por repetibilidad limpia (larga sin
+     desplome, pies/uñas ok, firma repetible, fuerza 2× hecha, fueling >90 min).
+     La racha no para: día 365 = hito; recuperación = días mínimo/Z1 + descarga
+     cada 4ª semana. Fuerza A martes PM consolidada tras la calidad/firma y B
+     corta el viernes: la protección 48 h es contra intensidad añadida en días
+     separados, no contra la fuerza consolidada programada el mismo día.
+     Este overlay NUNCA toca el registro CALIDAD_BLOQUEADA (fecha/dosis/techo/
+     sesión): en días bloqueados sólo añade campos de semana y fuerzaPM. */
+  var FRAMEWORK_V2 = {
+    distribucion: '85–90 % bajo LT1 · 8–12 % sub-umbral · 2–5 % alto (por tiempo)',
+    fases: [
+      { fase: 'enero', horas: '6–8 h/sem', carrera: '25–33 km/sem', larga: '10–11,5 km', desnivel: '100–150 m/sem' },
+      { fase: 'febrero', horas: '8–10 h/sem', carrera: '28–38 km/sem', larga: '8–12 km (test/century mandan)', desnivel: '150–220 m/sem' },
+      { fase: 'marzo', horas: '9–11 h/sem', carrera: '38–46 km/sem', larga: '11–15 km', desnivel: '220–300 m/sem' },
+      { fase: 'abril–mayo pico', horas: '9–11,5 h/sem', carrera: '46–56 km/sem', larga: '16–19 km', desnivel: '300–350 m+/sem' },
+      { fase: 'taper Cobán', horas: '5–6 h/sem antes de la carrera', carrera: 'baja el volumen, se mantiene la intensidad', larga: '14 km → carrera', desnivel: 'bajo' }
+    ],
+    desbloqueo: ['larga sin desplome (segunda mitad pareja)', 'pies y uñas sin daño nuevo', 'firma repetible bajo techo', 'fuerza 2× hecha esa semana', 'fueling practicado si la sesión pasa de 90 min'],
+    // [lunes, horasObjetivo, protagonista, desnivelSem, kmCarrera lun..dom, minBici lun..dom, nota]
+    semanas: [
+      ['2026-12-28','6–8','carrera',100,[2.5,7,4,4,3.5,2,10],[0,0,45,0,0,75,0],'Firma #1 bloqueada el martes; largo 10 el domingo. Bici del sábado = base programada.'],
+      ['2027-01-04','6–8','carrera',120,[2,4,3.5,7,2,1.6,10.5],[45,0,0,0,0,90,0],'Día 365 el 5 ene: hito, la racha sigue. Cuestas bloqueadas el jueves; fuerza A consolidada ese jueves PM.'],
+      ['2027-01-11','6–8','viaje/descarga',100,[2,5,4,3,4,1.6,9],[0,0,45,0,30,90,0],'Semana de viaje (vuelta 13 ene): sin ficha libre. Todo base/mínimo; largo fácil 9 el domingo.'],
+      ['2027-01-18','6–8','bici',150,[3,5,5,5,3,1.6,10],[45,0,45,0,0,90,0],'Protagonista bici: Candelaria controlada el sábado (complicación técnica, 0,5 ficha). Largo del domingo fácil, no protagonista.'],
+      ['2027-01-25','6–8','carrera',150,[3,7,4,5,3,1.6,11.5],[0,0,45,45,0,75,0],'Firma #2 bloqueada el martes; escalada repetible suave el sábado como base con complicación menor.'],
+      ['2027-02-01','8–10 + evento','bici',180,[3,7,4,4,1.6,1.6,2],[0,0,45,45,30,240,45],'Firma #3 bloqueada el martes y Tecpanpana el sábado (aventura grande, 1 ficha). Domingo mínimo/Z1: recuperación dentro de la racha.'],
+      ['2027-02-08','8–10','bici/descarga',180,[3,5,5,3,3,1.6,8],[40,0,45,45,0,180,0],'Descarga de carrera con checkpoint century 60 controlado el sábado 13 (0,5 ficha), antes de la Firma #4: domingo largo corto y fácil estricto, lunes mínimo.'],
+      ['2027-02-15','8–10','carrera',200,[3,8,5,4,3,2,9],[45,0,45,45,0,60,0],'Firma #4 bloqueada el martes. Fin de semana sin larga protagonista: el test 10K del 23 manda.'],
+      ['2027-02-22','8–10','carrera/test',180,[3,13,5,4,3,2,7],[45,0,30,45,0,60,0],'Test 10K bloqueado el martes. Domingo anterior ya fue fácil estricto; esta semana se absorbe, no se apila.'],
+      ['2027-03-01','9–11','carrera',240,[3.5,8,6,5,3,2,11],[45,0,45,60,0,75,0],'Firma #5 bloqueada el martes. Desde marzo la bici se subordina a Cobán: base, sin protagonismo.'],
+      ['2027-03-08','9–11','carrera',260,[4,6,6,8,3,2,14],[60,0,60,0,0,75,0],'Firma #6 bloqueada el jueves 11 y larga 14 fácil estricta el domingo 14: sin cierre rápido ni bici grande el sábado.'],
+      ['2027-03-15','9–11','carrera',280,[4,8,7,5,4,2,15],[60,0,60,60,0,75,0],'Bloque Cobán: martes 16 fácil de absorción (firma#6 el 11 y larga 14 el 14 mandan); la calidad gobernada vuelve el 23. Bici base subordinada.'],
+      ['2027-03-22','descarga','descarga',200,[3,6,6,4,3,1.6,10],[45,0,45,45,0,90,0],'Descarga cada 4ª semana: baja el volumen, la racha sigue con días mínimo/Z1. Sin century: 70/85/100 quedan para junio, tras Cobán.'],
+      ['2027-03-29','9–11','carrera',300,[4.5,9,8,5,4,2,16],[60,0,60,60,0,75,0],'Larga 16 con fueling practicado (>90 min). Desnivel semanal hacia 300 m sin inventar rutas.'],
+      ['2027-04-05','9–11,5','carrera',320,[5,8,9,5,4,2,17],[60,0,60,60,0,75,0],'Firma progresiva gated por repetibilidad; bici base.'],
+      ['2027-04-12','9–11,5','carrera',350,[5,9,9,5,4,2,18],[60,0,45,60,0,60,0],'Pico de desnivel (350 m+ si los pies/uñas y la larga salen limpios).'],
+      ['2027-04-19','descarga/test','carrera/test',220,[4,6,7,4,3,1.6,12],[45,0,45,45,0,60,0],'Descarga con test 10K el domingo 25: fija el ritmo de media real. El martes 27 es fácil de absorción, no 5×6.'],
+      ['2027-04-26','9–11,5','carrera',340,[5,10,9.5,5,4,2,19],[60,0,45,60,0,60,0],'Larga 19: desbloqueo sólo si la anterior salió sin desplome y con fueling.'],
+      ['2027-05-03','9–11','carrera',300,[5,10,9,5,4,2,16],[60,0,45,45,0,60,0],'Semana de absorción antes del pico final.'],
+      ['2027-05-10','9–11,5','carrera',350,[5.5,11,9.5,5,4,2,19],[60,0,45,45,0,60,0],'Pico: larga 19 (≤35 % semanal), fuerza 2×, bici subordinada.'],
+      ['2027-05-17','taper','taper',180,[4,8,7,4,3,1.6,14],[45,0,45,30,0,60,0],'Taper: volumen abajo, intensidad breve mantenida, racha con mínimos.'],
+      ['2027-05-24','5–6 + carrera','coban',120,[3.5,6,5,3,3,1.6,21.1],[45,0,0,30,0,0,0],'Semana Cobán: 5–6 h antes de la carrera; domingo 30 may, Medio Maratón de Cobán.']
+    ]
+  };
+  function kmTxtV2(km) { return String(km).replace('.', ','); }
+  function aplicarFrameworkV2(id, dias) {
+    var escalaBici = id === 'brutal' ? 1.1 : id === 'intermedio' ? 1.05 : 1;
+    var porLunes = {};
+    FRAMEWORK_V2.semanas.forEach(function (s) { porLunes[s[0]] = s; });
+    dias.forEach(function (d) {
+      if (d.fecha === '2026-12-27') { d.tipo = 'E'; d.sesion = 'Fácil estricto 8 km techo 6:30/km, dos días antes de la firma bloqueada (#1): sin larga protagonista ni intensidad añadida'; }
+      if (d.fecha === '2027-05-31') { d.tipo='R'; d.km=1.6; d.minBici=0; d.sesion='Día mínimo de la racha tras Cobán: 1,6 km caminando/trotando muy suave + movilidad. La racha sigue; century 70/85/100 es proyecto de junio'; d.recordatorio='Recuperación dentro de la racha.'; return; }
+      var lunes = DT.iso(DT.addDays(DT.d(d.fecha), -DT.dowMon0(DT.d(d.fecha))));
+      var sem = porLunes[lunes];
+      if (!sem) return;
+      var dowI = DT.dowMon0(DT.d(d.fecha));
+      d.horasSemana = sem[1]; d.protagonista = sem[2]; d.desnivelSemana = sem[3];
+      d.semanaV2 = sem[6];
+      d.distribucion = FRAMEWORK_V2.distribucion;
+      // Fuerza consolidada: A el día de calidad (martes; jueves 7 ene cuestas), B corta el viernes.
+      var diaFuerzaA = (lunes === '2027-01-04') ? 3 : 1;
+      if (dowI === diaFuerzaA) d.fuerzaPM = 'A';
+      if (dowI === 4) d.fuerzaB = 'B corta';
+      if (d.bloqueada) return;   // el registro manda: sesión/dosis/techo intactos
+      var km = sem[4][dowI], minBici = Math.round(sem[5][dowI] * escalaBici / 5) * 5;
+      var especial = { '2027-01-13': 1, '2027-02-06': 1, '2027-04-25': 1, '2027-05-30': 1 }[d.fecha];
+      d.km = km; d.minBici = minBici; delete d.nat; delete d.evento;
+      if (d.fecha === '2027-02-06') d.evento = 'tecpanpana';
+      if (d.fecha === '2027-05-30') d.evento = 'coban21';
+      if (especial) {
+        if (d.fecha === '2027-01-13') d.sesion = 'Viaje de vuelta: fácil/mínimo en Charlotte AM + milla de la racha al llegar a Retalhuleu. Semana de viaje sin ficha libre';
+        if (d.fecha === '2027-02-06') d.sesion = 'Travesía Tecpanpana (Tecpán → Panajachel) en Z1–Z2 comiendo 60–90 g/h + milla de la racha · aventura grande (1 ficha): la complicación es el evento, no la intensidad';
+        if (d.fecha === '2027-04-25') { d.tipo = 'Q'; d.sesion = 'Test 10K fresco: 2 km fácil + 10 km controlado progresivo + 1 km fácil. Fija el ritmo de media para Cobán'; }
+        if (d.fecha === '2027-05-30') { d.tipo = 'C'; d.sesion = 'Medio Maratón de Cobán 21K: primera mitad controlada, fueling desde temprano, aprieta sólo al final si la forma aguanta'; }
+      } else if (dowI === 6) {
+        var largaEstricta = /fácil estricto|sin larga protagonista|absorbe/.test(sem[6]) || d.fecha === '2027-03-14' || d.fecha === '2027-02-14' || d.fecha === '2027-02-21';
+        d.tipo = km >= 10 ? 'L' : 'E'; if (d.tipo === 'L') d.largoBloqueado = 1; else delete d.largoBloqueado;
+        d.sesion = (d.tipo === 'L' ? 'Larga ' : 'Fácil ') + kmTxtV2(km) + ' km ' + (largaEstricta ? 'fácil estricta ' : '') +
+          'techo 6:40/km, conversando; desnivel de la semana objetivo ' + sem[3] + ' m (progresivo, rutas conocidas)' +
+          (km * 7 > 90 ? '; fueling practicado: carbohidrato y sodio desde temprano' : '') +
+          '; desbloqueo siguiente sólo con repetibilidad limpia (sin desplome, pies/uñas ok, fuerza 2×)';
+      } else if (dowI === 5 && !minBici) {
+        d.tipo = 'R';
+        d.sesion = 'Día mínimo de la racha: ' + kmTxtV2(km) + ' km caminando/trotando muy suave + movilidad (víspera de Cobán: sin bici)';
+      } else if (dowI === 5) {
+        d.tipo = 'B';
+        var complicacion = d.fecha === '2027-01-23' ? ' · Candelaria controlada: complicación técnica (0,5 ficha), sin buscar marca'
+          : d.fecha === '2027-02-13' ? ' · checkpoint century 60 controlado (0,5 ficha): checkpoints de comida/bailout, Z1–Z2, sin convertirlo en carrera'
+          : d.fecha === '2027-01-30' ? ' · escalada repetible suave, misma subida (complicación menor, 0,5 ficha)'
+          : lunes === '2027-01-11' ? ' · base de viaje/reentrada, sin ficha libre'
+          : ' · volumen base programado (0 fichas)';
+        d.sesion = 'Bici Z1–Z2 ' + minBici + ' min' + complicacion + ' + racha ' + kmTxtV2(km) + ' km fácil techo 6:30/km' +
+          (sem[2] === 'bici' || sem[2] === 'bici/descarga' ? ' · protagonista del finde: mañana fácil' : ' · subordinada al largo/calidad');
+      } else if (dowI === 1 && d.fecha >= '2027-03-15' && d.fecha <= '2027-05-25' && d.fecha !== '2027-03-16' && d.fecha !== '2027-04-27') {
+        d.tipo = 'Q';
+        var dosisQ = d.fecha >= '2027-04-26' ? 'firma 5×6 min gated por repetibilidad (si no, 4×6)' : d.fecha >= '2027-03-29' ? 'firma 4×6 min / sub-umbral por tiempo' : 'sub-umbral por tiempo 3–4×6 min';
+        if (d.fecha === '2027-04-20' || d.fecha === '2027-05-18' || d.fecha === '2027-05-25') dosisQ = 'calidad breve de taper/test: rectas y ritmo de media corto, sin dosis nueva';
+        d.sesion = 'Calidad Cobán: ' + dosisQ + ' a 5:30–5:35/km (techo 5:20/km, primera repetición la más lenta, recuperación trotando) dentro de ' + kmTxtV2(km) + ' km';
+      } else {
+        d.tipo = (dowI === 0 || dowI === 4) ? 'R' : 'E';
+        var base = dowI === 0 ? 'Día mínimo/Z1 de la racha: fácil ' + kmTxtV2(km) + ' km techo 6:30/km (recuperación dentro de la racha)'
+          : dowI === 4 ? 'Racha fácil ' + kmTxtV2(km) + ' km techo 6:30/km'
+          : 'Fácil ' + kmTxtV2(km) + ' km techo 6:30/km (fácil de verdad 6:45–7:30/km; el techo no es objetivo)';
+        if (d.fecha === '2027-01-05') base = 'Día 365 de la racha: hito, no salida. Fácil ' + kmTxtV2(km) + ' km techo 6:30/km y la racha sigue mañana';
+        d.sesion = base + (minBici ? ' + bici Z1–Z2 base ' + minBici + ' min (0 fichas)' : '');
+      }
+      // Fuerza visible en la sesión sólo fuera de la protección 48 h de una bloqueada;
+      // dentro, vive en el campo (consolidada el mismo día o B corta ligera).
+      var enProt = enProteccion48(d.fecha);
+      if (d.fuerzaPM && !enProt) d.sesion += ' + PM fuerza A consolidada (tras la sesión; la protección 48 h es contra intensidad en días separados)';
+      if (d.fuerzaB && !enProt) d.sesion += ' + fuerza B corta';
+      if (d.fuerzaB && enProt) d.sesion += ' + movilidad/core ligero (sin pierna pesada)';
+      d.recordatorio = 'Semana ' + sem[1] + ' h · protagonista: ' + sem[2] + ' · ' + sem[6];
+      d.tipoDia = /aventura grande|Tecpanpana/.test(d.sesion) ? 'aventura'
+        : (d.tipo === 'R' ? 'mantenimiento' : 'entrenamiento');
+    });
+  }
+
+
   Object.keys(P.PLANES).forEach(function (id) {
     var dias = P.PLANES[id].dias;
     extender(id, dias);
@@ -604,7 +731,8 @@
     aplicarUtah(dias);
     aplicarVTaper(dias);
     aplicarPausa(dias);
-    aplicarCalidadBloqueada(dias);   // última palabra: el registro manda sobre todo lo anterior
+    aplicarCalidadBloqueada(dias);   // el registro manda sobre todo lo anterior
+    aplicarFrameworkV2(id, dias);    // v2: horas/escalera/fuerza consolidada; nunca toca días bloqueados
   });
 
   /* ---------- horario del día (hora local de donde estás) ----------
@@ -710,5 +838,5 @@
   /* ---------- racha: número de día ---------- */
   function diaRacha(f) { return Math.round((DT.d(f) - DT.d(RACHA.inicio)) / 864e5) + 1; }
 
-  P.CALIDAD_BLOQUEADA = CALIDAD_BLOQUEADA; P.RACHA = RACHA; P.VIAJE = VIAJE; P.horarioDe = horarioDe; P.diaRacha = diaRacha; P.FIN_VERANO = FIN_VERANO; P.FIN_PLAN = FIN_PLAN; P.PAUSA = PAUSA; P.RETORNO = { desde: RETORNO_DESDE, hasta: RETORNO_HASTA }; P.UTAH = UTAH; P.ZONAS = ZONAS; P.desfase = desfase; P.convertir = convertir; P.TRABAJO_UT = TRABAJO_UT; P.faseDe = fase;
+  P.CALIDAD_BLOQUEADA = CALIDAD_BLOQUEADA; P.FRAMEWORK_V2 = FRAMEWORK_V2; P.RACHA = RACHA; P.VIAJE = VIAJE; P.horarioDe = horarioDe; P.diaRacha = diaRacha; P.FIN_VERANO = FIN_VERANO; P.FIN_PLAN = FIN_PLAN; P.PAUSA = PAUSA; P.RETORNO = { desde: RETORNO_DESDE, hasta: RETORNO_HASTA }; P.UTAH = UTAH; P.ZONAS = ZONAS; P.desfase = desfase; P.convertir = convertir; P.TRABAJO_UT = TRABAJO_UT; P.faseDe = fase;
 })(this);

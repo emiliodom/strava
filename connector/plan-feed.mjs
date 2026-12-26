@@ -23,7 +23,7 @@ export function cargarPlan(raiz = RAIZ) {
 }
 
 const TZ_POR_FASE = { utah: 'America/Denver', charlotte: 'America/New_York', colegio: 'America/Guatemala', verano: 'America/Guatemala', invierno: 'America/Guatemala' };
-const NEGOCIABLE = /\b(verde|amarillo|rojo|semáforo|semaforo)\b|versión\s+[ABC]\b|\b[BC]\b/i;
+const NEGOCIABLE = /\b(verde|amarillo|rojo|semáforo|semaforo)\b|versión\s+[ABC]\b|opcional|a elegir|si te apetece|descanso total|salida suave|soft exit/i;
 
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function horaLocal(d, P) {
@@ -69,7 +69,7 @@ export function construirFeed(P, { desde = '2026-12-21', hasta = null } = {}) {
     if (d.bloqueada && !r) throw new Error('Día bloqueado fuera del registro: ' + d.fecha);
     const tz = TZ_POR_FASE[P.faseDe(d.fecha)] || 'America/Guatemala';
     const inicio = horaLocal(d, P);
-    const fz = /fuerza ([ABCGUKO])/i.exec(d.sesion || '');
+    const fz = (d.fuerzaPM && [null,'A']) || (d.fuerzaB && [null,'B']) || /fuerza ([ABCGUKO])/i.exec(d.sesion || '');
     const e = {
       fecha: d.fecha,
       tipo: d.tipo,
@@ -78,7 +78,13 @@ export function construirFeed(P, { desde = '2026-12-21', hasta = null } = {}) {
       recordatorio: r ? r.recordatorio : (d.recordatorio || null),
       km: d.km || 0,
       minBici: d.minBici || 0,
-      fuerza: r ? null : (fz ? fz[1].toUpperCase() : null),
+      fuerza: fz ? fz[1].toUpperCase() : null,
+      fuerzaPM: d.fuerzaPM || null,
+      fuerzaB: d.fuerzaB || null,
+      horasSemana: d.horasSemana || null,
+      protagonista: d.protagonista || null,
+      desnivelSemana: d.desnivelSemana || null,
+      distribucion: d.distribucion || null,
       bloqueada: !!r,
       calidadId: r ? r.id : null,
       dosis: r ? r.dosis : null,
@@ -94,14 +100,15 @@ export function construirFeed(P, { desde = '2026-12-21', hasta = null } = {}) {
     return e;
   });
   // En la ventana, la calidad generada debe ser exactamente el registro.
-  const qVentana = entradas.filter(e => e.fecha <= reg.hasta && /^(Q|H|S|T|F|V)$/.test(e.tipo)).map(e => e.fecha);
-  const qRegistro = Object.keys(reg.dias).sort();
+  const qVentana = entradas.filter(e => e.fecha >= reg.desde && e.fecha <= reg.hasta && /^(Q|H|S|T|F|V)$/.test(e.tipo)).map(e => e.fecha);
+  const qRegistro = Object.keys(reg.dias).filter(f => f >= desde && f <= reg.hasta).sort();   // robusto con --desde rodante
   if (JSON.stringify(qVentana) !== JSON.stringify(qRegistro)) {
     throw new Error('Calidad en ventana != registro: ' + qVentana.join(',') + ' vs ' + qRegistro.join(','));
   }
   const json = {
     version: 1,
     fuente: 'assets/plan.js + assets/ajuste.js (registro CALIDAD_BLOQUEADA)',
+    plan: 'estructurado',   // feed canónico: el selector sólo cambia volumen flexible; saltos/médica no viajan en el feed (pendientes)
     ventanaBloqueada: { desde: reg.desde, hasta: reg.hasta },
     dias: entradas,
   };
@@ -113,11 +120,12 @@ export function construirFeed(P, { desde = '2026-12-21', hasta = null } = {}) {
     const titulo = e.bloqueada ? e.sesion.split(' · ').slice(0, 2).join(' · ') : e.sesion;
     L.push('BEGIN:VEVENT',
       'UID:' + e.uid,
-      'DTSTAMP:20261221T000000Z',
+      'DTSTAMP:20261225T000000Z',   // subir con cada release junto a SEQUENCE
+      'SEQUENCE:2',
       'DTSTART:' + icsFechaUtc(ini),
       'DTEND:' + icsFechaUtc(fin),
       'SUMMARY:' + escIcs(titulo),
-      'DESCRIPTION:' + escIcs([e.sesion, e.recordatorio].filter(Boolean).join(' ')),
+      'DESCRIPTION:' + escIcs([e.sesion, e.fuerzaPM ? 'PM fuerza A consolidada tras la sesión.' : e.fuerzaB ? 'Fuerza B corta.' : null, e.horasSemana ? 'Semana ' + e.horasSemana + ' h · protagonista ' + e.protagonista + '.' : null, e.recordatorio].filter(Boolean).join(' ')),
       'CATEGORIES:' + escIcs(e.bloqueada ? 'Calidad bloqueada' : (e.tipoDia || e.tipo)),
       'X-TIMEZONE:' + e.timezone,
       'X-BLOQUEADA:' + (e.bloqueada ? 'TRUE' : 'FALSE'),

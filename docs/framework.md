@@ -1,5 +1,5 @@
 # Emilio — Training Framework Draft
-**2026-12-16 · Autoregulation semaphore added in v0.57.0 (§11, decided by Emilio 2026-12-17); science guardrails applied in v0.55.0; Utah tempo was replaced by adventure Sun 20 Dec + streak floor Mon 21 (Framework A); locked quality registry added v0.63.0 (§15, decided by Emilio 2026-12-21); Barrancas off entirely · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
+**2026-12-16 · Autoregulation semaphore added in v0.57.0 (§11, decided by Emilio 2026-12-17); science guardrails applied in v0.55.0; Utah tempo was replaced by adventure Sun 20 Dec + streak floor Mon 21 (Framework A); locked quality registry v0.63.0 (§15) + athlete framework v2/coach recalibration v0.64.0 (§16, decided by Emilio 2026-12-25); Barrancas off entirely · Sources: `strava-audit-2026-12-16.md`, `strava-p0-src` (README + project-state; `ajuste.js` and activity JSON are not in that snapshot), `strava-analysis-src/assets/notas.js`**
 
 ## Diagnosis in one line
 Fitness is progressing; execution is the limiter. Speed (5K 23:44) is ahead of run endurance (15K 6:02/km, Riegel exponent ≈1.21 vs normal 1.06–1.08), and easy days keep becoming medium days (14 Dec: 5:06/km vs prescribed 6:45–7:15; 16 Dec: 10.01 km vs 7 planned, reps fading). The framework therefore caps easy days and total quality first, and builds long-run durability second. Nothing else needs to get harder.
@@ -9,7 +9,7 @@ One A-goal per block. Everything else is B (complete, don't peak), C (fun/test),
 
 | Block | A-goal | B / C | Maintenance only |
 |---|---|---|---|
-| 17 Dec–6 Jan | **Finish the 365-day streak healthy, softly** (day ~345 on 16 Dec; 1.6 km floor, walk counts, exit rules §10; retire the streak rule at 365 on 5–6 Jan). Process goal, not performance. | Utah adventure Sun 20 Dec (tempo replaced, not owed) + streak floor Mon 21 | Waist, V-taper, pull-ups, FTP, 5K sub-23 |
+| 17 Dec–6 Jan | **Streak milestone 365 on 5 Jan, streak continues** (1.6 km floor, walk counts; recovery inside the streak). Process goal, not performance. | Utah adventure Sun 20 Dec (tempo replaced, not owed) + streak floor Mon 21 | Waist, V-taper, pull-ups, FTP, 5K sub-23 |
 | 7–17 Jan | **None. Barrancas is off entirely (decided 16 Dec — not B, not an event, no countdown).** 14–17 Jan = normal base/recovery week at home. | Candelaria test 23 Jan as C/easy, or skipped if legs aren't back; 5K Bomberos 17 Jan optional inside the easy long | Strength 1–2×, easy volume |
 | 17 Jan–14 Mar | **Base/durability block** (this 12-week framework): long run 9→16 km, easy discipline | One 5K/10K test late Feb–early Mar, fresh, to set paces | Bike Z2 support, pull-ups, waist (slow) |
 | 15 Mar–30 May | **Medio Maratón de Cobán, 30 May** (already in plan as `MEDIO`, 9 Feb–29 May — start it, don't stack it on base) | 10K test 25 Apr as pace gate | Bike, strength, V-taper |
@@ -36,7 +36,7 @@ HRmax 207 is provisional (MTB peak) and wrist HR is unreliable in cold, so **RPE
 ## 3. Weekly structure
 > **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
 
-**Two differentiated quality sessions per week total, across all sports** (not per sport), capped at ~15–20% of training time: Q1 sub-threshold, Q2 rotating VO2/hills/HM-pace — never two copies of the same session, and in deep base 1 quality + strides is enough. One long session (run *or* bike emphasis, alternating); a long run with pace segments counts as a quality session (no hidden third). Until 6 Jan the soft streak floor (1.6 km, walk counts) replaces rest days; after 6 Jan, one true rest day weekly and the streak rule retires.
+**Two differentiated quality sessions per week total, across all sports** (not per sport), capped at ~15–20% of training time: Q1 sub-threshold, Q2 rotating VO2/hills/HM-pace — never two copies of the same session, and in deep base 1 quality + strides is enough. One long session (run *or* bike emphasis, alternating); a long run with pace segments counts as a quality session (no hidden third). The streak floor (1.6 km, walk counts) is permanent: day 365 (5 Jan) is a milestone, not an exit; recovery = minimum/Z1 days + deload every 4th week (§16).
 
 Template (post-streak, Retalhuleu/HM base; Charlotte version swaps weights→bodyweight K and moves quality to midday in cold):
 - **Mon** — Rest or streak floor + prevention 12 min (lumbar/hip) + pull-up microdose
@@ -53,7 +53,7 @@ Rules: never two hard days back-to-back; long bike + long run never the same wee
 > **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
 
 - **Easy ceiling:** faster than 6:30/km on an easy/floor day = violation, however good it feels. The 5:06/km "easy" is what killed the 16 Dec quality.
-- **Volume ceiling / load debt:** session cap is a cap. Overshoot is not punished in the score; it is booked as **load debt** borrowed from the future — the next easy/long session shrinks by the excess (16 Dec: +43% ≈ 3 km debt), and missed quality is discarded, never made up. No weekly 10% myth: progress only after a green week (§9).
+- **Volume price (proportional, §16):** overshoot is priced by minutes over plan × intensity gap × proximity to locked quality, with an irrelevance floor; compensation comes only from future adventure/extras, never locked quality/long. Missed quality is discarded, never made up. No weekly 10% myth: progress only after a green week (§9).
 - **Quality ceiling:** sub-threshold never faster than 5:20/km, and the old routine 5:15 allowance is removed. Start 5:30–5:35, first rep deliberately slowest; earn 5:20 only with even reps, fresh. If rep 2 is slower than rep 1 at same RPE, session ends — quality is evenness, not survival. Re-anchor paces with a fresh Jan/Feb 30-min TT or 10K (5K and 15K anchors conflict).
 - **Hard-day ceiling:** max 2/week, counted across run+bike+strength-heavy. A hard bike day *is* a quality day (15 Dec's 90 min bike is why quality moved).
 - **Long-run ceiling:** ≤35% of weekly run km and **never >10% above the longest run of the prior 30 days** (single-run spike rule, Frandsen 2025) — that replaces any 10%-per-week rule. Peak 18–20 km, 2–3 times, every 4th week cut ~30%.
@@ -86,7 +86,7 @@ Run volume anchored to actuals: ~30–32 km/week in December, longest recent run
 |---|---|---|---|---|---|---|
 | 1 | 21–27 Dec | Utah easy Mon + re-entry (tempo was Sun 20) | 22–26 | — (no Utah long) | Tempo Sun 20 (done in trip week) | —/easy spin |
 | 2 | 28 Dec–3 Jan | Streak close, Charlotte | 28–32 | 9–10 | 1× cruise 3×6 min @5:25–5:35 | 1× Z2 60 |
-| 3 | 4–10 Jan | **Streak ends 5–6 Jan** | 26–30 | 9 | 1× hills 6×45 s | 1× Z2 75–90 |
+| 3 | 4–10 Jan | **Streak milestone 365 on 5 Jan; streak continues** | 26–30 | 9 | 1× hills 6×45 s | 1× Z2 75–90 |
 | 4 | 11–17 Jan | Travel home + **normal base/recovery (no Barrancas)** | 24–28 | 9 (Sun 17, easy) | None (re-entry) | Z2; Sat 16 MTB 2 h |
 | 5 | 18–24 Jan | Base / re-entry Retalhuleu | 26–30 | 9–10 | Strides only | Easy Z2 ×2 |
 | 6 | 25–31 Jan | Base 1 | 30–34 | 10–11 | Cruise 4×6 @5:20–5:30 | Z2 60–75 ×2 |
@@ -104,14 +104,14 @@ After 14 Mar the existing `MEDIO` progression takes over, re-anchored: sub-thres
 - **Form work:** 2×/week, 6 min after warm-up — skipping low, heel kicks, A-march, 4×15 s progressive strides. Hills (30–45 s, walk down) are form training; stop the set when form breaks, not when the count ends.
 - **Video protocol** (he already plans to send video): side + front, 20–30 s each, fresh vs last rep of a quality session, same shoes/pace/surface. Judge: overstride/braking, trunk collapse late, knee tracking, arm crossover. One cue at a time for 2 weeks.
 - **Strength (a must, 2×30–45 min, ≥10–12 weeks; 1× maintenance in taper):** progressively heavy simple lifts — trap-bar/leg press, split squat/step-up, hip thrust, RDL pattern, calf/soleus — weeks 1–4 technique at RPE 6–7, then 3–4×3–6 at **RPE 7–8.5, never 1RM or failure** while form is sketchy and the lumbar is flagged; no heavy back squat/deadlift or loaded flexion/rotation until form is verified on video. Low-dose plyo only after 4–6 pain-free weeks. Trunk endurance (McGill Big 3 / dead bug / carries), hamstring slider/Nordic eccentrics (left hamstring flagged 7 Dec), pull progression + push. Evidence sells performance/capacity (running economy +2–8%, 5–10K TT +2–4%), not proven injury prevention in runners. **Hard days hard:** lift after quality/long (≥6 h later if split), never heavy the day before a key run, novel eccentrics ≥48 h from quality. Prevention microdose (lumbar/hip 12 min, balance 10 min) stays as maintenance, not a third workout. Charlotte: bodyweight K version.
-- **Pull-ups:** current max unknown (repo estimator is empty). Test once, fresh, after streak ends; then submaximal sets at 50–60% of max, Mon/Thu microdose + Strength B. No max attempts weekly, no pull work the day before quality if lats/grip affect form.
+- **Pull-ups:** current max unknown (repo estimator is empty). Test once, fresh, on a minimum/Z1 day; then submaximal sets at 50–60% of max, Mon/Thu microdose + Strength B. No max attempts weekly, no pull work the day before quality if lats/grip affect form.
 
-## 9. Compliance scoring (load debt, not punishment)
+## 9. Compliance scoring (proportional price, not punishment)
 > **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
 
-Score each day 0–100, capped. Overshoot does **not** subtract points or downgrade the day; it books **load debt** that shrinks the next easy/long session by the excess. No make-ups, no pace-only grading (Utah tempo and heat/hills/altitude are effort-graded):
+Score each day 0–100, capped. Overshoot does **not** subtract points or downgrade the day; it books a proportional price (§16) compensated only from future adventure/extras. No make-ups, no pace-only grading (Utah tempo and heat/hills/altitude are effort-graded):
 - **Completion (40):** planned dose done, capped at 100% of plan. Floor days: 1.6 km = full marks.
-- **Ceiling discipline (30):** easy under 6:30/km (ceiling, never a target — talk test/RPE yield to heat, hills, altitude), sub-threshold under the 5:20 ceiling, volume within plan. A breach books load debt (above) and flags the week amber for progression purposes; it does not cap or punish the day's score.
+- **Ceiling discipline (30):** easy under 6:30/km (ceiling, never a target — talk test/RPE yield to heat, hills, altitude), sub-threshold under the 5:20 ceiling, volume within plan. A material breach books the proportional price (above) and flags the week amber for progression purposes; it does not cap or punish the day's score.
 - **Quality execution (20, quality days; redistributed on easy days):** reps even (last within 3% of first), first rep slowest, recoveries jogged not stopped.
 - **Recovery inputs (10):** sleep, RPE, pain logged (currently missing — add 3 taps: sleep h, RPE 1–10, pain 0–10 + location).
 Weekly: **Green ≥85** → progress as planned. **Amber 70–84** → repeat week, no volume increase. **Red <70 or any stop-rule hit** → deload week, quality halved. Missed quality is **discarded, never made up** (existing replan rule — keep it). Hard-day counter displayed next to the score; 3 hard days in a week is red even if every session "succeeded."
@@ -123,15 +123,15 @@ Weekly: **Green ≥85** → progress as planned. **Amber 70–84** → repeat we
 - **Downgrade quality → easy:** two of {poor sleep, resting RPE unusually high, soreness >48 h, easy warm-up pace >20 s/km slow at normal effort, illness above the neck}. One flag = shorten quality by a third.
 - **No quality at all:** illness below the neck or fever, pain still present next morning above baseline, or quality aborted twice in 7 days → easy + strength-light until 2 consecutive green easy days.
 - **In-session abort:** rep 2 slower than rep 1 at same RPE after a conservative start, form visibly breaks (trunk collapse, overstride he can't cue away), or cadence drops >5% rep-to-rep.
-- **Streak soft exit (decided in advance):** the streak is soft — the 1.6 km floor can always be walked, and if a stop rule fires or walking hurts, the streak ends without negotiation; 345+ days already prove the point. At 365 (5–6 Jan) the streak rule **retires**: one true rest day weekly from then on. Rest days are training.
+- **Streak continues (decided 25 Dec 2026):** day 365 (5 Jan 2027) is a milestone, not an exit. The 1.6 km floor can always be walked; recovery lives inside the streak (minimum/Z1 days, deload every 4th week). Only a narrow medical flag cancels intensity.
 - **Escalate to medical review:** pain at rest/night, swelling that persists >48 h, recurrent hamstring/knee episodes, dizziness on effort (noted at Entre Senderos), or fatigue that doesn't lift after a deload week.
 
 ## Decisions
 **Decided by Emilio, 2026-12-16 (applied v0.54.1), moved 2026-12-17 (v0.55.2):** Utah = tempo Sun 20 (dry), easy Mon 21 (founding/rain-snow), no long. Barrancas = off entirely (not B), 14–17 Jan normal base/recovery.
 Still open:
 1. Cobán HM as the spring A-goal (hierarchy §1).
-2. ~~Easy ceiling + overshoot score~~ — applied v0.55.0 as load debt, not punishment.
-3. ~~Streak exception~~ — applied v0.55.0: soft streak, walk-or-end, retire at 365.
+2. ~~Easy ceiling + overshoot score~~ — proportional price in v0.64.0 (§16), not punishment.
+3. ~~Streak exception~~ — superseded 25 Dec 2026: streak continues past 365 (§16).
 
 ## 11. Autorregulación: el semáforo (decidido por Emilio, 2026-12-17)
 > **SUPERSEDIDO por §15 (v0.63.0, 21 dic 2026)** en todo lo que contradiga el registro de calidad bloqueada: la calidad ya no se negocia, desplaza, recorta ni reprograma.
@@ -144,7 +144,7 @@ oficina), es su precisión: **entrenar exacto cada día**. Emilio tiene durabili
 (racha día 346/365 el 17 dic), así que los frenos de este marco no se quitan: se
 **autorregulan**. Ningún techo cambia (fácil 6:30/km, sub-umbral 5:20/km, pasarse =
 sobregasto de presupuesto, fuerza 2× pesada simple, largo +10 % sobre el mayor de 30 días, racha
-suave con salida al 365). Lo que cambia es quién decide la dosis del día: el cuerpo de
+que sigue tras el hito 365). Lo que cambia es quién decide la dosis del día: el cuerpo de
 esa mañana, con reglas escritas antes de salir.
 
 ### El chequeo de la mañana (<1 min, antes de mirar el plan)
@@ -161,8 +161,8 @@ Si dudas entre dos colores, es el más bajo. **Por defecto, amarillo.**
   techos intactos, sin extra y sin recortes por capricho. Es el día normal de un atleta
   que progresa: la mayoría de los días son amarillos y está bien.
 - **🔴 ROJO — dolor que altera la zancada, enfermedad, pulso en reposo claramente
-  elevado, mareo.** Mínimo de la racha (1,6 km muy suave, caminando vale) o descanso
-  total; no se negocia, ni Pogačar lo negocia. La calidad o el largo de ese día se
+  elevado, mareo.** Mínimo de la racha (1,6 km muy suave, caminando vale), sin intensidad;
+  no se negocia, ni Pogačar lo negocia. La calidad o el largo de ese día se
   **cancela o se mueve** a un día suave sin dos duros seguidos — nunca se «recupera»
   apilándolo mañana. Las reglas de parada de §10 siguen mandando sobre todo esto.
 
@@ -235,9 +235,9 @@ disfrute y costo justificado.
 ### Presupuesto: 3 fichas/semana
 Firma/calidad/largo/aventura grande = **1**; aventura media, fuerza pesada o complicación
 menor = **0,5**; fácil/mantenimiento = 0. Sobregasto permitido si fue elegido sabiendo el
-precio; saldo negativo se paga bajando la próxima semana o convirtiendo un reto en
+precio; el sobregasto se compensa bajando la próxima semana flexible o convirtiendo un reto en
 mantenimiento, elección de Emilio al gastar. Recarga: fácil bajo techo, sueño, fuerza.
-Vocabulario: **deuda → sobregasto/presupuesto**, techo → zona que hace la sesión repetible,
+Vocabulario: **sobregasto/presupuesto** (sin vocabulario de cargo moral), techo → zona que hace la sesión repetible,
 descanso → recarga, te pasaste → elegiste versión grande, cuesta X.
 
 ### Guardarraíles que sí mandan
@@ -265,7 +265,7 @@ Rojo+Atacar → aventura caminando/foto/movilidad, nunca intensidad.
 
 ### Utah aplicado
 20 dic: tempo reemplazado por aventura (racha día 349 + Oval/Lodestone XC/canal), 1 ficha,
-no deuda. 21 dic: mantenimiento, suelo de racha 1,6–2,5 km fácil, 0 fichas, verde no
+con su precio en fichas. 21 dic: mantenimiento, suelo de racha 1,6–2,5 km fácil, 0 fichas, verde no
 reabre extra; prioridades Mason/Vox/Nathan/nieve.
 
 ## 13. Metas de Emilio: superar límites por escalones (2026-12-20)
@@ -445,12 +445,12 @@ Reglas que mandan sobre §3/§4/§7/§9/§10/§11/§12/§14 en la ventana 21 dic
   agujetas informan; no cancelan ni recortan. No hecha por otro motivo = no hecha.
   Parcial = parcial, no cumplida.
 - **Largo bloqueado** en la ventana: tampoco se mueve, baja ni convierte en replan.
-- **Protección 48 h** antes/después de cada bloqueada: sin fuerza pesada, rectas ni
-  intensidad añadida. Fuerza 2×/semana protegida fuera de esa ventana y fuera de
-  presupuesto (resuelve la contradicción «fuera de presupuesto» vs precio 0,5: la fuerza
-  programada no gasta ficha; sólo una complicación flexible extra puede presupuestarse).
+- **Protección 48 h** antes/después de cada bloqueada: sin intensidad añadida en días
+  separados ni rectas. Enmienda v0.64.0: la fuerza A consolidada el mismo día PM tras
+  la firma y la B corta del viernes sí van (protección contra intensidad en días
+  separados, no contra fuerza consolidada programada). Fuerza programada no gasta ficha.
 - **Fichas sólo para lo flexible** (aventura/extras). Calidad y largo no se compran ni
-  se desplazan a ningún precio; el sobregasto se paga sólo con menos aventura/extras
+  se desplazan a ningún precio; el sobregasto se compensa sólo con menos aventura/extras
   futuros.
 - **Selector de volumen** (normal/intermedio/alto) sólo cambia volumen flexible; la
   calidad bloqueada es idéntica en los tres.
@@ -461,3 +461,84 @@ Reglas que mandan sobre §3/§4/§7/§9/§10/§11/§12/§14 en la ventana 21 dic
   calendario es un cron aparte, tras verificar el feed; este batch no envía nada.
 - Tras el 14 mar el bloque MEDIO/Cobán retoma su progresión; re-anclar entonces con el
   test del 23 feb. Pendiente Batch 2: navegación 11→5 y lazy-load.
+
+
+## 16. Framework atleta v2 + coach recalibrado (v0.64.0 — decisión de Emilio, 25 dic 2026)
+
+Supersede §1/§3/§4/§7/§9/§10/§11/§12 en lo que contradiga esto. El registro de
+calidad bloqueada (§15) no cambia: fecha, dosis, techo y sesión intactos.
+
+### La racha no para
+Día 365 = **5 ene 2027, hito, no salida**. Mínimo diario 1,6 km caminando vale.
+Recuperación dentro de la racha: días mínimo/Z1 (lunes y viernes típicos) y
+descarga cada 4ª semana. Nunca días en cero en el plan ene–may. Sólo una bandera
+médica estrecha (dolor que altera zancada/agudo, fiebre/sistémica, mareo, pecho)
+cancela intensidad; el semáforo es información y rojo sin bandera médica no
+cancela la calidad.
+
+### Horas semanales: métrica titular con suelo
+Definición única de hora: tiempo en movimiento de carrera + bici + fuerza
+programada (A ≈35 min, B corta ≈20 min; prevención/movilidad cuenta dentro de
+esos bloques o del día mínimo). Natación/V-taper no están programados en v2: si
+se hacen, cuentan como extra flexible y se anotan, no rellenan cuota.
+Progresión: **ene 6–8 h → feb 8–10 → mar 9–11 → abr–may pico 9–11,5 → taper
+5–6 h antes de Cobán**. Semana de evento grande (Tecpanpana) puede pasar el
+rango y se declara como excepción, con descarga después.
+80/20 es **distribución de intensidad, no techo de volumen ni cuota a rellenar**:
+por tiempo ~85–90 % bajo LT1 / 8–12 % sub-umbral / 2–5 % alto, como descripción
+de una semana bien construida. Si una semana sale 92/6/2 por descarga o viaje,
+no se añade intensidad para «cumplir» el porcentaje.
+
+### Bici base y protagonista del finde
+Bici Z1–Z2 = **volumen base programado, 0 fichas**. Ficha sólo con complicación:
+desnivel, técnica/piedras o checkpoint (0,5; aventura grande 1). Techo semanal de
+bici base: ene–feb ≤4 h (fuera evento/checkpoint), mar–may ≤3,5 h subordinada a
+Cobán. Protagonista único del finde ene–feb alternando carrera/bici (matriz en
+`FRAMEWORK_V2.semanas` de `assets/ajuste.js`: 28 dic carrera, 4 ene carrera
+(cuestas+larga), 11 ene viaje/descarga sin ficha libre, 18 ene bici, 25 ene
+carrera, 1 feb bici/Tecpanpana, 8 feb bici/century 60 en descarga, 15 feb
+carrera, 22 feb carrera/test). Desde marzo manda Cobán: larga/calidad
+protagonistas, bici base. Century 60 controlado el 13 feb (excepción declarada:
+queda a 3 días de la Firma #4 por decisión explícita; mitigación Z1–Z2 sin
+desnivel grande, domingo 8 fácil estricto, lunes mínimo, dosis de firma gated).
+Century 70/85/100: junio, tras Cobán.
+
+### Escalera de impacto y desbloqueo
+Carrera 25–30 → 50–58 km/sem; larga 10 → 19–20 km; **+3 km/sem máx.** frente a
+la última semana de carga comparable (descarga/test no cuentan como base de
+salto); larga **≤35 %** del km semanal y **≤+10 % sobre la mayor de los 30 días
+previos** (la larga de 14 km del 14 mar es +7,7 % sobre el test de 13 km del
+23 feb, dentro de 30 días). Desnivel semanal 100 → 350 m+ progresivo, rutas
+conocidas, sin inventar nombres de senderos. Desbloqueo por repetibilidad
+limpia, todo junto: larga sin desplome, pies/uñas sin daño nuevo, firma
+repetible bajo techo, fuerza 2× hecha, fueling practicado si >90 min. Si falta
+una, se repite escalón; no se castiga.
+
+### Semana tipo y fuerza consolidada
+Lun mínimo/Z1 · Mar calidad gobernada (bloqueada hasta 14 mar; después dosis
+del martes en `ajuste.js`, sin versión B/C) + **fuerza A PM consolidada** ·
+Mié fácil + bici base · Jue fácil + bici base (cuestas bloqueadas 7 ene con A
+ese jueves PM) · Vie racha fácil + **fuerza B corta** · Sáb protagonista/base ·
+Dom larga o fácil estricto. Conteo real 2×: A y B viven en campos
+`fuerzaPM`/`fuerzaB` del día y en Hoy/calendario/feed; en protección 48 h la B
+es movilidad/core ligero sin pierna pesada. Densidad post-14 mar gobernada:
+16 mar fácil de absorción tras firma#6+larga 14, 27 abr fácil tras test 25 abr,
+18/25 may calidad breve de taper. Sin déficit calórico en semanas >9 h o con
+calidad+largo: la puerta de déficit se cierra ahí (waist sólo en base ligera).
+Con calor o altura, los techos se leen por esfuerzo/conversación: el número no
+manda sobre la fisiología del día.
+
+### Coach recalibrado: precio proporcional
+Precio = minutos sobre el plan + minutos bajo el techo ponderados por brecha de
+intensidad, × cercanía a la próxima bloqueada (<24 h ×3, <48 h ×2, <72 h ×1,
+más lejos ×0,5). **Suelo de irrelevancia:** <4 puntos = leve, se anota y no se
+cobra. **Una sola mención de precio** (sección Precio). La intención no se
+afirma: input Elegido/Deriva en el coach o copy neutro. La fuerza faltante va
+antes que los km extra en el relato. Tabla contrafactual sólo si el delta de
+tiempo supera el 15 %. Sin contradicción fácil/no fácil: 6:30/km es techo de
+recuperación que protege la calidad; la E de Daniels puede ser más rápida y eso
+se explica una vez en la lectura. Patrón (fáciles rápidos repetidos) separado
+del episodio. Caso 25 dic (5,0 km a 5:47/km vs 4 km escritos, sin FC, firma a
+96 h, fuerza K no hecha): **leve, sin cargo, fuerza K pendiente principal**.
+Firma/cuestas/test/largo se juzgan con criterio propio y el mismo veredicto en
+coach, calendario (`analizarSesion`/`evaluarDia`) y Hoy: parcial = parcial.

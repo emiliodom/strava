@@ -98,7 +98,7 @@
 
   function bloques() {
     return U.coach('Tres bloques, cuatro A',
-      '<ol><li><b>Ene–may: base + camino al 21K.</b> Charlotte construye la base y enero en casa es base/recuperación normal (sin objetivo A de arranque); Tecpanpana y Pana Epic en febrero como B. Marzo y abril, casi sin eventos: es el hueco para subir la tirada larga a 16–18 km hacia la A a pie: <b>Medio Maratón de Cobán (30 may)</b>. Ruta Potenz cae el mismo fin de semana: fuera.</li>' +
+      '<ol><li><b>Ene–may: framework atleta v2 hacia el 21K.</b> Horas semanales como métrica titular (6–8 h ene → 8–10 feb → 9–11 mar → 9–11,5 pico abr–may, taper 5–6), distribución por tiempo 85–90/8–12/2–5, bici Z1–Z2 como base programada y carrera 25–30 → 50–58 km/sem con larga 10 → 19 km. La racha no para (365 = hito); protagonista del finde alterna en ene–feb y la bici se subordina a Cobán desde marzo. Century 60 controlado el 13 feb; 70/85/100 en junio, tras Cobán. A a pie: <b>Medio Maratón de Cobán (30 may)</b>.</li>' +
       '<li><b>Jun–sep: bloque de trail.</b> Una salida de montaña a pie por semana y bajadas, con las carreras de bici como rodadas largas en Z2. Aquí está el riesgo: <b>9 eventos en 11 fines de semana</b> de julio a mediados de septiembre. Si cada uno se corre a tope, no queda sitio para las tiradas de montaña que el Challenge necesita (la lección de 2026). Como B: Ruta del Tun, Entre Fincas y Reto Cantel (las tres te miden contra 2026). Las primeras que se pueden saltar: Legado del Mar (llana y rápida, poco útil para el trail) y el Tour de la Independencia (una semana después del Challenge). A: <b>Challenge Cobán (5 sep)</b>.</li>' +
       '<li><b>Oct–nov: el 50K o tu noviembre.</b> Ver abajo. A condicional: <b>UTG Antigua 50K (21 nov)</b> o UTAM 50K (24 oct).</li></ol>' +
       '<p>Regla de 2026 que se mantiene: el día de una carrera a pie, la bici sólo suave; y 4–6 objetivos A al año, el resto entrenos con dorsal.</p>');
@@ -117,6 +117,7 @@
       U.kpis([
         U.kpi('Eventos en 2027', String(E.length), A.length + ' A · ' + B.length + ' B · ' + (E.length - A.length - B.length) + ' C'),
         U.kpi('A de arranque', 'Ninguna', 'ene base · primera A: Cobán 21K'),
+        U.kpi('Horas/semana', '6–8 → 9–11,5', 'ene → pico abr–may · taper 5–6'),
         U.kpi('A a pie y trail', 'Cobán 21K · Challenge', '30 may · 5 sep'),
         U.kpi('50K', 'UTG o UTAM', '21 nov o 24 oct · condicional')
       ]) +

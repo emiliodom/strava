@@ -109,7 +109,7 @@ ok('tarjeta manana siempre: fecha/tipo/sesion/lock/fuerza', () => {
   const m = App.plan.PLANES.estructurado.dias.find(d => d.fecha === '2026-12-29');
   const html = App.hoy._test.mananaHtml({ manana: m });
   assert.match(html, /Mañana/); assert.match(html, /calidad bloqueada/);
-  assert.match(html, /sin fuerza pesada/); assert.match(html, /Obligatoria tal cual/);
+  assert.match(html, /fuerza A PM consolidada/); // v0.64.0 regla 48h enmendada: consolidada mismo día sí, intensidad en días separados no assert.match(html, /Obligatoria tal cual/);
 });
 
 ok('export feed: bloqueada templada, uid estable, sin negociable, tz', () => {

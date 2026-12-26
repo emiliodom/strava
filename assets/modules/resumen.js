@@ -47,10 +47,10 @@
       var compHtml = H.realHoy && H.realHoy !== 'nada'
         ? U.note('Strava hoy vs. Calendario',
           '<b>Registrado en Strava:</b> ' + esc(H.realHoy) +
-          '<br><b>Plan del calendario:</b> ' + esc((cp.plan && cp.plan.length ? cp.plan.join(' · ') : H.resumenTxt || 'descanso activo')) +
+          '<br><b>Plan del calendario:</b> ' + esc((cp.plan && cp.plan.length ? cp.plan.join(' · ') : H.resumenTxt || 'día mínimo de la racha')) +
           (cp.hechos && cp.hechos.length ? '<br><b>✓ Cumplido:</b> ' + esc(cp.hechos.join(' · ')) : '') +
           (cp.extras && cp.extras.length ? '<br><b>Extra al plan:</b> ' + esc(cp.extras.join(' · ')) : '') +
-          (cp.exceso && cp.exceso.length ? '<br><b>↪ Sobregasto:</b> ' + esc(cp.exceso.join(' · ')) + ' — no castiga hoy; se paga recortando el próximo fácil/largo.' : '') +
+          (cp.exceso && cp.exceso.length ? '<br><b>↪ Precio:</b> ' + esc(cp.exceso.join(' · ')) : '') +
           (pendM.length ? '<br><b>Falta / sin registro en Strava:</b> ' + esc(pendM.join(' · ')) : ''),
           H.hecho === '✓' ? 'ok' : 'warn')
         : '';
@@ -246,7 +246,7 @@
       /* libro del día: una fila por concepto en vez de una frase corrida */
       var fila = function (k, v, cls) { return v ? "<div class='hl-f" + (cls ? ' ' + cls : '') + "'><dt>" + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
       heroSub = "<dl class='hero-ledger'>" +
-        fila('Plan', c.plan && c.plan.length ? c.plan.join(' · ') : H.resumenTxt || 'descanso activo') +
+        fila('Plan', c.plan && c.plan.length ? c.plan.join(' · ') : H.resumenTxt || 'día mínimo de la racha') +
         fila('Hecho', c.hechos && c.hechos.length ? c.hechos.join(' · ') : '', 'ok') +
         fila('Extra', c.extras && c.extras.length ? c.extras.join(' · ') : '') +
         fila('Pendiente', pendHero.join(' · '), 'pend') +
@@ -261,12 +261,13 @@
     var heroHtml = "<div class='hero" + (pausa ? ' pausa' : '') + "' data-tipo='" + esc(H.hoyDia ? H.hoyDia.tipo : '-') + "'>" +
       "<div class='hero-top'><span class='hero-fecha'>" + esc(App.hoy.fecha(H.hoyISO)) + "</span>" +
       (pausa ? "<span class='hero-chip'>En pausa</span>" : H.hoyDia ? "<span class='hero-chip'>" + esc(H.tipo.nom || 'Sesión') + "</span>" : '') +
-      (H.racha ? "<span class='hero-chip'>Racha suave día " + H.racha.dia + '/365' + (H.racha.faltan ? ' · faltan ' + H.racha.faltan + ' · caminando vale, si duele termina' : ' · meta ✓ · regla retirada') + '</span>' : '') +
+      (H.racha ? "<span class='hero-chip'>Racha día " + H.racha.dia + (H.racha.faltan ? ' · faltan ' + H.racha.faltan + ' para el hito 365' : ' · hito 365 ✓') + ' · la racha sigue</span>' : '') +
+      (H.framework ? "<span class='hero-chip'>Semana " + esc(H.framework.horasSemana) + ' h · protagonista ' + esc(H.framework.protagonista || '') + '</span>' : '') +
       (H.techo ? "<span class='hero-chip'>Techo " + esc(H.techo) + '/km · no objetivo</span>' : '') +
       (H.generado ? "<span class='hero-chip'>Datos " + esc(H.generado) + '</span>' : '') + '</div>' +
       (H.viaje && H.viaje.length ? "<p class='hero-clima'><b>Utah 18–22 dic:</b> " + H.viaje.map(function (v) { return esc(App.hoy.fecha(v.fecha)) + ' ' + esc(v.tipo); }).join(' · ') + ' · aventura 20 dic, suelo de racha 21 dic</p>' : '') +
       "<p class='hero-k'>" + (pausa ? 'Hasta nuevo aviso' : saltadoHoy ? 'Hoy' : hecho === '✓' ? 'Hoy · hecho' : hecho ? 'Hoy · en curso' : 'Hoy toca') + '</p>' +
-      "<h2 class='hero-t'>" + (pausa ? 'Pausa' : saltadoHoy ? 'Sesión saltada' : hecho ? esc(H.realHoy) : H.hoyDia ? esc(H.resumenTxt || 'Descanso activo') : 'Sin sesión') + '</h2>' +
+      "<h2 class='hero-t'>" + (pausa ? 'Pausa' : saltadoHoy ? 'Sesión saltada' : hecho ? esc(H.realHoy) : H.hoyDia ? esc(H.resumenTxt || 'Día mínimo de la racha') : 'Sin sesión') + '</h2>' +
       (/^<(dl|div)/.test(heroSub) ? heroSub : "<p class='hero-s'>" + heroSub + '</p>') +
       (function () {   // clima de hoy (Open-Meteo / NWS) y regla del frío para la bici
         var x = App.clima && App.clima.dia(H.hoyISO); if (!x || pausa || /^<div class='hd'/.test(heroSub)) return '';

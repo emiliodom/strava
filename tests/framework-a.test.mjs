@@ -21,7 +21,7 @@ ok('tipo dia aventura/mantenimiento/entrenamiento',()=>{
 ok('precios fichas',()=>{
   assert.equal(T.precioReto('firma','verde','atacar').fichas,1);
   assert.equal(T.precioReto('aventuraMedia','verde','explorar').fichas,0.5);
-  assert.equal(T.precioReto('fuerzaPesada','verde','ejecutar').fichas,0.5);
+  assert.equal(T.precioReto('fuerzaPesada','verde','ejecutar').fichas,0); // v0.64.0: fuerza programada consolidada no gasta ficha (antes 0,5); la complicación extra sí
   assert.equal(T.precioReto('facil','verde','proteger').fichas,0);
 });
 ok('amarillo/verde: firma obligatoria tal cual, sin recorte ni extra',()=>{
@@ -35,7 +35,7 @@ ok('bandera medica estrecha cancela sin reprogramar',()=>{
     assert.equal(p.permitido,false); assert.equal(p.estado,'cancelada-medica');
     assert.match(p.motivo,/no se reprograma/);
   }
-  assert.equal(T.precioReto('firma','rojo','atacar').permitido,false);
+  assert.equal(T.precioReto('firma','rojo','atacar').estado,'obligatoria'); // v0.64.0: rojo sin bandera médica no cancela, el semáforo informa
   // fatiga/sueno/agujetas NO cancelan ni recortan la bloqueada
   for(const b of ['calidad-apagada-2x','sueno-roto-2-noches','agujetas-48h','presupuesto-negativo-2-semanas'])
     assert.equal(T.precioReto('firma','amarillo','ejecutar',[b]).estado,'obligatoria');
@@ -63,7 +63,7 @@ ok('dec20 aventura no deuda en analisis',()=>{
   ];
   const r=acts.map(a=>T.analizar(a,{acts},{disponible:true,lim:{l1:140,l2:160}}));
   assert.equal(r[1].marco.tipoDia,'aventura');
-  assert.match(r[1].bien.join(' '),/aventura elegido/);
+  assert.match(r[1].bien.join(' '),/aventura en el plan/); // v0.64.0: la intención no se afirma sin input
   assert.ok(!/deuda de carga/.test(JSON.stringify(r)),'sin vocabulario deuda visible');
 });
 ok('sin lactato inventado',()=>{

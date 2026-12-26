@@ -162,7 +162,7 @@
 
   /* ---------- Framework A: coach pone precio, yo elijo reto (v0.59.0) ---------- */
   var PRECIOS = { firma:1, calidad:1, largo:1, aventuraGrande:1, aventuraMedia:0.5,
-    fuerzaPesada:0.5, complicacionMenor:0.5, facil:0, protector:0 };
+    fuerzaPesada:0, fuerzaProgramada:0, biciBase:0, complicacionMenor:0.5, facil:0, protector:0 }; // v2: bici Z1-Z2 base y fuerza programada no gastan ficha; la complicación sí
   var BANDERAS_MEDICAS = ['dolor-zancada','dolor-agudo','fiebre','enfermedad-sistemica','mareo','dolor-pecho','falta-de-aire'];
   var BANDERAS_DURAS = BANDERAS_MEDICAS;   // sólo éstas cancelan; fatiga/sueño/agujetas informan, no negocian
   /* Calidad bloqueada (v0.63.0): calidad y largo obligatorios, no comprables ni
@@ -190,24 +190,24 @@
     banderas = banderas || [];
     var medica = banderas.some(function (b) { return BANDERAS_MEDICAS.indexOf(b) >= 0; });
     if (reto === 'firma' || reto === 'calidad' || reto === 'largo') {
-      if (medica || cuerpo === 'rojo')
+      if (medica)   // rojo sin bandera médica estrecha NO cancela: el semáforo sólo informa
         return { fichas: null, permitido: false, bloqueada: true, estado: 'cancelada-medica',
           motivo: 'Bandera médica estrecha: se cancela la ejecución, no se reprograma ni se apila.' };
       return { fichas: 1, permitido: true, bloqueada: true, estado: 'obligatoria',
         motivo: 'Obligatoria tal cual en su fecha: el color del día no la recorta, no la mueve y no le añade repeticiones.' };
     }
     if (medica || cuerpo === 'rojo')
-      return { fichas: null, permitido: false, estado: 'cancelada-medica', motivo: 'Bandera médica estrecha: hoy descanso o mínimo caminando si no duele.' };
+      return { fichas: null, permitido: false, estado: 'cancelada-medica', motivo: 'Bandera médica estrecha: hoy mínimo caminando si no duele; la racha se protege sin intensidad.' };
     var base = PRECIOS[reto] != null ? PRECIOS[reto] : 0.5, extra = 0, motivos = [];
     if (banderas.indexOf('sobregasto-ayer') >= 0) { extra += 0.5; motivos.push('sobregasto ayer (+0,5 de lo flexible)'); }
     return { fichas: base + extra, permitido: true, estado: 'flexible',
-      motivo: motivos.length ? motivos.join('; ') : 'Flexible: se paga con aventura/extras futuros, nunca con la calidad bloqueada.' };
+      motivo: motivos.length ? motivos.join('; ') : 'Flexible: se compensa sólo con menos aventura/extras futuros, nunca con la calidad bloqueada.' };
   }
   function presupuestoSemana(gastos) {
     var total = (gastos || []).reduce(function (s, g) { return s + (typeof g === 'number' ? g : (g.fichas || 0)); }, 0);
     return { fichasSemana: 3, gastado: total, saldo: 3 - total,
       veredicto: total <= 3 ? 'Dentro de presupuesto: elegiste y pagaste.' :
-        'Sobregasto flexible de ' + F.num(total - 3, 1) + ' fichas: se paga sólo con menos aventura/extras futuros. La calidad bloqueada y el largo no se tocan.' };
+        'Sobregasto flexible de ' + F.num(total - 3, 1) + ' fichas: se compensa sólo con menos aventura/extras futuros. La calidad bloqueada y el largo no se tocan.' };
   }
   function firmaRepetible(reps, techo) {
     techo = techo || TECHO_SUBUMBRAL;
@@ -219,12 +219,13 @@
     return { estado: 'repetible', progresa: true, motivo: 'Pareja y bajo techo: cuenta. Progresión 3→4→5 tras 2–3 repetibles; verde no compra rep extra.' };
   }
   function versionesDia(dia) {
+    if (dia && /^(Q|H|S|T)$/.test(dia.tipo || '') && !dia.bloqueada) return { obligatoria: 'Calidad gobernada por el framework v2 (registro bloqueado hasta el 14 mar; después, dosis del martes en ajuste.js): tal cual, sin versión B/C. Sólo una bandera médica estrecha cancela la ejecución, sin reprogramar.' };
     if (dia && dia.bloqueada) return { obligatoria: '🔒 Sesión bloqueada tal cual: sin recorte, sin repetición extra, sin mover. Sólo una bandera médica estrecha cancela la ejecución, sin reprogramar.' };
     var t = tipoDiaMarco(dia);
     if (t === 'aventura') return { A:'Ruta completa elegida, seguridad sin drops y reserva al volver (1 ficha si grande).',
       B:'Ruta corta o con bailout TRAX/Uber (0,5 ficha).', C:'Racha mínima y guardar la bici (0 fichas).' };
     if (t === 'mantenimiento') return { A:'Racha fácil completa 1,6–2,5 km, techo 6:30 (0 fichas).',
-      B:'Racha corta fácil (0 fichas).', C:'Mínimo caminando o descanso si hay bandera dura.' };
+      B:'Racha corta fácil (0 fichas).', C:'Mínimo caminando de la racha (la racha sigue; sólo una bandera médica estrecha cancela la intensidad).' };
     return { A:'Sesión completa como escrita, bajo techos.',
       B:'Flexible más corta sin romper techos (sólo días no bloqueados).', C:'Fácil/racha mínima en día flexible.' };
   }
@@ -243,6 +244,59 @@
   function escalonTecnico(nivel) {
     var pasos=['equilibrio lento mirada lejos','piedra baja rodable a paso caminar','enlazar 3-5 obstáculos sin pie'];
     return { paso: pasos[Math.min(nivel||0,2)], regla:'Sin drops ni saltos; caminar la piedra es ejecución correcta.' };
+  }
+
+
+  /* Coach recalibrado v0.64.0: precio proporcional, no binario.
+     puntos = (minutos de exceso sobre el plan + minutos bajo el techo ponderados
+     por la brecha de intensidad) × cercanía a la próxima calidad bloqueada.
+     Suelo de irrelevancia: <4 puntos = leve, se anota y no se cobra. La intención
+     no se afirma: sin input elegido/deriva el copy es neutro. Una sola mención
+     de precio en todo el relato (la sección Precio). */
+  function precioDesviacion(o) {
+    o = o || {};
+    var techo = o.techo || TECHO_FACIL;
+    var planMin = o.planMin != null ? o.planMin : (o.planKm ? o.planKm * FACIL_MEDIO / 60 : null);
+    var realMin = o.realMin || 0;
+    var excesoMin = planMin != null ? Math.max(0, realMin - planMin) : 0;
+    var minBajo = 0, brecha = 0;
+    if (o.splits && o.splits.length) {
+      o.splits.forEach(function (spk) {
+        if (spk && spk < techo) { minBajo += (techo - spk) / techo * (spk / 60); brecha = Math.max(brecha, (techo - spk) / 70); }
+      });
+    } else if (o.paceSpk && o.paceSpk < techo) {
+      minBajo = realMin * (techo - o.paceSpk) / techo;
+      brecha = (techo - o.paceSpk) / 70;
+    }
+    brecha = Math.min(1.5, brecha);
+    var h = o.horasCalidad;
+    var cercania = h == null ? 0.5 : h < 24 ? 3 : h < 48 ? 2 : h < 72 ? 1 : 0.5;
+    var puntos = (excesoMin * 0.5 + minBajo * Math.max(brecha, minBajo ? 0.3 : 0)) * cercania;
+    // Un sobregasto de volumen grande cuenta aunque el ritmo sea fácil.
+    if (excesoMin >= 30) puntos = Math.max(puntos, excesoMin * 0.5 * Math.max(cercania, 1));
+    var nivel = puntos < 4 ? 'leve' : puntos < 11 ? 'moderado' : 'alto';
+    var fichas = nivel === 'leve' ? 0 : nivel === 'moderado' ? 0.5 : 1;
+    var texto;
+    if (nivel === 'leve') texto = 'Precio: leve, sin fichas ni compensación. Queda anotado; mañana lo escrito.';
+    else if (o.intencion === 'elegida') texto = 'Precio: ' + nivel + ' y elegido (' + F.num(fichas, 1) + ' ficha flexible). La compensación sale de aventura/extras futuros; la calidad bloqueada y el largo no se tocan.';
+    else if (o.intencion === 'deriva') texto = 'Precio: ' + nivel + ' por deriva (' + F.num(fichas, 1) + ' ficha flexible). Mañana lo escrito sin extra; la calidad bloqueada no se toca.';
+    else texto = 'Precio: ' + nivel + ' (' + F.num(fichas, 1) + ' ficha flexible si fue elegido; si fue deriva, mañana lo escrito sin extra). La calidad bloqueada y el largo no se tocan.';
+    return { nivel: nivel, puntos: Math.round(puntos * 10) / 10, excesoMin: Math.round(excesoMin * 10) / 10,
+      minBajoTecho: Math.round(minBajo * 10) / 10, brecha: Math.round(brecha * 100) / 100,
+      cercania: cercania, fichas: fichas, texto: texto, hayDesviacion: excesoMin > 2 || minBajo > 0.5 };
+  }
+  function proximaBloqueada(iso) {
+    for (var i = 1; i <= 7; i++) {
+      var d = planDe(addDias(iso, i));
+      if (d && d.bloqueada) return { fecha: d.fecha, horas: i * 24 };
+    }
+    return null;
+  }
+  function patronFacilRapido(a, D) {
+    var desde = addDias(a.fechaISO, -12);
+    return (D.acts || []).filter(function (x) {
+      return x.fechaISO >= desde && x.fechaISO < a.fechaISO && !x.anomalia && esRun(x) && x.km >= 3 && x.paceSpk && x.paceSpk < TECHO_FACIL;
+    }).length;
   }
 
   function contextoDia(a, D, f, dia) {
@@ -317,15 +371,15 @@
     var cortoRun = dia && dia.km >= 2 && catPrincipal === 'correr' && kmRun > 0 && kmRun < dia.km * 0.6;
     var sinPrincipal = !!(dia && /^(Q|H|S|L|R|E|D|C|T|B|F)$/.test(tipo || '') && !cats[tipo === 'B' ? 'bici' : tipo === 'F' ? 'fuerza' : 'correr']);
     var extraDuro = acts.some(function (x) { return roles[x.id] === 'carga'; });
-    if (extraDuro && calidad) deudaDia.push('La carga adicional dura en día de calidad se paga bajando el próximo reto a B/C y protegiendo la calidad 48 h, sin recuperar nada.');
+    if (extraDuro && calidad) deudaDia.push('Precio: carga dura extra en día de calidad; se compensa bajando el próximo extra flexible y protegiendo las 48 h, sin tocar la calidad bloqueada.');
     var veredictoDia = null;
     if (acts.length > 1) {
       if (sinPrincipal) veredictoDia = 'Día de movimiento sin la sesión principal escrita: lo hecho suma, pero el plan de hoy no se cumplió y no se recupera mañana.';
-      else if (excesoRun) veredictoDia = 'Día con más carrera de la escrita (' + F.num(kmRun, 1) + ' km): la dosis manda sobre las ganas, y el exceso es sobregasto: se paga bajando el próximo reto, no castigando.';
+      else if (excesoRun) veredictoDia = 'Día con más carrera de la escrita (' + F.num(kmRun, 1) + ' km): el precio se lee en minutos e intensidad, no en el porcentaje sobre una base pequeña.';
       else if (cortoRun) veredictoDia = 'Día corto frente al plan (' + F.num(kmRun, 1) + ' km de carrera): si fue señal del cuerpo, bien; la dosis no se persigue mañana.';
       else if (extraDuro && calidad) veredictoDia = 'Calidad hecha, pero el día llevó carga dura extra: el conjunto cansa más de lo que el plan pedía.';
       else if (extraDuro) veredictoDia = 'Día completo con una segunda carga dura: válido si era buscado, y mañana toca suave de verdad.';
-      else if (dia) veredictoDia = 'Día bien compuesto: la sesión principal cumplió su papel y lo demás fue apoyo suave, sin robarle nada.';
+      else if (dia) veredictoDia = 'Día bien compuesto: la sesión principal cumplió su papel y lo demás fue apoyo suave, sin competir con ella.';
       else veredictoDia = 'Día de varias piezas suaves que se complementan: movimiento acumulado sin una sesión que lo domine todo.';
     }
     return { acts: acts, cats: cats, totMin: totMin, totRe: totRe, conRe: conRe, sinFC: sinFC,
@@ -339,7 +393,7 @@
     desplazamiento: 'desplazamiento / vida diaria suave', carga: 'carga adicional dura (cuenta en el total)' };
 
   /* ---------- generación del análisis ---------- */
-  function analizar(a, D, f) {
+  function analizar(a, D, f, opts) {
     var dia = planDe(a.fechaISO);
     var tipo = dia ? dia.tipo : null;
     var tipoNom = dia && App.plan && App.plan.TIPOS[dia.tipo] ? App.plan.TIPOS[dia.tipo].nom : null;
@@ -363,6 +417,24 @@
     var semaforo = App.hoy && App.hoy.semaforoDe ? App.hoy.semaforoDe(a.fechaISO) : null;
     var ctx = contextoDia(a, D, f, dia);
     var esPrincipal = ctx.rol === 'principal', multi = ctx.acts.length > 1;
+    var intencion = (opts && opts.intencion) || null;
+    if (!intencion && App.data && App.data.pref) {
+      var mapaInt = App.data.pref('coachIntencion', {}) || {};
+      if (mapaInt[a.fechaISO] === 'elegida' || mapaInt[a.fechaISO] === 'deriva') intencion = mapaInt[a.fechaISO];
+    }
+    var proxBloq = proximaBloqueada(a.fechaISO);
+    var minRunDia = delDia.filter(esRun).reduce(function (sum, x) { return sum + x.min; }, 0);
+    var precioInfo = (esRun(a) && dia && dia.km >= 1 && /^(R|E|D|L)$/.test(tipo || ''))
+      ? precioDesviacion({ planKm: dia.km, realKm: kmRunDia, realMin: minRunDia, paceSpk: a.paceSpk,
+          techo: tipo === 'L' ? TECHO_LARGO : TECHO_FACIL,
+          splits: sp.map(function (x) { return x.spk; }),
+          horasCalidad: proxBloq ? proxBloq.horas : null, intencion: intencion })
+      : null;
+    var ponerPrecio = function (texto) { if (texto && !deuda.length) deuda.push(texto); };
+    var fzPlan = dia && ((dia.fuerzaPM && 'A') || (dia.fuerzaB && 'B') || ((/fuerza ([ABCGUKO])/i.exec(dia.sesion || '') || [])[1] || '').toUpperCase() || null);
+    var fuerzaHecha = delDia.some(function (x) { return categoria(x) === 'fuerza' && x.min >= 12; });
+    var fuerzaFaltante = (fzPlan && !fuerzaHecha && esPrincipal) ? fzPlan : null;
+    var patron = esRun(a) ? patronFacilRapido(a, D) : 0;
 
     if (a.anomalia) {
       return {
@@ -386,11 +458,14 @@
       if (racha) bien.push('Día ' + racha[1] + ' de la racha: saliste, que es lo que protege todo lo demás.');
       if (esPrincipal && dia && dia.km >= 1 && kmRunDia >= dia.km * 0.9 && kmRunDia <= dia.km * 1.15)
         bien.push('Volumen clavado: ' + F.num(kmRunDia, 1) + ' km del día frente a ' + F.num(dia.km, 1) + ' km previstos.');
-      if (esPrincipal && ctx.excesoRun) {
-        mal.push('Te pasaste de volumen: ' + F.num(kmRunDia, 1) + ' km frente a ' + F.num(dia.km, 1) +
-          ' km previstos (' + pctTxt(100 * (kmRunDia - dia.km) / dia.km) + '). En un día ' +
-          (calidad ? 'de calidad eso mezcla dos sesiones en una' : 'fácil eso roba piernas al día que importa') + '.');
-        deuda.push(F.num(kmRunDia - dia.km, 1) + ' km de más: sobregasto elegido o deriva; se paga con menos aventura/extras futuros; la calidad bloqueada no se toca.');
+      if (esPrincipal && dia && dia.km >= 1 && kmRunDia > dia.km * 1.15 && precioInfo && precioInfo.nivel === 'leve') {
+        bien.push('Salieron ' + F.num(kmRunDia, 1) + ' km en ' + F.num(minRunDia, 0) + ' min frente a ' + F.num(dia.km, 1) +
+          ' km escritos: en tiempo es casi la misma sesión, así que el porcentaje sobre una base pequeña no manda.');
+      } else if (esPrincipal && ctx.excesoRun) {
+        mal.push('Hubo más volumen del escrito: ' + F.num(kmRunDia, 1) + ' km frente a ' + F.num(dia.km, 1) +
+          ' km previstos (' + pctTxt(100 * (kmRunDia - dia.km) / dia.km) + ', ' + F.num(minRunDia, 0) + ' min en movimiento).' +
+          (calidad ? ' En un día de calidad eso mezcla dos sesiones en una.' : ''));
+        if (precioInfo) ponerPrecio(precioInfo.texto);
         mejorar.push('Pon un techo de volumen antes de salir: el plan dice ' + F.num(dia.km, 1) + ' km y ahí se acaba, aunque te sientas bien.');
       } else if (esPrincipal && ctx.cortoRun) {
         mal.push('Te quedaste corto: ' + F.num(kmRunDia, 1) + ' km de los ' + F.num(dia.km, 1) + ' km previstos. Si fue por una señal del cuerpo, bien hecho; si fue por el reloj, la sesión no dio su dosis.');
@@ -399,9 +474,9 @@
 
       if (facil && a.paceSpk) {
         if (a.paceSpk < TECHO_FACIL) {
-          mal.push('El fácil no fue fácil: ' + ritmo(a.paceSpk) + ' de media, por debajo del techo de 6:30/km. El techo no es un objetivo, y este es justo el error que apagó la calidad del 16 dic.');
-          deuda.push('Fácil sobre el techo = sobregasto no elegido (deriva, no reto): mañana lo escrito, sin extra.');
-          mejorar.push('Sal con la alarma de ritmo en 6:30/km o corre por conversación: frases completas o vas rápido.');
+          mal.push('El ritmo medio fue ' + ritmo(a.paceSpk) + ', más rápido que el techo de recuperación de 6:30/km. No es contradicción: la E de Daniels puede ser más rápida; aquí 6:30 es el techo que protege la próxima calidad, no tu zona fácil fisiológica.');
+          if (precioInfo && precioInfo.nivel !== 'leve') ponerPrecio(precioInfo.texto);
+          mejorar.push('El chequeo del próximo fácil: salir con alarma en 6:30/km o por conversación, frases completas; con calor o altura manda el esfuerzo/conversación sobre el número.');
         } else if (a.paceSpk < 405) {
           bien.push('Respetaste el techo fácil de 6:30/km (' + ritmo(a.paceSpk) + '), aunque cerca del borde: el fácil de verdad vive en 6:45–7:30/km.');
           mejorar.push('Deja 15–20 s/km de colchón bajo el techo: el fácil se gana yendo más lento, no apurando.');
@@ -412,7 +487,7 @@
       if (largo && a.paceSpk) {
         if (a.paceSpk < TECHO_LARGO && !(pp.paceMin && a.paceSpk >= pp.paceMin - 5)) {
           mal.push('El largo salió rápido: ' + ritmo(a.paceSpk) + ' frente al techo de 6:40/km. El largo construye resistencia, no es un segundo día de calidad.');
-          deuda.push('Largo rápido = sobregasto: el próximo fácil, más corto o más lento.');
+          if (precioInfo && precioInfo.nivel !== 'leve') ponerPrecio(precioInfo.texto);
           mejorar.push('En el largo manda la conversación de principio a fin; si quieres ritmo, que sea sólo los últimos 10 min y si el plan lo dice.');
         } else bien.push('Largo a ritmo honesto (' + ritmo(a.paceSpk) + '): resistencia sin convertirlo en calidad encubierta.');
         if (a.min > 75) mejorar.push('Pasó de 75 min: agua y 30–60 g/h de carbohidrato desde temprano, no cuando ya tienes hambre.');
@@ -425,6 +500,9 @@
             bien.push('Tocaste la zona pedida: mejor kilómetro a ' + ritmo(mejorKm) + ' con objetivo ' + ritmo(pp.paceMin) + '–' + ritmo(pp.paceMax) + ' y techo respetado.');
           else
             mal.push('Ningún kilómetro entró en la zona pedida (' + ritmo(pp.paceMin) + '–' + ritmo(pp.paceMax) + '); el mejor fue ' + ritmo(mejorKm) + '. O faltó frescura o la dosis era otra: el esfuerzo manda sobre el número, pero hay que saber cuál de las dos fue.');
+        }
+        if (pp.reps && a.paceSpk && a.paceSpk >= TECHO_FACIL && (!mejorKm || mejorKm >= TECHO_FACIL)) {
+          mal.push('Firma no cumplida: ningún kilómetro entró en la zona sub-umbral y el ritmo medio fue de fácil (' + ritmo(a.paceSpk) + '). Cuenta como no hecha/parcial, no como calidad; no se reprograma ni se apila.');
         }
         if (cargaAyer >= 60)
           mal.push('Llegaste con carga de ayer (esfuerzo relativo ' + F.num(cargaAyer, 0) + '): la calidad se hace con piernas frescas o se convierte en supervivencia.');
@@ -478,17 +556,17 @@
           bien.push('Tiempo de bici cercano a lo escrito: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos; los minutos solos no prueban la dosis, manda cómo respondas en 48 h.');
         else if (minBiciDia > dia.minBici * 1.35) {
           mal.push('Bici de más: ' + F.num(minBiciDia, 0) + ' min frente a ' + dia.minBici + ' min previstos. La bici también cansa las piernas que corren mañana.');
-          deuda.push('Bici grande = aventura cobrada en fichas: si fue elegida, se paga con menos aventura/extras futuros y protegiendo las 48 h de la próxima bloqueada.');
+          ponerPrecio('Precio: bici grande con complicación (0,5–1 ficha flexible según desnivel/técnica); la bici Z1–Z2 base no gasta ficha y la calidad bloqueada no se toca.');
         }
       }
-      if (tipoDiaMarco(dia) === 'aventura') bien.push('Día de aventura elegido: se juzga por objetivo, exploración, seguridad sin drops, reserva al volver y disfrute; el gasto se cobra en fichas, no como deuda.');
+      if (tipoDiaMarco(dia) === 'aventura') bien.push('Día de aventura en el plan: se juzga por objetivo, exploración, seguridad sin drops, reserva al volver y disfrute; la complicación se presupuesta en fichas.');
       if (zfc === 'Z1' && a.min >= 45) bien.push('Pulso medio tranquilo (' + F.num(a.hr, 0) + ' lpm de muñeca, orientativo en frío): compatible con intensidad baja, sin llamarla zona porque no hay umbrales medidos. La carga vino del tiempo y el terreno, no de perseguir intensidad.');
       if (zfc === 'Z3' && tipo === 'B') mal.push('Era fondo Z2 y la FC media (' + F.num(a.hr, 0) + ' lpm) cayó en Z3: la bici suave que se calienta es una calidad que nadie planificó.');
       if (a.elev >= 300) bien.push('Subida de verdad: +' + F.num(a.elev, 0) + ' m. Piernas de montaña sin impacto.');
       if (pausas > 15) bien.push('Exposición larga con continuidad interrumpida: ' + F.num(pausas, 0) + ' min de pausas dentro de ' + dur(a.elapsed) + ' fuera. Las pausas no borran volumen, frío ni horas; sí entrenan menos la durabilidad continua que pide el century, y sin saber si fueron comida, fotos o técnica no invento el motivo.');
       if (a.watts && picoKmh <= 75) bien.push('Los ' + F.num(a.watts, 0) + ' W son estimados por Strava sin potenciómetro, con viento y superficie XC el error es grande: no los uso como veredicto ni como meta.');
       if (a.min >= 150) mejorar.push('No sé qué comiste en ruta, así que no diagnostico déficit. El siguiente escalón century sí es experimento: registrar comida y practicar 45–60 g/h, con nota de estómago 0–10 al volver.');
-      if (cargaAyer >= 60 && zfc && zfc !== 'Z1') mal.push('Ayer ya hubo carga (esfuerzo ' + F.num(cargaAyer, 0) + ') y hoy la bici no fue suave: dos días seguidos así se pagan en la calidad.');
+      if (cargaAyer >= 60 && zfc && zfc !== 'Z1') mal.push('Ayer ya hubo carga (esfuerzo ' + F.num(cargaAyer, 0) + ') y hoy la bici no fue suave: dos días seguidos así compiten con la próxima calidad.');
     }
 
     /* ----- fuerza / otros ----- */
@@ -524,7 +602,7 @@
     if (semaforo === 'verde' && esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
       mal.push('Marcaste verde y aun así rompiste el techo fácil: el color no autoriza ni dosis ni ritmo extra.');
     else if (esPrincipal && semaforo === 'verde' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
-      mal.push('Día verde con volumen de más: el color no compra extra; es sobregasto flexible y se paga con menos aventura/extras futuros.');
+      mal.push('Día verde con volumen de más: el color informa, no compra extra.');
     else if (semaforo === 'rojo' && dia && /^(Q|H|S|T|L)$/.test(tipo || '') && a.min >= 20)
       mal.push('Marcaste rojo médico y la sesión clave salió igual: con bandera médica estrecha se cancela y no se reprograma.');
     else if (esPrincipal && semaforo === 'amarillo' && dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
@@ -535,11 +613,17 @@
       mejorar.push('Mañana toca ' + (App.plan.TIPOS[manana.tipo] ? App.plan.TIPOS[manana.tipo].nom.toLowerCase() : 'sesión clave') +
         ': esta noche cena con carbohidrato, duerme y no intentes «compensar» nada de hoy.');
 
+    if (fuerzaFaltante) {
+      mejorar.unshift('Pendiente principal: la fuerza ' + fuerzaFaltante + ' escrita no quedó registrada. Antes que los km de más, eso es lo que falta para que la semana cierre (fuerza 2× protegida).');
+    }
+    if (patron >= 2 && esRun(a) && a.paceSpk && a.paceSpk < TECHO_FACIL) {
+      mejorar.push('Patrón aparte del episodio: ' + patron + ' fáciles rápidos en los 12 días previos. Se corrige en el próximo fácil bajo techo; no añade un cargo extra a hoy.');
+    }
     if (multi) {
       bien.unshift(ctx.resumen);
       bien.push('Esta actividad: ' + ROL_TXT[ctx.rol] + ' (' + CAT_NOM[categoria(a)] + ', ' + horaTxt(a) + ').');
       ctx.inter.forEach(function (t) { if (/Ojo|compite|después de la calidad|cuenta en la carga/.test(t)) mal.push(t); else bien.push(t); });
-      ctx.deudaDia.forEach(function (t) { if (deuda.indexOf(t) < 0) deuda.push(t); });
+      ctx.deudaDia.forEach(function (t) { ponerPrecio(t); });
       if (ctx.sinFC && !a.hr) mejorar.push('Sin FC en esta actividad: el juicio sale de ritmo/tiempo y del conjunto del día, no se inventa pulso.');
       if (ctx.rol === 'apoyo' || ctx.rol === 'desplazamiento')
         mejorar.push('Lo de apoyo se queda suave y corto: su trabajo es sumar sin quitarle frescura a la sesión principal ni a mañana.');
@@ -550,11 +634,20 @@
     mejorar = mejorar.slice(0, 4);
 
     var veredicto;
-    if (multi && ctx.veredictoDia) veredicto = ctx.veredictoDia;
+    if (!multi && precioInfo && precioInfo.hayDesviacion && precioInfo.nivel === 'leve' && esPrincipal && dia && /^(R|E|D|L)$/.test(tipo || ''))
+      veredicto = fuerzaFaltante
+        ? 'Desviación leve frente al plan; el pendiente principal es la fuerza ' + fuerzaFaltante + ' no registrada.'
+        : 'Desviación leve frente al plan: queda anotada, sin cargo.';
+    else if (multi && ctx.veredictoDia) veredicto = ctx.veredictoDia;
     else if (esRun(a) && facil && a.paceSpk && a.paceSpk < TECHO_FACIL)
-      veredicto = 'El fácil se corrió como si fuera otra cosa, y eso se paga en la próxima calidad.';
+      veredicto = proxBloq && proxBloq.horas < 48
+        ? 'Fácil rápido en la ventana de la calidad bloqueada: ahí sí compite con la sesión que importa.'
+        : 'Fácil más rápido que el techo de recuperación, lejos de la calidad: se anota el patrón, sin condena del día.';
     else if (dia && dia.km >= 1 && esRun(a) && kmRunDia > Math.max(dia.km * 1.25, dia.km + 1))
-      veredicto = 'Buena sesión, dosis equivocada: hiciste más de lo que el plan pedía y eso genera sobregasto.';
+      veredicto = intencion === 'elegida' ? 'Sobregasto grande elegido: válido con su precio en fichas flexibles.'
+        : 'Hubo más dosis de la escrita; el precio va en su sección, una sola vez.';
+    else if (calidad && pp.reps && a.paceSpk && a.paceSpk >= TECHO_FACIL && (!mejorKm || mejorKm >= TECHO_FACIL))
+      veredicto = 'Firma no cumplida: salió fácil, sin dosis sub-umbral. Parcial/no hecha, sin reprogramar.';
     else if (calidad && p1 && p2 && p2 >= p1 + 15)
       veredicto = 'La calidad se apagó en la segunda mitad: el limitante fue la ejecución, no la forma.';
     else if (!mal.length || /^Nada que reprochar/.test(mal[0]))
@@ -565,7 +658,7 @@
     else
       veredicto = 'Sesión hecha, con tarea clara para la próxima: los datos ya dicen dónde apretar y dónde aflojar.';
 
-    return { dia: dia, tipoNom: tipoNom, pp: pp, bien: bien, mal: mal, mejorar: mejorar, presupuesto: deuda, deuda: deuda, marco: { tipoDia: tipoDiaMarco(dia), versiones: versionesDia(dia) }, veredicto: veredicto, kmRunDia: kmRunDia, minBiciDia: minBiciDia, ctx: ctx };
+    return { dia: dia, tipoNom: tipoNom, pp: pp, bien: bien, mal: mal, mejorar: mejorar, presupuesto: deuda, deuda: deuda, precioInfo: precioInfo, fuerzaFaltante: fuerzaFaltante, patron: patron, intencion: intencion, marco: { tipoDia: tipoDiaMarco(dia), versiones: versionesDia(dia) }, veredicto: veredicto, kmRunDia: kmRunDia, minBiciDia: minBiciDia, ctx: ctx };
   }
 
   /* ---------- versión estricta (contrafactual, con estimaciones etiquetadas) ---------- */
@@ -579,7 +672,7 @@
           det: rol === 'carga' ? 'la carga dura extra no iba en el plan: Z1 o se mueve lejos de la calidad'
             : 'esta pieza no tenía que cumplir el plan entero; la versión estricta del día está en la tarjeta de la sesión principal' }],
         km: a.km >= 0.3 ? a.km : null, min: a.min, ritmoTxt: rol === 'carga' ? 'Z1' : 'suave, como salió',
-        esfuerzo: 'sin robarle nada a la sesión principal' };
+        esfuerzo: 'sin competir con la sesión principal' };
     }
     if (esRun(a)) {
       if (pp.reps && pp.repMin && pp.paceMin) {
@@ -611,7 +704,7 @@
       min = dia && dia.minBici ? dia.minBici : a.min;
       bloques.push({ nom: 'Bici continua', min: min, km: null, det: dia && dia.tipo === 'B' ? 'Z2 conversando, cadencia 85–95 rpm' : 'según la intensidad escrita en el plan' });
       ritmoTxt = dia && dia.tipo === 'B' ? 'Z2 (RPE 3–4)' : dia ? 'la del plan' : 'Z1–Z2 conversando';
-      esfuerzo = 'sin robarle piernas a la carrera de mañana';
+      esfuerzo = 'base Z1–Z2 que deja la carrera de mañana intacta';
     } else if (a.grupo === 'fuerza') {
       var fz = dia && /fuerza ([ABCGUKO])/i.exec(dia.sesion || '');
       var ru = fz && App.plan && App.plan.RUTINAS ? App.plan.RUTINAS[fz[1].toUpperCase()] : null;
@@ -677,17 +770,18 @@
       lectura = (a.hr ? 'El pulso medio de ' + F.num(a.hr, 0) + ' lpm, de muñeca y orientativo, es compatible con intensidad baja; sin umbrales medidos no lo llamo zona. ' : 'Sin FC registrada no invento pulso; el juicio sale de tiempo, terreno y conjunto del día. ') +
         (pausas > 15 ? 'Las pausas de ' + F.num(pausas, 0) + ' min no partieron el estímulo en pedazos: volumen, frío y horas cuentan enteros. Lo que sí entrenaste menos fue la continuidad, que es justo lo que pide el century. ' : '') +
         (a.km >= 50 ? 'Y cruzaste los 50 km, tu pared mental declarada: el cuerpo ya estuvo más de siete horas fuera en días así; el escalón siguiente es distancia continua con checkpoints, no repetir esto más grande por euforia.' : 'Esto entrenó volumen bajo y exploración; no sustituye la calidad de carrera ni la técnica fresca.');
-      precio = 'El precio es 1 ficha de la libre por aventura grande. No es deuda y tampoco es gratis: la etiqueta cambia el veredicto, no la fisiología. La calidad desplazada no desaparece; se protege la firma del 29 de diciembre y su ventana de 48 h. El veredicto final llega con cómo amanezcas en 48 h, no hoy.';
+      precio = 'Precio: 1 ficha flexible por aventura grande. La etiqueta cambia el veredicto, no la fisiología; se protege la firma del 29 de diciembre y su ventana de 48 h, y el veredicto final llega con cómo amanezcas en 48 h.';
       siguiente = 'Mañana, versión simple: racha corta fácil, comida de verdad y día social. El siguiente escalón con fecha es la firma 3×6 del 29, parejas y bajo techo. Para el century, el experimento que sigue es 60 km por checkpoints registrando comida 45–60 g/h; para piedras, sesión corta y fresca contando pies al suelo, sin drops. ¿Qué momento te quedó grabado: el técnico, el canal o el regreso con viento?';
     } else {
       var senales = (an.bien || []).filter(function (t) { return !/^Día completo|^Esta actividad|^Saliste y lo registraste/.test(t); }).slice(0, 2);
-      var alertas = (an.mal || []).filter(function (t) { return !/^Sin señal de alarma/.test(t); }).slice(0, 2);
+      var alertas = (an.mal || []).filter(function (t) { return !/^Sin señal de alarma/.test(t) && !/^Precio:/.test(t); }).slice(0, 2);
       historia = piezas + 'Esta pieza fue ' + (ctx.rol ? ROL_TXT[ctx.rol] : 'la sesión del día') + ': ' + (a.km >= 0.3 ? F.num(a.km, 1) + ' km en ' : '') + dur(a.min) + ' en movimiento' + (a.elev >= 100 ? ', con +' + F.num(a.elev, 0) + ' m' : '') + '.' + viento;
       lectura = (senales.length ? senales.join(' ') + ' ' : 'No hay una señal específica que merezca inflarse; mejor decirlo corto que inventar épica. ') +
         (alertas.length ? 'El pero es este: ' + alertas.join(' ') : 'Sin señal de alarma en lo registrado; reserva, disfrute y RPE solo los sabes tú.') +
         (!a.hr ? ' Sin FC en esta actividad, no se inventa pulso.' : '');
-      precio = an.deuda && an.deuda.length ? an.deuda.join(' ') + ' Se paga sólo con menos aventura/extras futuros; la calidad bloqueada no se toca.'
-        : 'Sin sobregasto visible en los datos. Eso no compra una rep extra ni convierte mañana en otro reto: la progresión se desbloquea repitiendo parejo.';
+      precio = an.deuda && an.deuda.length ? an.deuda[0]
+        : an.precioInfo && an.precioInfo.hayDesviacion ? an.precioInfo.texto
+        : 'Precio: sin sobregasto visible en los datos. Eso no compra una rep extra ni convierte mañana en otro reto: la progresión se desbloquea repitiendo parejo.';
       var mejoras = (an.mejorar || []).filter(function (t) { return !/Consolida: repite|Lo de apoyo se queda|regular y suave/.test(t); }).slice(0, 2);
       siguiente = mejoras.length ? mejoras.join(' ') + ' Mañana toca lo escrito, tal cual.'
         : 'La ruta que sigue es lo escrito mañana, tal cual: la calidad bloqueada no se negocia y lo flexible se ajusta sin tocarla.';
@@ -701,7 +795,7 @@
   }
   function cargarAudioCoach(cb) {
     if (global.COACH_AUDIO_20261220) return cb(global.COACH_AUDIO_20261220);
-    var sc = document.createElement('script'); sc.src = 'assets/audio-coach.js?v=0.63.0';
+    var sc = document.createElement('script'); sc.src = 'assets/audio-coach.js?v=0.64.0';
     sc.onload = function () { cb(global.COACH_AUDIO_20261220 || null); };
     sc.onerror = function () { cb(null); };
     document.head.appendChild(sc);
@@ -749,15 +843,15 @@
             '<small>' + esc(b.det) + '</small></li>';
         }).join('') + '</ol>'
       : '';
-    var deudaHtml = an.deuda.length
-      ? '<p class="coach-deuda"><b>Presupuesto:</b> ' + esc(an.deuda.join(' ')) + '</p>' : '';
+    var deltaMaterial = !!(est.min && a.min && Math.abs(est.min - a.min) / Math.max(a.min, 1) > 0.15);
+    var deudaHtml = '';   // el precio se menciona una sola vez: en la sección Precio del relato
 
-    var estrictaVoz = est.bloques.length
+    var estrictaVoz = !deltaMaterial && est.min ? 'Al pie de la letra habría sido casi el mismo tiempo en movimiento (estimado ' + Math.round(est.min) + ' minutos frente a ' + Math.round(a.min) + '): sin tabla contrafactual, porque el delta no es material.' : est.bloques.length
       ? 'Al pie de la letra habría sido: ' + est.bloques.map(function (b) {
           return b.nom + ', ' + Math.round(b.min) + ' minutos' + (b.km ? ', unos ' + F.num(b.km, 1) + ' kilómetros' : '') + ', ' + b.det;
         }).join('. ') + '. En total, unos ' + (est.km ? F.num(est.km, 1) + ' kilómetros en ' : '') +
         (est.min ? Math.round(est.min) + ' minutos. ' : '') + 'Esfuerzo esperado: ' + est.esfuerzo + '.' +
-        (an.deuda.length ? ' ' + an.deuda.join(' ') : '')
+        ''
       : (est.nota || '');
     var relato = narrar(a, an);
     REG[uid] = [
@@ -799,13 +893,14 @@
       '<div class="coach-relato">' +
         '<div class="coach-bloque relato" data-coach-sec="historia"><h5>Historia <button type="button" class="coach-sec-play" data-coach-sec-play="historia" aria-label="Escuchar Historia">▶</button></h5><p>' + esc(relato.historia) + '</p></div>' +
         '<div class="coach-bloque relato" data-coach-sec="lectura"><h5>Lectura <button type="button" class="coach-sec-play" data-coach-sec-play="lectura" aria-label="Escuchar Lectura">▶</button></h5><p>' + esc(relato.lectura) + '</p></div>' +
-        '<div class="coach-bloque relato" data-coach-sec="precio"><h5>Precio <button type="button" class="coach-sec-play" data-coach-sec-play="precio" aria-label="Escuchar Precio">▶</button></h5><p>' + esc(relato.precio) + '</p></div>' +
+        '<div class="coach-bloque relato" data-coach-sec="precio"><h5>Precio <button type="button" class="coach-sec-play" data-coach-sec-play="precio" aria-label="Escuchar Precio">▶</button></h5><p>' + esc(relato.precio) + '</p>' +
+        (an.precioInfo && an.precioInfo.nivel !== 'leve' ? '<p class="coach-intencion">¿Fue elegido o deriva? <button type="button" data-coach-intencion="elegida" data-coach-fecha="' + esc(a.fechaISO) + '" aria-pressed="' + (an.intencion === 'elegida') + '">Elegido</button> <button type="button" data-coach-intencion="deriva" data-coach-fecha="' + esc(a.fechaISO) + '" aria-pressed="' + (an.intencion === 'deriva') + '">Deriva</button></p>' : '') + '</div>' +
         '<div class="coach-bloque relato" data-coach-sec="siguiente"><h5>Siguiente ruta <button type="button" class="coach-sec-play" data-coach-sec-play="siguiente" aria-label="Escuchar Siguiente ruta">▶</button></h5><p>' + esc(relato.siguiente) + '</p></div>' +
         '<div class="coach-bloque" data-coach-sec="plan"><h5>El plan escrito</h5><p>' + esc(planTxt) + '</p>' +
           (planMeta ? '<p class="coach-meta">' + esc(planMeta) + '</p>' : '') + '</div>' +
       '</div>' +
       '<div class="coach-estricta" data-coach-sec="estricta"><h5>Si lo hubieras seguido al pie de la letra</h5>' +
-        tabla + bloquesHtml + deudaHtml +
+        (deltaMaterial ? tabla + bloquesHtml : '<p>Al pie de la letra habría sido casi el mismo tiempo en movimiento (estimado ' + (est.min ? Math.round(est.min) : '—') + ' min frente a ' + Math.round(a.min) + ' min): sin tabla contrafactual, porque el delta no supera el 15 %.</p>') + deudaHtml +
         '<p class="coach-meta">La columna estricta es una estimación a partir del plan escrito y de los ritmos del marco; no es una promesa de cómo habría salido.</p></div>' +
       '</section>';
   }
@@ -951,10 +1046,18 @@
     App.$$('[data-coach-stop]', el).forEach(function (b) {
       b.addEventListener('click', detener);
     });
+    App.$$('[data-coach-intencion]', el).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = App.data.pref('coachIntencion', {}) || {};
+        m[b.getAttribute('data-coach-fecha')] = b.getAttribute('data-coach-intencion');
+        App.data.setPref('coachIntencion', m);
+        if (App.refrescar) App.refrescar('dia');
+      });
+    });
     App.$$('[data-coach-rate]', el).forEach(function (s) {
       s.addEventListener('change', function () { App.data.setPref('coachRate', s.value); });
     });
   }
 
-  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, sueloCalidad: sueloCalidad, precioDesplazarCalidad: precioDesplazarCalidad, BANDERAS_DURAS: BANDERAS_DURAS, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico, narrar: narrar, audioPara: audioPara } };
+  App.coaching = { seccion: seccion, montar: montar, avatar: avatar, _test: { analizar: analizar, contextoDia: contextoDia, categoria: categoria, estricta: estricta, tipoDiaMarco: tipoDiaMarco, precioReto: precioReto, presupuestoSemana: presupuestoSemana, sueloCalidad: sueloCalidad, precioDesplazarCalidad: precioDesplazarCalidad, BANDERAS_DURAS: BANDERAS_DURAS, firmaRepetible: firmaRepetible, versionesDia: versionesDia, PRECIOS: PRECIOS, METAS: METAS, escalonCentury: escalonCentury, escalonTecnico: escalonTecnico, narrar: narrar, audioPara: audioPara, precioDesviacion: precioDesviacion, proximaBloqueada: proximaBloqueada, patronFacilRapido: patronFacilRapido } };
 })(this);

@@ -31,7 +31,7 @@ ok('dec18 tres actividades',()=>{
   assert.equal(new Set(r.map(x=>x.veredicto)).size,1,'mismo veredicto de día');
   assert.match(r[0].veredicto,/bien compuesto/);
   assert.equal(r[0].ctx.rol,'principal'); assert.equal(r[1].ctx.rol,'desplazamiento'); assert.equal(r[2].ctx.rol,'desplazamiento');
-  assert.ok(!r.some(x=>x.mal.join(' ').includes('pasaste de volumen')),'sin exceso falso por rango 2-3');
+  assert.ok(!r.some(x=>x.mal.join(' ').includes('más volumen del escrito')),'sin exceso falso por rango 2-3');
   assert.match(r[2].bien.join(' '),/desplazamiento/);
   assert.match(r[0].bien.join(' '),/Día completo \(3 actividades\)/);
   const est=App.coaching._test.estricta(acts[2],r[2]); assert.ok(est.km<3,'estricta caminata no es plan de carrera');
@@ -45,7 +45,7 @@ ok('bici dura antes calidad',()=>{const r=run([bike({hora:6,hr:165,re:80,min:90}
 // 5. bici suave apoyo
 ok('bici suave',()=>{const r=run([A({}),bike({hora:17,min:40,hr:120,re:12,km:15})],{tipo:'E',km:5,minBici:0,sesion:'Fácil'});assert.equal(r[1].ctx.rol,'apoyo');});
 // 6. doble carrera: suma volumen una vez
-ok('doble carrera exceso',()=>{const r=run([A({km:5}),A({km:5,hora:18})],{tipo:'E',km:5,minBici:0,sesion:'Fácil 5'});assert.equal(r.filter(x=>x.mal.join(' ').includes('pasaste de volumen')).length,1);assert.ok(['principal','parte'].includes(r[1].ctx.rol));});
+ok('doble carrera exceso',()=>{const r=run([A({km:5}),A({km:5,hora:18})],{tipo:'E',km:5,minBici:0,sesion:'Fácil 5'});assert.equal(r.filter(x=>x.mal.join(' ').includes('más volumen del escrito')).length,1);assert.ok(['principal','parte'].includes(r[1].ctx.rol));});
 // 7. fuerza componente del plan
 ok('fuerza componente',()=>{const r=run([A({}),fuerza({hora:18})],{tipo:'E',km:5,minBici:0,sesion:'Fácil + fuerza K'});assert.equal(r[1].ctx.rol,'componente');});
 // 8. fuerza antes calidad <6h
@@ -78,7 +78,7 @@ ok('relato aventura sin robot',()=>{
   const r=App.coaching._test.narrar(acts[0],an);
   const todo=Object.values(r).join(' ');
   // aventura genérica: sin narrativa dura del 20 dic (canal/firma 29) fuera de esa fecha
-  assert.match(todo,/aventura elegido/);
+  assert.match(todo,/aventura en el plan/); // v0.64.0 intención no afirmada
   assert.ok(!/firma del 29|canal o el regreso|pared mental/.test(todo),'sin narrativa Dec20 fuera de Dec20');
   assert.ok(!/prefieres la versión B/.test(todo),'sin negociacion B');
   assert.ok(!/Z1|Dosis de bici cumplida|estímulo también|60 g\/h de carbohidrato desde/.test(todo),'sin afirmaciones robóticas');

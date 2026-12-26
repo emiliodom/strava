@@ -37,7 +37,7 @@ escrito de ese día si existe.
 
 En Hoy, Emilio marca cada mañana su color (verde/amarillo/rojo, guardado por fecha en
 las preferencias del navegador) y la guía del día sale del tipo de sesión escrita: menú
-extra si verde, plan tal cual si amarillo, mínimo de racha o descanso si rojo. Reglas
+extra si verde, plan tal cual si amarillo, mínimo/Z1 de la racha si rojo médico. Reglas
 completas en `docs/framework.md` §11. El coaching cita el color cuando existe (verde con
 techo roto = extra no ganado); sin marca, la generación no cambia.
 
@@ -45,9 +45,14 @@ techo roto = extra no ganado); sin marca, la generación no cambia.
 
 - Techo fácil **6:30/km** (nunca objetivo; fácil de verdad 6:45–7:30/km),
   techo de largo 6:40/km, techo sub-umbral **5:20/km** sin permiso de 5:15.
-- Pasarse de volumen (> +25 % o > +1 km) o correr el fácil bajo el techo genera
-  **sobregasto de presupuesto**: se descuenta del próximo fácil/largo, sin castigo ni
-  recuperación de sesiones.
+- Precio proporcional (v0.64.0): minutos sobre el plan + minutos bajo el techo
+  ponderados por brecha de intensidad, × cercanía a la próxima bloqueada.
+  Suelo de irrelevancia: desviación leve se anota y no se cobra (caso 25 dic:
+  5,0 km a 5:47/km vs 4 km, firma a 96 h, fuerza K faltante = leve, fuerza
+  pendiente principal). Una sola mención de precio; intención sólo con input
+  Elegido/Deriva o copy neutro; tabla contrafactual sólo con delta >15 % de
+  tiempo; patrón separado del episodio; 6:30/km es techo de recuperación, no
+  la E fisiológica de Daniels.
 - Calidad: primera repetición la más lenta, series parejas, recuperaciones al
   trote nunca parado; si la segunda repetición sale más lenta al mismo esfuerzo,
   la sesión se acaba.
@@ -110,3 +115,12 @@ Calidad bloqueada (v0.63.0): registro con fecha/dosis/techo obligatorio, semáfo
 Historia/Lectura/Precio/Siguiente ruta en prosa; selección no acumulación; sin Z1 sin umbrales, sin vatios estimados como veredicto, sin dosis por minutos, sin carbos genéricos sin registro. Aventura se cierra con precio en fichas, firma protegida, prueba 48 h y pregunta humana.
 
 Audio v0.62: pregenerado solo Dec20 aventura; demás días TTS navegador. No afirmar voz humana.
+
+
+## Framework v2 (v0.64.0)
+La racha sigue tras el hito 365 (5 ene 2027); recuperación con días mínimo/Z1 y
+descarga cada 4ª semana. Horas semanales como métrica titular en Hoy, Mañana,
+calendario, Metas y feed (`horasSemana`, `protagonista`, `desnivelSemana`,
+`fuerzaPM`/`fuerzaB`). Fuerza A martes PM consolidada + B corta viernes.
+Firma/cuestas/test/largo con criterio propio y veredicto unificado en coach,
+calendario y Hoy (parcial = parcial; caminata de racha cuenta).

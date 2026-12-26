@@ -57,7 +57,7 @@
     tipos.sort();
     var dep = ['run', 'bici', 'fuerza', 'vt', 'prev', 'evento'];
     return "<div class='ent-bar' id='entBar'>" +
-      "<label class='ent-q'><span class='ent-sr'>Buscar entrenos</span><input type='search' id='entQ' autocomplete='off' placeholder='Busca: «tempo», «fuerza K», «Barrancas», «5 km»…' value='" + esc(estado.q) + "'></label>" +
+      "<label class='ent-q'><span class='ent-sr'>Buscar entrenos</span><input type='search' id='entQ' autocomplete='off' placeholder='Busca: «firma», «fuerza A», «largo», «5 km»…' value='" + esc(estado.q) + "'></label>" +
       "<div class='ent-fila'><span class='ent-lbl'>Nivel</span><div class='seg' role='group' aria-label='Nivel del plan'>" +
       E.NIVELES.map(function (n) { return "<button type='button' data-ent-plan='" + n.id + "' aria-pressed='" + (n.id === plan) + "' title='" + esc(n.desc) + "'>" + n.nom + '</button>'; }).join('') + '</div></div>' +
       "<div class='ent-fila'><span class='ent-lbl'>Incluye</span><div class='seg tg' role='group' aria-label='Deportes: marca varios para combinarlos'>" +

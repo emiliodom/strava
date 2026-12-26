@@ -108,7 +108,7 @@
         '<p>Último café a las 14:00. Cena ligera 2–3 h antes de dormir. Cuarto oscuro y fresco; sin pantallas 30 min antes. Si entrenas de madrugada, acuéstate antes en vez de recortar horas. Una siesta de 20 min antes de las 16:00 ayuda sin robarle a la noche.</p>')) +
 
       U.acc('Estrés', U.coach('Entrenar todos los días también es estrés',
-        '<p>Llevas una racha de ' + F.num(D.habitos.maxRachaSinDescanso, 0) + ' días sin descansar. Pon <b>un día de descanso real por semana</b>, sin sesión «suave» escondida.</p>' +
+        '<p>Llevas una racha de ' + F.num(D.habitos.maxRachaSinDescanso, 0) + ' días seguidos. La racha no para: la recuperación es <b>día mínimo/Z1 + descarga cada 4ª semana</b>, sin intensidad escondida.</p>' +
         '<p>Respiración 4-6 (inhalar 4 s, exhalar 6 s) 5 min al acostarte; caminar 10 min después de comer; una hora al día sin teléfono; hablar de lo que preocupa antes de que se vuelva comida de madrugada. Si el estrés o la ansiedad te desbordan, un psicólogo es parte del entrenamiento.</p>')) +
 
       U.acc('Fuerza: lo que más cambia la silueta', U.coach('Dos o tres sesiones a la semana',

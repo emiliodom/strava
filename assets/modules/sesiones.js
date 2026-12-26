@@ -24,19 +24,19 @@
     ['Rodaje fácil', 'Carrera · base', 'Volumen aeróbico sin castigar tendones; mantener la racha.', '3–8 km a FC 118–132 (tu ~6:40–7:30/km; según el 5K de 24:00, fácil es 6:05–6:40). Si el pulso sube 10 al mismo ritmo, señal de fatiga.', '3–5 días por semana.', 'seiler'],
     ['Rectas', 'Carrera · técnica', 'Economía y zancada sin fatiga.', 'Al final de un rodaje: 6 × 20 s rápidos pero relajados, caminando 60 s.', '2 veces por semana.', 'paavolainen'],
     ['Tirada larga', 'Carrera · durabilidad', 'Aguantar 15–21 km (cura la caída de 5K a 15K).', 'Sube 1–2 km cada 1–2 semanas de 10 a 16–18 km (≤ 25–30 % del volumen semanal), fácil (6:30–7:00/km, FC baja). Cada 2–3 semanas cierra 3–4 km a ritmo de 15K–21K (~5:40/km) y ensaya 30–60 g/h de carbohidrato desde los 75 min.', 'Domingo o sábado, lejos de la MTB larga.', 'lauersen', 'jeukendrup'],
-    ['Umbral a pie', 'Carrera · umbral', 'Ritmo de 10K–21K sin pasarse de carga en la sesión.', 'El bloque útil se queda en 4–6 km (8–10 km totales con 2 km suaves antes y 1–2 km después): 3 × 8–10 min o 3 × 2 km a ~5:00–5:10/km (pausa 90 s–2 min trotando), o 20–25 min continuos a ritmo de 15K. No hace falta correr 10 km seguidos a ritmo fuerte entre semana.', 'Una vez por semana en fase de carrera a pie.', 'joyner', 'seiler'],
+    ['Firma sub-umbral', 'Carrera · calidad gobernada', 'Repetibilidad hacia Cobán, no heroísmo.', 'N×6 min a 5:30–5:35/km, techo 5:20/km, recuperación 2 min trotando, dentro del km escrito. Sólo en las fechas del registro/framework v2.', 'Según registro; nunca una segunda calidad escondida.', 'joyner', 'seiler'],
     ['Cuestas cortas', 'Carrera · fuerza', 'Potencia y rigidez del tendón sin pesas.', '8–10 × 10 s cuesta arriba a tope, bajando caminando.', 'Una vez por semana; ideal en Charlotte.', 'paavolainen'],
     ['Fuerza pesada', 'Gimnasio', 'Economía, potencia al final de la prueba, menos lesiones.', 'Sentadilla 4 × 4–6, peso muerto rumano 3 × 6, búlgara 3 × 6 por pierna, talones 3 × 12, saltos 3 × 5. Sin llegar al fallo.', '2 veces por semana tras la sesión dura del día.', 'ronnestadMujika', 'lauersen'],
     ['Pierna sin pesas', 'Casa / Charlotte', 'Mantener la fuerza ganada.', 'Mochila de 8–15 kg: búlgara 4 × 8, peso muerto a una pierna 3 × 8, subida al banco 3 × 10, pared 3 × 45 s, saltos 3 × 6.', '2 veces por semana.', 'mujika16'],
-    ['Día suave de verdad', 'Recuperación', 'Que la fatiga baje y la forma aparezca.', 'Nada, o 30–45 min de bici a FC < 125 y la milla de la racha. Sin pesas de pierna.', 'Tras cada carrera y cada 3–4 días duros.', 'meeusen']
+    ['Día mínimo/Z1 de la racha', 'Recuperación', 'Que la fatiga baje y la forma aparezca.', 'Milla mínima caminando/trotando muy suave y, si apetece, 30–45 min de bici Z1. Sin pesas de pierna. La racha no para: el 365 es hito.', 'Tras cada carrera y en la descarga cada 4ª semana.', 'meeusen']
   ];
 
   var DIAS = [
     ['<b>Día duro</b>', w('AM 5:30: 30/15 o umbral (75 min). PM: trote fácil 3–4 km + fuerza pesada 35 min.'), w('Lo duro, junto: así el día siguiente puede ser suave de verdad.')],
-    ['<b>Día fácil</b>', w('AM: bici Z2 60 min o descanso. PM: trote fácil 3–5 km + rectas o movilidad.'), w('Si dudas entre fácil y nada, nada.')],
+    ['<b>Día fácil</b>', w('AM: bici Z1–Z2 base 45–60 min. PM: trote fácil 3–5 km techo 6:30/km o movilidad.'), w('Si dudas, día mínimo/Z1: la racha sigue sin intensidad.')],
     ['<b>Día largo</b>', w('AM 6:00: bici o MTB 3–4 h comiendo 60–90 g/h. Tarde: la milla de la racha y comer bien.'), w('El día que construye la durabilidad.')],
     ['<b>Día de carrera</b>', w('Calentamiento 10–15 min suaves con 2–3 aceleraciones cortas, sin picos de 180. Come desde el km 5 cada 20–25 min.'), w('Las lecciones de Entre Senderos.')],
-    ['<b>Día después</b>', w('Bici 30–45 min a FC < 125 o descanso, trote de la racha a ritmo de paseo, mucha comida y agua.'), w('Lo que no hiciste el 16 y el 17 nov.')]
+    ['<b>Día después</b>', w('Bici Z1 30–45 min si apetece, milla de la racha a ritmo de paseo, mucha comida y agua.'), w('Recuperación dentro de la racha.')]
   ];
 
   function semana(titulo, sub, filas, nota) {
@@ -78,7 +78,7 @@
       ], 'Se mantiene algo de intensidad para no perder chispa; se quita volumen.') +
 
       semana('Semana con dos carreras (como 17–22 nov)', 'Una carrera a pie el sábado y una MTB el domingo.', [
-        ['Lun', 'Descanso real (si el domingo hubo carrera)', 'Milla'],
+        ['Lun', 'Día mínimo/Z1 de la racha', 'Milla caminando vale'],
         ['Mar', 'Bici Z2 50 min', 'Afinación: 2 × 1,5 km a ritmo de carrera'],
         ['Mié', 'Descanso o bici Z1 40 min', 'Trote 3 km'],
         ['Jue', 'Bici Z2 45 min con 3 × 1 min', 'Trote 3 km + rectas'],
@@ -89,23 +89,23 @@
 
       semana('Semana tipo en Charlotte, con frío y sin pesas (6–9 h)', '28 nov–13 ene: entre semana correr por la mañana (6:00–9:30); bici al mediodía del sábado.', [
         ['Lun', '6:00 trote fácil 3–5 km', '19:30 prevención lumbar 12 min'],
-        ['Mar', '6:00 calidad a pie en el Greenway (tempo o HIIT)', '19:30 V-taper (hombro/postura)'],
+        ['Mar', '6:00 firma/calidad sólo si el registro la pone hoy', 'PM fuerza A consolidada'],
         ['Mié', '6:00 trote fácil 5 km (tierra si hay luz) + pierna sin pesas (K)', '19:30 prevención lumbar 12 min'],
-        ['Jue', '6:00 calidad a pie en el Greenway (HIIT o tempo)', '19:30 V-taper + equilibrio'],
+        ['Jue', '6:00 fácil techo 6:30/km + bici base', 'Movilidad/equilibrio'],
         ['Vie', '6:00 trote fácil 5 km + pierna sin pesas (K)', '19:30 prevención lumbar 12 min'],
-        ['Sáb', '12:00–15:00 bici 75 min (3 × 8 min) + trote 20–30 min · o Crowders trail', 'Milla si falta'],
+        ['Sáb', 'Bici Z1–Z2 base según protagonista del finde', 'Racha fácil'],
         ['Dom', '7:00 tirada larga 10–14 km fácil (Greenway)', '—']
       ], 'Con frío, calienta 5–10 min dentro de casa antes de salir; no te fíes del pulso de muñeca en frío. Sin pesas, la fuerza de subida se mantiene con sentadilla búlgara y puentes a una pierna.') +
 
-      semana('Semana tipo con colegio (desde el 15 ene)', 'Correr 5:00–6:00, trabajo 9:00–18:00 de Guatemala, bici a las 18:30 (14 ene = transición suave).', [
-        ['Lun', '5:00 trote fácil 5 km', '18:30 bici Z2 60 min + fuerza pesada'],
-        ['Mar', '5:00 trote fácil 4 km + rectas', '18:30 bici 30/15 (75 min)'],
-        ['Mié', '5:00 trote fácil 5 km', '18:30 descanso o bici Z1 45 min'],
-        ['Jue', '5:00 umbral a pie 3 × 8 min', '18:30 bici Z2 60 min + fuerza pesada'],
-        ['Vie', '5:00 trote fácil 4 km', 'Descanso'],
+      semana('Semana tipo framework v2 (desde el 15 ene)', 'Horas semanales como métrica titular; fuerza A martes PM, B corta viernes; bici Z1–Z2 base; calidad sólo la gobernada.', [
+        ['Lun', '5:00 día mínimo/Z1', '18:30 bici Z1–Z2 base o movilidad'],
+        ['Mar', '5:00 firma/calidad gobernada o fácil', 'PM fuerza A consolidada'],
+        ['Mié', '5:00 trote fácil 5 km', '18:30 bici Z1–Z2 base 45 min o movilidad'],
+        ['Jue', '5:00 fácil techo 6:30/km', '18:30 bici Z1–Z2 base'],
+        ['Vie', '5:00 racha fácil', 'Fuerza B corta'],
         ['Sáb', 'MTB larga 3 h', 'Milla'],
         ['Dom', 'Tirada larga 10–14 km', 'Bici Z1 opcional']
-      ], 'El día duro de bici (martes) va tras un trote fácil por la mañana; la fuerza, en días de bici suave. Duerme 7 h o más: con las 5:00, eso es acostarse a las 21:30–22:00.');
+      ], 'La calidad y la fuerza A se consolidan el martes; el resto es base/mínimo. Duerme 7 h o más.');
   }
 
   App.mods.push({ id: 'sesiones', nom: 'Sesiones y semanas', tab: 'Sesiones', icono: 'M4 5h16v15H4zM4 9h16M9 5v15', render: render });

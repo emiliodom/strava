@@ -6,7 +6,8 @@ METHOD:PUBLISH
 X-WR-CALNAME:Plan Emilio
 BEGIN:VEVENT
 UID:plan-2026-12-21@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261221T143000Z
 DTEND:20261221T150400Z
 SUMMARY:MANTENIMIENTO · suelo de racha 1\,6–2\,5 km caminar/trotar 6:4
@@ -29,7 +30,8 @@ X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-22@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261222T233000Z
 DTEND:20261223T000100Z
 SUMMARY:Vuelta a Charlotte · Uber reservado 5:25 desde el Airbnb · vuel
@@ -51,7 +53,8 @@ X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-23@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261223T110000Z
 DTEND:20261223T114800Z
 SUMMARY:E + fuerza K · trote en tierra: Revolution Park (≈3 km de send
@@ -68,7 +71,8 @@ X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-24@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261224T110000Z
 DTEND:20261224T120900Z
 SUMMARY:Fácil 7 km techo 6:30/km (sin calidad: la calidad sólo vive en 
@@ -84,7 +88,8 @@ X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-25@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261225T110000Z
 DTEND:20261225T114800Z
 SUMMARY:E + fuerza K (la bici de la semana pasa al mediodía del fin de s
@@ -99,7 +104,8 @@ X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-26@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261226T120000Z
 DTEND:20261226T140300Z
 SUMMARY:Aventura flexible · bici Z1–Z2 75 min (sin series ni tope\; la
@@ -116,182 +122,192 @@ X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-27@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261227T120000Z
 DTEND:20261227T131600Z
-SUMMARY:Fácil 8 km techo 6:30/km · dos días antes de la firma bloquead
- a del martes 29\; mañana es la víspera protegida
-DESCRIPTION:Fácil 8 km techo 6:30/km · dos días antes de la firma bloq
- ueada del martes 29\; mañana es la víspera protegida Resistencia primer
- o sin robar la firma bloqueada del martes 29.
+SUMMARY:Fácil estricto 8 km techo 6:30/km\, dos días antes de la firma 
+ bloqueada (#1): sin larga protagonista ni intensidad añadida
+DESCRIPTION:Fácil estricto 8 km techo 6:30/km\, dos días antes de la fi
+ rma bloqueada (#1): sin larga protagonista ni intensidad añadida Resiste
+ ncia primero sin robar la firma bloqueada del martes 29.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-28@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261228T110000Z
-DTEND:20261228T114100Z
-SUMMARY:R + prevención lumbar 12 min + V-taper 14 min (dorsales\; sin pe
- sas: botellas\, mochila o banda)
-DESCRIPTION:R + prevención lumbar 12 min + V-taper 14 min (dorsales\; si
- n pesas: botellas\, mochila o banda) Protección 48 h de la calidad bloqu
- eada: sin fuerza pesada ni intensidad añadida.
+DTEND:20261228T113800Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 2\,5 km techo 6:30/km (recupe
+ ración dentro de la racha)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 2\,5 km techo 6:30/km (re
+ cuperación dentro de la racha) Semana 6–8 h · protagonista carrera. S
+ emana 6–8 h · protagonista: carrera · Firma #1 bloqueada el martes\; 
+ largo 10 el domingo. Bici del sábado = base programada.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-firma-1@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261229T110000Z
 DTEND:20261229T120900Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · FIRMA #1
 DESCRIPTION:🔒 CALIDAD BLOQUEADA · FIRMA #1 · 3×6 min a 5:30–5:35/
  km (techo 5:20/km\, primera repetición la más lenta\, recuperación 2 m
  in trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria ta
- l cual: no se mueve\, no se recorta\, no se sustituye. Protección 48 h a
- ntes y después: sin fuerza pesada ni intensidad añadida. Sólo una band
- era médica estrecha cancela la ejecución\; no se reprograma ni se apila
- .
+ l cual: no se mueve\, no se recorta\, no se sustituye. PM fuerza A consol
+ idada tras la sesión. Semana 6–8 h · protagonista carrera. Protecció
+ n 48 h antes y después: sin fuerza pesada ni intensidad añadida. Sólo 
+ una bandera médica estrecha cancela la ejecución\; no se reprograma ni 
+ se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-30@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261230T110000Z
-DTEND:20261230T115900Z
-SUMMARY:E · trote en tierra: Revolution Park (≈3 km de sendero) o Rena
- issance Park (≈6 km)\, ya con luz (amanece ~7:20\; antes\, greenway ilu
- minado) + prevención lumbar 12 min + V-taper 5 min (laterales\; sin pesa
- s: botellas\, mochila o banda)
-DESCRIPTION:E · trote en tierra: Revolution Park (≈3 km de sendero) o 
- Renaissance Park (≈6 km)\, ya con luz (amanece ~7:20\; antes\, greenway
-  iluminado) + prevención lumbar 12 min + V-taper 5 min (laterales\; sin 
- pesas: botellas\, mochila o banda) Protección 48 h de la calidad bloquea
- da: sin fuerza pesada ni intensidad añadida.
+DTEND:20261230T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 6
+ –8 h · protagonista carrera. Semana 6–8 h · protagonista: carrera 
+ · Firma #1 bloqueada el martes\; largo 10 el domingo. Bici del sábado =
+  base programada.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2026-12-31@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20261231T110000Z
-DTEND:20261231T120900Z
-SUMMARY:Fácil 7 km techo 6:30/km (sin calidad: la calidad sólo vive en 
- el registro bloqueado) + equilibrio 10 min + V-taper 14 min (dorsales\; s
- in pesas: botellas\, mochila o banda)
-DESCRIPTION:Fácil 7 km techo 6:30/km (sin calidad: la calidad sólo vive
-  en el registro bloqueado) + equilibrio 10 min + V-taper 14 min (dorsales
- \; sin pesas: botellas\, mochila o banda) Calidad de atletismo por la MA
- ÑANA (6:00–7:15\, hora de Charlotte). Por la noche\, sólo lo suave.
+DTEND:20261231T114800Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) Semana 6–8 h · protagonista carrera. Semana 6
+ –8 h · protagonista: carrera · Firma #1 bloqueada el martes\; largo 1
+ 0 el domingo. Bici del sábado = base programada.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-01@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270101T110000Z
-DTEND:20270101T115900Z
-SUMMARY:E + fuerza K (la bici de la semana pasa al mediodía del fin de s
- emana por el frío) + prevención lumbar 12 min + V-taper 5 min (laterale
- s\; sin pesas: botellas\, mochila o banda)
-DESCRIPTION:E + fuerza K (la bici de la semana pasa al mediodía del fin 
- de semana por el frío) + prevención lumbar 12 min + V-taper 5 min (late
- rales\; sin pesas: botellas\, mochila o banda)
-CATEGORIES:entrenamiento
+DTEND:20270101T114500Z
+SUMMARY:Racha fácil 3\,5 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3\,5 km techo 6:30/km + fuerza B corta Fuerza B 
+ corta. Semana 6–8 h · protagonista carrera. Semana 6–8 h · protagon
+ ista: carrera · Firma #1 bloqueada el martes\; largo 10 el domingo. Bici
+  del sábado = base programada.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-02@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270102T120000Z
-DTEND:20270102T135600Z
-SUMMARY:Aventura media: bici Z2 75 min técnica/escalada suave + suelo ra
- cha · SIN fácil (cancelada: robaría firma y largo) · precio 0\,5 fich
- a libre + equilibrio 10 min + V-taper 5 min (laterales\; sin pesas: botel
- las\, mochila o banda)
-DESCRIPTION:Aventura media: bici Z2 75 min técnica/escalada suave + suel
- o racha · SIN fácil (cancelada: robaría firma y largo) · precio 0\,5 
- ficha libre + equilibrio 10 min + V-taper 5 min (laterales\; sin pesas: b
- otellas\, mochila o banda) Sin A en enero: la fácil queda fuera\; escala
- da repetible a igual RPE sí cuenta.
-CATEGORIES:aventura
+DTEND:20270102T134900Z
+SUMMARY:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 6
+ –8 h · protagonista carrera. Semana 6–8 h · protagonista: carrera 
+ · Firma #1 bloqueada el martes\; largo 10 el domingo. Bici del sábado =
+  base programada.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-03@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270103T120000Z
 DTEND:20270103T133000Z
-SUMMARY:Largo 10 km fácil techo 6:40/km · precio 1 ficha etiquetada lar
- go
-DESCRIPTION:Largo 10 km fácil techo 6:40/km · precio 1 ficha etiquetada
-  largo Semana 28 dic–3 ene cierra en 3 fichas: firma 1 + largo 1 + libr
- e 1.
+SUMMARY:Larga 10 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 100 m (progresivo\, rutas conocidas)\; desbloqueo siguiente sólo
+  con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 10 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 100 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+  Semana 6–8 h · protagonista carrera. Semana 6–8 h · protagonista: 
+ carrera · Firma #1 bloqueada el martes\; largo 10 el domingo. Bici del s
+ ábado = base programada.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-04@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270104T110000Z
-DTEND:20270104T114100Z
-SUMMARY:R: trote 3 km fácil por la mañana · sin referencia de bici (ca
- ncelada el 2 ene: aventura media sin tope) + prevención lumbar 12 min + 
- V-taper 14 min (dorsales\; sin pesas: botellas\, mochila o banda)
-DESCRIPTION:R: trote 3 km fácil por la mañana · sin referencia de bici
-  (cancelada el 2 ene: aventura media sin tope) + prevención lumbar 12 mi
- n + V-taper 14 min (dorsales\; sin pesas: botellas\, mochila o banda)
-CATEGORIES:aventura
+DTEND:20270104T121900Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 2 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 2 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Semana
+  6–8 h · protagonista carrera. Semana 6–8 h · protagonista: carrera
+  · Día 365 el 5 ene: hito\, la racha sigue. Cuestas bloqueadas el jueve
+ s\; fuerza A consolidada ese jueves PM.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-05@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270105T110000Z
-DTEND:20270105T120900Z
-SUMMARY:Fácil 7 km techo 6:30/km (sin calidad: la calidad sólo vive en 
- el registro bloqueado) + V-taper 12 min (hombro posterior y postura\; sin
-  pesas: botellas\, mochila o banda)
-DESCRIPTION:Fácil 7 km techo 6:30/km (sin calidad: la calidad sólo vive
-  en el registro bloqueado) + V-taper 12 min (hombro posterior y postura\;
-  sin pesas: botellas\, mochila o banda) Protección 48 h de la calidad bl
- oqueada: fácil de verdad\, sin fuerza pesada ni rectas.
+DTEND:20270105T114800Z
+SUMMARY:Día 365 de la racha: hito\, no salida. Fácil 4 km techo 6:30/km
+  y la racha sigue mañana
+DESCRIPTION:Día 365 de la racha: hito\, no salida. Fácil 4 km techo 6:3
+ 0/km y la racha sigue mañana Semana 6–8 h · protagonista carrera. Sem
+ ana 6–8 h · protagonista: carrera · Día 365 el 5 ene: hito\, la rach
+ a sigue. Cuestas bloqueadas el jueves\; fuerza A consolidada ese jueves P
+ M.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-06@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270106T110000Z
-DTEND:20270106T120200Z
-SUMMARY:E · trote en tierra: Revolution Park (≈3 km de sendero) o Rena
- issance Park (≈6 km)\, ya con luz (amanece ~7:20\; antes\, greenway ilu
- minado) + prevención lumbar 12 min + V-taper 5 min (laterales\; sin pesa
- s: botellas\, mochila o banda)
-DESCRIPTION:E · trote en tierra: Revolution Park (≈3 km de sendero) o 
- Renaissance Park (≈6 km)\, ya con luz (amanece ~7:20\; antes\, greenway
-  iluminado) + prevención lumbar 12 min + V-taper 5 min (laterales\; sin 
- pesas: botellas\, mochila o banda) Protección 48 h de la calidad bloquea
- da: sin fuerza pesada ni intensidad añadida.
+DTEND:20270106T114500Z
+SUMMARY:Fácil 3\,5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; e
+ l techo no es objetivo)
+DESCRIPTION:Fácil 3\,5 km techo 6:30/km (fácil de verdad 6:45–7:30/km
+ \; el techo no es objetivo) Semana 6–8 h · protagonista carrera. Seman
+ a 6–8 h · protagonista: carrera · Día 365 el 5 ene: hito\, la racha 
+ sigue. Cuestas bloqueadas el jueves\; fuerza A consolidada ese jueves PM.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-cuestas-1@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270107T110000Z
 DTEND:20270107T120900Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · CUESTAS 6×45 s fuertes-relajadas\, baj
@@ -300,619 +316,715 @@ SUMMARY:🔒 CALIDAD BLOQUEADA · CUESTAS 6×45 s fuertes-relajadas\, baj
 DESCRIPTION:🔒 CALIDAD BLOQUEADA · CUESTAS 6×45 s fuertes-relajadas\,
   bajada caminando\, dentro de 7 km fácil (techo 6:30/km fuera de las cue
  stas). Obligatoria tal cual: no se mueve\, no se recorta\, no se sustituy
- e. Protección 48 h antes y después: sin fuerza pesada ni intensidad añ
- adida. Sólo una bandera médica estrecha cancela la ejecución\; no se r
- eprograma ni se apila.
+ e. PM fuerza A consolidada tras la sesión. Semana 6–8 h · protagonist
+ a carrera. Protección 48 h antes y después: sin fuerza pesada ni intens
+ idad añadida. Sólo una bandera médica estrecha cancela la ejecución\;
+  no se reprograma ni se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-08@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270108T110000Z
-DTEND:20270108T120200Z
-SUMMARY:E + prevención lumbar 12 min + V-taper 5 min (laterales\; sin pe
- sas: botellas\, mochila o banda)
-DESCRIPTION:E + prevención lumbar 12 min + V-taper 5 min (laterales\; si
- n pesas: botellas\, mochila o banda) Protección 48 h de la calidad bloqu
- eada: sin fuerza pesada ni intensidad añadida.
-CATEGORIES:entrenamiento
+DTEND:20270108T113400Z
+SUMMARY:Racha fácil 2 km techo 6:30/km + movilidad/core ligero (sin pier
+ na pesada)
+DESCRIPTION:Racha fácil 2 km techo 6:30/km + movilidad/core ligero (sin 
+ pierna pesada) Fuerza B corta. Semana 6–8 h · protagonista carrera. Se
+ mana 6–8 h · protagonista: carrera · Día 365 el 5 ene: hito\, la rac
+ ha sigue. Cuestas bloqueadas el jueves\; fuerza A consolidada ese jueves 
+ PM.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-09@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270109T120000Z
-DTEND:20270109T141100Z
-SUMMARY:Bici Z2 75–90 min sin fácil (cancelada) + suelo racha · preci
- o 0\,5 ficha libre + equilibrio 10 min + V-taper 5 min (laterales\; sin p
- esas: botellas\, mochila o banda)
-DESCRIPTION:Bici Z2 75–90 min sin fácil (cancelada) + suelo racha · p
- recio 0\,5 ficha libre + equilibrio 10 min + V-taper 5 min (laterales\; s
- in pesas: botellas\, mochila o banda) Última semana en Charlotte (vuelta
-  el 13 ene): proteger cuestas del 7 y largo del 10.
+DTEND:20270109T140100Z
+SUMMARY:Bici Z1–Z2 90 min · volumen base programado (0 fichas) + racha
+  1\,6 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 90 min · volumen base programado (0 fichas) + r
+ acha 1\,6 km fácil techo 6:30/km · subordinada al largo/calidad Semana 
+ 6–8 h · protagonista carrera. Semana 6–8 h · protagonista: carrera 
+ · Día 365 el 5 ene: hito\, la racha sigue. Cuestas bloqueadas el jueves
+ \; fuerza A consolidada ese jueves PM.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-10@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270110T120000Z
-DTEND:20270110T134100Z
-SUMMARY:L · tirada larga en el Sugar Creek Greenway (Freedom Park → Pi
- neville) a 6:30–7:00/km con FC baja\; agua y algo de comer si pasa de 7
- 5 min
-DESCRIPTION:L · tirada larga en el Sugar Creek Greenway (Freedom Park 
- → Pineville) a 6:30–7:00/km con FC baja\; agua y algo de comer si pas
- a de 75 min Largo el fin de semana a las 7:00 hora de Charlotte: sin trab
- ajo\, sin prisa.
+DTEND:20270110T133400Z
+SUMMARY:Larga 10\,5 km techo 6:40/km\, conversando\; desnivel de la seman
+ a objetivo 120 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 10\,5 km techo 6:40/km\, conversando\; desnivel de la s
+ emana objetivo 120 m (progresivo\, rutas conocidas)\; desbloqueo siguient
+ e sólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2
+ ×) Semana 6–8 h · protagonista carrera. Semana 6–8 h · protagonist
+ a: carrera · Día 365 el 5 ene: hito\, la racha sigue. Cuestas bloqueada
+ s el jueves\; fuerza A consolidada ese jueves PM.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-11@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270111T110000Z
 DTEND:20270111T113400Z
-SUMMARY:R + prevención lumbar 12 min + V-taper 14 min (dorsales\; sin pe
- sas: botellas\, mochila o banda)
-DESCRIPTION:R + prevención lumbar 12 min + V-taper 14 min (dorsales\; si
- n pesas: botellas\, mochila o banda)
+SUMMARY:Día mínimo/Z1 de la racha: fácil 2 km techo 6:30/km (recuperac
+ ión dentro de la racha)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 2 km techo 6:30/km (recup
+ eración dentro de la racha) Semana 6–8 h · protagonista viaje/descarg
+ a. Semana 6–8 h · protagonista: viaje/descarga · Semana de viaje (vue
+ lta 13 ene): sin ficha libre. Todo base/mínimo\; largo fácil 9 el domin
+ go.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-12@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270112T110000Z
-DTEND:20270112T120900Z
-SUMMARY:Fácil 7 km techo 6:30/km (sin calidad: la calidad sólo vive en 
- el registro bloqueado) + V-taper 12 min (hombro posterior y postura\; sin
-  pesas: botellas\, mochila o banda)
-DESCRIPTION:Fácil 7 km techo 6:30/km (sin calidad: la calidad sólo vive
-  en el registro bloqueado) + V-taper 12 min (hombro posterior y postura\;
-  sin pesas: botellas\, mochila o banda) Calidad de atletismo por la MAÑA
- NA (6:00–7:15\, hora de Charlotte). Por la noche\, sólo lo suave.
+DTEND:20270112T115500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la prot
+ ección 48 h es contra intensidad en días separados)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la 
+ protección 48 h es contra intensidad en días separados) PM fuerza A con
+ solidada tras la sesión. Semana 6–8 h · protagonista viaje/descarga. 
+ Semana 6–8 h · protagonista: viaje/descarga · Semana de viaje (vuelta
+  13 ene): sin ficha libre. Todo base/mínimo\; largo fácil 9 el domingo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-13@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270113T110000Z
-DTEND:20270113T114100Z
-SUMMARY:R AM 6:00 en Charlotte · vuelo 14:00 · milla de la racha al lle
- gar a Retalhuleu (~22:00)
-DESCRIPTION:R AM 6:00 en Charlotte · vuelo 14:00 · milla de la racha al
-  llegar a Retalhuleu (~22:00) Si la racha sigue\, la milla se corre al ll
- egar (hacia las 22:00 de Guatemala). Si el vuelo se atrasa\, corre la mil
- la en la terminal o en el hotel de escala.
+DTEND:20270113T123300Z
+SUMMARY:Viaje de vuelta: fácil/mínimo en Charlotte AM + milla de la rac
+ ha al llegar a Retalhuleu. Semana de viaje sin ficha libre
+DESCRIPTION:Viaje de vuelta: fácil/mínimo en Charlotte AM + milla de la
+  racha al llegar a Retalhuleu. Semana de viaje sin ficha libre Semana 6
+ –8 h · protagonista viaje/descarga. Semana 6–8 h · protagonista: vi
+ aje/descarga · Semana de viaje (vuelta 13 ene): sin ficha libre. Todo ba
+ se/mínimo\; largo fácil 9 el domingo.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/New_York
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-14@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270114T110000Z
-DTEND:20270114T123300Z
-SUMMARY:Primer día en casa: trote fácil 4 km + bici Z1–Z2 45 min para
-  soltar el viaje y empezar a sentir el calor · semana normal de base/rec
- uperación (Barrancas fuera del plan) + equilibrio 10 min + V-taper 14 mi
- n (dorsales)
-DESCRIPTION:Primer día en casa: trote fácil 4 km + bici Z1–Z2 45 min 
- para soltar el viaje y empezar a sentir el calor · semana normal de base
- /recuperación (Barrancas fuera del plan) + equilibrio 10 min + V-taper 1
- 4 min (dorsales) Llegaste anoche a las 22:00 desde el frío: hidrátate c
- on sal\, duerme bien y retoma la rutina sin descargar para ningún evento
- .
+DTEND:20270114T114100Z
+SUMMARY:Fácil 3 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo)
+DESCRIPTION:Fácil 3 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) Semana 6–8 h · protagonista viaje/descarga. S
+ emana 6–8 h · protagonista: viaje/descarga · Semana de viaje (vuelta 
+ 13 ene): sin ficha libre. Todo base/mínimo\; largo fácil 9 el domingo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-15@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270115T110000Z
-DTEND:20270115T124000Z
-SUMMARY:Base en casa (Barrancas fuera del plan\, decisión 16 dic): trote
-  fácil 5 km a 6:45–7:15/km + bici Z2 45 min + fuerza B suave · semana
-  normal de base/recuperación\, sin víspera de evento + prevención lumb
- ar 12 min + V-taper 5 min (laterales)
-DESCRIPTION:Base en casa (Barrancas fuera del plan\, decisión 16 dic): t
- rote fácil 5 km a 6:45–7:15/km + bici Z2 45 min + fuerza B suave · se
- mana normal de base/recuperación\, sin víspera de evento + prevención 
- lumbar 12 min + V-taper 5 min (laterales) Reentrada al calor y a la rutin
- a del colegio: volumen normal\, nada que descargar. Si el viaje aún pesa
- \, recorta la bici\, no el sueño.
-CATEGORIES:entrenamiento
+DTEND:20270115T121800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + bici Z1–Z2 base 30 min (0 fic
+ has) + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + bici Z1–Z2 base 30 min (0
+  fichas) + fuerza B corta Fuerza B corta. Semana 6–8 h · protagonista 
+ viaje/descarga. Semana 6–8 h · protagonista: viaje/descarga · Semana 
+ de viaje (vuelta 13 ene): sin ficha libre. Todo base/mínimo\; largo fác
+ il 9 el domingo.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-16@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270116T130000Z
-DTEND:20270116T153100Z
-SUMMARY:Base de sábado: MTB Z2 2 h con subidas suaves a ritmo de convers
- ación + milla de la racha · sin evento (Barrancas quedó fuera el 16 di
- c) + equilibrio 10 min + V-taper 5 min (laterales)
-DESCRIPTION:Base de sábado: MTB Z2 2 h con subidas suaves a ritmo de con
- versación + milla de la racha · sin evento (Barrancas quedó fuera el 1
- 6 dic) + equilibrio 10 min + V-taper 5 min (laterales) Sábado normal de 
- base\, no una prueba: come y bebe como en cualquier salida larga y termin
- a con piernas para el largo fácil de mañana.
+DTEND:20270116T150100Z
+SUMMARY:Bici Z1–Z2 90 min · base de viaje/reentrada\, sin ficha libre 
+ + racha 1\,6 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 90 min · base de viaje/reentrada\, sin ficha li
+ bre + racha 1\,6 km fácil techo 6:30/km · subordinada al largo/calidad 
+ Semana 6–8 h · protagonista viaje/descarga. Semana 6–8 h · protagon
+ ista: viaje/descarga · Semana de viaje (vuelta 13 ene): sin ficha libre.
+  Todo base/mínimo\; largo fácil 9 el domingo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-17@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270117T130000Z
 DTEND:20270117T142300Z
-SUMMARY:Largo fácil 9 km (8–10) a 6:50–7:30/km\, techo 6:40/km · si
- n 5K dentro del largo· Travesía San Pablo sólo si sustituye a todo lo 
- demás\, en Z2
-DESCRIPTION:Largo fácil 9 km (8–10) a 6:50–7:30/km\, techo 6:40/km 
- · sin 5K dentro del largo· Travesía San Pablo sólo si sustituye a tod
- o lo demás\, en Z2
-CATEGORIES:aventura
-X-TIMEZONE:America/Guatemala
-X-BLOQUEADA:FALSE
-END:VEVENT
-BEGIN:VEVENT
-UID:plan-2027-01-18@strava-analyzer
-DTSTAMP:20261221T000000Z
-DTSTART:20270118T110000Z
-DTEND:20270118T123300Z
-SUMMARY:Recuperación: trote 4 km fácil + bici Z1 45 min + prevención l
- umbar 12 min + V-taper 14 min (dorsales)
-DESCRIPTION:Recuperación: trote 4 km fácil + bici Z1 45 min + prevenci
- ón lumbar 12 min + V-taper 14 min (dorsales) Semana de la prueba de Cand
- elaria (sábado 23): martes y jueves normales\, viernes suave.
+SUMMARY:Fácil 9 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 100 m (progresivo\, rutas conocidas)\; desbloqueo siguiente sólo
+  con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Fácil 9 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 100 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+  Semana 6–8 h · protagonista viaje/descarga. Semana 6–8 h · protago
+ nista: viaje/descarga · Semana de viaje (vuelta 13 ene): sin ficha libre
+ . Todo base/mínimo\; largo fácil 9 el domingo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
+UID:plan-2027-01-18@strava-analyzer
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
+DTSTART:20270118T110000Z
+DTEND:20270118T122600Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Semana
+  6–8 h · protagonista bici. Semana 6–8 h · protagonista: bici · Pr
+ otagonista bici: Candelaria controlada el sábado (complicación técnica
+ \, 0\,5 ficha). Largo del domingo fácil\, no protagonista.
+CATEGORIES:mantenimiento
+X-TIMEZONE:America/Guatemala
+X-BLOQUEADA:FALSE
+END:VEVENT
+BEGIN:VEVENT
 UID:plan-2027-01-19@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270119T110000Z
 DTEND:20270119T115500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km techo 6:30 (la calidad de los m
- artes sólo existe si el registro bloqueado la pone en esta fecha) + V-ta
- per 12 min (hombro posterior y postura)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km techo 6:30 (la calidad de l
- os martes sólo existe si el registro bloqueado la pone en esta fecha) + 
- V-taper 12 min (hombro posterior y postura)
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la prot
+ ección 48 h es contra intensidad en días separados)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la 
+ protección 48 h es contra intensidad en días separados) PM fuerza A con
+ solidada tras la sesión. Semana 6–8 h · protagonista bici. Semana 6
+ –8 h · protagonista: bici · Protagonista bici: Candelaria controlada 
+ el sábado (complicación técnica\, 0\,5 ficha). Largo del domingo fáci
+ l\, no protagonista.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-20@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270120T110000Z
 DTEND:20270120T124000Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + core
-  + prevención lumbar 12 min + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + 
- core + prevención lumbar 12 min + V-taper 5 min (laterales)
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 6
+ –8 h · protagonista bici. Semana 6–8 h · protagonista: bici · Prot
+ agonista bici: Candelaria controlada el sábado (complicación técnica\,
+  0\,5 ficha). Largo del domingo fácil\, no protagonista.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-21@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270121T110000Z
 DTEND:20270121T115500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km + 4 rectas sueltas · sin segun
- da calidad: la única calidad es la bloqueada del registro · PM fuerza B
-  (protegida\, no compra ni desplaza calidad) + equilibrio 10 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km + 4 rectas sueltas · sin s
- egunda calidad: la única calidad es la bloqueada del registro · PM fuer
- za B (protegida\, no compra ni desplaza calidad) + equilibrio 10 min + V-
- taper 5 min (laterales)
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) Semana 6–8 h · protagonista bici. Semana 6–
+ 8 h · protagonista: bici · Protagonista bici: Candelaria controlada el 
+ sábado (complicación técnica\, 0\,5 ficha). Largo del domingo fácil\,
+  no protagonista.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-22@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270122T110000Z
-DTEND:20270122T121100Z
-SUMMARY:Víspera de la prueba de Candelaria: trote 3 km suave + bici 30 m
- in soltando con 3 × 1 min + prevención lumbar 12 min + V-taper 12 min (
- hombro posterior y postura)
-DESCRIPTION:Víspera de la prueba de Candelaria: trote 3 km suave + bici 
- 30 min soltando con 3 × 1 min + prevención lumbar 12 min + V-taper 12 m
- in (hombro posterior y postura) Mañana prueba: menos de 6 h de bici en l
- a semana\, cena con carbohidrato\, revisa la presión y carga la banda de
-  pulso.
-CATEGORIES:aventura
+DTEND:20270122T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 6–8 h · protagonista bici. Semana 6–8 h · protagonista: 
+ bici · Protagonista bici: Candelaria controlada el sábado (complicació
+ n técnica\, 0\,5 ficha). Largo del domingo fácil\, no protagonista.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-23@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270123T130000Z
 DTEND:20270123T150100Z
-SUMMARY:Aventura flexible · Candelaria controlada · bici Z1–Z2 90 min
-  (sin series ni tope\; la calidad sólo vive en el registro bloqueado) + 
- trote fácil 1\,6 km techo 6:30/km + equilibrio 10 min + V-taper 5 min (l
- aterales)
-DESCRIPTION:Aventura flexible · Candelaria controlada · bici Z1–Z2 90
-  min (sin series ni tope\; la calidad sólo vive en el registro bloqueado
- ) + trote fácil 1\,6 km techo 6:30/km + equilibrio 10 min + V-taper 5 mi
- n (laterales) Primera prueba en temporada seca. Meta: 19\,5 km/h. Anota s
- i llovió y regístrala\; la página Ruta Candelaria la compara sola.
-CATEGORIES:aventura
+SUMMARY:Bici Z1–Z2 90 min · Candelaria controlada: complicación técn
+ ica (0\,5 ficha)\, sin buscar marca + racha 1\,6 km fácil techo 6:30/km 
+ · protagonista del finde: mañana fácil
+DESCRIPTION:Bici Z1–Z2 90 min · Candelaria controlada: complicación t
+ écnica (0\,5 ficha)\, sin buscar marca + racha 1\,6 km fácil techo 6:30
+ /km · protagonista del finde: mañana fácil Semana 6–8 h · protagoni
+ sta bici. Semana 6–8 h · protagonista: bici · Protagonista bici: Cand
+ elaria controlada el sábado (complicación técnica\, 0\,5 ficha). Largo
+  del domingo fácil\, no protagonista.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-24@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270124T130000Z
-DTEND:20270124T143700Z
-SUMMARY:Largo corriendo 10–11 km fácil techo 6:40 desde las 7:00 · 1 
- ficha largo\, +10 % máx. vs mayor de 30 días
-DESCRIPTION:Largo corriendo 10–11 km fácil techo 6:40 desde las 7:00 
- · 1 ficha largo\, +10 % máx. vs mayor de 30 días Protección 48 h de l
- a calidad bloqueada: sin fuerza pesada ni intensidad añadida.
+DTEND:20270124T143000Z
+SUMMARY:Larga 10 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 150 m (progresivo\, rutas conocidas)\; desbloqueo siguiente sólo
+  con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 10 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 150 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+  Semana 6–8 h · protagonista bici. Semana 6–8 h · protagonista: bic
+ i · Protagonista bici: Candelaria controlada el sábado (complicación t
+ écnica\, 0\,5 ficha). Largo del domingo fácil\, no protagonista.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-25@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270125T110000Z
-DTEND:20270125T115500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12 min
-  (víspera de firma protegida) + prevención lumbar 12 min + V-taper 14 m
- in (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12
-  min (víspera de firma protegida) + prevención lumbar 12 min + V-taper 
- 14 min (dorsales) Protección 48 h de la calidad bloqueada: sin fuerza pe
- sada ni intensidad añadida.
-CATEGORIES:entrenamiento
+DTEND:20270125T114100Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recuperac
+ ión dentro de la racha)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recup
+ eración dentro de la racha) Semana 6–8 h · protagonista carrera. Sema
+ na 6–8 h · protagonista: carrera · Firma #2 bloqueada el martes\; esc
+ alada repetible suave el sábado como base con complicación menor.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-firma-2@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270126T110000Z
 DTEND:20270126T120900Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · FIRMA #2
 DESCRIPTION:🔒 CALIDAD BLOQUEADA · FIRMA #2 · 3×6 min a 5:30–5:35/
  km (techo 5:20/km\, primera repetición la más lenta\, recuperación 2 m
  in trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria ta
- l cual: no se mueve\, no se recorta\, no se sustituye. Protección 48 h a
- ntes y después: sin fuerza pesada ni intensidad añadida. Sólo una band
- era médica estrecha cancela la ejecución\; no se reprograma ni se apila
- .
+ l cual: no se mueve\, no se recorta\, no se sustituye. PM fuerza A consol
+ idada tras la sesión. Semana 6–8 h · protagonista carrera. Protecció
+ n 48 h antes y después: sin fuerza pesada ni intensidad añadida. Sólo 
+ una bandera médica estrecha cancela la ejecución\; no se reprograma ni 
+ se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-27@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270127T110000Z
-DTEND:20270127T124000Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + core
-  + prevención lumbar 12 min + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + 
- core + prevención lumbar 12 min + V-taper 5 min (laterales) Protección 
- 48 h de la calidad bloqueada: sin fuerza pesada ni intensidad añadida.
+DTEND:20270127T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 6
+ –8 h · protagonista carrera. Semana 6–8 h · protagonista: carrera 
+ · Firma #2 bloqueada el martes\; escalada repetible suave el sábado com
+ o base con complicación menor.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-28@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270128T110000Z
-DTEND:20270128T115500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km + 4 rectas sueltas · sin segun
- da calidad: la única calidad es la bloqueada del registro · PM fuerza B
-  (protegida\, no compra ni desplaza calidad) + equilibrio 10 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km + 4 rectas sueltas · sin s
- egunda calidad: la única calidad es la bloqueada del registro · PM fuer
- za B (protegida\, no compra ni desplaza calidad) + equilibrio 10 min + V-
- taper 5 min (laterales)
+DTEND:20270128T124000Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 6
+ –8 h · protagonista carrera. Semana 6–8 h · protagonista: carrera 
+ · Firma #2 bloqueada el martes\; escalada repetible suave el sábado com
+ o base con complicación menor.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-29@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270129T110000Z
-DTEND:20270129T122600Z
-SUMMARY:AM 5:00–6:00: trote suave 3 km + PM bici Z2 45 min (sin fácil:
-  sería 3ª calidad) + prevención lumbar 12 min + V-taper 12 min (hombro
-  posterior y postura)
-DESCRIPTION:AM 5:00–6:00: trote suave 3 km + PM bici Z2 45 min (sin fá
- cil: sería 3ª calidad) + prevención lumbar 12 min + V-taper 12 min (ho
- mbro posterior y postura)
+DTEND:20270129T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 6–8 h · protagonista carrera. Semana 6–8 h · protagonist
+ a: carrera · Firma #2 bloqueada el martes\; escalada repetible suave el 
+ sábado como base con complicación menor.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-30@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270130T130000Z
 DTEND:20270130T144600Z
-SUMMARY:escalada repetible suave en Z1–Z2\, misma subida\, sin series·
-  precio 0\,5 ficha libre + equilibrio 10 min + V-taper 5 min (laterales)
-DESCRIPTION:escalada repetible suave en Z1–Z2\, misma subida\, sin seri
- es· precio 0\,5 ficha libre + equilibrio 10 min + V-taper 5 min (lateral
- es) Mejora = más desnivel a igual FC/RPE\, no un número inventado.
+SUMMARY:Bici Z1–Z2 75 min · escalada repetible suave\, misma subida (c
+ omplicación menor\, 0\,5 ficha) + racha 1\,6 km fácil techo 6:30/km · 
+ subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 75 min · escalada repetible suave\, misma subid
+ a (complicación menor\, 0\,5 ficha) + racha 1\,6 km fácil techo 6:30/km
+  · subordinada al largo/calidad Semana 6–8 h · protagonista carrera. 
+ Semana 6–8 h · protagonista: carrera · Firma #2 bloqueada el martes\;
+  escalada repetible suave el sábado como base con complicación menor.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-01-31@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270131T130000Z
-DTEND:20270131T143700Z
-SUMMARY:Largo corriendo 10–11 km fácil techo 6:40 desde las 7:00 · 1 
- ficha largo\, +10 % máx. vs mayor de 30 días
-DESCRIPTION:Largo corriendo 10–11 km fácil techo 6:40 desde las 7:00 
- · 1 ficha largo\, +10 % máx. vs mayor de 30 días Protección 48 h de l
- a calidad bloqueada: sin fuerza pesada ni intensidad añadida.
+DTEND:20270131T144100Z
+SUMMARY:Larga 11\,5 km techo 6:40/km\, conversando\; desnivel de la seman
+ a objetivo 150 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 11\,5 km techo 6:40/km\, conversando\; desnivel de la s
+ emana objetivo 150 m (progresivo\, rutas conocidas)\; desbloqueo siguient
+ e sólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2
+ ×) Semana 6–8 h · protagonista carrera. Semana 6–8 h · protagonist
+ a: carrera · Firma #2 bloqueada el martes\; escalada repetible suave el 
+ sábado como base con complicación menor.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-01@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270201T110000Z
-DTEND:20270201T115500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12 min
-  (víspera de firma protegida) + prevención lumbar 12 min + V-taper 14 m
- in (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12
-  min (víspera de firma protegida) + prevención lumbar 12 min + V-taper 
- 14 min (dorsales) Protección 48 h de la calidad bloqueada: sin fuerza pe
- sada ni intensidad añadida.
-CATEGORIES:entrenamiento
+DTEND:20270201T114100Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recuperac
+ ión dentro de la racha)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recup
+ eración dentro de la racha) Semana 8–10 + evento h · protagonista bic
+ i. Semana 8–10 + evento h · protagonista: bici · Firma #3 bloqueada e
+ l martes y Tecpanpana el sábado (aventura grande\, 1 ficha). Domingo mí
+ nimo/Z1: recuperación dentro de la racha.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-firma-3@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270202T110000Z
 DTEND:20270202T120900Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · FIRMA #3
 DESCRIPTION:🔒 CALIDAD BLOQUEADA · FIRMA #3 · 3×6 min a 5:30–5:35/
  km (techo 5:20/km\, primera repetición la más lenta\, recuperación 2 m
  in trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria ta
- l cual: no se mueve\, no se recorta\, no se sustituye. Protección 48 h a
- ntes y después: sin fuerza pesada ni intensidad añadida. Sólo una band
- era médica estrecha cancela la ejecución\; no se reprograma ni se apila
- .
+ l cual: no se mueve\, no se recorta\, no se sustituye. PM fuerza A consol
+ idada tras la sesión. Semana 8–10 + evento h · protagonista bici. Pro
+ tección 48 h antes y después: sin fuerza pesada ni intensidad añadida.
+  Sólo una bandera médica estrecha cancela la ejecución\; no se reprogr
+ ama ni se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-03@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270203T110000Z
-DTEND:20270203T124000Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + core
-  + prevención lumbar 12 min + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km + PM bici Z1–Z2 45 min + 
- core + prevención lumbar 12 min + V-taper 5 min (laterales) Protección 
- 48 h de la calidad bloqueada: sin fuerza pesada ni intensidad añadida.
+DTEND:20270203T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 8
+ –10 + evento h · protagonista bici. Semana 8–10 + evento h · protag
+ onista: bici · Firma #3 bloqueada el martes y Tecpanpana el sábado (ave
+ ntura grande\, 1 ficha). Domingo mínimo/Z1: recuperación dentro de la r
+ acha.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-04@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270204T110000Z
-DTEND:20270204T124000Z
-SUMMARY:Semana de Panajachel: trote 5 km fácil + bici 45 min con 3 × 1 
- min suave (sin fácil largo) + equilibrio 10 min + V-taper 14 min (dorsal
- es)
-DESCRIPTION:Semana de Panajachel: trote 5 km fácil + bici 45 min con 3 
- × 1 min suave (sin fácil largo) + equilibrio 10 min + V-taper 14 min (d
- orsales) El sábado Tecpanpana: desde hoy carbohidrato normal-alto y revi
- sa la bici (pastillas\, cubiertas\, cambios).
+DTEND:20270204T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 8
+ –10 + evento h · protagonista bici. Semana 8–10 + evento h · protag
+ onista: bici · Firma #3 bloqueada el martes y Tecpanpana el sábado (ave
+ ntura grande\, 1 ficha). Domingo mínimo/Z1: recuperación dentro de la r
+ acha.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-05@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270205T110000Z
 DTEND:20270205T120100Z
-SUMMARY:Viaje a Tecpán: bici 30 min soltando (si se puede) + milla de la
-  racha\; cena temprano + prevención lumbar 12 min + V-taper 5 min (later
- ales)
-DESCRIPTION:Viaje a Tecpán: bici 30 min soltando (si se puede) + milla d
- e la racha\; cena temprano + prevención lumbar 12 min + V-taper 5 min (l
- aterales) Altura: más agua\, nada de alcohol y a dormir temprano. Ropa p
- ara el frío de la madrugada y de la bajada al lago.
+SUMMARY:Racha fácil 1\,6 km techo 6:30/km + bici Z1–Z2 base 30 min (0 
+ fichas) + fuerza B corta
+DESCRIPTION:Racha fácil 1\,6 km techo 6:30/km + bici Z1–Z2 base 30 min
+  (0 fichas) + fuerza B corta Fuerza B corta. Semana 8–10 + evento h · 
+ protagonista bici. Semana 8–10 + evento h · protagonista: bici · Firm
+ a #3 bloqueada el martes y Tecpanpana el sábado (aventura grande\, 1 fic
+ ha). Domingo mínimo/Z1: recuperación dentro de la racha.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-06@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270206T130000Z
 DTEND:20270206T173100Z
-SUMMARY:Travesía Tecpanpana (Tecpán → Panajachel)\, MTB o ruta: avent
- ura grande en Z1–Z2\, comiendo 60–90 g/h + milla de la racha
-DESCRIPTION:Travesía Tecpanpana (Tecpán → Panajachel)\, MTB o ruta: a
- ventura grande en Z1–Z2\, comiendo 60–90 g/h + milla de la racha
+SUMMARY:Travesía Tecpanpana (Tecpán → Panajachel) en Z1–Z2 comiendo
+  60–90 g/h + milla de la racha · aventura grande (1 ficha): la complic
+ ación es el evento\, no la intensidad
+DESCRIPTION:Travesía Tecpanpana (Tecpán → Panajachel) en Z1–Z2 comi
+ endo 60–90 g/h + milla de la racha · aventura grande (1 ficha): la com
+ plicación es el evento\, no la intensidad Semana 8–10 + evento h · pr
+ otagonista bici. Semana 8–10 + evento h · protagonista: bici · Firma 
+ #3 bloqueada el martes y Tecpanpana el sábado (aventura grande\, 1 ficha
+ ). Domingo mínimo/Z1: recuperación dentro de la racha.
 CATEGORIES:aventura
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-07@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270207T130000Z
-DTEND:20270207T160100Z
-SUMMARY:Opcional: travesía de la Pana Epic Race (≈25 km\, 600 m) en Z2
-  sin competir\; si las piernas no responden\, sólo la milla
-DESCRIPTION:Opcional: travesía de la Pana Epic Race (≈25 km\, 600 m) e
- n Z2 sin competir\; si las piernas no responden\, sólo la milla
-CATEGORIES:aventura
+DTEND:20270207T141900Z
+SUMMARY:Fácil 2 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 180 m (progresivo\, rutas conocidas)\; desbloqueo siguiente sólo
+  con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Fácil 2 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 180 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+  Semana 8–10 + evento h · protagonista bici. Semana 8–10 + evento h 
+ · protagonista: bici · Firma #3 bloqueada el martes y Tecpanpana el sá
+ bado (aventura grande\, 1 ficha). Domingo mínimo/Z1: recuperación dentr
+ o de la racha.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-08@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270208T110000Z
 DTEND:20270208T122100Z
-SUMMARY:Recuperación tras Panajachel: bici Z1 40 min + trote 3 km muy su
- ave + prevención lumbar 12 min + V-taper 14 min (dorsales)
-DESCRIPTION:Recuperación tras Panajachel: bici Z1 40 min + trote 3 km mu
- y suave + prevención lumbar 12 min + V-taper 14 min (dorsales) Dos días
-  de montaña en altura: sin intensidad hasta el miércoles.
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 40 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 40 min (0 fichas) Semana
+  8–10 h · protagonista bici/descarga. Semana 8–10 h · protagonista:
+  bici/descarga · Descarga de carrera con checkpoint century 60 controlad
+ o el sábado 13 (0\,5 ficha)\, antes de la Firma #4: domingo largo corto 
+ y fácil estricto\, lunes mínimo.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-09@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270209T110000Z
 DTEND:20270209T115500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km sin series (aún asimilando Pan
- ajachel) + PM: fuerza B ligera + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km sin series (aún asimilando
-  Panajachel) + PM: fuerza B ligera + V-taper 5 min (laterales) Sin intens
- idad hasta el miércoles\, como pide la recuperación tras dos días de m
- ontaña.
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la prot
+ ección 48 h es contra intensidad en días separados)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la 
+ protección 48 h es contra intensidad en días separados) PM fuerza A con
+ solidada tras la sesión. Semana 8–10 h · protagonista bici/descarga. 
+ Semana 8–10 h · protagonista: bici/descarga · Descarga de carrera con
+  checkpoint century 60 controlado el sábado 13 (0\,5 ficha)\, antes de l
+ a Firma #4: domingo largo corto y fácil estricto\, lunes mínimo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-10@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270210T110000Z
-DTEND:20270210T120200Z
-SUMMARY:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
+DTEND:20270210T124000Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 8
+ –10 h · protagonista bici/descarga. Semana 8–10 h · protagonista: b
+ ici/descarga · Descarga de carrera con checkpoint century 60 controlado 
+ el sábado 13 (0\,5 ficha)\, antes de la Firma #4: domingo largo corto y 
+ fácil estricto\, lunes mínimo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-11@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270211T110000Z
-DTEND:20270211T124100Z
-SUMMARY:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\; la
-  calidad sólo vive en el registro bloqueado) + trote fácil 3 km techo 6
- :30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\
- ; la calidad sólo vive en el registro bloqueado) + trote fácil 3 km tec
- ho 6:30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:aventura
+DTEND:20270211T122600Z
+SUMMARY:Fácil 3 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 3 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 8
+ –10 h · protagonista bici/descarga. Semana 8–10 h · protagonista: b
+ ici/descarga · Descarga de carrera con checkpoint century 60 controlado 
+ el sábado 13 (0\,5 ficha)\, antes de la Firma #4: domingo largo corto y 
+ fácil estricto\, lunes mínimo.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-12@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270212T110000Z
-DTEND:20270212T114800Z
-SUMMARY:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
+DTEND:20270212T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 8–10 h · protagonista bici/descarga. Semana 8–10 h · pro
+ tagonista: bici/descarga · Descarga de carrera con checkpoint century 60
+  controlado el sábado 13 (0\,5 ficha)\, antes de la Firma #4: domingo la
+ rgo corto y fácil estricto\, lunes mínimo.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-13@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270213T130000Z
-DTEND:20270213T150100Z
-SUMMARY:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana) + 
- milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterales
- )
-DESCRIPTION:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana
- ) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (later
- ales) Sábado sin correr fuerte\, como el descanso del club.
+DTEND:20270213T163100Z
+SUMMARY:Bici Z1–Z2 180 min · checkpoint century 60 controlado (0\,5 fi
+ cha): checkpoints de comida/bailout\, Z1–Z2\, sin convertirlo en carrer
+ a + racha 1\,6 km fácil techo 6:30/km · protagonista del finde: mañana
+  fácil
+DESCRIPTION:Bici Z1–Z2 180 min · checkpoint century 60 controlado (0\,
+ 5 ficha): checkpoints de comida/bailout\, Z1–Z2\, sin convertirlo en ca
+ rrera + racha 1\,6 km fácil techo 6:30/km · protagonista del finde: ma
+ ñana fácil Semana 8–10 h · protagonista bici/descarga. Semana 8–10
+  h · protagonista: bici/descarga · Descarga de carrera con checkpoint c
+ entury 60 controlado el sábado 13 (0\,5 ficha)\, antes de la Firma #4: d
+ omingo largo corto y fácil estricto\, lunes mínimo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-14@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270214T130000Z
-DTEND:20270214T143000Z
-SUMMARY:Largo 10 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 10 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado Protección 48 h de la calidad bloqueada: sin fuerza pesada n
- i intensidad añadida.
+DTEND:20270214T141600Z
+SUMMARY:Fácil 8 km fácil estricta techo 6:40/km\, conversando\; desnive
+ l de la semana objetivo 180 m (progresivo\, rutas conocidas)\; desbloqueo
+  siguiente sólo con repetibilidad limpia (sin desplome\, pies/uñas ok\,
+  fuerza 2×)
+DESCRIPTION:Fácil 8 km fácil estricta techo 6:40/km\, conversando\; des
+ nivel de la semana objetivo 180 m (progresivo\, rutas conocidas)\; desblo
+ queo siguiente sólo con repetibilidad limpia (sin desplome\, pies/uñas 
+ ok\, fuerza 2×) Semana 8–10 h · protagonista bici/descarga. Semana 8
+ –10 h · protagonista: bici/descarga · Descarga de carrera con checkpo
+ int century 60 controlado el sábado 13 (0\,5 ficha)\, antes de la Firma 
+ #4: domingo largo corto y fácil estricto\, lunes mínimo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-15@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270215T110000Z
-DTEND:20270215T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + prevención lumbar 12 min + V-taper 5 min (la
- terales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + prevención lumbar 12 min + V-taper 5 min
-  (laterales) Protección 48 h de la calidad bloqueada: sin fuerza pesada 
- ni intensidad añadida.
-CATEGORIES:entrenamiento
+DTEND:20270215T122600Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Semana
+  8–10 h · protagonista carrera. Semana 8–10 h · protagonista: carre
+ ra · Firma #4 bloqueada el martes. Fin de semana sin larga protagonista:
+  el test 10K del 23 manda.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-firma-4@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270216T110000Z
 DTEND:20270216T121600Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · FIRMA #4
@@ -920,1633 +1032,1843 @@ DESCRIPTION:🔒 CALIDAD BLOQUEADA · FIRMA #4 · 4×6 min a 5:30–5:35/
  km sólo si las dos firmas anteriores fueron repetibles\; si no\, 3×6 mi
  n en esta misma fecha (techo 5:20/km\, primera repetición la más lenta\
  , recuperación 2 min trotando) + 15 min fácil con 4 rectas + 10 min fá
- cil. La fecha no se mueve y la dosis no se negocia el día. Protección 4
- 8 h antes y después: sin fuerza pesada ni intensidad añadida. Sólo una
-  bandera médica estrecha cancela la ejecución\; no se reprograma ni se 
- apila.
+ cil. La fecha no se mueve y la dosis no se negocia el día. PM fuerza A c
+ onsolidada tras la sesión. Semana 8–10 h · protagonista carrera. Prot
+ ección 48 h antes y después: sin fuerza pesada ni intensidad añadida. 
+ Sólo una bandera médica estrecha cancela la ejecución\; no se reprogra
+ ma ni se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-17@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270217T110000Z
-DTEND:20270217T120200Z
-SUMMARY:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales) Protección 48 h de la calidad bloqueada: sin fuerza pesada ni
-  intensidad añadida.
+DTEND:20270217T124000Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 8
+ –10 h · protagonista carrera. Semana 8–10 h · protagonista: carrera
+  · Firma #4 bloqueada el martes. Fin de semana sin larga protagonista: e
+ l test 10K del 23 manda.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-18@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270218T110000Z
-DTEND:20270218T124100Z
-SUMMARY:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\; la
-  calidad sólo vive en el registro bloqueado) + trote fácil 3 km techo 6
- :30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\
- ; la calidad sólo vive en el registro bloqueado) + trote fácil 3 km tec
- ho 6:30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:aventura
+DTEND:20270218T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 8
+ –10 h · protagonista carrera. Semana 8–10 h · protagonista: carrera
+  · Firma #4 bloqueada el martes. Fin de semana sin larga protagonista: e
+ l test 10K del 23 manda.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-19@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270219T110000Z
-DTEND:20270219T114800Z
-SUMMARY:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
+DTEND:20270219T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 8–10 h · protagonista carrera. Semana 8–10 h · protagoni
+ sta: carrera · Firma #4 bloqueada el martes. Fin de semana sin larga pro
+ tagonista: el test 10K del 23 manda.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-20@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270220T130000Z
-DTEND:20270220T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
+DTEND:20270220T143400Z
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 8
+ –10 h · protagonista carrera. Semana 8–10 h · protagonista: carrera
+  · Firma #4 bloqueada el martes. Fin de semana sin larga protagonista: e
+ l test 10K del 23 manda.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-21@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270221T130000Z
-DTEND:20270221T143700Z
-SUMMARY:Largo 11 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 11 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado Protección 48 h de la calidad bloqueada: sin fuerza pesada n
- i intensidad añadida.
+DTEND:20270221T142300Z
+SUMMARY:Fácil 9 km fácil estricta techo 6:40/km\, conversando\; desnive
+ l de la semana objetivo 200 m (progresivo\, rutas conocidas)\; desbloqueo
+  siguiente sólo con repetibilidad limpia (sin desplome\, pies/uñas ok\,
+  fuerza 2×)
+DESCRIPTION:Fácil 9 km fácil estricta techo 6:40/km\, conversando\; des
+ nivel de la semana objetivo 200 m (progresivo\, rutas conocidas)\; desblo
+ queo siguiente sólo con repetibilidad limpia (sin desplome\, pies/uñas 
+ ok\, fuerza 2×) Semana 8–10 h · protagonista carrera. Semana 8–10 h
+  · protagonista: carrera · Firma #4 bloqueada el martes. Fin de semana 
+ sin larga protagonista: el test 10K del 23 manda.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-22@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270222T110000Z
-DTEND:20270222T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + prevención lumbar 12 min + V-taper 5 min (la
- terales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + prevención lumbar 12 min + V-taper 5 min
-  (laterales) Protección 48 h de la calidad bloqueada: sin fuerza pesada 
- ni intensidad añadida.
-CATEGORIES:entrenamiento
+DTEND:20270222T122600Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Semana
+  8–10 h · protagonista carrera/test. Semana 8–10 h · protagonista: 
+ carrera/test · Test 10K bloqueado el martes. Domingo anterior ya fue fá
+ cil estricto\; esta semana se absorbe\, no se apila.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-test-10k@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270223T110000Z
 DTEND:20270223T125100Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · TEST 10K fresco
 DESCRIPTION:🔒 CALIDAD BLOQUEADA · TEST 10K fresco · 2 km fácil + 10
   km controlado progresivo (primera mitad controlada\, sin esprintar) + 1 
  km fácil. Obligatorio tal cual: no se mueve\, no se recorta\, no se sust
- ituye. Protección 48 h antes y después: sin fuerza pesada ni intensidad
-  añadida. Sólo una bandera médica estrecha cancela la ejecución\; no 
- se reprograma ni se apila.
+ ituye. PM fuerza A consolidada tras la sesión. Semana 8–10 h · protag
+ onista carrera/test. Protección 48 h antes y después: sin fuerza pesada
+  ni intensidad añadida. Sólo una bandera médica estrecha cancela la ej
+ ecución\; no se reprograma ni se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-24@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270224T110000Z
-DTEND:20270224T120900Z
-SUMMARY:AM 5:00–6:00: trote medio 7 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 7 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales) Protección 48 h de la calidad bloqueada: sin fuerza pesada ni
-  intensidad añadida.
+DTEND:20270224T122500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 30 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 30 min (0 fichas) Semana 8
+ –10 h · protagonista carrera/test. Semana 8–10 h · protagonista: ca
+ rrera/test · Test 10K bloqueado el martes. Domingo anterior ya fue fáci
+ l estricto\; esta semana se absorbe\, no se apila.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-25@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270225T110000Z
-DTEND:20270225T124100Z
-SUMMARY:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\; la
-  calidad sólo vive en el registro bloqueado) + trote fácil 3 km techo 6
- :30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\
- ; la calidad sólo vive en el registro bloqueado) + trote fácil 3 km tec
- ho 6:30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:aventura
+DTEND:20270225T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 8
+ –10 h · protagonista carrera/test. Semana 8–10 h · protagonista: ca
+ rrera/test · Test 10K bloqueado el martes. Domingo anterior ya fue fáci
+ l estricto\; esta semana se absorbe\, no se apila.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-26@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270226T110000Z
-DTEND:20270226T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
+DTEND:20270226T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 8–10 h · protagonista carrera/test. Semana 8–10 h · prot
+ agonista: carrera/test · Test 10K bloqueado el martes. Domingo anterior 
+ ya fue fácil estricto\; esta semana se absorbe\, no se apila.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-27@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270227T130000Z
-DTEND:20270227T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
+DTEND:20270227T143400Z
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 8
+ –10 h · protagonista carrera/test. Semana 8–10 h · protagonista: ca
+ rrera/test · Test 10K bloqueado el martes. Domingo anterior ya fue fáci
+ l estricto\; esta semana se absorbe\, no se apila.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-02-28@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270228T130000Z
-DTEND:20270228T144400Z
-SUMMARY:Largo 12 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 12 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado Protección 48 h de la calidad bloqueada: sin fuerza pesada n
- i intensidad añadida.
+DTEND:20270228T140900Z
+SUMMARY:Fácil 7 km fácil estricta techo 6:40/km\, conversando\; desnive
+ l de la semana objetivo 180 m (progresivo\, rutas conocidas)\; desbloqueo
+  siguiente sólo con repetibilidad limpia (sin desplome\, pies/uñas ok\,
+  fuerza 2×)
+DESCRIPTION:Fácil 7 km fácil estricta techo 6:40/km\, conversando\; des
+ nivel de la semana objetivo 180 m (progresivo\, rutas conocidas)\; desblo
+ queo siguiente sólo con repetibilidad limpia (sin desplome\, pies/uñas 
+ ok\, fuerza 2×) Semana 8–10 h · protagonista carrera/test. Semana 8
+ –10 h · protagonista: carrera/test · Test 10K bloqueado el martes. Do
+ mingo anterior ya fue fácil estricto\; esta semana se absorbe\, no se ap
+ ila.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-01@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270301T110000Z
-DTEND:20270301T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + prevención lumbar 12 min + V-taper 5 min (la
- terales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + prevención lumbar 12 min + V-taper 5 min
-  (laterales) Semana de descarga: menos volumen para asimilar.
-CATEGORIES:entrenamiento
+DTEND:20270301T123000Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3\,5 km techo 6:30/km (recupe
+ ración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3\,5 km techo 6:30/km (re
+ cuperación dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Sem
+ ana 9–11 h · protagonista carrera. Semana 9–11 h · protagonista: ca
+ rrera · Firma #5 bloqueada el martes. Desde marzo la bici se subordina a
+  Cobán: base\, sin protagonismo.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-firma-5@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270302T110000Z
 DTEND:20270302T121600Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · FIRMA #5
 DESCRIPTION:🔒 CALIDAD BLOQUEADA · FIRMA #5 · 4×6 min a 5:30–5:35/
  km (techo 5:20/km\, primera repetición la más lenta\, recuperación 2 m
  in trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria ta
- l cual: no se mueve\, no se recorta\, no se sustituye. Protección 48 h a
- ntes y después: sin fuerza pesada ni intensidad añadida. Sólo una band
- era médica estrecha cancela la ejecución\; no se reprograma ni se apila
- .
+ l cual: no se mueve\, no se recorta\, no se sustituye. PM fuerza A consol
+ idada tras la sesión. Semana 9–11 h · protagonista carrera. Protecci
+ ón 48 h antes y después: sin fuerza pesada ni intensidad añadida. Sól
+ o una bandera médica estrecha cancela la ejecución\; no se reprograma n
+ i se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-03@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270303T110000Z
-DTEND:20270303T120200Z
-SUMMARY:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales) Protección 48 h de la calidad bloqueada: sin fuerza pesada ni
-  intensidad añadida.
+DTEND:20270303T124700Z
+SUMMARY:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Firma #5 bloqueada el martes. Desde marzo la bici se subordina a Cob
+ án: base\, sin protagonismo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-04@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270304T110000Z
-DTEND:20270304T124100Z
-SUMMARY:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\; la
-  calidad sólo vive en el registro bloqueado) + trote fácil 3 km techo 6
- :30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:Aventura flexible · bici Z1–Z2 60 min (sin series ni tope\
- ; la calidad sólo vive en el registro bloqueado) + trote fácil 3 km tec
- ho 6:30/km + fuerza A + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:aventura
+DTEND:20270304T125500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Firma #5 bloqueada el martes. Desde marzo la bici se subordina a Cob
+ án: base\, sin protagonismo.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-05@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270305T110000Z
-DTEND:20270305T114800Z
-SUMMARY:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
+DTEND:20270305T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11 h · protagonista carrera. Semana 9–11 h · protagoni
+ sta: carrera · Firma #5 bloqueada el martes. Desde marzo la bici se subo
+ rdina a Cobán: base\, sin protagonismo.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-06@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270306T130000Z
-DTEND:20270306T150100Z
-SUMMARY:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana) + 
- milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterales
- )
-DESCRIPTION:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana
- ) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (later
- ales) Sábado sin correr fuerte\, como el descanso del club.
+DTEND:20270306T144900Z
+SUMMARY:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Firma #5 bloqueada el martes. Desde marzo la bici se subordina a Cob
+ án: base\, sin protagonismo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-07@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270307T130000Z
-DTEND:20270307T143000Z
-SUMMARY:Largo 10 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 10 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
+DTEND:20270307T143700Z
+SUMMARY:Larga 11 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 240 m (progresivo\, rutas conocidas)\; desbloqueo siguiente sólo
+  con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 11 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 240 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+  Semana 9–11 h · protagonista carrera. Semana 9–11 h · protagonista
+ : carrera · Firma #5 bloqueada el martes. Desde marzo la bici se subordi
+ na a Cobán: base\, sin protagonismo.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-08@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270308T110000Z
-DTEND:20270308T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales)
-CATEGORIES:entrenamiento
+DTEND:20270308T124800Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Semana
+  9–11 h · protagonista carrera. Semana 9–11 h · protagonista: carre
+ ra · Firma #6 bloqueada el jueves 11 y larga 14 fácil estricta el domin
+ go 14: sin cierre rápido ni bici grande el sábado.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-09@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270309T110000Z
-DTEND:20270309T121600Z
-SUMMARY:Fácil 8 km techo 6:30/km (sin calidad: la calidad sólo vive en 
- el registro bloqueado) + V-taper 5 min (laterales)
-DESCRIPTION:Fácil 8 km techo 6:30/km (sin calidad: la calidad sólo vive
-  en el registro bloqueado) + V-taper 5 min (laterales) Protección 48 h d
- e la calidad bloqueada: fácil de verdad\, sin fuerza pesada ni rectas.
+DTEND:20270309T120200Z
+SUMMARY:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo)
+DESCRIPTION:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) PM fuerza A consolidada tras la sesión. Semana 
+ 9–11 h · protagonista carrera. Semana 9–11 h · protagonista: carrer
+ a · Firma #6 bloqueada el jueves 11 y larga 14 fácil estricta el doming
+ o 14: sin cierre rápido ni bici grande el sábado.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-10@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270310T110000Z
-DTEND:20270310T120900Z
-SUMMARY:AM 5:00–6:00: trote medio 7 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 7 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales) Protección 48 h de la calidad bloqueada: sin fuerza pesada ni
-  intensidad añadida.
+DTEND:20270310T130200Z
+SUMMARY:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Firma #6 bloqueada el jueves 11 y larga 14 fácil estricta el domingo
+  14: sin cierre rápido ni bici grande el sábado.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:calidad-bloqueada-firma-6@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270311T110000Z
 DTEND:20270311T121600Z
 SUMMARY:🔒 CALIDAD BLOQUEADA · FIRMA #6
 DESCRIPTION:🔒 CALIDAD BLOQUEADA · FIRMA #6 · 4×6 min a 5:30–5:35/
  km (techo 5:20/km\, primera repetición la más lenta\, recuperación 2 m
  in trotando) + 15 min fácil con 4 rectas + 10 min fácil. Obligatoria ta
- l cual: no se mueve\, no se recorta\, no se sustituye. Protección 48 h a
- ntes y después: sin fuerza pesada ni intensidad añadida. Sólo una band
- era médica estrecha cancela la ejecución\; no se reprograma ni se apila
- .
+ l cual: no se mueve\, no se recorta\, no se sustituye. Semana 9–11 h ·
+  protagonista carrera. Protección 48 h antes y después: sin fuerza pesa
+ da ni intensidad añadida. Sólo una bandera médica estrecha cancela la 
+ ejecución\; no se reprograma ni se apila.
 CATEGORIES:Calidad bloqueada
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:TRUE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-12@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270312T110000Z
-DTEND:20270312T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura) Protección 48 h de la calidad bloqueada: sin fuerza pesad
- a ni intensidad añadida.
+DTEND:20270312T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + movilidad/core ligero (sin pier
+ na pesada)
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + movilidad/core ligero (sin 
+ pierna pesada) Fuerza B corta. Semana 9–11 h · protagonista carrera. S
+ emana 9–11 h · protagonista: carrera · Firma #6 bloqueada el jueves 1
+ 1 y larga 14 fácil estricta el domingo 14: sin cierre rápido ni bici gr
+ ande el sábado.
 CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-13@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270313T130000Z
-DTEND:20270313T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
+DTEND:20270313T144900Z
+SUMMARY:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Firma #6 bloqueada el jueves 11 y larga 14 fácil estricta el domingo
+  14: sin cierre rápido ni bici grande el sábado.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-14@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270314T130000Z
-DTEND:20270314T145100Z
-SUMMARY:Largo 13 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 13 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
+DTEND:20270314T145800Z
+SUMMARY:Larga 14 km fácil estricta techo 6:40/km\, conversando\; desnive
+ l de la semana objetivo 260 m (progresivo\, rutas conocidas)\; fueling pr
+ acticado: carbohidrato y sodio desde temprano\; desbloqueo siguiente sól
+ o con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 14 km fácil estricta techo 6:40/km\, conversando\; des
+ nivel de la semana objetivo 260 m (progresivo\, rutas conocidas)\; fuelin
+ g practicado: carbohidrato y sodio desde temprano\; desbloqueo siguiente 
+ sólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×
+ ) Semana 9–11 h · protagonista carrera. Semana 9–11 h · protagonist
+ a: carrera · Firma #6 bloqueada el jueves 11 y larga 14 fácil estricta 
+ el domingo 14: sin cierre rápido ni bici grande el sábado.
 CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-15@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270315T110000Z
-DTEND:20270315T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Desde el 14 mar el trabajo acaba a las 17:00 de G
- uatemala: el club del CDAG queda a tiro algún día.
-CATEGORIES:E
+DTEND:20270315T124800Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Semana
+  9–11 h · protagonista carrera. Semana 9–11 h · protagonista: carre
+ ra · Bloque Cobán: martes 16 fácil de absorción (firma#6 el 11 y larg
+ a 14 el 14 mandan)\; la calidad gobernada vuelve el 23. Bici base subordi
+ nada.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-16@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270316T110000Z
 DTEND:20270316T121600Z
-SUMMARY:AM 5:00–6:00 (antes del calor): sub-umbral continuo 20 min a 5:
- 30–5:35/km (techo 5:20)\, 8 km en total con calentamiento y enfriamient
- o + PM: fuerza B ligera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): sub-umbral continuo 20 min 
- a 5:30–5:35/km (techo 5:20)\, 8 km en total con calentamiento y enfriam
- iento + PM: fuerza B ligera o nada + V-taper 5 min (laterales) La única 
- calidad a pie de la semana: no la conviertas en carrera con el grupo.
-CATEGORIES:Q
+SUMMARY:Fácil 8 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la prot
+ ección 48 h es contra intensidad en días separados)
+DESCRIPTION:Fácil 8 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la 
+ protección 48 h es contra intensidad en días separados) PM fuerza A con
+ solidada tras la sesión. Semana 9–11 h · protagonista carrera. Semana
+  9–11 h · protagonista: carrera · Bloque Cobán: martes 16 fácil de 
+ absorción (firma#6 el 11 y larga 14 el 14 mandan)\; la calidad gobernada
+  vuelve el 23. Bici base subordinada.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-17@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270317T110000Z
-DTEND:20270317T121600Z
-SUMMARY:AM 5:00–6:00: trote medio 8 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 8 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270317T130900Z
+SUMMARY:Fácil 7 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 7 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Bloque Cobán: martes 16 fácil de absorción (firma#6 el 11 y larga 
+ 14 el 14 mandan)\; la calidad gobernada vuelve el 23. Bici base subordina
+ da.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-18@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270318T110000Z
-DTEND:20270318T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270318T125500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Bloque Cobán: martes 16 fácil de absorción (firma#6 el 11 y larga 
+ 14 el 14 mandan)\; la calidad gobernada vuelve el 23. Bici base subordina
+ da.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-19@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270319T110000Z
-DTEND:20270319T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270319T114800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11 h · protagonista carrera. Semana 9–11 h · protagoni
+ sta: carrera · Bloque Cobán: martes 16 fácil de absorción (firma#6 el
+  11 y larga 14 el 14 mandan)\; la calidad gobernada vuelve el 23. Bici ba
+ se subordinada.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-20@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270320T130000Z
-DTEND:20270320T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+DTEND:20270320T144900Z
+SUMMARY:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Bloque Cobán: martes 16 fácil de absorción (firma#6 el 11 y larga 
+ 14 el 14 mandan)\; la calidad gobernada vuelve el 23. Bici base subordina
+ da.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-21@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270321T130000Z
-DTEND:20270321T145800Z
-SUMMARY:Largo 14 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 14 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+DTEND:20270321T150500Z
+SUMMARY:Larga 15 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 280 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 15 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 280 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana 9–11 
+ h · protagonista carrera. Semana 9–11 h · protagonista: carrera · Bl
+ oque Cobán: martes 16 fácil de absorción (firma#6 el 11 y larga 14 el 
+ 14 mandan)\; la calidad gobernada vuelve el 23. Bici base subordinada.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-22@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270322T110000Z
-DTEND:20270322T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Semana Santa: descarga. Calor fuerte: lo duro ant
- es de las 6:30.
-CATEGORIES:E
+DTEND:20270322T122600Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Semana
+  descarga h · protagonista descarga. Semana descarga h · protagonista: 
+ descarga · Descarga cada 4ª semana: baja el volumen\, la racha sigue co
+ n días mínimo/Z1. Sin century: 70/85/100 quedan para junio\, tras Cobá
+ n.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-23@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270323T110000Z
-DTEND:20270323T120900Z
-SUMMARY:AM 5:00–6:00 (antes del calor): 5 × 1 km a ~4:45/km (2 min tro
- tando)\, 7 km en total con calentamiento y enfriamiento + PM: fuerza B li
- gera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): 5 × 1 km a ~4:45/km (2 min
-  trotando)\, 7 km en total con calentamiento y enfriamiento + PM: fuerza 
- B ligera o nada + V-taper 5 min (laterales) La única calidad a pie de la
-  semana: no la conviertas en carrera con el grupo.
-CATEGORIES:Q
+DTEND:20270323T120200Z
+SUMMARY:Calidad Cobán: sub-umbral por tiempo 3–4×6 min a 5:30–5:35/
+ km (techo 5:20/km\, primera repetición la más lenta\, recuperación tro
+ tando) dentro de 6 km + PM fuerza A consolidada (tras la sesión\; la pro
+ tección 48 h es contra intensidad en días separados)
+DESCRIPTION:Calidad Cobán: sub-umbral por tiempo 3–4×6 min a 5:30–5
+ :35/km (techo 5:20/km\, primera repetición la más lenta\, recuperación
+  trotando) dentro de 6 km + PM fuerza A consolidada (tras la sesión\; la
+  protección 48 h es contra intensidad en días separados) PM fuerza A co
+ nsolidada tras la sesión. Semana descarga h · protagonista descarga. Se
+ mana descarga h · protagonista: descarga · Descarga cada 4ª semana: ba
+ ja el volumen\, la racha sigue con días mínimo/Z1. Sin century: 70/85/1
+ 00 quedan para junio\, tras Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-24@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270324T110000Z
-DTEND:20270324T120200Z
-SUMMARY:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 6 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270324T124700Z
+SUMMARY:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 6 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana des
+ carga h · protagonista descarga. Semana descarga h · protagonista: desc
+ arga · Descarga cada 4ª semana: baja el volumen\, la racha sigue con d
+ ías mínimo/Z1. Sin century: 70/85/100 quedan para junio\, tras Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-25@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270325T110000Z
-DTEND:20270325T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270325T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana des
+ carga h · protagonista descarga. Semana descarga h · protagonista: desc
+ arga · Descarga cada 4ª semana: baja el volumen\, la racha sigue con d
+ ías mínimo/Z1. Sin century: 70/85/100 quedan para junio\, tras Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-26@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270326T110000Z
-DTEND:20270326T114800Z
-SUMMARY:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270326T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana descarga h · protagonista descarga. Semana descarga h · prot
+ agonista: descarga · Descarga cada 4ª semana: baja el volumen\, la rach
+ a sigue con días mínimo/Z1. Sin century: 70/85/100 quedan para junio\, 
+ tras Cobán.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-27@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270327T130000Z
 DTEND:20270327T150100Z
-SUMMARY:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana) + 
- milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterales
- )
-DESCRIPTION:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana
- ) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (later
- ales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+SUMMARY:Bici Z1–Z2 90 min · volumen base programado (0 fichas) + racha
+  1\,6 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 90 min · volumen base programado (0 fichas) + r
+ acha 1\,6 km fácil techo 6:30/km · subordinada al largo/calidad Semana 
+ descarga h · protagonista descarga. Semana descarga h · protagonista: d
+ escarga · Descarga cada 4ª semana: baja el volumen\, la racha sigue con
+  días mínimo/Z1. Sin century: 70/85/100 quedan para junio\, tras Cobán
+ .
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-28@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270328T130000Z
 DTEND:20270328T143000Z
-SUMMARY:Largo 10 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 10 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+SUMMARY:Larga 10 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 200 m (progresivo\, rutas conocidas)\; desbloqueo siguiente sólo
+  con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 10 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 200 m (progresivo\, rutas conocidas)\; desbloqueo siguiente s
+ ólo con repetibilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+  Semana descarga h · protagonista descarga. Semana descarga h · protago
+ nista: descarga · Descarga cada 4ª semana: baja el volumen\, la racha s
+ igue con días mínimo/Z1. Sin century: 70/85/100 quedan para junio\, tra
+ s Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-29@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270329T110000Z
-DTEND:20270329T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Primer 15K de entrenamiento: el «domingo 15K» d
- el club\, ya con base.
-CATEGORIES:E
+DTEND:20270329T125200Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 4\,5 km techo 6:30/km (recupe
+ ración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 4\,5 km techo 6:30/km (re
+ cuperación dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Sem
+ ana 9–11 h · protagonista carrera. Semana 9–11 h · protagonista: ca
+ rrera · Larga 16 con fueling practicado (>90 min). Desnivel semanal haci
+ a 300 m sin inventar rutas.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-30@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270330T110000Z
 DTEND:20270330T122300Z
-SUMMARY:AM 5:00–6:00 (antes del calor): sub-umbral 3 × 2\,5 km a 5:25
- –5:35/km (techo 5:20) (3 min trotando)\, 9 km en total con calentamient
- o y enfriamiento + PM: fuerza B ligera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): sub-umbral 3 × 2\,5 km a 5
- :25–5:35/km (techo 5:20) (3 min trotando)\, 9 km en total con calentami
- ento y enfriamiento + PM: fuerza B ligera o nada + V-taper 5 min (lateral
- es) La única calidad a pie de la semana: no la conviertas en carrera con
-  el grupo.
-CATEGORIES:Q
+SUMMARY:Calidad Cobán: firma 4×6 min / sub-umbral por tiempo a 5:30–5
+ :35/km (techo 5:20/km\, primera repetición la más lenta\, recuperación
+  trotando) dentro de 9 km + PM fuerza A consolidada (tras la sesión\; la
+  protección 48 h es contra intensidad en días separados)
+DESCRIPTION:Calidad Cobán: firma 4×6 min / sub-umbral por tiempo a 5:30
+ –5:35/km (techo 5:20/km\, primera repetición la más lenta\, recuperac
+ ión trotando) dentro de 9 km + PM fuerza A consolidada (tras la sesión\
+ ; la protección 48 h es contra intensidad en días separados) PM fuerza 
+ A consolidada tras la sesión. Semana 9–11 h · protagonista carrera. S
+ emana 9–11 h · protagonista: carrera · Larga 16 con fueling practicad
+ o (>90 min). Desnivel semanal hacia 300 m sin inventar rutas.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-03-31@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270331T110000Z
-DTEND:20270331T121600Z
-SUMMARY:AM 5:00–6:00: trote medio 8 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 8 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270331T131600Z
+SUMMARY:Fácil 8 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 8 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Larga 16 con fueling practicado (>90 min). Desnivel semanal hacia 300
+  m sin inventar rutas.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-01@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270401T110000Z
-DTEND:20270401T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270401T125500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Larga 16 con fueling practicado (>90 min). Desnivel semanal hacia 300
+  m sin inventar rutas.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-02@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270402T110000Z
-DTEND:20270402T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270402T114800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11 h · protagonista carrera. Semana 9–11 h · protagoni
+ sta: carrera · Larga 16 con fueling practicado (>90 min). Desnivel seman
+ al hacia 300 m sin inventar rutas.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-03@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270403T130000Z
-DTEND:20270403T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+DTEND:20270403T144900Z
+SUMMARY:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Larga 16 con fueling practicado (>90 min). Desnivel semanal hacia 300
+  m sin inventar rutas.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-04@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270404T130000Z
-DTEND:20270404T150500Z
-SUMMARY:Largo 15 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 15 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+DTEND:20270404T151200Z
+SUMMARY:Larga 16 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 300 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 16 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 300 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana 9–11 
+ h · protagonista carrera. Semana 9–11 h · protagonista: carrera · La
+ rga 16 con fueling practicado (>90 min). Desnivel semanal hacia 300 m sin
+  inventar rutas.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-05@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270405T110000Z
 DTEND:20270405T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales)
-CATEGORIES:E
+SUMMARY:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Semana
+  9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista:
+  carrera · Firma progresiva gated por repetibilidad\; bici base.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-06@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270406T110000Z
 DTEND:20270406T121600Z
-SUMMARY:AM 5:00–6:00 (antes del calor): 6 × 1 km a ~4:45/km (2 min tro
- tando)\, 8 km en total con calentamiento y enfriamiento + PM: fuerza B li
- gera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): 6 × 1 km a ~4:45/km (2 min
-  trotando)\, 8 km en total con calentamiento y enfriamiento + PM: fuerza 
- B ligera o nada + V-taper 5 min (laterales) La única calidad a pie de la
-  semana: no la conviertas en carrera con el grupo.
-CATEGORIES:Q
+SUMMARY:Calidad Cobán: firma 4×6 min / sub-umbral por tiempo a 5:30–5
+ :35/km (techo 5:20/km\, primera repetición la más lenta\, recuperación
+  trotando) dentro de 8 km + PM fuerza A consolidada (tras la sesión\; la
+  protección 48 h es contra intensidad en días separados)
+DESCRIPTION:Calidad Cobán: firma 4×6 min / sub-umbral por tiempo a 5:30
+ –5:35/km (techo 5:20/km\, primera repetición la más lenta\, recuperac
+ ión trotando) dentro de 8 km + PM fuerza A consolidada (tras la sesión\
+ ; la protección 48 h es contra intensidad en días separados) PM fuerza 
+ A consolidada tras la sesión. Semana 9–11\,5 h · protagonista carrera
+ . Semana 9–11\,5 h · protagonista: carrera · Firma progresiva gated p
+ or repetibilidad\; bici base.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-07@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270407T110000Z
-DTEND:20270407T122300Z
-SUMMARY:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270407T132300Z
+SUMMARY:Fácil 9 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 9 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Firma progresiva gated por repetibilidad\; bici base.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-08@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270408T110000Z
-DTEND:20270408T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270408T125500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Firma progresiva gated por repetibilidad\; bici base.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-09@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270409T110000Z
-DTEND:20270409T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270409T114800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · pro
+ tagonista: carrera · Firma progresiva gated por repetibilidad\; bici bas
+ e.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-10@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270410T130000Z
-DTEND:20270410T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+DTEND:20270410T144900Z
+SUMMARY:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 75 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Firma progresiva gated por repetibilidad\; bici base.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-11@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270411T130000Z
-DTEND:20270411T151200Z
-SUMMARY:Largo 16 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 16 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+DTEND:20270411T151900Z
+SUMMARY:Larga 17 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 320 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 17 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 320 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana 9–11\
+ ,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: carrera
+  · Firma progresiva gated por repetibilidad\; bici base.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-12@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270412T110000Z
 DTEND:20270412T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Largo con los 3 últimos km a ritmo de media (5:4
- 0–5:50/km).
-CATEGORIES:E
+SUMMARY:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Semana
+  9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista:
+  carrera · Pico de desnivel (350 m+ si los pies/uñas y la larga salen l
+ impios).
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-13@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270413T110000Z
 DTEND:20270413T122300Z
-SUMMARY:AM 5:00–6:00 (antes del calor): sub-umbral continuo 25 min a 5:
- 25–5:35/km (techo 5:20) + cuestas cortas en la semana (Cobán)\, 9 km e
- n total con calentamiento y enfriamiento + PM: fuerza B ligera o nada + V
- -taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): sub-umbral continuo 25 min 
- a 5:25–5:35/km (techo 5:20) + cuestas cortas en la semana (Cobán)\, 9 
- km en total con calentamiento y enfriamiento + PM: fuerza B ligera o nada
-  + V-taper 5 min (laterales) La única calidad a pie de la semana: no la 
- conviertas en carrera con el grupo.
-CATEGORIES:Q
+SUMMARY:Calidad Cobán: firma 4×6 min / sub-umbral por tiempo a 5:30–5
+ :35/km (techo 5:20/km\, primera repetición la más lenta\, recuperación
+  trotando) dentro de 9 km + PM fuerza A consolidada (tras la sesión\; la
+  protección 48 h es contra intensidad en días separados)
+DESCRIPTION:Calidad Cobán: firma 4×6 min / sub-umbral por tiempo a 5:30
+ –5:35/km (techo 5:20/km\, primera repetición la más lenta\, recuperac
+ ión trotando) dentro de 9 km + PM fuerza A consolidada (tras la sesión\
+ ; la protección 48 h es contra intensidad en días separados) PM fuerza 
+ A consolidada tras la sesión. Semana 9–11\,5 h · protagonista carrera
+ . Semana 9–11\,5 h · protagonista: carrera · Pico de desnivel (350 m+
+  si los pies/uñas y la larga salen limpios).
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-14@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270414T110000Z
-DTEND:20270414T122300Z
-SUMMARY:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270414T130800Z
+SUMMARY:Fácil 9 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 9 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Pico de desnivel (350 m+ si los pies/uñas y la larga salen lim
+ pios).
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-15@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270415T110000Z
-DTEND:20270415T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270415T125500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Pico de desnivel (350 m+ si los pies/uñas y la larga salen lim
+ pios).
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-16@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270416T110000Z
-DTEND:20270416T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270416T114800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · pro
+ tagonista: carrera · Pico de desnivel (350 m+ si los pies/uñas y la lar
+ ga salen limpios).
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-17@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270417T130000Z
-DTEND:20270417T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+DTEND:20270417T143400Z
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Pico de desnivel (350 m+ si los pies/uñas y la larga salen lim
+ pios).
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-18@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270418T130000Z
-DTEND:20270418T151900Z
-SUMMARY:Largo 17 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 17 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+DTEND:20270418T152600Z
+SUMMARY:Larga 18 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 350 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 18 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 350 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana 9–11\
+ ,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: carrera
+  · Pico de desnivel (350 m+ si los pies/uñas y la larga salen limpios).
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-19@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270419T110000Z
-DTEND:20270419T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Descarga y prueba de 10K el domingo 25 abr: fija 
- el ritmo de media real.
-CATEGORIES:E
+DTEND:20270419T123300Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Semana
+  descarga/test h · protagonista carrera/test. Semana descarga/test h · 
+ protagonista: carrera/test · Descarga con test 10K el domingo 25: fija e
+ l ritmo de media real. El martes 27 es fácil de absorción\, no 5×6.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-20@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270420T110000Z
 DTEND:20270420T120200Z
-SUMMARY:AM 5:00–6:00 (antes del calor): fácil 6 km + 6 rectas de 20 s 
- (sin series: el domingo es la prueba de 10K)\, 6 km en total con calentam
- iento y enfriamiento + PM: fuerza B ligera o nada + V-taper 5 min (latera
- les)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): fácil 6 km + 6 rectas de 2
- 0 s (sin series: el domingo es la prueba de 10K)\, 6 km en total con cale
- ntamiento y enfriamiento + PM: fuerza B ligera o nada + V-taper 5 min (la
- terales) La única calidad a pie de la semana: no la conviertas en carrer
- a con el grupo.
-CATEGORIES:Q
+SUMMARY:Calidad Cobán: calidad breve de taper/test: rectas y ritmo de me
+ dia corto\, sin dosis nueva a 5:30–5:35/km (techo 5:20/km\, primera rep
+ etición la más lenta\, recuperación trotando) dentro de 6 km + PM fuer
+ za A consolidada (tras la sesión\; la protección 48 h es contra intensi
+ dad en días separados)
+DESCRIPTION:Calidad Cobán: calidad breve de taper/test: rectas y ritmo d
+ e media corto\, sin dosis nueva a 5:30–5:35/km (techo 5:20/km\, primera
+  repetición la más lenta\, recuperación trotando) dentro de 6 km + PM 
+ fuerza A consolidada (tras la sesión\; la protección 48 h es contra int
+ ensidad en días separados) PM fuerza A consolidada tras la sesión. Sema
+ na descarga/test h · protagonista carrera/test. Semana descarga/test h 
+ · protagonista: carrera/test · Descarga con test 10K el domingo 25: fij
+ a el ritmo de media real. El martes 27 es fácil de absorción\, no 5×6.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-21@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270421T110000Z
-DTEND:20270421T120900Z
-SUMMARY:AM 5:00–6:00: trote medio 7 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 7 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270421T125400Z
+SUMMARY:Fácil 7 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 7 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana des
+ carga/test h · protagonista carrera/test. Semana descarga/test h · prot
+ agonista: carrera/test · Descarga con test 10K el domingo 25: fija el ri
+ tmo de media real. El martes 27 es fácil de absorción\, no 5×6.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-22@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270422T110000Z
-DTEND:20270422T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270422T123300Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana des
+ carga/test h · protagonista carrera/test. Semana descarga/test h · prot
+ agonista: carrera/test · Descarga con test 10K el domingo 25: fija el ri
+ tmo de media real. El martes 27 es fácil de absorción\, no 5×6.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-23@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270423T110000Z
-DTEND:20270423T114800Z
-SUMMARY:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270423T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana descarga/test h · protagonista carrera/test. Semana descarga/
+ test h · protagonista: carrera/test · Descarga con test 10K el domingo 
+ 25: fija el ritmo de media real. El martes 27 es fácil de absorción\, n
+ o 5×6.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-24@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270424T130000Z
 DTEND:20270424T143100Z
-SUMMARY:Bici Z2 60 min (ruta o MTB\, sin series\; el largo es mañana) + 
- milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterales
- )
-DESCRIPTION:Bici Z2 60 min (ruta o MTB\, sin series\; el largo es mañana
- ) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (later
- ales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  1\,6 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 1\,6 km fácil techo 6:30/km · subordinada al largo/calidad Semana 
+ descarga/test h · protagonista carrera/test. Semana descarga/test h · p
+ rotagonista: carrera/test · Descarga con test 10K el domingo 25: fija el
+  ritmo de media real. El martes 27 es fácil de absorción\, no 5×6.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-25@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270425T130000Z
 DTEND:20270425T144400Z
-SUMMARY:Prueba de 10K desde las 6:00: 2 km suaves + 10 km a tope controla
- do (empieza a ~5:25/km y aprieta desde el km 6)
-DESCRIPTION:Prueba de 10K desde las 6:00: 2 km suaves + 10 km a tope cont
- rolado (empieza a ~5:25/km y aprieta desde el km 6) Con el tiempo de hoy 
- se fija el ritmo de media para mayo (ritmo de 10K + 20–25 s/km).
-CATEGORIES:Q
+SUMMARY:Test 10K fresco: 2 km fácil + 10 km controlado progresivo + 1 km
+  fácil. Fija el ritmo de media para Cobán
+DESCRIPTION:Test 10K fresco: 2 km fácil + 10 km controlado progresivo + 
+ 1 km fácil. Fija el ritmo de media para Cobán Semana descarga/test h ·
+  protagonista carrera/test. Semana descarga/test h · protagonista: carre
+ ra/test · Descarga con test 10K el domingo 25: fija el ritmo de media re
+ al. El martes 27 es fácil de absorción\, no 5×6.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-26@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270426T110000Z
 DTEND:20270426T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales)
-CATEGORIES:E
+SUMMARY:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Semana
+  9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista:
+  carrera · Larga 19: desbloqueo sólo si la anterior salió sin desplome
+  y con fueling.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-27@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270427T110000Z
 DTEND:20270427T123000Z
-SUMMARY:AM 5:00–6:00 (antes del calor): sub-umbral 4 × 2 km a 5:25–5
- :35/km (techo 5:20) (3 min trotando)\, 10 km en total con calentamiento y
-  enfriamiento + PM: fuerza B ligera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): sub-umbral 4 × 2 km a 5:25
- –5:35/km (techo 5:20) (3 min trotando)\, 10 km en total con calentamien
- to y enfriamiento + PM: fuerza B ligera o nada + V-taper 5 min (laterales
- ) La única calidad a pie de la semana: no la conviertas en carrera con e
- l grupo.
-CATEGORIES:Q
+SUMMARY:Fácil 10 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el 
+ techo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la pro
+ tección 48 h es contra intensidad en días separados)
+DESCRIPTION:Fácil 10 km techo 6:30/km (fácil de verdad 6:45–7:30/km\;
+  el techo no es objetivo) + PM fuerza A consolidada (tras la sesión\; la
+  protección 48 h es contra intensidad en días separados) PM fuerza A co
+ nsolidada tras la sesión. Semana 9–11\,5 h · protagonista carrera. Se
+ mana 9–11\,5 h · protagonista: carrera · Larga 19: desbloqueo sólo s
+ i la anterior salió sin desplome y con fueling.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-28@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270428T110000Z
-DTEND:20270428T122300Z
-SUMMARY:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270428T131200Z
+SUMMARY:Fácil 9\,5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; e
+ l techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 9\,5 km techo 6:30/km (fácil de verdad 6:45–7:30/km
+ \; el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 
+ 9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: 
+ carrera · Larga 19: desbloqueo sólo si la anterior salió sin desplome 
+ y con fueling.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-29@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270429T110000Z
-DTEND:20270429T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270429T125500Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 60 min (0 fichas) Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Larga 19: desbloqueo sólo si la anterior salió sin desplome y
+  con fueling.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-04-30@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270430T110000Z
-DTEND:20270430T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270430T114800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · pro
+ tagonista: carrera · Larga 19: desbloqueo sólo si la anterior salió si
+ n desplome y con fueling.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-01@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270501T130000Z
-DTEND:20270501T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+DTEND:20270501T143400Z
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Larga 19: desbloqueo sólo si la anterior salió sin desplome y
+  con fueling.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-02@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270502T130000Z
-DTEND:20270502T152600Z
-SUMMARY:Largo 18 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 18 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+DTEND:20270502T153300Z
+SUMMARY:Larga 19 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 340 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 19 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 340 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana 9–11\
+ ,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: carrera
+  · Larga 19: desbloqueo sólo si la anterior salió sin desplome y con f
+ ueling.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-03@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270503T110000Z
 DTEND:20270503T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Largo con 8 km a ritmo de media en el medio.
-CATEGORIES:E
+SUMMARY:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 5 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Semana
+  9–11 h · protagonista carrera. Semana 9–11 h · protagonista: carre
+ ra · Semana de absorción antes del pico final.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-04@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270504T110000Z
 DTEND:20270504T123000Z
-SUMMARY:AM 5:00–6:00 (antes del calor): sub-umbral continuo 30 min a 5:
- 25–5:35/km (techo 5:20)\, 10 km en total con calentamiento y enfriamien
- to + PM: fuerza B ligera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): sub-umbral continuo 30 min 
- a 5:25–5:35/km (techo 5:20)\, 10 km en total con calentamiento y enfria
- miento + PM: fuerza B ligera o nada + V-taper 5 min (laterales) La única
-  calidad a pie de la semana: no la conviertas en carrera con el grupo.
-CATEGORIES:Q
+SUMMARY:Calidad Cobán: firma 5×6 min gated por repetibilidad (si no\, 4
+ ×6) a 5:30–5:35/km (techo 5:20/km\, primera repetición la más lenta\
+ , recuperación trotando) dentro de 10 km + PM fuerza A consolidada (tras
+  la sesión\; la protección 48 h es contra intensidad en días separados
+ )
+DESCRIPTION:Calidad Cobán: firma 5×6 min gated por repetibilidad (si no
+ \, 4×6) a 5:30–5:35/km (techo 5:20/km\, primera repetición la más le
+ nta\, recuperación trotando) dentro de 10 km + PM fuerza A consolidada (
+ tras la sesión\; la protección 48 h es contra intensidad en días separ
+ ados) PM fuerza A consolidada tras la sesión. Semana 9–11 h · protago
+ nista carrera. Semana 9–11 h · protagonista: carrera · Semana de abso
+ rción antes del pico final.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-05@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270505T110000Z
-DTEND:20270505T122300Z
-SUMMARY:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270505T130800Z
+SUMMARY:Fácil 9 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 9 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Semana de absorción antes del pico final.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-06@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270506T110000Z
-DTEND:20270506T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270506T124000Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Semana de absorción antes del pico final.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-07@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270507T110000Z
-DTEND:20270507T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270507T114800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11 h · protagonista carrera. Semana 9–11 h · protagoni
+ sta: carrera · Semana de absorción antes del pico final.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-08@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270508T130000Z
-DTEND:20270508T153100Z
-SUMMARY:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañana) +
-  milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterale
- s)
-DESCRIPTION:Bici Z2 120 min (ruta o MTB\, sin series\; el largo es mañan
- a) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (late
- rales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+DTEND:20270508T143400Z
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11 h · protagonista carrera. Semana 9–11 h · protagonista: carrera
+  · Semana de absorción antes del pico final.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-09@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270509T130000Z
 DTEND:20270509T151200Z
-SUMMARY:Largo 16 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 16 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+SUMMARY:Larga 16 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 300 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 16 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 300 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana 9–11 
+ h · protagonista carrera. Semana 9–11 h · protagonista: carrera · Se
+ mana de absorción antes del pico final.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-10@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270510T110000Z
-DTEND:20270510T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Semana pico: el largo de 18 km es el más largo a
- ntes de Cobán. Ensaya geles y bebida de la carrera.
-CATEGORIES:E
+DTEND:20270510T125900Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 5\,5 km techo 6:30/km (recupe
+ ración dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 5\,5 km techo 6:30/km (re
+ cuperación dentro de la racha) + bici Z1–Z2 base 60 min (0 fichas) Sem
+ ana 9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonis
+ ta: carrera · Pico: larga 19 (≤35 % semanal)\, fuerza 2×\, bici subor
+ dinada.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-11@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270511T110000Z
 DTEND:20270511T123700Z
-SUMMARY:AM 5:00–6:00 (antes del calor): 3 × 3 km a ritmo de media (5:4
- 0–5:50/km\; 2 min trotando)\, 11 km en total con calentamiento y enfria
- miento + PM: fuerza B ligera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): 3 × 3 km a ritmo de media 
- (5:40–5:50/km\; 2 min trotando)\, 11 km en total con calentamiento y en
- friamiento + PM: fuerza B ligera o nada + V-taper 5 min (laterales) La ú
- nica calidad a pie de la semana: no la conviertas en carrera con el grupo
- .
-CATEGORIES:Q
+SUMMARY:Calidad Cobán: firma 5×6 min gated por repetibilidad (si no\, 4
+ ×6) a 5:30–5:35/km (techo 5:20/km\, primera repetición la más lenta\
+ , recuperación trotando) dentro de 11 km + PM fuerza A consolidada (tras
+  la sesión\; la protección 48 h es contra intensidad en días separados
+ )
+DESCRIPTION:Calidad Cobán: firma 5×6 min gated por repetibilidad (si no
+ \, 4×6) a 5:30–5:35/km (techo 5:20/km\, primera repetición la más le
+ nta\, recuperación trotando) dentro de 11 km + PM fuerza A consolidada (
+ tras la sesión\; la protección 48 h es contra intensidad en días separ
+ ados) PM fuerza A consolidada tras la sesión. Semana 9–11\,5 h · prot
+ agonista carrera. Semana 9–11\,5 h · protagonista: carrera · Pico: la
+ rga 19 (≤35 % semanal)\, fuerza 2×\, bici subordinada.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-12@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270512T110000Z
-DTEND:20270512T122300Z
-SUMMARY:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 9 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270512T131200Z
+SUMMARY:Fácil 9\,5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; e
+ l techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 9\,5 km techo 6:30/km (fácil de verdad 6:45–7:30/km
+ \; el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 
+ 9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: 
+ carrera · Pico: larga 19 (≤35 % semanal)\, fuerza 2×\, bici subordina
+ da.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-13@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270513T110000Z
-DTEND:20270513T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270513T124000Z
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Pico: larga 19 (≤35 % semanal)\, fuerza 2×\, bici subordinad
+ a.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-14@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270514T110000Z
-DTEND:20270514T115500Z
-SUMMARY:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 5 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270514T114800Z
+SUMMARY:Racha fácil 4 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 4 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 9–11\,5 h · protagonista carrera. Semana 9–11\,5 h · pro
+ tagonista: carrera · Pico: larga 19 (≤35 % semanal)\, fuerza 2×\, bic
+ i subordinada.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-15@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270515T130000Z
-DTEND:20270515T150100Z
-SUMMARY:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana) + 
- milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterales
- )
-DESCRIPTION:Bici Z2 90 min (ruta o MTB\, sin series\; el largo es mañana
- ) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (later
- ales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+DTEND:20270515T143400Z
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  2 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 2 km fácil techo 6:30/km · subordinada al largo/calidad Semana 9
+ –11\,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: c
+ arrera · Pico: larga 19 (≤35 % semanal)\, fuerza 2×\, bici subordinad
+ a.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-16@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270516T130000Z
-DTEND:20270516T152600Z
-SUMMARY:Largo 18 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 18 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+DTEND:20270516T153300Z
+SUMMARY:Larga 19 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 350 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 19 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 350 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana 9–11\
+ ,5 h · protagonista carrera. Semana 9–11\,5 h · protagonista: carrera
+  · Pico: larga 19 (≤35 % semanal)\, fuerza 2×\, bici subordinada.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-17@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270517T110000Z
-DTEND:20270517T125500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Puesta a punto (10–14 días): volumen −41–6
- 0 %\, intensidad mantenida\, fuerza 1× mantenimiento.
-CATEGORIES:E
+DTEND:20270517T123300Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recuperac
+ ión dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 4 km techo 6:30/km (recup
+ eración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Semana
+  taper h · protagonista taper. Semana taper h · protagonista: taper · 
+ Taper: volumen abajo\, intensidad breve mantenida\, racha con mínimos.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-18@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270518T110000Z
-DTEND:20270518T122300Z
-SUMMARY:AM 5:00–6:00 (antes del calor): 2 × 3 km a ritmo de media (2 m
- in trotando)\, 9 km en total con calentamiento y enfriamiento + PM: fuerz
- a B ligera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): 2 × 3 km a ritmo de media 
- (2 min trotando)\, 9 km en total con calentamiento y enfriamiento + PM: f
- uerza B ligera o nada + V-taper 5 min (laterales) La única calidad a pie
-  de la semana: no la conviertas en carrera con el grupo.
-CATEGORIES:Q
+DTEND:20270518T121600Z
+SUMMARY:Calidad Cobán: calidad breve de taper/test: rectas y ritmo de me
+ dia corto\, sin dosis nueva a 5:30–5:35/km (techo 5:20/km\, primera rep
+ etición la más lenta\, recuperación trotando) dentro de 8 km + PM fuer
+ za A consolidada (tras la sesión\; la protección 48 h es contra intensi
+ dad en días separados)
+DESCRIPTION:Calidad Cobán: calidad breve de taper/test: rectas y ritmo d
+ e media corto\, sin dosis nueva a 5:30–5:35/km (techo 5:20/km\, primera
+  repetición la más lenta\, recuperación trotando) dentro de 8 km + PM 
+ fuerza A consolidada (tras la sesión\; la protección 48 h es contra int
+ ensidad en días separados) PM fuerza A consolidada tras la sesión. Sema
+ na taper h · protagonista taper. Semana taper h · protagonista: taper 
+ · Taper: volumen abajo\, intensidad breve mantenida\, racha con mínimos
+ .
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-19@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270519T110000Z
-DTEND:20270519T121600Z
-SUMMARY:AM 5:00–6:00: trote medio 8 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 8 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+DTEND:20270519T125400Z
+SUMMARY:Fácil 7 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Fácil 7 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 45 min (0 fichas) Semana tap
+ er h · protagonista taper. Semana taper h · protagonista: taper · Tape
+ r: volumen abajo\, intensidad breve mantenida\, racha con mínimos.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-20@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270520T110000Z
-DTEND:20270520T124100Z
-SUMMARY:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 min a 
- sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo ni 1
- RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 3 km + PM 18:30: bici 3 × 10 mi
- n a sub-umbral (60 min) + fuerza A pesada simple RPE 7–8\,5 (sin fallo 
- ni 1RM) + equilibrio 10 min + V-taper 14 min (dorsales)
-CATEGORIES:F
+DTEND:20270520T121800Z
+SUMMARY:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 30 min (0 fichas)
+DESCRIPTION:Fácil 4 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 30 min (0 fichas) Semana tap
+ er h · protagonista taper. Semana taper h · protagonista: taper · Tape
+ r: volumen abajo\, intensidad breve mantenida\, racha con mínimos.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-21@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270521T110000Z
-DTEND:20270521T114800Z
-SUMMARY:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 4 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura)
-CATEGORIES:R
+DTEND:20270521T114100Z
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana taper h · protagonista taper. Semana taper h · protagonista:
+  taper · Taper: volumen abajo\, intensidad breve mantenida\, racha con m
+ ínimos.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-22@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270522T130000Z
 DTEND:20270522T143100Z
-SUMMARY:Bici Z2 60 min (ruta o MTB\, sin series\; el largo es mañana) + 
- milla de la racha opcional + equilibrio 10 min + V-taper 5 min (laterales
- )
-DESCRIPTION:Bici Z2 60 min (ruta o MTB\, sin series\; el largo es mañana
- ) + milla de la racha opcional + equilibrio 10 min + V-taper 5 min (later
- ales) Sábado sin correr fuerte\, como el descanso del club.
-CATEGORIES:B
+SUMMARY:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + racha
+  1\,6 km fácil techo 6:30/km · subordinada al largo/calidad
+DESCRIPTION:Bici Z1–Z2 60 min · volumen base programado (0 fichas) + r
+ acha 1\,6 km fácil techo 6:30/km · subordinada al largo/calidad Semana 
+ taper h · protagonista taper. Semana taper h · protagonista: taper · T
+ aper: volumen abajo\, intensidad breve mantenida\, racha con mínimos.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-23@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270523T130000Z
 DTEND:20270523T145800Z
-SUMMARY:Largo 14 km fácil desde las 5:30 (antes del calor) a 6:50–7:30
- /km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa de 
- 75 min · opción: con el club del CDAG si sale temprano o el día está 
- nublado
-DESCRIPTION:Largo 14 km fácil desde las 5:30 (antes del calor) a 6:50–
- 7:30/km (techo 6:40)\; agua y sal\, y 30–60 g/h de carbohidrato si pasa
-  de 75 min · opción: con el club del CDAG si sale temprano o el día es
- tá nublado
-CATEGORIES:L
+SUMMARY:Larga 14 km techo 6:40/km\, conversando\; desnivel de la semana o
+ bjetivo 180 m (progresivo\, rutas conocidas)\; fueling practicado: carboh
+ idrato y sodio desde temprano\; desbloqueo siguiente sólo con repetibili
+ dad limpia (sin desplome\, pies/uñas ok\, fuerza 2×)
+DESCRIPTION:Larga 14 km techo 6:40/km\, conversando\; desnivel de la sema
+ na objetivo 180 m (progresivo\, rutas conocidas)\; fueling practicado: ca
+ rbohidrato y sodio desde temprano\; desbloqueo siguiente sólo con repeti
+ bilidad limpia (sin desplome\, pies/uñas ok\, fuerza 2×) Semana taper h
+  · protagonista taper. Semana taper h · protagonista: taper · Taper: v
+ olumen abajo\, intensidad breve mantenida\, racha con mínimos.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-24@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270524T110000Z
-DTEND:20270524T124800Z
-SUMMARY:AM 5:00–6:00: trote fácil 4 km a 6:45–7:30/km (techo 6:30) +
-  PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-tape
- r 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 4 km a 6:45–7:30/km (techo 6:3
- 0) + PM 18:30: bici Z2 60 min + fuerza B + prevención lumbar 12 min + V-
- taper 5 min (laterales) Semana de carrera (taper): nada nuevo\; duerme y 
- come carbohidrato desde el jueves.
-CATEGORIES:E
+DTEND:20270524T123000Z
+SUMMARY:Día mínimo/Z1 de la racha: fácil 3\,5 km techo 6:30/km (recupe
+ ración dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas)
+DESCRIPTION:Día mínimo/Z1 de la racha: fácil 3\,5 km techo 6:30/km (re
+ cuperación dentro de la racha) + bici Z1–Z2 base 45 min (0 fichas) Sem
+ ana 5–6 + carrera h · protagonista coban. Semana 5–6 + carrera h · 
+ protagonista: coban · Semana Cobán: 5–6 h antes de la carrera\; domin
+ go 30 may\, Medio Maratón de Cobán.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-25@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270525T110000Z
 DTEND:20270525T120200Z
-SUMMARY:AM 5:00–6:00 (antes del calor): 4 × 1 km a ritmo de media (2 m
- in trotando)\, 6 km en total con calentamiento y enfriamiento + PM: fuerz
- a B ligera o nada + V-taper 5 min (laterales)
-DESCRIPTION:AM 5:00–6:00 (antes del calor): 4 × 1 km a ritmo de media 
- (2 min trotando)\, 6 km en total con calentamiento y enfriamiento + PM: f
- uerza B ligera o nada + V-taper 5 min (laterales) La única calidad a pie
-  de la semana: no la conviertas en carrera con el grupo.
-CATEGORIES:Q
+SUMMARY:Calidad Cobán: calidad breve de taper/test: rectas y ritmo de me
+ dia corto\, sin dosis nueva a 5:30–5:35/km (techo 5:20/km\, primera rep
+ etición la más lenta\, recuperación trotando) dentro de 6 km + PM fuer
+ za A consolidada (tras la sesión\; la protección 48 h es contra intensi
+ dad en días separados)
+DESCRIPTION:Calidad Cobán: calidad breve de taper/test: rectas y ritmo d
+ e media corto\, sin dosis nueva a 5:30–5:35/km (techo 5:20/km\, primera
+  repetición la más lenta\, recuperación trotando) dentro de 6 km + PM 
+ fuerza A consolidada (tras la sesión\; la protección 48 h es contra int
+ ensidad en días separados) PM fuerza A consolidada tras la sesión. Sema
+ na 5–6 + carrera h · protagonista coban. Semana 5–6 + carrera h · p
+ rotagonista: coban · Semana Cobán: 5–6 h antes de la carrera\; doming
+ o 30 may\, Medio Maratón de Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-26@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270526T110000Z
 DTEND:20270526T115500Z
-SUMMARY:AM 5:00–6:00: trote medio 5 km fácil (el «8K del miércoles»
-  del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (late
- rales)
-DESCRIPTION:AM 5:00–6:00: trote medio 5 km fácil (el «8K del miércol
- es» del club\, a tu ritmo) + prevención lumbar 12 min + V-taper 5 min (
- laterales)
-CATEGORIES:E
+SUMMARY:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo)
+DESCRIPTION:Fácil 5 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) Semana 5–6 + carrera h · protagonista coban. 
+ Semana 5–6 + carrera h · protagonista: coban · Semana Cobán: 5–6 h
+  antes de la carrera\; domingo 30 may\, Medio Maratón de Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-27@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270527T110000Z
 DTEND:20270527T121100Z
-SUMMARY:AM: trote 3 km suave + PM: bici 30 min soltando + equilibrio 10 m
- in + V-taper 14 min (dorsales)
-DESCRIPTION:AM: trote 3 km suave + PM: bici 30 min soltando + equilibrio 
- 10 min + V-taper 14 min (dorsales)
-CATEGORIES:R
+SUMMARY:Fácil 3 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; el t
+ echo no es objetivo) + bici Z1–Z2 base 30 min (0 fichas)
+DESCRIPTION:Fácil 3 km techo 6:30/km (fácil de verdad 6:45–7:30/km\; 
+ el techo no es objetivo) + bici Z1–Z2 base 30 min (0 fichas) Semana 5
+ –6 + carrera h · protagonista coban. Semana 5–6 + carrera h · prota
+ gonista: coban · Semana Cobán: 5–6 h antes de la carrera\; domingo 30
+  may\, Medio Maratón de Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-28@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270528T110000Z
 DTEND:20270528T114100Z
-SUMMARY:AM: trote suave 3 km + 4 rectas de 20 s + estiramientos y movilid
- ad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro posterior 
- y postura)
-DESCRIPTION:AM: trote suave 3 km + 4 rectas de 20 s + estiramientos y mov
- ilidad 10 min + prevención lumbar 12 min + V-taper 12 min (hombro poster
- ior y postura) Pasado mañana Cobán: viaja temprano el sábado\, cena co
- n carbohidrato.
-CATEGORIES:R
+SUMMARY:Racha fácil 3 km techo 6:30/km + fuerza B corta
+DESCRIPTION:Racha fácil 3 km techo 6:30/km + fuerza B corta Fuerza B cor
+ ta. Semana 5–6 + carrera h · protagonista coban. Semana 5–6 + carrer
+ a h · protagonista: coban · Semana Cobán: 5–6 h antes de la carrera\
+ ; domingo 30 may\, Medio Maratón de Cobán.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-29@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270529T130000Z
 DTEND:20270529T133100Z
-SUMMARY:Viaje a Cobán: milla suave para soltar las piernas + recoge el n
- úmero + equilibrio 10 min + V-taper 5 min (laterales)
-DESCRIPTION:Viaje a Cobán: milla suave para soltar las piernas + recoge 
- el número + equilibrio 10 min + V-taper 5 min (laterales) Mañana medio 
- maratón: 60 g/h de carbohidrato desde el km 5 y sal a ritmo de media\, n
- o más rápido.
-CATEGORIES:R
+SUMMARY:Día mínimo de la racha: 1\,6 km caminando/trotando muy suave + 
+ movilidad (víspera de Cobán: sin bici)
+DESCRIPTION:Día mínimo de la racha: 1\,6 km caminando/trotando muy suav
+ e + movilidad (víspera de Cobán: sin bici) Semana 5–6 + carrera h · 
+ protagonista coban. Semana 5–6 + carrera h · protagonista: coban · Se
+ mana Cobán: 5–6 h antes de la carrera\; domingo 30 may\, Medio Marató
+ n de Cobán.
+CATEGORIES:mantenimiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-30@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270530T130000Z
 DTEND:20270530T154800Z
-SUMMARY:Medio Maratón de Cobán 21K: primeros 5 km a 5:50–6:00/km\, de
- spués ritmo de media (5:40–5:50/km) y aprieta sólo desde el km 16\; 6
- 0 g/h de carbohidrato desde el km 5\, agua en cada puesto
-DESCRIPTION:Medio Maratón de Cobán 21K: primeros 5 km a 5:50–6:00/km\
- , después ritmo de media (5:40–5:50/km) y aprieta sólo desde el km 16
- \; 60 g/h de carbohidrato desde el km 5\, agua en cada puesto
-CATEGORIES:C
+SUMMARY:Medio Maratón de Cobán 21K: primera mitad controlada\, fueling 
+ desde temprano\, aprieta sólo al final si la forma aguanta
+DESCRIPTION:Medio Maratón de Cobán 21K: primera mitad controlada\, fuel
+ ing desde temprano\, aprieta sólo al final si la forma aguanta Semana 5
+ –6 + carrera h · protagonista coban. Semana 5–6 + carrera h · prota
+ gonista: coban · Semana Cobán: 5–6 h antes de la carrera\; domingo 30
+  may\, Medio Maratón de Cobán.
+CATEGORIES:entrenamiento
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-2027-05-31@strava-analyzer
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261225T000000Z
+SEQUENCE:2
 DTSTART:20270531T110000Z
-DTEND:20270531T115500Z
-SUMMARY:AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12 min
-  (víspera de firma protegida) + prevención lumbar 12 min + V-taper 14 m
- in (dorsales)
-DESCRIPTION:AM 5:00–6:00: trote fácil 5 km techo 6:30 + prevención 12
-  min (víspera de firma protegida) + prevención lumbar 12 min + V-taper 
- 14 min (dorsales)
-CATEGORIES:E
+DTEND:20270531T113100Z
+SUMMARY:Día mínimo de la racha tras Cobán: 1\,6 km caminando/trotando 
+ muy suave + movilidad. La racha sigue\; century 70/85/100 es proyecto de 
+ junio
+DESCRIPTION:Día mínimo de la racha tras Cobán: 1\,6 km caminando/trota
+ ndo muy suave + movilidad. La racha sigue\; century 70/85/100 es proyecto
+  de junio Recuperación dentro de la racha.
+CATEGORIES:R
 X-TIMEZONE:America/Guatemala
 X-BLOQUEADA:FALSE
 END:VEVENT

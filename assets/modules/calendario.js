@@ -49,8 +49,8 @@
       componentes.push({ deporte: 'running', nombre: nombreRun, objetivo: d.km, unidad: 'km' });
     }
     if (d.minBici >= 20) componentes.push({ deporte: 'bici', nombre: 'Bici', objetivo: d.minBici, unidad: 'min' });
-    var fuerza = /fuerza ([ABCGUKO])/i.exec(d.sesion || '');
-    if (fuerza) componentes.push({ deporte: 'fuerza', nombre: /[CGO]/.test(fuerza[1].toUpperCase()) ? 'Boxeo' : 'Fuerza ' + fuerza[1].toUpperCase(), objetivo: 15, unidad: 'min' });
+    var fuerza = (d.fuerzaPM && [null,'A']) || (d.fuerzaB && [null,'B']) || /fuerza ([ABCGUKO])/i.exec(d.sesion || '');
+    if (fuerza) componentes.push({ deporte: 'fuerza', nombre: /[CGO]/.test(fuerza[1].toUpperCase()) ? 'Boxeo' : 'Fuerza ' + fuerza[1].toUpperCase(), objetivo: d.fuerzaPM ? 35 : d.fuerzaB ? 20 : 15, unidad: 'min' });
     if (d.nat) componentes.push({ deporte: 'nado', nombre: 'Natación (opcional)', objetivo: d.nat, unidad: 'min', opcional: true });
     return componentes;
   }
@@ -66,7 +66,10 @@
     var acts = dia && dia.acts ? dia.acts.filter(function (a) { return !a.anomalia; }) : [];
     var componentes = componentesPlan(d).map(function (c) {
       var candidatas = acts.filter(function (a) {
-        return c.deporte === 'bici' ? a.grupo === 'ruta' || a.grupo === 'mtb' : a.grupo === c.deporte;
+        if (c.deporte === 'bici') return a.grupo === 'ruta' || a.grupo === 'mtb';
+        if (c.deporte === 'running') return a.grupo === 'running' ||
+          ((c.objetivo <= 2.5 || /milla|racha|caminata/i.test(c.nombre)) && /walk|camin/i.test((a.deporte || '') + ' ' + (a.nombre || '')));  // caminata de la racha cuenta
+        return a.grupo === c.deporte;
       });
       var cantidad = candidatas.length;
       var valor = candidatas.reduce(function (s, a) { return s + (c.unidad === 'km' ? a.km || 0 : a.min || 0); }, 0);
@@ -79,13 +82,19 @@
       var elevTot = candidatas.reduce(function (s, a) { return s + (a.elev || 0); }, 0);
       var hrMax = candidatas.reduce(function (m, a) { return Math.max(m, a.hr || 0); }, 0);
       var intenso = reTot >= 30 || elevTot >= 150 || hrMax >= 135;
-      var factor = d.evento ? 0.6 : intenso ? 0.7 : 0.75;
+      var factor = (d.bloqueada || d.largoBloqueado || d.tipo === 'L') ? 1 : d.evento ? 0.6 : intenso ? 0.7 : 0.75;   // bloqueada/largo: parcial = parcial, como en Hoy
       var rx = c.unidad === 'km' ? /(\d+(?:[.,]\d+)?)\s*[–-]\s*\d+(?:[.,]\d+)?\s*km/i : /(\d+)\s*[–-]\s*\d+\s*min/i;
       var rm = rx.exec(d.sesion || ''), rMin = rm ? parseFloat(rm[1].replace(',', '.')) : null;
-      var minimo = c.deporte === 'fuerza' ? Math.min(c.objetivo, 12) : rMin ? Math.min(c.objetivo * factor, rMin * 0.9) : c.objetivo * factor;
+      var minimo = c.deporte === 'fuerza' ? Math.min(c.objetivo, 12) : factor === 1 ? c.objetivo * 0.98 : rMin ? Math.min(c.objetivo * factor, rMin * 0.9) : c.objetivo * factor;
+      var estado = (cantidad || manual) && valor + 1e-9 >= minimo ? 'ok' : cantidad || manual ? 'parcial' : 'miss';
+      // Firma/test hechos fáciles: volumen completo pero sin dosis = parcial, como coach y Hoy.
+      if (estado === 'ok' && d.bloqueada && c.deporte === 'running' && !/cuestas/i.test(d.sesion || '')) {
+        var minRun = candidatas.reduce(function (sum, a) { return sum + (a.min || 0); }, 0);
+        if (valor > 0 && minRun > 0 && (minRun * 60 / valor) >= 390 && hrMax && hrMax < 135) estado = 'parcial';
+      }
       return {
         deporte: c.deporte, nombre: c.nombre, unidad: c.unidad, objetivo: c.objetivo, valor: valor, cantidad: cantidad, manual: manual, opcional: !!c.opcional,
-        estado: (cantidad || manual) && valor + 1e-9 >= minimo ? 'ok' : cantidad || manual ? 'parcial' : 'miss'
+        estado: estado
       };
     });
     componentes = componentes.filter(function (c) { return !(c.opcional && !c.cantidad && !c.manual); });   // lo opcional no hecho no penaliza
@@ -145,7 +154,7 @@
           puntos.total ? puntos.parciales + ' parciales · una por cada componente previsto' : 'sin componentes previstos',
           puntos.total && puntos.cumplidas === puntos.total ? 'ok' : puntos.total ? 'warn' : '')
       ], 'k3') +
-      '<small>Se calcula automáticamente con Strava. Cada componente (carrera, bici o fuerza) aporta un punto al alcanzar al menos el 75 % del volumen previsto (70 % si hubo intensidad o desnivel, o el mínimo del rango) y 12 min de fuerza. No ajusta el plan automáticamente.</small></article>';
+      '<small>Se calcula automáticamente con Strava. Cada componente aporta un punto al alcanzar el 75 % del volumen previsto (70 % si hubo intensidad o desnivel, o el mínimo del rango) y 12 min de fuerza; en calidad bloqueada y largo manda la dosis completa: parcial = parcial, igual que en Hoy y en el coach. La caminata de la racha cuenta. No ajusta el plan automáticamente.</small></article>';
   }
 
   // El plan base no se edita; lo único que lo mueve son los días «no la hice», que App.replan reorganiza con reglas fijas.
@@ -156,7 +165,7 @@
   // Los días de calidad pasados se juzgan por kilómetro (splits), con tres veredictos y no con un sí/no:
   //   ok = cumplida · parcial = esfuerzo real pero por debajo de lo que pedía la sesión · sin = no hubo calidad.
   // Valor en `saltos`: 2 = sin calidad (se reprograma), 3 = parcial (no se reprograma; el volumen cuenta).
-  var ANALISIS = {}, ANALISIS_FULL = {};
+  var ANALISIS = {}, ANALISIS_FULL = {}, ANALISIS_POR_PLAN = {};
   function limitesFC() {
     var f = D0 && M.fisiologia ? M.fisiologia(D0.acts, +App.data.pref('fcmax', 0) || null, (App.data.atleta() || {}).edad) : null;
     return f && f.disponible ? { l1: f.lim.l1, l2: f.lim.l2, med: Math.round((f.lim.l1 + f.lim.l2) / 2), fcmax: Math.round(f.fcmax) } : { l1: 143, l2: 162, med: 152, fcmax: 186 };
@@ -168,7 +177,7 @@
   }
   function zonaFc(lim, hr) { return !hr ? '' : hr >= lim.l2 ? 'Z3' : hr >= lim.l1 ? 'Z2' : 'Z1'; }
   var OBJETIVO = {
-    Q: 'Tempo o umbral: un bloque sostenido (≈ 12–20 min seguidos) con FC en Z2 alta o Z3, a ritmo de umbral.',
+    Q: 'Firma/calidad gobernada: dosis por tiempo a 5:30–5:35/km con techo 5:20/km, repeticiones parejas y recuperación trotando. Cuestas 6×45 s y test 10K se juzgan con su criterio propio, no como tempo.',
     H: 'HIIT (VO₂máx): repeticiones de 2–3 min con FC en Z3 y ritmo de intervalo, con trote entre cada una.',
     S: 'Sprints: repeticiones cortas y muy rápidas; la FC máxima debe tocar Z3.',
     T: 'Trail duro: esfuerzo sostenido en Z2–Z3 con desnivel; el ritmo del reloj no cuenta.',
@@ -213,7 +222,30 @@
       if (m.pausas) razones.push(m.pausas + ' km muy lento' + (m.pausas > 1 ? 's' : '') + ' (parada o caminata) no se cuenta' + (m.pausas > 1 ? 'n' : '') + ' como esfuerzo.');
     } else razones.push('Strava no trae kilómetros uno a uno de esta salida: se juzga sólo por la FC media.');
     var ref = z && z.umbral ? F.pace(z.umbral) + '/km' : 'ritmo de umbral';
-    if (tipo === 'Q') {
+    var sesTxt = d.sesion || '', esCuestas = /cuestas/i.test(sesTxt), esTest = /test 10k/i.test(sesTxt);
+    var repsM = /(\d+)\s*[×x]\s*6\s*min/i.exec(sesTxt), dosisMin = repsM ? +repsM[1] * 6 : null;
+    var minZonaFirma = 0, bajoTecho = 0;
+    utiles.forEach(function (f) { if (f.spk <= 350) minZonaFirma += f.spk / 60; if (f.spk < 310) bajoTecho++; });
+    var elevTot = runs.reduce(function (sum, a) { return sum + (a.elev || 0); }, 0);
+    if (esCuestas) {
+      var kmOk = planKm ? km >= planKm * 0.9 : km >= 6;
+      nivel = kmOk && (elevTot >= 60 || hrMax >= lim.l2 || rapidos >= 2) ? 'ok' : kmOk ? 'parcial' : km >= 3 ? 'parcial' : 'sin';
+      razones.push('Cuestas 6×45 s: se juzgan por dosis completa dentro del fácil (techo 6:30/km fuera de las cuestas), desnivel/FC máxima como evidencia; no como tempo sostenido.');
+      if (nivel === 'parcial' && kmOk) falto.push('Sin evidencia registrada de las cuestas (desnivel, FC máxima o splits): queda parcial por falta de evidencia, no castigada como tempo.');
+      if (!kmOk) falto.push('Faltó volumen: ' + F.num(km, 1) + ' km frente a ' + F.num(planKm, 1) + ' km escritos.');
+    } else if (esTest) {
+      nivel = km >= planKm * 0.95 && ritmo <= 375 ? 'ok' : km >= planKm * 0.8 ? 'parcial' : 'sin';
+      razones.push('Test 10K: 2 km fácil + 10 km controlado + 1 km fácil; manda completar la dosis con primera mitad controlada.');
+      if (nivel !== 'ok') falto.push('Test incompleto o demasiado lento para fijar ritmo: queda parcial/no hecho, sin reprogramar.');
+    } else if (tipo === 'Q' && dosisMin) {
+      var volumenOk = !planKm || km >= planKm * 0.9;
+      nivel = volumenOk && minZonaFirma >= dosisMin * 0.6 && !bajoTecho ? 'ok'
+        : (minZonaFirma >= dosisMin * 0.3 || z2min >= 8) ? 'parcial' : 'sin';
+      razones.push('Firma ' + repsM[1] + '×6 min: ≈' + F.num(minZonaFirma, 0) + ' min a ritmo de zona sub-umbral (≤5:50/km por split; el split por km no recupera el ritmo exacto de repetición) frente a ' + dosisMin + ' min de dosis, techo 5:20/km.');
+      if (nivel === 'sin') falto.push('Firma no cumplida: salió fácil, sin dosis sub-umbral. Cuenta parcial/no hecha en coach, calendario y Hoy; no se reprograma.');
+      else if (nivel === 'parcial') falto.push('Dosis sub-umbral incompleta o sin evidencia suficiente: parcial, no cumplida.');
+      if (bajoTecho) falto.push('Hubo km bajo el techo de 5:20/km: pasarse no suma repetibilidad.');
+    } else if (tipo === 'Q') {
       nivel = mejor >= 12 || z3min >= 10 || kmUmbral >= 3 ? 'ok' : (z2min >= 8 || (sinSplits && hr >= lim.l1)) ? 'parcial' : 'sin';
       if (nivel === 'parcial') razones.push('Fue un <b>esfuerzo aeróbico sostenido</b> (Z2), no tempo: sirve como volumen de calidad moderada, pero queda por debajo del umbral (FC ' + lim.l2 + ' lpm, ' + ref + ').');
       if (nivel !== 'ok') {
@@ -232,7 +264,7 @@
       if (nivel !== 'ok') falto.push('Más tiempo en Z2–Z3 con desnivel: al menos 20 min con FC ≥ ' + lim.l1 + ' lpm.');
     } else if (tipo === 'L') {
       var r = planKm ? km / planKm : 1;
-      nivel = r >= 0.85 ? 'ok' : r >= 0.6 ? 'parcial' : 'sin';
+      nivel = r >= 0.98 ? 'ok' : r >= 0.6 ? 'parcial' : 'sin';   // largo: dosis completa, parcial = parcial
       razones.push('Volumen: <b>' + Math.round(r * 100) + ' %</b> de los ' + F.num(planKm, 0) + ' km del plan.');
       if (nivel !== 'ok') falto.push('Faltaron ' + F.num(Math.max(0, planKm - km), 1) + ' km para el largo completo.');
     } else {
@@ -248,7 +280,7 @@
     if (a.tipo === 'L') return a.nivel === 'ok' ? ['Largo cumplido', 'ok'] : a.nivel === 'parcial' ? ['Largo parcial', 'warn'] : ['Largo corto', 'bad'];
     return VEREDICTO[a.nivel];
   }
-  function autoSinCalidad(base) {
+  function autoSinCalidad(base, plan) {
     var out = {}, hoy = isoHoy();
     ANALISIS = {}; ANALISIS_FULL = {};
     base.forEach(function (d) {
@@ -260,6 +292,7 @@
       out[d.fecha] = a.nivel === 'sin' ? 2 : 3;
       ANALISIS[d.fecha] = (a.razones[0] + ' ' + (a.razones[1] || '')).replace(/<[^>]+>/g, '');
     });
+    if (plan) ANALISIS_POR_PLAN[plan] = { analisis: ANALISIS, full: ANALISIS_FULL };
     return out;
   }
   // Salida más larga de los últimos 28 días: ancla el volumen máximo razonable de las sesiones de calidad próximas.
@@ -274,7 +307,8 @@
       return Object.assign({}, d, { real: realDe(d.fecha) });
     });
     if (!App.replan) { ULT_CAMBIOS[plan] = []; return base; }
-    var s = Object.assign(autoSinCalidad(base), saltos());
+    var s = Object.assign(autoSinCalidad(base, plan), saltos());
+    if (ANALISIS_POR_PLAN[plan]) { ANALISIS = ANALISIS_POR_PLAN[plan].analisis; ANALISIS_FULL = ANALISIS_POR_PLAN[plan].full; }
     var hoy = isoHoy();
     var r = App.replan.reorganizar(base, s, hoy, { info: ANALISIS, kmMax: kmMaxReciente(hoy) });
     ULT_CAMBIOS[plan] = r.cambios;
@@ -284,6 +318,8 @@
   function alternarSalto(f) {
     var s = saltos();
     if (!s[f] && f < isoHoy()) return;   // los días pasados se detectan solos con Strava
+    var reg = P.CALIDAD_BLOQUEADA;
+    if (!s[f] && reg && reg.dias[f] && f >= isoHoy()) return;   // no pre-saltar una bloqueada futura; médica = pendientes
     if (s[f]) delete s[f]; else s[f] = 1;
     App.data.setPref(CLAVE_SALTOS, s);
   }
@@ -327,7 +363,7 @@
     return z.facil;
   }
   function cargaDia(d, z, calib) {
-    if (d.pausa) return { min: 0, minRun: 0, kmRun: 0, carga: 0 };   // descanso total: la carga proyectada decae
+    if (d.pausa) return { min: 0, minRun: 0, kmRun: 0, carga: 0 };   // pausa médica: la carga proyectada decae (no es un día en cero del plan)
     var kmRun = kmRunPlan(d);
     var minRun = kmRun > 0 ? kmRun * ritmoDe(d.tipo, z) / 60 : 0;
     var kBici = calib.mtb || 1.5;
@@ -782,7 +818,7 @@
     return "<div class='an-cab'><span class='vd futuro'>" + (f === isoHoy() ? 'Hoy' : 'Por venir') + '</span> <span>' + esc(T.nom || '') + ' · ' + esc(plan) + '</span></div>' +
       (obj ? '<p><b>Qué pide la sesión:</b> ' + esc(obj) + '</p>' : '') +
       '<h5>Cómo se juzgará</h5>' + refsHtml(lim, z) +
-      '<p><small>Cuando Strava sincronice la salida, aquí aparecerá el veredicto (cumplida, parcial o sin calidad), el porqué y qué faltó.' + (d.racha ? ' Pase lo que pase, la milla mínima (1,6 km) mantiene la racha.' : '') + '</small></p>';
+      '<p><small>Cuando Strava sincronice la salida, aquí aparecerá el veredicto (cumplida, parcial o sin calidad), el porqué y qué faltó.' + (d.racha ? ' La milla mínima (1,6 km) mantiene la racha, que sigue tras el hito 365.' : '') + (d.horasSemana ? ' Semana ' + esc(d.horasSemana) + ' h · protagonista ' + esc(d.protagonista || '') + ' · desnivel objetivo ' + d.desnivelSemana + ' m.' : '') + (d.fuerzaPM ? ' Fuerza A PM consolidada tras la sesión.' : d.fuerzaB ? ' Fuerza B corta.' : '') + '</small></p>';
   }
   function horarioHtml(d) {
     var H = P.horarioDe && P.horarioDe(d.fecha, d); if (!H) return '';
@@ -800,12 +836,12 @@
   }
   function rachaHtml() {
     var R = P.RACHA; if (!R) return '';
-    var hoy = isoHoy(), n = P.diaRacha(hoy), total = P.diaRacha(R.meta), falta = Math.max(0, total - n);
+    var hoy = isoHoy(), n = P.diaRacha(hoy), total = P.diaRacha(R.hito365 || R.meta), falta = Math.max(0, total - n);
     var pct = Math.min(100, Math.round(n / total * 100));
     return "<section class='racha' aria-label='Racha'><div class='rc-n'><b>Día " + n + '</b><span>de la racha</span></div>' +
-      "<div class='rc-m'><div class='rc-bar' role='img' aria-label='" + pct + " por ciento hacia la meta'><i style='width:" + pct + "%'></i></div>" +
-      '<small>' + (falta ? 'Faltan <b>' + falta + ' días</b> para el 6 de enero de 2027 (día ' + total + ').' : 'Meta cumplida: la racha sigue como extra.') +
-      ' Mínimo diario: <b>1 milla (1,6 km)</b>. En este plan no hay un solo día sin correr; el descanso es de bici y fuerza.</small></div></section>';
+      "<div class='rc-m'><div class='rc-bar' role='img' aria-label='" + pct + " por ciento hacia el hito 365'><i style='width:" + pct + "%'></i></div>" +
+      '<small>' + (falta ? 'Faltan <b>' + falta + ' días</b> para el hito 365 (5 de enero de 2027).' : 'Hito 365 cumplido.') +
+      ' <b>La racha no para:</b> mínimo diario <b>1 milla (1,6 km)</b>, caminando vale. La recuperación vive dentro de la racha: días mínimo/Z1 y descarga cada 4ª semana, nunca días en cero.</small></div></section>';
   }
   function hitosHtml() {
     var hoy = isoHoy(), I = App.icons;
@@ -1173,6 +1209,7 @@
   }
 
   App.mods.push({ id: 'calendario', nom: 'Calendario', tab: 'Plan', icono: 'M3 9h18M7 3v4M17 3v4M4 5h16v16H4z', render: render, montar: montar });
-  App.calExport = { ics: ics, enlaceGoogle: enlaceGoogle, dias: dias, evaluarDia: evaluarDia, cambios: cambios,
-    estaSaltado: estaSaltado, alternarSalto: alternarSalto, restablecerSaltos: restablecerSaltos };
+  App.calExport = { ics: ics, enlaceGoogle: enlaceGoogle, dias: dias, evaluarDia: evaluarDia, analizarSesion: analizarSesion, cambios: cambios,
+    estaSaltado: estaSaltado, alternarSalto: alternarSalto, restablecerSaltos: restablecerSaltos,
+    _test: { setD0: function (d) { D0 = d; }, analizarSesion: analizarSesion, evaluarDia: evaluarDia } };
 })(this);
